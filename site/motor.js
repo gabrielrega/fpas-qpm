@@ -1,0 +1,152 @@
+// Motor da projeção no navegador. Faz a mesma conta de qpm/motor.py
+// (projetar) e qpm/rodada.py (series_exibidas, tabela_anual), a partir da
+// solução x_t = c + P x_{t-1} + Q e_t gravada na vintage.
+
+function solve(G, b) {
+  // Eliminação de Gauss com pivotamento parcial (sistemas pequenos)
+  const n = b.length;
+  const A = G.map((l, i) => [...l, b[i]]);
+  for (let k = 0; k < n; k++) {
+    let p = k;
+    for (let i = k + 1; i < n; i++) if (Math.abs(A[i][k]) > Math.abs(A[p][k])) p = i;
+    if (Math.abs(A[p][k]) < 1e-12) throw new Error("tunes sem solução (sistema singular)");
+    [A[k], A[p]] = [A[p], A[k]];
+    for (let i = k + 1; i < n; i++) {
+      const f = A[i][k] / A[k][k];
+      for (let j = k; j <= n; j++) A[i][j] -= f * A[k][j];
+    }
+  }
+  const x = new Array(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) {
+    let s = A[i][n];
+    for (let j = i + 1; j < n; j++) s -= A[i][j] * x[j];
+    x[i] = s / A[i][i];
+  }
+  return x;
+}
+
+export function paraModelo(estado, v, valor) {
+  if (v === "S") return 100 * Math.log(valor);
+  if (estado.taxas_log.includes(v)) return 100 * Math.log1p(valor / 100);
+  return valor;
+}
+
+export function exibir(estado, v, x) {
+  if (v === "S" || v === "L_S") return Math.exp(x / 100);
+  if (estado.taxas_log.includes(v)) return Math.expm1(x / 100) * 100;
+  return x;
+}
+
+function linhaTune(estado, v) {
+  return estado.variaveis.indexOf(v === "S" ? "L_S" : v);
+}
+
+export function validar(estado, tunes) {
+  const erros = [];
+  const vistos = {};
+  tunes.forEach((t, i) => {
+    const def = estado.tunaveis[t.var];
+    if (!def) { erros.push(`tune ${i + 1}: variável ${t.var} não é tunável`); return; }
+    if (!estado.trimestres_proj.includes(t.trimestre)) { erros.push(`tune ${i + 1}: trimestre fora do horizonte`); return; }
+    const v = Number(t.valor);
+    if (!Number.isFinite(v) || (t.var === "S" && v <= 0)) { erros.push(`tune ${i + 1}: valor inválido`); return; }
+    const k = t.trimestre + "|" + def.choque;
+    if (vistos[k]) erros.push(`tune ${i + 1}: ${t.var} e ${vistos[k]} em ${t.trimestre} usam o mesmo choque`);
+    vistos[k] = t.var;
+  });
+  return erros;
+}
+
+// Devolve {X: h x n (unidade do modelo), E: h x m (choques)}
+export function projetar(estado, tunes = []) {
+  const { c, P, Q, x0 } = estado.solucao;
+  const n = c.length, ns = Q[0].length;
+  const h = estado.trimestres_proj.length;
+  const porPasso = {};
+  for (const t of tunes) {
+    const p = estado.trimestres_proj.indexOf(t.trimestre) + 1;
+    (porPasso[p] = porPasso[p] || []).push(t);
+  }
+  const X = [], E = [];
+  let x = x0.slice();
+  for (let p = 1; p <= h; p++) {
+    const prev = new Array(n);
+    for (let i = 0; i < n; i++) {
+      let s = c[i];
+      const Pi = P[i];
+      for (let j = 0; j < n; j++) s += Pi[j] * x[j];
+      prev[i] = s;
+    }
+    const e = new Array(ns).fill(0);
+    const tp = porPasso[p] || [];
+    if (tp.length) {
+      const linhas = [], alvos = [], cols = [];
+      for (const t of tp) {
+        const i = linhaTune(estado, t.var);
+        const ch = estado.choques.indexOf(estado.tunaveis[t.var].choque);
+        if (cols.includes(ch)) throw new Error(`dois tunes no passo ${p} usam o mesmo choque`);
+        linhas.push(i); alvos.push(paraModelo(estado, t.var, Number(t.valor))); cols.push(ch);
+      }
+      const G = linhas.map((i) => cols.map((j) => Q[i][j]));
+      const b = linhas.map((i, k) => alvos[k] - prev[i]);
+      const sol = solve(G, b);
+      cols.forEach((j, k) => { e[j] = sol[k]; });
+      for (let i = 0; i < n; i++) {
+        let s = 0;
+        for (let k = 0; k < cols.length; k++) s += Q[i][cols[k]] * sol[k];
+        prev[i] += s;
+      }
+    }
+    X.push(prev); E.push(e);
+    x = prev;
+  }
+  return { X, E };
+}
+
+const r4 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 1e4) / 1e4);
+const r = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
+
+export function seriesExibidas(estado, X) {
+  const out = {};
+  for (const v of Object.keys(estado.rotulos)) {
+    if (v === "S") continue;
+    const i = estado.variaveis.indexOf(v);
+    out[v] = X.map((x) => r4(exibir(estado, v, x[i])));
+  }
+  const iS = estado.variaveis.indexOf("L_S");
+  out.S = X.map((x) => r4(exibir(estado, "S", x[iS])));
+  return out;
+}
+
+export function tabelaAnual(trimestres, s) {
+  const anos = trimestres.map((t) => Number(t.slice(0, 4)));
+  let nv = 1;
+  const nivel = s.DLA_GDP.map((g) => { nv *= g == null ? 1 : (1 + g / 100) ** 0.25; return nv; });
+  const media = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  const linhas = [];
+  for (const a of [...new Set(anos)].sort((x, y) => x - y)) {
+    const ix = anos.map((y, i) => (y === a ? i : -1)).filter((i) => i >= 0);
+    if (ix.length < 4) continue;
+    const ia = anos.map((y, i) => (y === a - 1 ? i : -1)).filter((i) => i >= 0);
+    const ult = ix[ix.length - 1];
+    linhas.push({
+      ano: a,
+      pib: ia.length === 4 ? r((media(ix.map((i) => nivel[i])) / media(ia.map((i) => nivel[i])) - 1) * 100, 2) : null,
+      ipca: r(s.D4L_CPI[ult], 2),
+      selic_4t: r(s.RS[ult], 2),
+      cambio_4t: r(s.S[ult], 3),
+      hiato_medio: r(media(ix.map((i) => s.L_GDP_GAP[i])), 2),
+    });
+  }
+  return linhas;
+}
+
+export function calcular(estado, tunes) {
+  const { X, E } = projetar(estado, tunes);
+  const serie = seriesExibidas(estado, X);
+  const h = estado.hist;
+  const comb = {};
+  for (const k of ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]) comb[k] = h[k].concat(serie[k]);
+  const anual = tabelaAnual(estado.trimestres_hist.concat(estado.trimestres_proj), comb);
+  return { serie, anual, E };
+}

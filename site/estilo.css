@@ -1,0 +1,59 @@
+:root {
+  --fundo: #f6f5f1; --cartao: #ffffff; --texto: #1d2329; --sutil: #6b7378;
+  --linha: #e2e0d8; --hist: #1d2329; --base: #2f6fa8; --casa: #c2571a; --sua: #2e8b57;
+  --alerta: #b3261e;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font-size: 14px; }
+header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+  gap: 8px; padding: 18px 24px 10px; }
+.marca { font-weight: 700; font-size: 20px; letter-spacing: .02em; }
+.marca span { font-weight: 400; color: var(--sutil); }
+.meta { color: var(--sutil); font-size: 13px; }
+nav { display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--linha); overflow-x: auto; }
+nav button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 12px;
+  font: inherit; color: var(--sutil); cursor: pointer; white-space: nowrap; }
+nav button.ativa { color: var(--texto); border-bottom-color: var(--texto); font-weight: 600; }
+main { padding: 18px 24px 60px; max-width: 1280px; margin: 0 auto; }
+.aba { display: none; } .aba.ativa { display: block; }
+.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+.cartao h3 { margin: 0 0 10px; font-size: 14px; }
+details.cartao summary { cursor: pointer; font-weight: 600; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.graficos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+.graf { background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px 6px; }
+.graf h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.graf .area { position: relative; height: 200px; }
+@media (max-width: 960px) { .graficos { grid-template-columns: 1fr 1fr; } .grade2 { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .graficos { grid-template-columns: 1fr; } header, nav, main { padding-left: 12px; padding-right: 12px; } }
+.legenda-graf { color: var(--sutil); font-size: 12px; margin: 4px 0 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.legenda-graf span { display: inline-block; width: 22px; height: 0; border-top: 2px solid; margin-left: 10px; }
+.l-hist { border-color: var(--hist) !important; }
+.l-base { border-color: var(--base) !important; border-top-style: dashed !important; }
+.l-casa { border-color: var(--casa) !important; }
+.l-sua { border-color: var(--sua) !important; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--linha); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 600; font-size: 12px; color: var(--sutil); }
+td.proj { background: #fafaf7; }
+.dif { font-size: 11px; color: var(--sutil); display: block; }
+.nota { color: var(--sutil); font-size: 12px; margin: 6px 0 0; }
+.tunes td, .tunes th { text-align: left; }
+.tunes select, .tunes input, .form input, .form textarea { font: inherit; padding: 5px 6px; border: 1px solid var(--linha); border-radius: 5px; width: 100%; background: #fff; }
+.tunes input[type=number] { width: 100px; }
+.tunes .base-val { color: var(--sutil); white-space: nowrap; }
+.botoes { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--texto); background: var(--texto); color: #fff; cursor: pointer; }
+button.sec { background: #fff; color: var(--texto); border-color: var(--linha); }
+button.x { background: none; border: 0; color: var(--sutil); padding: 2px 6px; font-size: 16px; }
+.erros { color: var(--alerta); font-size: 13px; margin-top: 8px; white-space: pre-line; }
+.alto { color: var(--alerta); font-weight: 600; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--sutil); }
+.form .largo { grid-column: 1 / -1; }
+.lista-mud { margin: 0; padding-left: 18px; }
+.lista-mud li { margin: 3px 0; }
+.rodada-item { cursor: pointer; } .rodada-item:hover { background: #fafaf7; }
+code { font-size: 12px; }

@@ -1,0 +1,44 @@
+"""Monta site/data a partir das vintages e das rodadas congeladas.
+
+Uso: python -m qpm.publicar
+Roda no deploy do GitHub Pages; site/data não vai para o repositório.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def main():
+    destino = RAIZ / "site" / "data"
+    if destino.exists():
+        shutil.rmtree(destino)
+    (destino / "vintages").mkdir(parents=True)
+    (destino / "rodadas").mkdir(parents=True)
+
+    vintages = sorted(p.name for p in (RAIZ / "vintages").iterdir()
+                      if (p / "estado.json").exists()) if (RAIZ / "vintages").exists() else []
+    for v in vintages:
+        shutil.copy(RAIZ / "vintages" / v / "estado.json", destino / "vintages" / f"{v}.json")
+
+    rodadas = []
+    pasta = RAIZ / "rodadas"
+    for r in sorted(pasta.glob("*.resultado.json")) if pasta.exists() else []:
+        d = json.loads(r.read_text())
+        shutil.copy(r, destino / "rodadas" / r.name)
+        rodadas.append({"arquivo": r.name, "rodada": d.get("rodada"), "autor": d.get("autor"),
+                        "base_vintage": d.get("base_vintage"), "congelado_em": d.get("congelado_em"),
+                        "n_tunes": len(d.get("tunes", []))})
+    rodadas.sort(key=lambda r: r["congelado_em"] or "")
+
+    indice = {"vintages": vintages, "ultima_vintage": vintages[-1] if vintages else None,
+              "rodadas": rodadas, "casa": rodadas[-1]["arquivo"] if rodadas else None}
+    (destino / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
+    print(f"site/data: {len(vintages)} vintages, {len(rodadas)} rodadas")
+
+
+if __name__ == "__main__":
+    main()

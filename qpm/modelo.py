@@ -1,0 +1,144 @@
+"""Especificação do QPM: economia aberta canônica (Berg, Karam e Laxton, 2006),
+calibrada para o Brasil, com bloco externo dos EUA.
+
+Unidades: níveis em 100*log; taxas (juros, inflação, crescimento) em
+100*log(1 + taxa/100), isto é, % a.a. com capitalização contínua. Assim a
+equação de Fisher e as anualizações ficam exatas. A interface converte de volta
+para % a.a. comum (ver TAXAS_LOG). Variações trimestrais são anualizadas
+(DLA_ = 400 * variação trimestral do log).
+
+Sintaxe das equações: X{-1} é a defasagem, X{+1} a expectativa um trimestre à
+frente; defasagens e avanços maiores que 1 viram variáveis auxiliares.
+"""
+
+PARAMETROS = {
+    # Curva IS
+    "b1": 0.70,   # persistência do hiato
+    "b2": 0.20,   # sensibilidade às condições monetárias reais
+    "b3": 0.20,   # efeito do hiato externo
+    "b4": 0.70,   # peso do juro real nas condições monetárias (resto: câmbio real)
+    # Curva de Phillips
+    "a1": 0.75,   # peso da inflação passada (resto: expectativa)
+    "a2": 0.10,   # sensibilidade aos custos marginais reais
+    "a3": 0.75,   # peso do hiato nos custos marginais (resto: hiato do câmbio real)
+    # Regra de Taylor
+    "g1": 0.80,   # suavização
+    "g2": 1.50,   # resposta ao desvio da inflação esperada da meta
+    "g3": 0.50,   # resposta ao hiato
+    # Paridade descoberta de juros
+    "e1": 0.40,   # peso do componente adaptativo na expectativa cambial
+    # Tendências
+    "rho_g": 0.90, "g_ss": 2.00,            # PIB potencial, % a.a.
+    "rho_tar": 0.90, "pi_ss": 2.956,        # meta de inflação (3% em log)
+    "rho_prem": 0.95, "prem_ss": 4.25,      # prêmio de risco
+    "rho_dz": 0.80, "dz_ss": 0.00,          # tendência do câmbio real, % a.a.
+    # Bloco externo (EUA)
+    "rho_yrw": 0.80,
+    "rho_pirw": 0.60, "pirw_ss": 2.00,
+    "rho_rsrw": 0.80,
+    "rho_rrrw": 0.95, "rrrw_ss": 0.75,
+}
+
+# Desvios-padrão dos choques (mesmas unidades das variáveis). Definem a divisão
+# entre tendência e hiato no filtro de Kalman.
+CHOQUES = {
+    "SHK_L_GDP_GAP": 0.70,
+    "SHK_L_GDP_BAR": 0.20,
+    "SHK_DLA_GDP_BAR": 0.15,
+    "SHK_DLA_CPI": 1.50,
+    "SHK_D4L_CPI_TAR": 0.10,
+    "SHK_RS": 0.50,
+    "SHK_PREM": 0.30,
+    "SHK_DLA_Z_BAR": 0.50,
+    "SHK_L_Z_BAR": 2.00,
+    "SHK_L_Z": 4.00,
+    "SHK_L_GDP_RW_GAP": 0.50,
+    "SHK_DLA_CPI_RW": 1.50,
+    "SHK_RS_RW": 0.30,
+    "SHK_RR_RW_BAR": 0.15,
+}
+
+EQUACOES = [
+    # --- Demanda agregada
+    "L_GDP_GAP = b1*L_GDP_GAP{-1} - b2*MCI + b3*L_GDP_RW_GAP + SHK_L_GDP_GAP",
+    "MCI = b4*RR_GAP + (1-b4)*(-L_Z_GAP)",
+    "L_GDP = L_GDP_BAR + L_GDP_GAP",
+    "L_GDP_BAR = L_GDP_BAR{-1} + DLA_GDP_BAR/4 + SHK_L_GDP_BAR",
+    "DLA_GDP_BAR = rho_g*DLA_GDP_BAR{-1} + (1-rho_g)*g_ss + SHK_DLA_GDP_BAR",
+    "DLA_GDP = 4*(L_GDP - L_GDP{-1})",
+    "D4L_GDP = L_GDP - L_GDP{-4}",
+    # --- Inflação
+    "DLA_CPI = a1*DLA_CPI{-1} + (1-a1)*DLA_CPI{+1} + a2*RMC + SHK_DLA_CPI",
+    "RMC = a3*L_GDP_GAP + (1-a3)*L_Z_GAP",
+    "D4L_CPI = (DLA_CPI + DLA_CPI{-1} + DLA_CPI{-2} + DLA_CPI{-3})/4",
+    "D4L_CPI_TAR = rho_tar*D4L_CPI_TAR{-1} + (1-rho_tar)*pi_ss + SHK_D4L_CPI_TAR",
+    # --- Política monetária
+    "RS = g1*RS{-1} + (1-g1)*(RR_BAR + D4L_CPI{+1} + g2*(D4L_CPI{+3} - D4L_CPI_TAR{+3}) + g3*L_GDP_GAP) + SHK_RS",
+    "RR = RS - DLA_CPI{+1}",
+    "RR_GAP = RR - RR_BAR",
+    "RR_BAR = RR_RW_BAR + DLA_Z_BAR + PREM",
+    "PREM = rho_prem*PREM{-1} + (1-rho_prem)*prem_ss + SHK_PREM",
+    # --- Câmbio real (R$/US$, alta = depreciação)
+    "L_Z = (1-e1)*L_Z{+1} + e1*(L_Z{-1} + 2*DLA_Z_BAR/4) - (RR - RR_RW - PREM)/4 + SHK_L_Z",
+    "L_Z_BAR = L_Z_BAR{-1} + DLA_Z_BAR/4 + SHK_L_Z_BAR",
+    "DLA_Z_BAR = rho_dz*DLA_Z_BAR{-1} + (1-rho_dz)*dz_ss + SHK_DLA_Z_BAR",
+    "L_Z_GAP = L_Z - L_Z_BAR",
+    # Câmbio nominal: identidade, sem efeito sobre o resto do modelo
+    "L_S = L_S{-1} + L_Z - L_Z{-1} + (DLA_CPI - DLA_CPI_RW)/4",
+    # --- Bloco externo (EUA)
+    "L_GDP_RW_GAP = rho_yrw*L_GDP_RW_GAP{-1} + SHK_L_GDP_RW_GAP",
+    "DLA_CPI_RW = rho_pirw*DLA_CPI_RW{-1} + (1-rho_pirw)*pirw_ss + SHK_DLA_CPI_RW",
+    "RS_RW = rho_rsrw*RS_RW{-1} + (1-rho_rsrw)*(RR_RW_BAR + DLA_CPI_RW + 0.5*(DLA_CPI_RW - pirw_ss) + 0.5*L_GDP_RW_GAP) + SHK_RS_RW",
+    "RR_RW = RS_RW - DLA_CPI_RW{+1}",
+    "RR_RW_BAR = rho_rrrw*RR_RW_BAR{-1} + (1-rho_rrrw)*rrrw_ss + SHK_RR_RW_BAR",
+]
+
+# Variáveis observadas no filtro de Kalman
+OBSERVAVEIS = [
+    "L_GDP", "DLA_CPI", "D4L_CPI_TAR", "RS", "L_Z",
+    "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW",
+]
+
+# Variáveis que o analista pode fixar (tunes) e o choque que absorve cada uma.
+# Tunes no mesmo trimestre precisam de choques diferentes.
+TUNAVEIS = {
+    "RS":           {"choque": "SHK_RS",           "rotulo": "Selic (% a.a., média do tri)"},
+    "D4L_CPI":      {"choque": "SHK_DLA_CPI",      "rotulo": "IPCA 12 meses (%)"},
+    "DLA_CPI":      {"choque": "SHK_DLA_CPI",      "rotulo": "IPCA tri anualizado, dessaz. (%)"},
+    "DLA_GDP":      {"choque": "SHK_L_GDP_GAP",    "rotulo": "PIB tri anualizado, dessaz. (%)"},
+    "L_GDP_GAP":    {"choque": "SHK_L_GDP_GAP",    "rotulo": "Hiato do produto (%)"},
+    "S":            {"choque": "SHK_L_Z",          "rotulo": "Câmbio R$/US$ (média do tri)"},
+    "RR_BAR":       {"choque": "SHK_PREM",         "rotulo": "Juro real neutro (% a.a.)"},
+    "DLA_GDP_BAR":  {"choque": "SHK_DLA_GDP_BAR",  "rotulo": "Crescimento potencial (% a.a.)"},
+    "L_GDP_RW_GAP": {"choque": "SHK_L_GDP_RW_GAP", "rotulo": "Hiato dos EUA (%)"},
+    "DLA_CPI_RW":   {"choque": "SHK_DLA_CPI_RW",   "rotulo": "CPI EUA tri anualizado (%)"},
+    "RS_RW":        {"choque": "SHK_RS_RW",        "rotulo": "Fed funds (% a.a.)"},
+}
+
+# Séries mostradas no painel
+ROTULOS = {
+    "L_GDP_GAP": "Hiato do produto (%)",
+    "D4L_CPI": "IPCA 12 meses (%)",
+    "DLA_CPI": "IPCA tri anualizado, dessaz. (%)",
+    "D4L_CPI_TAR": "Meta de inflação (%)",
+    "RS": "Selic (% a.a.)",
+    "RR": "Juro real ex ante (% a.a.)",
+    "RR_BAR": "Juro real neutro (% a.a.)",
+    "RR_GAP": "Hiato do juro real (p.p.)",
+    "L_Z_GAP": "Hiato do câmbio real (%)",
+    "DLA_GDP": "PIB tri anualizado, dessaz. (%)",
+    "D4L_GDP": "PIB, variação em 4 trimestres (%)",
+    "DLA_GDP_BAR": "Crescimento potencial (% a.a.)",
+    "MCI": "Condições monetárias reais",
+    "PREM": "Prêmio de risco (p.p.)",
+    "L_GDP_RW_GAP": "Hiato dos EUA (%)",
+    "DLA_CPI_RW": "CPI EUA tri anualizado (%)",
+    "RS_RW": "Fed funds (% a.a.)",
+}
+
+# Variáveis em taxa contínua: exibição em % comum = (exp(x/100) - 1) * 100,
+# e o valor de um tune em % comum entra como 100*log(1 + v/100).
+TAXAS_LOG = [
+    "DLA_CPI", "D4L_CPI", "D4L_CPI_TAR", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
+    "RS", "RR", "RR_BAR", "PREM", "DLA_CPI_RW", "RS_RW", "RR_RW", "RR_RW_BAR",
+]

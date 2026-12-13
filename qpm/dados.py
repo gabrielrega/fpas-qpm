@@ -1,0 +1,197 @@
+"""Coleta dos dados públicos e montagem da base trimestral do QPM.
+
+Fontes: BCB (SGS), IBGE (SIDRA) e FRED (St. Louis Fed). Só dados públicos.
+"""
+from __future__ import annotations
+
+import io
+import json
+import time
+import urllib.request
+
+import numpy as np
+import pandas as pd
+
+INICIO = "2004Q1"
+
+SGS = {
+    "pib_dessaz": 22109,   # PIB, índice encadeado dessazonalizado (tri)
+    "ipca": 433,           # IPCA, variação mensal (%)
+    "selic": 4189,         # Selic acumulada no mês, anualizada base 252 (% a.a.)
+    "ptax": 3698,          # Câmbio R$/US$, venda, média do mês
+}
+FRED = {
+    "us_pib": "GDPC1",      # PIB real dos EUA (tri)
+    "us_pot": "GDPPOT",     # PIB potencial do CBO (tri)
+    "us_cpi": "CPIAUCSL",   # CPI, dessazonalizado (mensal)
+    "us_ff": "FEDFUNDS",    # Fed funds efetivo (mensal)
+}
+
+# Metas de inflação do CMN (% a.a.); a partir de 2025, meta contínua de 3%
+METAS = {2004: 5.5, 2005: 4.5, **{a: 4.5 for a in range(2006, 2019)},
+         2019: 4.25, 2020: 4.0, 2021: 3.75, 2022: 3.5, 2023: 3.25, 2024: 3.0}
+META_CONTINUA = 3.0
+
+
+def _get(url, tentativas=4):
+    erro = None
+    for i in range(tentativas):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "fpas-qpm/0.1"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            erro = e
+            time.sleep(2 * (i + 1))
+    raise RuntimeError(f"falha ao baixar {url}: {erro}")
+
+
+def sgs(codigo, inicio="01/01/2000"):
+    url = (f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
+           f"?formato=json&dataInicial={inicio}")
+    # A API do SGS às vezes devolve uma página HTML de erro com status 200
+    for i in range(6):
+        try:
+            d = pd.DataFrame(json.loads(_get(url)))
+            break
+        except json.JSONDecodeError:
+            time.sleep(5 * (i + 1))
+    else:
+        raise RuntimeError(f"SGS {codigo}: resposta inválida em todas as tentativas")
+    d["data"] = pd.to_datetime(d["data"], dayfirst=True)
+    return d.set_index("data")["valor"].astype(float)
+
+
+def fred(serie):
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"
+    d = pd.read_csv(io.BytesIO(_get(url)))
+    d.columns = ["data", "valor"]
+    d["data"] = pd.to_datetime(d["data"])
+    d["valor"] = pd.to_numeric(d["valor"], errors="coerce")
+    return d.dropna().set_index("data")["valor"]
+
+
+def ipca_dessaz_sidra():
+    """IPCA dessazonalizado do IBGE (SIDRA, tabela 118), variação mensal."""
+    url = "https://apisidra.ibge.gov.br/values/t/118/n1/all/v/all/p/all"
+    linhas = json.loads(_get(url))
+    cab, dados = linhas[0], linhas[1:]
+    chave = {v: k for k, v in cab.items()}
+    k_var, k_per, k_val = chave["Variável"], chave["Mês (Código)"], chave["Valor"]
+    sel = [l for l in dados if "mensal" in l[k_var].lower()]
+    idx = pd.to_datetime([l[k_per] for l in sel], format="%Y%m")
+    val = pd.to_numeric(pd.Series([l[k_val] for l in sel]), errors="coerce").values
+    return pd.Series(val, index=idx).dropna().sort_index()
+
+
+def dessazonalizar(m: pd.Series, anos=10):
+    """Reserva: fatores aditivos por mês (desvio da média móvel centrada de 12
+    meses, últimos `anos` anos), normalizados para somar zero."""
+    mm = m.rolling(13, center=True).apply(
+        lambda x: (x[0] / 2 + x[1:-1].sum() + x[-1] / 2) / 12, raw=True)
+    dev = (m - mm).dropna()
+    dev = dev[dev.index >= dev.index.max() - pd.DateOffset(years=anos)]
+    f = dev.groupby(dev.index.month).mean()
+    f = f - f.mean()
+    return m - m.index.month.map(f).values
+
+
+def _tri(s: pd.Series, como="media", completos=True):
+    """Agrega série mensal para trimestral, descartando trimestres incompletos."""
+    q = s.index.to_period("Q")
+    g = s.groupby(q)
+    out = g.mean() if como == "media" else g.apply(como)
+    if completos:
+        out = out[g.count() == 3]
+    return out
+
+
+def baixar():
+    """Baixa tudo e devolve (dict de séries brutas, dict de metadados)."""
+    bruto, meta = {}, {"fontes": {}}
+    for nome, cod in SGS.items():
+        bruto[nome] = sgs(cod)
+        meta["fontes"][nome] = f"BCB SGS {cod}"
+    try:
+        bruto["ipca_sa"] = ipca_dessaz_sidra()
+        meta["fontes"]["ipca_sa"] = "IBGE SIDRA 118 (IPCA dessazonalizado)"
+    except Exception as e:  # noqa: BLE001
+        bruto["ipca_sa"] = dessazonalizar(bruto["ipca"])
+        meta["fontes"]["ipca_sa"] = f"IPCA (SGS 433) dessazonalizado pelo pipeline; SIDRA falhou: {e}"
+    for nome, cod in FRED.items():
+        try:
+            bruto[nome] = fred(cod)
+            meta["fontes"][nome] = f"FRED {cod}"
+        except Exception as e:  # noqa: BLE001
+            meta["fontes"][nome] = f"FRED {cod} indisponível: {e}"
+    return bruto, meta
+
+
+def montar(bruto):
+    """Base trimestral nas unidades do modelo (ver qpm/modelo.py)."""
+    def taxa(x):  # % comum -> 100*log(1+x/100)
+        return 100 * np.log1p(x / 100)
+
+    pib = bruto["pib_dessaz"]
+    pib.index = pib.index.to_period("Q")
+    base = pd.DataFrame(index=pd.period_range(INICIO, pib.index.max(), freq="Q"))
+
+    base["L_GDP"] = 100 * np.log(pib / pib[INICIO])
+
+    fator = (1 + bruto["ipca_sa"] / 100)
+    base["DLA_CPI"] = 400 * np.log(_tri(fator, lambda x: x.prod()))
+
+    anos = base.index.year
+    base["D4L_CPI_TAR"] = taxa(pd.Series([METAS.get(a, META_CONTINUA) for a in anos], index=base.index))
+    base["RS"] = taxa(_tri(bruto["selic"]))
+
+    # Câmbio real bilateral R$/US$: PTAX * CPI EUA / IPCA
+    p_br = (1 + bruto["ipca"] / 100).cumprod()
+    ptax = bruto["ptax"]
+    if "us_cpi" in bruto:
+        z = (ptax * bruto["us_cpi"].reindex(ptax.index) / p_br.reindex(ptax.index)).dropna()
+        z = _tri(z)
+        base["L_Z"] = 100 * np.log(z / z[INICIO])
+    else:
+        base["L_Z"] = np.nan
+    base["PTAX"] = _tri(ptax)
+
+    if "us_pib" in bruto and "us_pot" in bruto:
+        up = bruto["us_pib"]; up.index = up.index.to_period("Q")
+        pot = bruto["us_pot"]; pot.index = pot.index.to_period("Q")
+        base["L_GDP_RW_GAP"] = 100 * np.log(up / pot.reindex(up.index))
+    else:
+        base["L_GDP_RW_GAP"] = np.nan
+    if "us_cpi" in bruto:
+        cq = _tri(bruto["us_cpi"])
+        base["DLA_CPI_RW"] = 400 * np.log(cq / cq.shift(1))
+    else:
+        base["DLA_CPI_RW"] = np.nan
+    if "us_ff" in bruto:
+        base["RS_RW"] = taxa(_tri(bruto["us_ff"]))
+    else:
+        base["RS_RW"] = np.nan
+
+    base = base.loc[INICIO:]
+    base.index.name = "trimestre"
+    return base
+
+
+def parcial(bruto, ultimo):
+    """Médias do trimestre seguinte ao último da base, com os meses já
+    divulgados. Ajudam o analista a decidir os tunes do trimestre corrente."""
+    alvo = ultimo + 1
+    out = {"trimestre": str(alvo), "series": {}}
+    for nome, rot, como in [("selic", "Selic (% a.a.)", "media"),
+                            ("ptax", "Câmbio R$/US$", "media"),
+                            ("ipca", "IPCA no mês (%)", "lista")]:
+        s = bruto[nome]
+        s = s[s.index.to_period("Q") >= alvo]
+        if s.empty:
+            continue
+        meses = [d.strftime("%m/%Y") for d in s.index]
+        if como == "media":
+            out["series"][nome] = {"rotulo": rot, "valor": round(float(s.mean()), 4), "meses": meses}
+        else:
+            out["series"][nome] = {"rotulo": rot, "valores": [round(float(v), 2) for v in s], "meses": meses}
+    return out

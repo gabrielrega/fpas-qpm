@@ -1,0 +1,271 @@
+"""Motor do QPM: leitura das equações, solução de expectativas racionais,
+filtro e suavizador de Kalman e projeção com tunes.
+
+A solução tem a forma x_t = c + P x_{t-1} + Q e_t. É tudo que a interface
+precisa para refazer a projeção no navegador (site/motor.js faz a mesma conta).
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+import numpy as np
+import sympy as sp
+
+from . import modelo as M
+
+_REF = re.compile(r"\b([A-Z][A-Z0-9_]*)\{([+-]\d+)\}")
+
+
+# ---------------------------------------------------------------------------
+# Leitura das equações
+# ---------------------------------------------------------------------------
+def _expandir(equacoes, choques):
+    """Troca defasagens e avanços maiores que 1 por variáveis auxiliares.
+
+    Devolve as equações com referências só a {-1}, {0} e {+1}, mais as
+    equações auxiliares criadas.
+    """
+    novas, aux = [], {}
+
+    def nome(var, k):
+        if k == 0:
+            return var
+        if abs(k) == 1:
+            return f"{var}{{{k:+d}}}"
+        tipo = "LAG" if k < 0 else "LEAD"
+        base = var
+        for j in range(1, abs(k)):
+            a = f"AUX_{var}_{tipo}{j}"
+            if a not in aux:
+                if k < 0:
+                    aux[a] = f"{a} = {base}{{-1}}"
+                else:
+                    aux[a] = f"{a} = {base}{{+1}}"
+            base = a
+        return f"{base}{{{(-1 if k < 0 else 1):+d}}}"
+
+    for eq in equacoes:
+        novas.append(_REF.sub(lambda m: nome(m.group(1), int(m.group(2))), eq))
+    return novas + list(aux.values())
+
+
+@dataclass
+class Modelo:
+    variaveis: list[str]
+    choques: list[str]
+    A: np.ndarray  # coeficientes de x_{t+1}
+    B: np.ndarray  # coeficientes de x_t
+    C: np.ndarray  # coeficientes de x_{t-1}
+    D: np.ndarray  # coeficientes dos choques
+    k: np.ndarray  # constantes
+    params: dict = field(default_factory=dict)
+
+    def idx(self, v):
+        return self.variaveis.index(v)
+
+
+def ler_modelo(params=None) -> Modelo:
+    params = dict(M.PARAMETROS, **(params or {}))
+    choques = list(M.CHOQUES)
+    eqs = _expandir(M.EQUACOES, choques)
+
+    # Variáveis: lado esquerdo de cada equação, na ordem
+    variaveis = [e.split("=")[0].strip() for e in eqs]
+    if len(set(variaveis)) != len(variaveis):
+        raise ValueError("variável definida duas vezes")
+    n = len(variaveis)
+
+    simb = {}
+
+    def s(nome):
+        if nome not in simb:
+            simb[nome] = sp.Symbol(nome)
+        return simb[nome]
+
+    A = np.zeros((n, n)); B = np.zeros((n, n)); C = np.zeros((n, n))
+    D = np.zeros((n, len(choques))); k = np.zeros(n)
+
+    for i, eq in enumerate(eqs):
+        esq, dir_ = eq.split("=", 1)
+        texto = f"({esq}) - ({dir_})"
+        texto = re.sub(r"\b([A-Z][A-Z0-9_]*)\{-1\}", r"\1__L", texto)
+        texto = re.sub(r"\b([A-Z][A-Z0-9_]*)\{\+1\}", r"\1__F", texto)
+        loc = {nm: s(nm) for nm in re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*\b", texto)
+               if nm not in params}
+        expr = sp.expand(sp.sympify(texto, locals=loc).subs(params))
+        resto = expr
+        for nm, sym in loc.items():
+            c = float(expr.coeff(sym))
+            resto = resto - c * sym
+            if nm.endswith("__L"):
+                C[i, variaveis.index(nm[:-3])] += c
+            elif nm.endswith("__F"):
+                A[i, variaveis.index(nm[:-3])] += c
+            elif nm in choques:
+                D[i, choques.index(nm)] += c
+            elif nm in variaveis:
+                B[i, variaveis.index(nm)] += c
+            else:
+                raise ValueError(f"símbolo desconhecido {nm} na equação: {eq}")
+        resto = sp.simplify(resto)
+        if resto.free_symbols:
+            raise ValueError(f"equação não linear: {eq}")
+        k[i] = float(resto)
+
+    return Modelo(variaveis, choques, A, B, C, D, k, params)
+
+
+# ---------------------------------------------------------------------------
+# Solução de expectativas racionais
+# ---------------------------------------------------------------------------
+@dataclass
+class Solucao:
+    modelo: Modelo
+    c: np.ndarray
+    P: np.ndarray
+    Q: np.ndarray
+
+
+def resolver(m: Modelo, tol=1e-12, max_iter=200000) -> Solucao:
+    """Resolve A P² + B P + C = 0 pela iteração P ← -(B + A P)⁻¹ C, que
+    converge para a solução estável quando ela existe e é única (raízes
+    unitárias das tendências contam como estáveis)."""
+    n = len(m.variaveis)
+    P = np.zeros((n, n))
+    for it in range(max_iter):
+        Pn = -np.linalg.solve(m.B + m.A @ P, m.C)
+        if np.max(np.abs(Pn - P)) < tol:
+            P = Pn
+            break
+        P = Pn
+    else:
+        raise RuntimeError("solução não convergiu")
+
+    res = m.A @ P @ P + m.B @ P + m.C
+    if np.max(np.abs(res)) > 1e-8:
+        raise RuntimeError(f"resíduo alto na solução: {np.max(np.abs(res)):.2e}")
+    raiz = np.max(np.abs(np.linalg.eigvals(P)))
+    if raiz > 1 + 1e-6:
+        raise RuntimeError(f"solução explosiva (raiz {raiz:.4f})")
+    _checar_unicidade(m)
+
+    F = m.A @ P + m.B
+    Q = -np.linalg.solve(F, m.D)
+    c = -np.linalg.solve(m.A @ P + m.A + m.B, m.k)
+    return Solucao(m, c, P, Q)
+
+
+def _checar_unicidade(m: Modelo):
+    """Condição de Blanchard-Kahn pelo número de raízes estáveis do sistema."""
+    from scipy.linalg import ordqz
+    n = len(m.variaveis)
+    I = np.eye(n); Z = np.zeros((n, n))
+    S = np.block([[m.A, m.B], [Z, I]])
+    T = np.block([[Z, -m.C], [I, Z]])
+    _, _, alpha, beta, _, _ = ordqz(T, S, output="complex")
+    with np.errstate(divide="ignore", invalid="ignore"):
+        lam = np.abs(alpha) / np.abs(beta)
+    estaveis = int(np.sum(lam <= 1 + 1e-6))
+    if estaveis != n:
+        raise RuntimeError(f"Blanchard-Kahn: {estaveis} raízes estáveis para {n} variáveis")
+
+
+# ---------------------------------------------------------------------------
+# Filtro e suavizador de Kalman
+# ---------------------------------------------------------------------------
+def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
+           var_med=1e-4, var_inicial=1e4):
+    """Filtra e suaviza. Y: T x k, com NaN onde falta dado."""
+    m = sol.modelo
+    n = len(m.variaveis)
+    H = np.zeros((len(observaveis), n))
+    for j, v in enumerate(observaveis):
+        H[j, m.idx(v)] = 1.0
+    sig = np.array([M.CHOQUES[s] for s in m.choques])
+    QQ = sol.Q @ np.diag(sig**2) @ sol.Q.T
+    T_ = Y.shape[0]
+
+    x = np.zeros(n); Pv = np.eye(n) * var_inicial
+    xp = np.zeros((T_, n)); Pp = np.zeros((T_, n, n))
+    xf = np.zeros((T_, n)); Pf = np.zeros((T_, n, n))
+    for t in range(T_):
+        x = sol.c + sol.P @ x
+        Pv = sol.P @ Pv @ sol.P.T + QQ
+        xp[t], Pp[t] = x, Pv
+        ok = ~np.isnan(Y[t])
+        if ok.any():
+            Ht = H[ok]
+            v = Y[t, ok] - Ht @ x
+            S = Ht @ Pv @ Ht.T + np.eye(ok.sum()) * var_med
+            K = np.linalg.solve(S, Ht @ Pv).T
+            x = x + K @ v
+            IKH = np.eye(n) - K @ Ht
+            Pv = IKH @ Pv @ IKH.T + K @ (np.eye(ok.sum()) * var_med) @ K.T
+        Pv = (Pv + Pv.T) / 2
+        xf[t], Pf[t] = x, Pv
+
+    xs = xf.copy()
+    for t in range(T_ - 2, -1, -1):
+        J = Pf[t] @ sol.P.T @ np.linalg.pinv(Pp[t + 1], rcond=1e-10)
+        xs[t] = xf[t] + J @ (xs[t + 1] - xp[t + 1])
+    return xs
+
+
+# ---------------------------------------------------------------------------
+# Projeção com tunes
+# ---------------------------------------------------------------------------
+def alvo_linha(sol: Solucao, var: str):
+    """Linha (sobre o vetor de estado) e transformação do valor para um tune."""
+    m = sol.modelo
+    if var == "S":
+        return m.idx("L_S"), lambda v: 100.0 * np.log(v)
+    if var in M.TAXAS_LOG:
+        return m.idx(var), lambda v: 100.0 * np.log1p(v / 100.0)
+    return m.idx(var), lambda v: v
+
+
+def exibir(var: str, valores):
+    """Converte da unidade do modelo para a unidade mostrada ao analista."""
+    v = np.asarray(valores, float)
+    if var == "S" or var == "L_S":
+        return np.exp(v / 100.0)
+    if var in M.TAXAS_LOG:
+        return np.expm1(v / 100.0) * 100.0
+    return v
+
+
+def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None):
+    """Projeta h trimestres a partir do estado x0.
+
+    tunes: lista de dicts {"var", "passo" (1..h), "valor"}. Cada tune fixa a
+    variável exatamente; o choque associado é escolhido a cada trimestre, sem
+    ser antecipado pelos agentes nos trimestres anteriores.
+    Devolve (trajetória h x n, choques h x m).
+    """
+    m = sol.modelo
+    n, ns = len(m.variaveis), len(m.choques)
+    por_passo = {}
+    for t in tunes or []:
+        por_passo.setdefault(int(t["passo"]), []).append(t)
+
+    X = np.zeros((h, n)); E = np.zeros((h, ns))
+    x = np.asarray(x0, float)
+    for p in range(1, h + 1):
+        prev = sol.c + sol.P @ x
+        tp = por_passo.get(p, [])
+        if tp:
+            linhas, alvos, cols = [], [], []
+            for t in tp:
+                i, f = alvo_linha(sol, t["var"])
+                ch = m.choques.index(M.TUNAVEIS[t["var"]]["choque"])
+                if ch in cols:
+                    raise ValueError(f"dois tunes no passo {p} usam o mesmo choque ({m.choques[ch]})")
+                linhas.append(i); alvos.append(f(float(t["valor"]))); cols.append(ch)
+            G = sol.Q[np.ix_(linhas, cols)]
+            e = np.linalg.solve(G, np.array(alvos) - prev[linhas])
+            E[p - 1, cols] = e
+            prev = prev + sol.Q[:, cols] @ e
+        X[p - 1] = prev
+        x = prev
+    return X, E

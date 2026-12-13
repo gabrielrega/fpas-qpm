@@ -1,0 +1,18 @@
+# CLAUDE.md — fpas-qpm
+
+Guia para o Claude Code neste repositório. As convenções gerais da pasta `projetos` valem aqui; detalhes do projeto no `README.md`.
+
+## Ficha
+
+- **Pergunta**: Qual é a projeção da casa para hiato, IPCA, Selic, PIB e câmbio, montada sobre um QPM com julgamento registrado?
+- **Status**: v0.1.0, primeira versão na nuvem (Actions + Pages).
+- **Entradas**: Dados públicos (BCB SGS, IBGE SIDRA, FRED); tunes dos analistas em `rodadas/*.json`.
+- **Saídas**: Vintages em `vintages/`, rodadas congeladas em `rodadas/*.resultado.json`, painel no GitHub Pages.
+- **Rodar**: `python -m pytest -q`; `python -m qpm.rodada --forcar`; `python -m qpm.congelar rodadas/<arquivo>.json`.
+- **Pronto quando**: Testes passam (inclusive a paridade Python × JS), a rodada automática grava vintage e o congelamento gera o resultado.
+
+## Regras
+
+- Só dados públicos (regra da consultoria).
+- Mudou a conta da projeção em `qpm/motor.py` ou `qpm/rodada.py`? Mude igual em `site/motor.js`; o teste de paridade acusa diferença.
+- Não editar vintages nem resultados de rodadas já gravados: são o registro para a avaliação ex post.

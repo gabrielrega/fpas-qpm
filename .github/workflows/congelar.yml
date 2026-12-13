@@ -1,0 +1,70 @@
+name: Congelar projeção da casa
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rodadas/*.json"
+      - "!rodadas/*.resultado.json"
+  workflow_dispatch:
+    inputs:
+      arquivo:
+        description: "Arquivo de tunes, ex.: rodadas/2026-12-gabriel.json"
+        required: true
+
+concurrency:
+  group: commits
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  congelar:
+    runs-on: ubuntu-latest
+    outputs:
+      mudou: ${{ steps.commit.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Congelar as rodadas novas
+        env:
+          ANTES: ${{ github.event.before }}
+          ARQUIVO: ${{ inputs.arquivo }}
+        run: |
+          if [ -n "$ARQUIVO" ]; then
+            lista="$ARQUIVO"
+          else
+            lista=$(git diff --name-only --diff-filter=AM "$ANTES" "$GITHUB_SHA" -- 'rodadas/*.json' | grep -v '\.resultado\.json$' || true)
+          fi
+          echo "rodadas: $lista"
+          for f in $lista; do python -m qpm.congelar "$f"; done
+      - name: Gravar resultado
+        id: commit
+        run: |
+          git config user.name "fpas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rodadas
+          if git diff --cached --quiet; then
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "projeção da casa congelada"
+            git pull --rebase
+            git push
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  publicar:
+    needs: congelar
+    if: needs.congelar.outputs.mudou == 'true'
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

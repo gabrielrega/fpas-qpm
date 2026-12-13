@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPAS · QPM Brasil</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="vendor/chart.umd.js"></script>
+</head>
+<body>
+<header>
+  <div class="marca">FPAS <span>· QPM Brasil</span></div>
+  <div id="meta" class="meta">carregando…</div>
+</header>
+
+<nav>
+  <button data-aba="painel" class="ativa">Rodada automática</button>
+  <button data-aba="montar">Montar a projeção</button>
+  <button data-aba="rodadas">Rodadas congeladas</button>
+</nav>
+
+<main>
+  <!-- ======================= PAINEL ======================= -->
+  <section id="painel" class="aba ativa">
+    <div class="grade2">
+      <div class="cartao" id="mudou"><h3>O que mudou desde a última vintage</h3><div class="corpo"></div></div>
+      <div class="cartao" id="parcial"><h3>Trimestre corrente: dados já divulgados</h3><div class="corpo"></div></div>
+    </div>
+    <p class="legenda-graf"><span class="l-hist"></span>histórico (filtrado) <span class="l-base"></span>base do modelo <span class="l-casa"></span>projeção da casa</p>
+    <div class="graficos" id="graf-painel"></div>
+    <div class="cartao"><h3>Tabela anual</h3><div id="tab-painel"></div>
+      <p class="nota">IPCA: variação do 4º tri sobre o 4º tri do ano anterior (dessazonalizado). PIB: média anual. Selic e câmbio: média do 4º tri.</p></div>
+    <details class="cartao"><summary>Fontes e calibração</summary><div id="fontes"></div></details>
+  </section>
+
+  <!-- ======================= MONTAR ======================= -->
+  <section id="montar" class="aba">
+    <div class="cartao">
+      <h3>Tunes</h3>
+      <p class="nota">Cada tune fixa a variável no trimestre; o modelo escolhe o choque que leva até lá e refaz o resto da projeção. O rascunho fica salvo neste navegador.</p>
+      <table class="tunes"><thead><tr><th>Variável</th><th>Trimestre</th><th>Valor</th><th>Base</th><th>Motivo</th><th></th></tr></thead><tbody id="tunes"></tbody></table>
+      <div class="botoes">
+        <button id="add-tune">+ tune</button>
+        <button id="carregar-casa" class="sec">Partir da última rodada</button>
+        <button id="limpar" class="sec">Limpar</button>
+      </div>
+      <div id="erros" class="erros"></div>
+    </div>
+    <p class="legenda-graf"><span class="l-hist"></span>histórico <span class="l-base"></span>base do modelo <span class="l-sua"></span>sua versão</p>
+    <div class="graficos" id="graf-montar"></div>
+    <div class="grade2">
+      <div class="cartao"><h3>Tabela anual: sua versão × base</h3><div id="tab-montar"></div></div>
+      <div class="cartao"><h3>Choques usados</h3><p class="nota">Em desvios-padrão do choque. Acima de 2 indica um tune que o modelo acha pouco provável.</p><div id="choques"></div></div>
+    </div>
+    <div class="cartao fechar">
+      <h3>Fechar a rodada</h3>
+      <div class="form">
+        <label>Rodada <input id="f-rodada" placeholder="2026-12"></label>
+        <label>Autor <input id="f-autor" placeholder="seu nome"></label>
+        <label class="largo">Nota <textarea id="f-nota" rows="3" placeholder="história da projeção, riscos, o que decidiu os tunes"></textarea></label>
+      </div>
+      <div class="botoes">
+        <button id="congelar">Enviar para congelar no GitHub</button>
+        <button id="baixar" class="sec">Baixar o arquivo</button>
+      </div>
+      <p class="nota">O botão abre o GitHub com o arquivo da rodada pronto em <code>rodadas/</code>. Ao confirmar o commit, o Actions refaz a conta e grava a projeção da casa, com seu nome no histórico.</p>
+    </div>
+  </section>
+
+  <!-- ======================= RODADAS ======================= -->
+  <section id="rodadas" class="aba">
+    <div class="cartao"><h3>Rodadas congeladas</h3><div id="lista-rodadas"></div></div>
+    <div class="cartao" id="detalhe-rodada" hidden></div>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
