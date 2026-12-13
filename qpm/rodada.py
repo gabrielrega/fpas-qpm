@@ -160,7 +160,9 @@ def main(argv=None):
     bruto, meta = dados.baixar()
     base = dados.montar(bruto)
     csv = base.round(6).to_csv()
-    h = hashlib.sha256(csv.encode()).hexdigest()[:16]
+    # A vintage muda quando mudam os dados ou o próprio modelo
+    modelo_txt = (RAIZ / "qpm" / "modelo.py").read_text() + (RAIZ / "qpm" / "motor.py").read_text()
+    h = hashlib.sha256((csv + modelo_txt).encode()).hexdigest()[:16]
 
     ult = _ultima_vintage()
     if ult and not args.forcar and (ult / "hash.txt").read_text().strip() == h:

@@ -4,6 +4,10 @@ on:
   schedule:
     # Dias úteis, 10h17 e 18h17 de Brasília: pega as divulgações da manhã e do fim do dia
     - cron: "17 13,21 * * 1-5"
+  # Mudança no modelo ou na coleta gera vintage nova (o hash inclui o modelo)
+  push:
+    branches: [main]
+    paths: ["qpm/modelo.py", "qpm/motor.py", "qpm/dados.py", "qpm/rodada.py", ".github/workflows/rodada.yml"]
   workflow_dispatch:
     inputs:
       forcar:
