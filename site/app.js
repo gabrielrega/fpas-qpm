@@ -349,6 +349,7 @@ $("#baixar").addEventListener("click", () => {
 function satelites() {
   satIpca();
   satPib();
+  satExterno();
   sugestoes();
 }
 
@@ -385,15 +386,33 @@ function satPib() {
   box.innerHTML = h;
 }
 
+function satExterno() {
+  const S = SAT.externo;
+  const box = $("#sat-externo");
+  if (!S) { box.innerHTML = "<p class='nota'>O satélite de premissas externas ainda não publicou uma saída.</p>"; return; }
+  const m = S.metodo;
+  let h = `<p class='nota'>${esc(S.origem)} · último hiato dos EUA: ${fmt(m.ultimo_hiato.valor)}% (${m.ultimo_hiato.trimestre}) · fed funds: ${fmt(m.ultimo_fed.valor)}% (${m.ultimo_fed.trimestre}) · diferença CPI − PCE usada: ${fmt(m.cunha_cpi_pce)} p.p.</p>`;
+  h += `<table><thead><tr><th>Trimestre</th><th>Fed funds (%)</th><th>CPI tri anualizado (%)</th><th>Hiato dos EUA (%)</th></tr></thead><tbody>${
+    S.trimestres.filter((t) => t.RS_RW != null || t.DLA_CPI_RW != null || t.L_GDP_RW_GAP != null).slice(0, 12).map((t) => `<tr><td>${t.trimestre}</td><td>${fmt(t.RS_RW)}</td><td>${fmt(t.DLA_CPI_RW)}</td><td>${fmt(t.L_GDP_RW_GAP)}</td></tr>`).join("")}</tbody></table>`;
+  h += `<p class='nota'>Medianas do FOMC por ano: fed funds ${Object.entries(m.fed_sep).map(([a, v]) => `${a} ${fmt(v)}`).join(", ")}, longo prazo ${fmt(m.fed_lp)}; inflação PCE ${Object.entries(m.pce_sep).map(([a, v]) => `${a} ${fmt(v)}`).join(", ")}; PIB ${Object.entries(m.pib_sep).map(([a, v]) => `${a} ${fmt(v)}`).join(", ")}. Potencial pelo CBO. Premissas de fontes oficiais, sem avaliação fora da amostra.</p>`;
+  box.innerHTML = h;
+}
+
 function sugestoes() {
   const todas = Object.values(SAT).flatMap((S) => (S.sugestoes || []).map((t) => ({ ...t, sat: S.nome || "IPCA", ok: S.avaliacao ? S.avaliacao.aprovado : true })));
   const ok = todas.filter((t) => E.trimestres_proj.includes(t.trimestre));
   if (!ok.length) { $("#sug").innerHTML = "<p class='nota'>Sem sugestões dos satélites para os trimestres desta projeção.</p>"; return; }
-  const usado = (t) => tunes.some((x) => x.var === t.var && x.trimestre === t.trimestre);
-  $("#sug").innerHTML = `<p class='nota'>Nada entra sozinho: aplique o que fizer sentido.</p>
-    <table class="tunes"><tbody>${ok.map((t, i) => `<tr><td>${esc(t.sat)}${t.ok ? "" : " <span class='alto'>(não passou na avaliação)</span>"}</td><td>${t.trimestre}</td><td>${esc(E.tunaveis[t.var].rotulo)}</td><td>${fmt(t.valor, 2)}</td><td class="base-val">${esc(t.meses)}</td>
-      <td>${usado(t) ? "<span class='dif'>aplicado</span>" : `<button class="sec" data-i="${i}">Aplicar</button>`}</td></tr>`).join("")}</tbody></table>
-    <div class="botoes"><button class="sec" id="sug-todas">Aplicar todas</button></div>`;
+  const usado = (t) => tunes.some((x) => x.var === t.var && x.trimestre === t.trimestre && Math.abs(Number(x.valor) - t.valor) < 1e-6);
+  const grupos = [...new Set(ok.map((t) => t.sat))];
+  let h = "<p class='nota'>Nada entra sozinho: aplique o que fizer sentido.</p>";
+  for (const g of grupos) {
+    const linhas = ok.map((t, i) => [t, i]).filter(([t]) => t.sat === g);
+    const aplicadas = linhas.filter(([t]) => usado(t)).length;
+    h += `<details class="grupo-sug" ${linhas.length <= 6 ? "open" : ""}><summary><b>${esc(g)}</b>${linhas[0][0].ok ? "" : " <span class='alto'>(não passou na avaliação)</span>"} · ${linhas.length} sugestões${aplicadas ? `, ${aplicadas} aplicadas` : ""} <button class="sec" data-g="${esc(g)}">Aplicar todas</button></summary>
+      <table class="tunes"><tbody>${linhas.map(([t, i]) => `<tr><td>${t.trimestre}</td><td>${esc(E.tunaveis[t.var].rotulo)}</td><td>${fmt(t.valor, 2)}</td><td class="base-val">${esc(t.meses)}</td>
+        <td>${usado(t) ? "<span class='dif'>aplicado</span>" : `<button class="sec" data-i="${i}">Aplicar</button>`}</td></tr>`).join("")}</tbody></table></details>`;
+  }
+  $("#sug").innerHTML = h;
   const aplicar = (t) => {
     tunes = tunes.filter((x) => !(x.trimestre === t.trimestre && E.tunaveis[x.var].choque === E.tunaveis[t.var].choque));
     tunes.push({ var: t.var, trimestre: t.trimestre, valor: t.valor, motivo: `${t.fonte} (${t.meses})` });
@@ -401,7 +420,10 @@ function sugestoes() {
   document.querySelectorAll("#sug button[data-i]").forEach((b) => b.addEventListener("click", () => {
     aplicar(ok[Number(b.dataset.i)]); montarTunes(); recalcular();
   }));
-  $("#sug-todas").addEventListener("click", () => { ok.forEach(aplicar); montarTunes(); recalcular(); });
+  document.querySelectorAll("#sug button[data-g]").forEach((b) => b.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    ok.filter((t) => t.sat === b.dataset.g).forEach(aplicar); montarTunes(); recalcular();
+  }));
 }
 
 // ------------------------------------------------------- avaliação ex post

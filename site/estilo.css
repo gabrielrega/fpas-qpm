@@ -58,3 +58,4 @@ button.x { background: none; border: 0; color: var(--sutil); padding: 2px 6px; f
 .rodada-item { cursor: pointer; } .rodada-item:hover { background: #fafaf7; }
 code { font-size: 12px; }
 .aviso { border-color: #e6b8b3; background: #fdf3f2; color: #5c1a14; }
+.grupo-sug { margin: 8px 0; } .grupo-sug summary { cursor: pointer; display: flex; gap: 10px; align-items: center; } .grupo-sug summary button { margin-left: auto; }

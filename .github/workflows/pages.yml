@@ -6,7 +6,7 @@ on:
     paths: ["site/**", "qpm/publicar.py", ".github/workflows/pages.yml"]
   # Depois de cada rodada, satélite ou congelamento (publicar sem mudança é inofensivo)
   workflow_run:
-    workflows: ["Rodada automática", "Satélite IPCA", "Satélite PIB", "Congelar projeção da casa"]
+    workflows: ["Rodada automática", "Satélite IPCA", "Satélite PIB", "Satélite EUA", "Congelar projeção da casa"]
     types: [completed]
   workflow_dispatch:
 
