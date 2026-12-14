@@ -15,6 +15,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import modelo as M
+
 INICIO = "2004Q1"
 
 SGS = {
@@ -22,6 +24,11 @@ SGS = {
     "ipca": 433,           # IPCA, variação mensal (%)
     "selic": 4189,         # Selic acumulada no mês, anualizada base 252 (% a.a.)
     "ptax": 3698,          # Câmbio R$/US$, venda, média do mês
+    # Grupos do IPCA (classificação do BCB), variação mensal (%)
+    "ipca_alim": 27864,    # alimentação no domicílio
+    "ipca_ind": 27863,     # bens industriais
+    "ipca_serv": 10844,    # serviços
+    "ipca_adm": 4449,      # administrados
 }
 FRED = {
     "us_pib": "GDPC1",      # PIB real dos EUA (tri)
@@ -141,16 +148,33 @@ def ipca_dessaz_sidra():
     return pd.Series(val, index=idx).dropna().sort_index()
 
 
-def dessazonalizar(m: pd.Series, anos=10):
-    """Reserva: fatores aditivos por mês (desvio da média móvel centrada de 12
+def fatores_sazonais(m: pd.Series, anos=10) -> pd.Series:
+    """Fatores aditivos por mês do ano (desvio da média móvel centrada de 12
     meses, últimos `anos` anos), normalizados para somar zero."""
     mm = m.rolling(13, center=True).apply(
         lambda x: (x[0] / 2 + x[1:-1].sum() + x[-1] / 2) / 12, raw=True)
     dev = (m - mm).dropna()
     dev = dev[dev.index >= dev.index.max() - pd.DateOffset(years=anos)]
     f = dev.groupby(dev.index.month).mean()
-    f = f - f.mean()
-    return m - m.index.month.map(f).values
+    return f - f.mean()
+
+
+def dessazonalizar(m: pd.Series, anos=10):
+    return m - m.index.month.map(fatores_sazonais(m, anos)).values
+
+
+def composto(series: dict, grupos) -> pd.Series:
+    """Variação mensal de um agregado de grupos do IPCA, com os pesos fixos de
+    modelo.PESOS_GRUPOS (núcleo = industriais + serviços; não-núcleo =
+    alimentação no domicílio + administrados)."""
+    from .modelo import PESOS_GRUPOS
+    w = pd.Series({g: PESOS_GRUPOS[g] for g in grupos})
+    df = pd.DataFrame({g: series[g] for g in grupos}).dropna()
+    return (df * w).sum(axis=1) / w.sum()
+
+
+def grupos_ipca(bruto) -> dict:
+    return {g: bruto[f"ipca_{g}"] for g in ["alim", "ind", "serv", "adm"] if f"ipca_{g}" in bruto}
 
 
 def _tri(s: pd.Series, como="media", completos=True):
@@ -248,6 +272,10 @@ def montar(bruto):
     else:
         base["META_PERCEBIDA"] = meta_cmn
     base["D4L_CPI_TAR"] = taxa(base["META_PERCEBIDA"])
+
+    # Núcleo (industriais + serviços), dessazonalizado pelo pipeline
+    nuc = dessazonalizar(composto(grupos_ipca(bruto), M.NUCLEO))
+    base["DLA_CPIX"] = 400 * np.log(_tri(1 + nuc / 100, lambda x: x.prod()))
     base["RS"] = taxa(_tri(bruto["selic"]))
 
     # Câmbio real bilateral R$/US$: PTAX * CPI EUA / IPCA

@@ -1,0 +1,36 @@
+name: Laboratório
+
+# Roda rodada e satélites num branch lab/*, sem tocar no main: os resultados
+# vão para o próprio branch, para conferência antes de levar o código ao main.
+on:
+  push:
+    branches: ["lab/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Testes
+        run: python -m pytest -q
+      - name: Rodada do QPM
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -m qpm.rodada --forcar
+      - name: Satélite de IPCA
+        run: python -m satelites.ipca.rodar --forcar
+      - name: Gravar no branch
+        run: |
+          git config user.name "fpas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A vintages dados satelites
+          git commit -m "laboratório: resultados" || exit 0
+          git push
