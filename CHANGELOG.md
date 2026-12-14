@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-14
+
+- Juro real ex ante passa a usar a inflação esperada para os próximos 12 meses, e não a do trimestre seguinte (Brasil e EUA). Na vintage de 14/12, a série do juro real fica menos volátil (desvio-padrão da variação trimestral de 4,0 para 3,2 p.p. desde 2010), e a projeção quase não muda (IPCA 2027 de 2,29% para 2,33%).
+- Vintage nova no mesmo dia recebe sufixo em vez de sobrescrever a anterior.
+- FRED pela API oficial (secret FRED_API_KEY); cópia local de todas as fontes quando o download falha; aviso no painel.
+
 ## 0.1.0 — 2026-12-13
 
 - QPM de economia aberta canônico, calibrado para o Brasil, com bloco dos EUA.

@@ -74,7 +74,8 @@ EQUACOES = [
     "D4L_CPI_TAR = rho_tar*D4L_CPI_TAR{-1} + (1-rho_tar)*pi_ss + SHK_D4L_CPI_TAR",
     # --- Política monetária
     "RS = g1*RS{-1} + (1-g1)*(RR_BAR + D4L_CPI{+1} + g2*(D4L_CPI{+3} - D4L_CPI_TAR{+3}) + g3*L_GDP_GAP) + SHK_RS",
-    "RR = RS - DLA_CPI{+1}",
+    # Juro real ex ante: Selic menos a inflação esperada nos próximos 12 meses
+    "RR = RS - D4L_CPI{+4}",
     "RR_GAP = RR - RR_BAR",
     "RR_BAR = RR_RW_BAR + DLA_Z_BAR + PREM",
     "PREM = rho_prem*PREM{-1} + (1-rho_prem)*prem_ss + SHK_PREM",
@@ -89,7 +90,8 @@ EQUACOES = [
     "L_GDP_RW_GAP = rho_yrw*L_GDP_RW_GAP{-1} + SHK_L_GDP_RW_GAP",
     "DLA_CPI_RW = rho_pirw*DLA_CPI_RW{-1} + (1-rho_pirw)*pirw_ss + SHK_DLA_CPI_RW",
     "RS_RW = rho_rsrw*RS_RW{-1} + (1-rho_rsrw)*(RR_RW_BAR + DLA_CPI_RW + 0.5*(DLA_CPI_RW - pirw_ss) + 0.5*L_GDP_RW_GAP) + SHK_RS_RW",
-    "RR_RW = RS_RW - DLA_CPI_RW{+1}",
+    "D4L_CPI_RW = (DLA_CPI_RW + DLA_CPI_RW{-1} + DLA_CPI_RW{-2} + DLA_CPI_RW{-3})/4",
+    "RR_RW = RS_RW - D4L_CPI_RW{+4}",
     "RR_RW_BAR = rho_rrrw*RR_RW_BAR{-1} + (1-rho_rrrw)*rrrw_ss + SHK_RR_RW_BAR",
 ]
 
@@ -122,7 +124,7 @@ ROTULOS = {
     "DLA_CPI": "IPCA tri anualizado, dessaz. (%)",
     "D4L_CPI_TAR": "Meta de inflação (%)",
     "RS": "Selic (% a.a.)",
-    "RR": "Juro real ex ante (% a.a.)",
+    "RR": "Juro real ex ante, expectativa 12 meses (% a.a.)",
     "RR_BAR": "Juro real neutro (% a.a.)",
     "RR_GAP": "Hiato do juro real (p.p.)",
     "L_Z_GAP": "Hiato do câmbio real (%)",
@@ -140,5 +142,5 @@ ROTULOS = {
 # e o valor de um tune em % comum entra como 100*log(1 + v/100).
 TAXAS_LOG = [
     "DLA_CPI", "D4L_CPI", "D4L_CPI_TAR", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
-    "RS", "RR", "RR_BAR", "PREM", "DLA_CPI_RW", "RS_RW", "RR_RW", "RR_RW_BAR",
+    "RS", "RR", "RR_BAR", "PREM", "DLA_CPI_RW", "D4L_CPI_RW", "RS_RW", "RR_RW", "RR_RW_BAR",
 ]

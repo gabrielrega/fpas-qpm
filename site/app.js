@@ -6,7 +6,7 @@ const GRAFS = [
   { v: "D4L_CPI", t: "IPCA 12 meses (%)", ref: "D4L_CPI_TAR", refT: "meta" },
   { v: "RS", t: "Selic (% a.a., média do tri)" },
   { v: "S", t: "Câmbio R$/US$ (média do tri)" },
-  { v: "RR", t: "Juro real ex ante (% a.a.)", ref: "RR_BAR", refT: "neutro" },
+  { v: "RR", t: "Juro real ex ante, expectativa 12 meses (% a.a.)", ref: "RR_BAR", refT: "neutro" },
   { v: "D4L_GDP", t: "PIB, variação em 4 trimestres (%)" },
 ];
 const COR = { hist: "#1d2329", base: "#2f6fa8", casa: "#c2571a", sua: "#2e8b57", ref: "#9aa0a3" };

@@ -169,14 +169,16 @@ def main(argv=None):
         print(f"dados sem mudança desde {ult.name}; nada a fazer")
         return 0
 
+    # Nome da vintage: data de hoje; se já houver uma, recebe sufixo (-2, -3...)
+    # para nunca sobrescrever um registro gravado
     vintage = dt.date.today().isoformat()
+    n = 2
+    while (VINTAGES / vintage).exists():
+        vintage = f"{dt.date.today().isoformat()}-{n}"
+        n += 1
     m, sol, xs = estimar(base)
     estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]))
-    velho = json.loads((ult / "estado.json").read_text()) if ult and ult.name != vintage else None
-    if velho is None and ult and ult.name == vintage:
-        # Segunda rodada no mesmo dia: compara com a vintage anterior a ela
-        vs = sorted(p for p in VINTAGES.iterdir() if (p / "estado.json").exists() and p.name < vintage)
-        velho = json.loads((vs[-1] / "estado.json").read_text()) if vs else None
+    velho = json.loads((ult / "estado.json").read_text()) if ult else None
     estado["mudancas"] = mudancas(estado, velho)
 
     pasta = VINTAGES / vintage

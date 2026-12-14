@@ -25,7 +25,7 @@ Código próprio, só dados públicos.
                         projeção da casa no painel
 ```
 
-1. **Rodada automática** (`.github/workflows/rodada.yml`). Baixa os dados, monta a base trimestral, filtra hiatos e tendências e projeta o cenário base do modelo, sem julgamento. Só grava uma vintage nova quando os dados mudaram, então na prática roda a cada divulgação. Cada vintage guarda a base usada (`base.csv`) e a solução do modelo, para a avaliação ex post.
+1. **Rodada automática** (`.github/workflows/rodada.yml`). Baixa os dados, monta a base trimestral, filtra hiatos e tendências e projeta o cenário base do modelo, sem julgamento. Só grava uma vintage nova quando os dados mudaram, então na prática roda a cada divulgação. Cada vintage guarda a base usada (`base.csv`) e a solução do modelo, para a avaliação ex post. Vintages nunca são sobrescritas: uma segunda no mesmo dia recebe sufixo (`2026-12-14-2`).
 2. **Interface** (`site/`). Mostra o que mudou desde a vintage anterior, os meses já divulgados do trimestre corrente, os gráficos e a tabela anual. Na aba *Montar a projeção*, o analista fixa trajetórias (Selic, IPCA, PIB, hiato, câmbio, juro neutro, variáveis dos EUA) e o modelo refaz a projeção na hora, no próprio navegador. A tabela de choques mostra o tamanho, em desvios-padrão, do choque que cada tune exige.
 3. **Congelamento** (`.github/workflows/congelar.yml`). O botão *Enviar para congelar* abre o GitHub com o arquivo da rodada pronto em `rodadas/`. O commit registra quem fez. O Actions refaz a conta em Python, sobre a vintage de base (o resultado não muda se os dados forem atualizados depois), e a rodada vira a projeção da casa vigente.
 
@@ -36,6 +36,7 @@ Equações em `qpm/modelo.py`, em texto, com `X{-1}` para defasagens e `X{+1}` p
 - **IS**: hiato depende do próprio passado, das condições monetárias reais (hiato do juro real e do câmbio real) e do hiato dos EUA.
 - **Phillips**: inflação trimestral anualizada, híbrida (passado e expectativa), com custos marginais reais (hiato e câmbio real).
 - **Taylor**: Selic suavizada, reage à inflação esperada 3 trimestres à frente contra a meta e ao hiato.
+- **Juro real ex ante**: Selic menos a inflação esperada para os próximos 12 meses (o mesmo para os EUA).
 - **UIP** em termos reais, com expectativa híbrida e prêmio de risco.
 - **Tendências**: PIB potencial, juro neutro (= juro neutro dos EUA + tendência do câmbio real + prêmio), câmbio real de equilíbrio, meta.
 - **EUA**: hiato, CPI e Fed funds em processos simples.
