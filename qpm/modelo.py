@@ -38,6 +38,12 @@ PARAMETROS = {
     "rho_tar": 0.95, "pi_ss": 2.956,        # meta percebida converge devagar à meta de 3%
     "rho_prem": 0.95, "prem_ss": 4.25,      # prêmio de risco
     "rho_dz": 0.80, "dz_ss": 0.00,          # tendência do câmbio real, % a.a.
+    # Filtro multivariado: desemprego (lei de Okun) e utilização da capacidade.
+    # Calibrados por MQO com hiatos HP, 2004–2026 sem COVID (teste de 14/12/26).
+    "tau1": 0.68,   # persistência do hiato do desemprego
+    "tau2": 0.17,   # Okun: hiato do desemprego por 1% de hiato do produto
+    "kappa": 0.78,  # hiato da utilização da capacidade por 1% de hiato do produto
+    "rho_nuci": 0.97, "nuci_ss": 80.5,
     # Bloco externo (EUA)
     "rho_yrw": 0.80,
     "rho_pirw": 0.60, "pirw_ss": 2.00,
@@ -49,8 +55,8 @@ PARAMETROS = {
 # entre tendência e hiato no filtro de Kalman.
 CHOQUES = {
     "SHK_L_GDP_GAP": 0.70,
-    "SHK_L_GDP_BAR": 0.20,
-    "SHK_DLA_GDP_BAR": 0.15,
+    "SHK_L_GDP_BAR": 0.30,   # 0,20 até a 0.6.0; mais flexível para o potencial absorver recessões
+    "SHK_DLA_GDP_BAR": 0.30, # 0,15 até a 0.6.0
     "SHK_DLA_CPIX": 0.80,   # choque no núcleo
     "SHK_DLA_CPIN": 4.00,   # choque de oferta (alimentação no domicílio e administrados)
     "SHK_D4L_CPI_TAR": 0.10,
@@ -59,6 +65,10 @@ CHOQUES = {
     "SHK_DLA_Z_BAR": 0.50,
     "SHK_L_Z_BAR": 2.00,
     "SHK_L_Z": 4.00,
+    "SHK_UNR_GAP": 0.34,
+    "SHK_UNR_BAR": 0.40,    # NAIRU: passeio aleatório
+    "SHK_NUCI": 0.97,
+    "SHK_NUCI_BAR": 0.30,
     "SHK_L_GDP_RW_GAP": 0.50,
     "SHK_DLA_CPI_RW": 1.50,
     "SHK_RS_RW": 0.30,
@@ -102,6 +112,12 @@ EQUACOES = [
     "L_Z_GAP = L_Z - L_Z_BAR",
     # Câmbio nominal: identidade, sem efeito sobre o resto do modelo
     "L_S = L_S{-1} + L_Z - L_Z{-1} + (DLA_CPI - DLA_CPI_RW)/4",
+    # --- Mercado de trabalho e capacidade: só informam o filtro sobre o hiato
+    "UNR = UNR_BAR - UNR_GAP",
+    "UNR_GAP = tau1*UNR_GAP{-1} + tau2*L_GDP_GAP + SHK_UNR_GAP",
+    "UNR_BAR = UNR_BAR{-1} + SHK_UNR_BAR",
+    "NUCI = NUCI_BAR + kappa*L_GDP_GAP + SHK_NUCI",
+    "NUCI_BAR = rho_nuci*NUCI_BAR{-1} + (1-rho_nuci)*nuci_ss + SHK_NUCI_BAR",
     # --- Bloco externo (EUA)
     "L_GDP_RW_GAP = rho_yrw*L_GDP_RW_GAP{-1} + SHK_L_GDP_RW_GAP",
     "DLA_CPI_RW = rho_pirw*DLA_CPI_RW{-1} + (1-rho_pirw)*pirw_ss + SHK_DLA_CPI_RW",
@@ -116,7 +132,7 @@ EQUACOES = [
 
 # Variáveis observadas no filtro de Kalman
 OBSERVAVEIS = [
-    "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "RS", "L_Z",
+    "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "UNR", "NUCI", "RS", "L_Z",
     "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW",
 ]
 
@@ -157,6 +173,9 @@ ROTULOS = {
     "DLA_GDP_BAR": "Crescimento potencial (% a.a.)",
     "MCI": "Condições monetárias reais",
     "PREM": "Prêmio de risco (p.p.)",
+    "UNR": "Taxa de desemprego, dessaz. (%)",
+    "UNR_BAR": "Desemprego de equilíbrio (NAIRU, %)",
+    "NUCI": "Utilização da capacidade, dessaz. (%)",
     "L_GDP_RW_GAP": "Hiato dos EUA (%)",
     "DLA_CPI_RW": "CPI EUA tri anualizado (%)",
     "RS_RW": "Fed funds (% a.a.)",
