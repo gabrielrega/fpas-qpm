@@ -6,7 +6,8 @@ Compara o filtro com e sem as novas observáveis:
 2. Pseudo-OOS do PIB em 4 trimestres, como em teste_curva_is.
 
 Uso: python -m analises.teste_filtro_multivariado [--base base.csv]
-A base precisa ter as colunas UNR e NUCI (vintages a partir da 0.7.0).
+A base precisa ter as colunas UNR e NUCI (vintages a partir da 0.7.0). O modelo
+em produção usa o filtro univariado; este teste liga UNR e NUCI só aqui.
 """
 from __future__ import annotations
 
@@ -23,16 +24,17 @@ from . import teste_curva_is as T
 
 def revisoes(base, sol, origens, sem=()):
     m = sol.modelo
-    Y = base.reindex(columns=M.OBSERVAVEIS).copy()
+    obs = M.OBSERVAVEIS_MV
+    Y = base.reindex(columns=obs).copy()
     for c in sem:
         Y[c] = np.nan
     Y = Y.to_numpy(float)
-    final = motor.kalman(sol, Y, M.OBSERVAVEIS)
+    final = motor.kalman(sol, Y, obs)
     ig = m.idx("L_GDP_GAP")
     linhas = []
     for o in origens:
         t = base.index.get_loc(o)
-        xs = motor.kalman(sol, Y[: t + 1], M.OBSERVAVEIS)
+        xs = motor.kalman(sol, Y[: t + 1], obs)
         linhas.append({"origem": o, "na_hora": xs[-1, ig], "final": final[t, ig]})
     return pd.DataFrame(linhas).set_index("origem"), final[:, ig]
 
@@ -66,8 +68,8 @@ def main():
 
     print("\n2) Pseudo-OOS do PIB em 4 trimestres, RMSE em p.p.")
     tab = {"AR(1) do crescimento": T.rmse(T.ar1(base, origens), base),
-           "univariado": T.rmse(T.pseudo_oos(base, sol, origens, sem=("UNR", "NUCI")), base),
-           "multivariado": T.rmse(T.pseudo_oos(base, sol, origens), base)}
+           "univariado": T.rmse(T.pseudo_oos(base, sol, origens, sem=("UNR", "NUCI"), obs=M.OBSERVAVEIS_MV), base),
+           "multivariado": T.rmse(T.pseudo_oos(base, sol, origens, obs=M.OBSERVAVEIS_MV), base)}
     t = pd.DataFrame(tab).T[[1, 2, 4, 6, 8]]
     t.columns = [f"h={h}" for h in t.columns]
     print(t.round(2).to_string())

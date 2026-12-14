@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2026-12-14
+
+- PIB potencial mais flexível: desvio dos choques de nível e de crescimento do potencial de 0,20/0,15 para 0,30/0,30. No pseudo-OOS, o erro do PIB em 4 trimestres cai de 3,91 para 3,32 p.p. e a revisão do hiato (na hora × amostra toda) de 2,06 para 1,32 p.p.
+- Bloco de desemprego (Okun, NAIRU) e utilização da capacidade no modelo, com coleta em toda vintage, mas fora do filtro por decisão de projeção (teste em `analises/teste_filtro_multivariado.py`).
+- Coleta mais robusta: desemprego pelo SIDRA, séries do filtro opcionais, cópias locais e menos tentativas no SGS.
+
 ## 0.6.0 — 2026-12-14
 
 - Curva IS revista a partir do teste em `analises/teste_curva_is.py` (IS estimada com hiato HP e juro real de mercado; pseudo-OOS do PIB contra AR(1)): câmbio real fora da IS (b4 = 1), peso do juro real 0,15 (era 0,14 via b2·b4) e hiato dos EUA 0,05 (era 0,20). O erro do PIB em 4 trimestres cai de 4,65 para 3,91 p.p.; o modelo passa a bater o AR(1) a 6–8 trimestres, mas não até 4.

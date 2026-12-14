@@ -49,6 +49,8 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 `qpm/motor.py` lê as equações (sympy), resolve as expectativas racionais (iteração da equação matricial quadrática, com checagem de Blanchard-Kahn), roda o filtro e o suavizador de Kalman e projeta com tunes. `site/motor.js` repete a conta da projeção no navegador; o teste `test_paridade_python_js` garante que as duas dão o mesmo resultado.
 
+**Filtro e hiato.** O hiato sai do filtro de Kalman com PIB, inflação cheia e núcleo, meta percebida, Selic e câmbio. Desde a 0.7.0, os choques do PIB potencial (nível e crescimento) têm desvio de 0,30, para o potencial absorver mais das recessões. O modelo já tem um bloco de desemprego (lei de Okun, PNAD Contínua com a PME emendada antes de 2012) e de utilização da capacidade, e as séries são coletadas em toda vintage, mas o bloco está fora do filtro: no teste de 14/12/26 (`analises/teste_filtro_multivariado.py`), o filtro multivariado deu um hiato mais coerente com o mercado de trabalho e mais estável na ponta, mas projetou pior o PIB (erro em 4 trimestres de 3,87 contra 3,32 p.p.). A escolha foi priorizar a projeção por ora.
+
 **Satélites.** Modelos de curto prazo que rodam à parte e publicam sugestões de tune; nada entra sozinho na base, o analista aplica o que fizer sentido na aba *Montar a projeção*.
 
 - **IPCA bottom-up** (`satelites/ipca`): a pipeline da skill `ipca-mensal` (alimentação no domicílio, industriais, serviços e administrados, com pesos, âncora no Focus 12 meses, eventos e pseudo-OOS). Edição mensal, quando sai o IPCA (`.github/workflows/satelite-ipca.yml`). Sugere o IPCA cheio e o núcleo, tri anualizados e dessazonalizados, para os trimestres com meses projetados; o painel mostra a avaliação contra sazonal ingênuo, modelo direto e Focus.
@@ -61,6 +63,7 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 |---|---|
 | PIB dessazonalizado | BCB SGS 22109 |
 | IPCA dessazonalizado | IBGE SIDRA 118 (reserva: SGS 433 dessazonalizado no pipeline) |
+| Desemprego e capacidade (coletados, fora do filtro) | IBGE SIDRA 6381 (PNAD Contínua; reserva SGS 24369), BCB SGS 10777 (PME), BCB SGS 28561 (utilização da capacidade, dessaz.) |
 | Grupos do IPCA (núcleo) | BCB SGS 27863 (industriais), 10844 (serviços), 27864 (alimentação no domicílio), 4449 (administrados) |
 | Selic | BCB SGS 4189 |
 | Câmbio R$/US$ | BCB SGS 3698 (PTAX venda, média mensal) |
@@ -91,7 +94,7 @@ python -m qpm.publicar && python -m http.server -d site
 
 ## Limites desta versão
 
-- **Calibração, não estimação.** Os parâmetros e as variâncias dos choques (que dividem tendência e hiato) são um ponto de partida e precisam ser revistos. O teste da IS mostrou viés de ~1,5 p.p. para cima no PIB a 4 trimestres: o modelo fecha o hiato rápido demais depois de recessões (2017–19). A próxima revisão é a divisão entre tendência e hiato.
+- **Calibração, não estimação.** Os parâmetros e as variâncias dos choques (que dividem tendência e hiato) são um ponto de partida e precisam ser revistos. O teste da IS mostrou viés de ~1,5 p.p. para cima no PIB a 4 trimestres: o modelo fechava o hiato rápido demais depois de recessões (2017–19). Na 0.7.0, o potencial ficou mais flexível (ver Filtro), o que reduziu o viés; um modelo mais robusto do hiato é o próximo passo.
 - **Tunes não antecipados.** Uma trajetória de Selic imposta entra como surpresa a cada trimestre. A versão com choques antecipados (o mercado já conhece a trajetória) fica para depois.
 - **Curto prazo só para a inflação.** O satélite de IPCA já sugere tunes; nowcast do PIB e premissas externas ainda não.
 - **Núcleo com pesos fixos.** Industriais e serviços são agregados com os pesos de ago/26 em toda a amostra, e o núcleo é dessazonalizado pelo pipeline, não pelo IBGE.
