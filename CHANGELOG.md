@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0 — 2026-12-14
+
+- Âncoras revistas pelo teste fora da amostra do IPCA e da Selic (`analises/teste_inflacao.py`): neutro de longo prazo 6,5% (era 5%), meta percebida quase sem volta a 3% (ρ 0,995; era 0,95), choque de oferta mais persistente (ρn 0,6; era 0,3) e com mais repasse ao núcleo (a4 0,25; era 0,10). Viés do IPCA em 4/8 trimestres de −0,9/−1,7 p.p. para −0,3/−0,9; da Selic de −1,1/−2,4 para −0,2/−0,9; RMSE praticamente igual.
+
 ## 0.8.0 — 2026-12-14
 
 - Satélite de nowcast do PIB (pipeline da skill `nowcast-pib-trimestral`), com edição a cada indicador novo, quadro no painel (modelos, banda de 90%, RMSE por meses de informação, DM contra AR(1), Focus) e sugestão de tune do PIB tri anualizado.

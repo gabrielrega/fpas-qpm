@@ -22,11 +22,11 @@ PARAMETROS = {
     "a1": 0.75,   # peso da inflação passada de 12 meses (resto: expectativa)
     "a2": 0.10,   # sensibilidade aos custos marginais reais
     "a3": 0.75,   # peso do hiato nos custos marginais (resto: hiato do câmbio real)
-    "a4": 0.10,   # efeito de segunda ordem: repasse do choque de oferta passado ao núcleo
+    "a4": 0.25,   # efeito de segunda ordem: repasse do choque de oferta passado ao núcleo (teste de 14/12/26)
     # Inflação cheia = núcleo (industriais + serviços) + não-núcleo (alimentação
     # no domicílio + administrados), com os pesos do IPCA
     "w_x": 0.586,  # peso do núcleo no IPCA
-    "rho_n": 0.30, # persistência do desvio do não-núcleo em relação ao núcleo
+    "rho_n": 0.60, # persistência do desvio do não-núcleo em relação ao núcleo (teste de 14/12/26)
     # Regra de Taylor
     "g1": 0.80,   # suavização
     "g2": 1.50,   # resposta ao desvio da inflação esperada da meta
@@ -35,8 +35,8 @@ PARAMETROS = {
     "e1": 0.40,   # peso do componente adaptativo na expectativa cambial
     # Tendências
     "rho_g": 0.90, "g_ss": 2.00,            # PIB potencial, % a.a.
-    "rho_tar": 0.95, "pi_ss": 2.956,        # meta percebida converge devagar à meta de 3%
-    "rho_prem": 0.95, "prem_ss": 4.25,      # prêmio de risco
+    "rho_tar": 0.995, "pi_ss": 2.956,       # meta percebida quase não volta a 3% (meia-vida ~35 anos)
+    "rho_prem": 0.95, "prem_ss": 5.75,      # prêmio de risco
     "rho_dz": 0.80, "dz_ss": 0.00,          # tendência do câmbio real, % a.a.
     # Filtro multivariado: desemprego (lei de Okun) e utilização da capacidade.
     # Calibrados por MQO com hiatos HP, 2004–2026 sem COVID (teste de 14/12/26).
