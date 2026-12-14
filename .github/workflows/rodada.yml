@@ -38,6 +38,7 @@ jobs:
         run: python -m pytest -q
       - name: Baixar dados, filtrar e projetar
         env:
+          # Chave gratuita da API do FRED (o CSV público não responde ao GitHub)
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -m qpm.rodada ${{ inputs.forcar && '--forcar' || '' }}
       - name: Gravar vintage
