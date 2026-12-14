@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import dados, motor
+from . import chave_vintage, dados, motor
 from . import modelo as M
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -149,7 +149,7 @@ def mudancas(novo, velho):
 def _ultima_vintage():
     if not VINTAGES.exists():
         return None
-    vs = sorted(p for p in VINTAGES.iterdir() if (p / "estado.json").exists())
+    vs = sorted((p for p in VINTAGES.iterdir() if (p / "estado.json").exists()), key=lambda p: chave_vintage(p.name))
     return vs[-1] if vs else None
 
 
