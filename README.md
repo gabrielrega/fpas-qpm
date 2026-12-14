@@ -68,6 +68,8 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 - **Nowcast do PIB** (`satelites/pib`): a pipeline da skill `nowcast-pib-trimestral` (bridge equations com IBC-Br, PIM e PMC dessazonalizados, ragged edge por AR mensal, pseudo-OOS por meses de informação e Diebold-Mariano contra AR(1)). Edição nova quando sai um indicador do trimestre-alvo (`.github/workflows/satelite-pib.yml`). Sugere o PIB tri anualizado do primeiro trimestre sem PIB divulgado, pelo modelo de menor RMSE ex-COVID no conjunto de informação atual.
 
+- **Premissas externas — EUA** (`satelites/externo`): trajetórias para fed funds, CPI e hiato dos EUA a partir das medianas do FOMC (Summary of Economic Projections) e do PIB potencial do CBO, via FRED. Fed funds interpolado até as medianas de fim de ano e de longo prazo; CPI = inflação PCE do FOMC + diferença média CPI − PCE dos últimos 10 anos; hiato acumulado pela diferença entre o crescimento do FOMC e o potencial do CBO; no ano corrente, o trimestre que falta fecha o ano dado o realizado. Sem avaliação fora da amostra: são premissas de fontes oficiais. Edição nova quando as trajetórias mudam (`.github/workflows/satelite-externo.yml`).
+
 **Tunes.** Cada tune é exato e usa o choque da própria equação (Selic → choque de política, IPCA → choque de Phillips etc.). O choque é escolhido trimestre a trimestre e não é antecipado pelos agentes. Dois tunes no mesmo trimestre não podem usar o mesmo choque (ex.: IPCA 12 meses e IPCA trimestral).
 
 ## Dados
@@ -109,7 +111,7 @@ python -m qpm.publicar && python -m http.server -d site
 
 - **Calibração, não estimação.** Os parâmetros e as variâncias dos choques (que dividem tendência e hiato) são um ponto de partida e precisam ser revistos. O teste da IS mostrou viés de ~1,5 p.p. para cima no PIB a 4 trimestres: o modelo fechava o hiato rápido demais depois de recessões (2017–19). Na 0.7.0, o potencial ficou mais flexível (ver Filtro), o que reduziu o viés; um modelo mais robusto do hiato é o próximo passo.
 - **Tunes não antecipados.** Uma trajetória de Selic imposta entra como surpresa a cada trimestre. A versão com choques antecipados (o mercado já conhece a trajetória) fica para depois.
-- **Curto prazo para inflação e PIB.** Os satélites de IPCA e de PIB sugerem tunes; premissas externas ainda não.
+- **Petróleo fora do modelo.** O satélite externo cobre só os EUA; Brent e o bloco de energia ficam para a próxima fase.
 - **Núcleo com pesos fixos.** Industriais e serviços são agregados com os pesos de ago/26 em toda a amostra, e o núcleo é dessazonalizado pelo pipeline, não pelo IBGE.
 - **Sem bloco de energia, sem leque de incerteza, sem cenários alternativos e sem decomposição por choques.** Estão no plano das próximas fases.
-- **Petróleo e economia global** entram hoje só como tunes nas variáveis dos EUA.
+

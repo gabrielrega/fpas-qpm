@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0 — 2026-12-14
+
+- Satélite de premissas externas dos EUA: fed funds, CPI e hiato a partir das medianas do FOMC e do potencial do CBO (FRED), com quadro no painel e sugestões de tune para 12 trimestres.
+- Sugestões agrupadas por satélite, com "Aplicar todas" por grupo.
+
 ## 0.10.0 — 2026-12-14
 
 - Avaliação ex post das projeções da casa (`qpm/avaliar.py`): erro por trimestre e variável (IPCA, PIB, Selic, câmbio) decomposto em julgamento, revisão de dados e modelo e choques; recalculada a cada publicação e mostrada no detalhe da rodada.
