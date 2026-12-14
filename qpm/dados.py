@@ -80,7 +80,7 @@ def fred(serie):
         d = pd.DataFrame(obs)[["date", "value"]]
     else:
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"
-        d = pd.read_csv(io.BytesIO(_get(url, tentativas=3, timeout=120, ua=NAVEGADOR)))
+        d = pd.read_csv(io.BytesIO(_get(url, tentativas=2, timeout=60, ua=NAVEGADOR)))
     d.columns = ["data", "valor"]
     d["data"] = pd.to_datetime(d["data"])
     d["valor"] = pd.to_numeric(d["valor"], errors="coerce")
@@ -148,12 +148,16 @@ def baixar():
         bruto["ipca_sa"] = dessazonalizar(bruto["ipca"])
         meta["fontes"]["ipca_sa"] = f"IPCA (SGS 433) dessazonalizado pelo pipeline; SIDRA falhou: {e}"
     # Séries externas: se a fonte falhar, usa a última cópia baixada (dados/cache)
+    fred_fora = None
     for nome, cod in FRED.items():
         try:
+            if fred_fora:  # se o FRED não respondeu uma vez, não insiste nas outras séries
+                raise RuntimeError(fred_fora)
             bruto[nome] = fred(cod)
             _salvar_cache(nome, bruto[nome])
             meta["fontes"][nome] = f"FRED {cod}" + (" (API)" if os.environ.get("FRED_API_KEY") else "")
         except Exception as e:  # noqa: BLE001
+            fred_fora = fred_fora or f"FRED sem resposta ({e})"
             c = _ler_cache(nome)
             if c is not None:
                 bruto[nome] = c
