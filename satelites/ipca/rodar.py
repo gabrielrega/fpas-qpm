@@ -145,6 +145,7 @@ def main(argv=None):
 
     out = {
         "modelo": "IPCA bottom-up (alimentação no domicílio, industriais, serviços e administrados)",
+        "nome": "IPCA",
         "origem": R["origem"],
         "gerado_em": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "trimestres": tri,
