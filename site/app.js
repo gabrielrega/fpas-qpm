@@ -43,6 +43,13 @@ async function iniciar() {
   const g = new Date(E.gerado_em);
   $("#meta").innerHTML = `Vintage <b>${E.vintage}</b> · dados até <b>${E.ultimo_trimestre}</b> · rodada automática em ${g.toLocaleString("pt-BR")}` +
     (CASA ? ` · projeção da casa: <b>${esc(CASA.rodada)}</b> (${esc(CASA.autor)}, base ${CASA.base_vintage})` : " · nenhuma projeção da casa congelada ainda");
+  const falhas = Object.entries(E.fontes).filter(([, v]) => /indisponível|cópia local|falhou/.test(v));
+  if (falhas.length) {
+    const av = document.createElement("div");
+    av.className = "cartao aviso";
+    av.innerHTML = `<b>Atenção:</b> nesta vintage, ${falhas.length} fonte(s) não vieram atualizadas (${falhas.map(([k]) => k).join(", ")}). Veja <i>Fontes e calibração</i>.`;
+    $("main").prepend(av);
+  }
   ligarAbas();
   painel();
   carregarRascunho();
