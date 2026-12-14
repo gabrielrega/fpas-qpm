@@ -1,0 +1,340 @@
+{
+ "modelo": "IPCA bottom-up (alimentação no domicílio, industriais, serviços e administrados)",
+ "origem": "2026-11",
+ "gerado_em": "2026-12-14T15:45:46+00:00",
+ "trimestres": [
+  {
+   "trimestre": "2026Q3",
+   "DLA_CPI": 3.275,
+   "DLA_CPIX": 4.765,
+   "DLA_CPIN": 1.203,
+   "meses": "07/26 obs, 08/26 obs, 09/26 obs",
+   "meses_projetados": 0
+  },
+  {
+   "trimestre": "2026Q4",
+   "DLA_CPI": 3.391,
+   "DLA_CPIX": 1.371,
+   "DLA_CPIN": 6.318,
+   "meses": "10/26 obs, 11/26 obs, 12/26 proj",
+   "meses_projetados": 1
+  },
+  {
+   "trimestre": "2027Q1",
+   "DLA_CPI": 5.808,
+   "DLA_CPIX": 4.62,
+   "DLA_CPIN": 7.513,
+   "meses": "01/27 proj, 02/27 proj, 03/27 proj",
+   "meses_projetados": 3
+  }
+ ],
+ "sugestoes": [
+  {
+   "var": "DLA_CPI",
+   "trimestre": "2026Q3",
+   "valor": 3.275,
+   "fonte": "IPCA divulgado",
+   "meses": "07/26 obs, 08/26 obs, 09/26 obs"
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2026Q3",
+   "valor": 4.765,
+   "fonte": "IPCA divulgado",
+   "meses": "07/26 obs, 08/26 obs, 09/26 obs"
+  },
+  {
+   "var": "DLA_CPI",
+   "trimestre": "2026Q4",
+   "valor": 3.391,
+   "fonte": "satélite IPCA bottom-up, origem 2026-11",
+   "meses": "10/26 obs, 11/26 obs, 12/26 proj"
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2026Q4",
+   "valor": 1.371,
+   "fonte": "satélite IPCA bottom-up, origem 2026-11",
+   "meses": "10/26 obs, 11/26 obs, 12/26 proj"
+  },
+  {
+   "var": "DLA_CPI",
+   "trimestre": "2027Q1",
+   "valor": 5.808,
+   "fonte": "satélite IPCA bottom-up, origem 2026-11",
+   "meses": "01/27 proj, 02/27 proj, 03/27 proj"
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2027Q1",
+   "valor": 4.62,
+   "fonte": "satélite IPCA bottom-up, origem 2026-11",
+   "meses": "01/27 proj, 02/27 proj, 03/27 proj"
+  }
+ ],
+ "mensal": {
+  "2026-12": {
+   "ipca": 0.495,
+   "livres": 0.706,
+   "adm": -0.106,
+   "alim": 1.48,
+   "ind": 0.255,
+   "serv": 0.643,
+   "focus": 0.697
+  },
+  "2027-01": {
+   "ipca": 0.43,
+   "livres": 0.498,
+   "adm": 0.235,
+   "alim": 1.177,
+   "ind": -0.045,
+   "serv": 0.53,
+   "focus": 0.67
+  },
+  "2027-02": {
+   "ipca": 0.67,
+   "livres": 0.701,
+   "adm": 0.581,
+   "alim": 0.452,
+   "ind": 0.103,
+   "serv": 1.171,
+   "focus": 0.865
+  },
+  "2027-03": {
+   "ipca": 0.463,
+   "livres": 0.436,
+   "adm": 0.542,
+   "alim": 0.916,
+   "ind": 0.152,
+   "serv": 0.395,
+   "focus": 0.55
+  },
+  "2027-04": {
+   "ipca": 0.456,
+   "livres": 0.453,
+   "adm": 0.464,
+   "alim": 0.847,
+   "ind": 0.297,
+   "serv": 0.373,
+   "focus": 0.5
+  },
+  "2027-05": {
+   "ipca": 0.407,
+   "livres": 0.34,
+   "adm": 0.601,
+   "alim": 0.49,
+   "ind": 0.321,
+   "serv": 0.286,
+   "focus": 0.37
+  },
+  "2027-06": {
+   "ipca": 0.283,
+   "livres": 0.265,
+   "adm": 0.335,
+   "alim": 0.205,
+   "ind": 0.026,
+   "serv": 0.434,
+   "focus": 0.265
+  },
+  "2027-07": {
+   "ipca": 0.264,
+   "livres": 0.222,
+   "adm": 0.386,
+   "alim": -0.032,
+   "ind": 0.007,
+   "serv": 0.461,
+   "focus": 0.27
+  },
+  "2027-08": {
+   "ipca": 0.17,
+   "livres": 0.176,
+   "adm": 0.155,
+   "alim": -0.208,
+   "ind": 0.228,
+   "serv": 0.315,
+   "focus": 0.149
+  },
+  "2027-09": {
+   "ipca": 0.333,
+   "livres": 0.282,
+   "adm": 0.479,
+   "alim": 0.054,
+   "ind": 0.219,
+   "serv": 0.419,
+   "focus": 0.308
+  },
+  "2027-10": {
+   "ipca": 0.42,
+   "livres": 0.441,
+   "adm": 0.359,
+   "alim": 0.573,
+   "ind": 0.373,
+   "serv": 0.424,
+   "focus": 0.349
+  },
+  "2027-11": {
+   "ipca": 0.419,
+   "livres": 0.415,
+   "adm": 0.432,
+   "alim": 0.696,
+   "ind": 0.159,
+   "serv": 0.443,
+   "focus": 0.3
+  },
+  "2027-12": {
+   "ipca": 0.574,
+   "livres": 0.643,
+   "adm": 0.375,
+   "alim": 0.861,
+   "ind": 0.441,
+   "serv": 0.667,
+   "focus": 0.52
+  }
+ },
+ "anual": {
+  "2026": {
+   "k": 1,
+   "ipca": 4.99,
+   "livres": 5.39,
+   "adm": 3.81,
+   "rmse": 0.23,
+   "b80": [
+    4.69,
+    5.28
+   ],
+   "b95": [
+    4.54,
+    5.44
+   ],
+   "focus": {
+    "ipca": 5.2,
+    "livres": 5.4987,
+    "adm": 4.2711
+   }
+  },
+  "2027": {
+   "k": 13,
+   "ipca": 5.0,
+   "livres": 4.98,
+   "adm": 5.05,
+   "rmse": 1.588,
+   "b80": [
+    2.97,
+    7.04
+   ],
+   "b95": [
+    1.89,
+    8.11
+   ],
+   "focus": {
+    "ipca": 5.3188,
+    "livres": 5.3022,
+    "adm": 5.012
+   }
+  }
+ },
+ "focus_data": "2026-12-11",
+ "avaliacao": {
+  "rmse_mensal_ex_covid": {
+   "1": {
+    "bottom_up": 0.28,
+    "direto": 0.296,
+    "sazonal": 0.359,
+    "focus": 0.169,
+    "focus_amostra_comum": 0.169,
+    "bottom_up_amostra_comum": 0.28
+   },
+   "3": {
+    "bottom_up": 0.305,
+    "direto": 0.316,
+    "sazonal": 0.361,
+    "focus": 0.311,
+    "focus_amostra_comum": 0.311,
+    "bottom_up_amostra_comum": 0.305
+   },
+   "6": {
+    "bottom_up": 0.326,
+    "direto": 0.325,
+    "sazonal": 0.365,
+    "focus": 0.332,
+    "focus_amostra_comum": 0.332,
+    "bottom_up_amostra_comum": 0.326
+   }
+  },
+  "aprovado": true,
+  "criterio": "bate o sazonal ingênuo em h = 1 e h = 3 (RMSE mensal, ex-COVID)",
+  "dm": {
+   "1": {
+    "sazonal": {
+     "estat": -4.283711945436732,
+     "p": 3.368531484415627e-05,
+     "n": 143
+    },
+    "direto": {
+     "estat": -1.8039944471036067,
+     "p": 0.07335182121245776,
+     "n": 143
+    },
+    "sem_ancora": {
+     "estat": -0.7114581208786307,
+     "p": 0.4779675057980797,
+     "n": 143
+    },
+    "focus": {
+     "estat": 4.097388849959425,
+     "p": 6.992884368473007e-05,
+     "n": 143
+    }
+   },
+   "3": {
+    "sazonal": {
+     "estat": -3.382479983878644,
+     "p": 0.0009316393546854318,
+     "n": 141
+    },
+    "direto": {
+     "estat": -2.1125665598084185,
+     "p": 0.03641300102811429,
+     "n": 141
+    },
+    "sem_ancora": {
+     "estat": -0.41407963581174706,
+     "p": 0.6794494831921427,
+     "n": 141
+    },
+    "focus": {
+     "estat": -0.42465002172146515,
+     "p": 0.6717437126634838,
+     "n": 141
+    }
+   }
+  }
+ },
+ "pesos": {
+  "alim": 0.1574,
+  "ind": 0.2204,
+  "serv": 0.3626,
+  "adm": 0.2596
+ },
+ "delta_ancora_pp_mes": 0.0361,
+ "checagem": {
+  "erro_identidade_livres_pp": 0.0035,
+  "erro_identidade_ipca_pp": 0.0045
+ },
+ "eventos": [
+  {
+   "date": "2026-08",
+   "impacto_ipca_pp": -0.33,
+   "desc": "Bonus de Itaipu nas faturas de agosto"
+  },
+  {
+   "date": "2026-09",
+   "impacto_ipca_pp": 0.33,
+   "desc": "Fim do bonus de Itaipu (reversao)"
+  }
+ ],
+ "dessazonalizacao": {
+  "ipca": "fatores implícitos do IBGE (SIDRA 118)",
+  "nucleo": "fatores do pipeline (qpm.dados.fatores_sazonais)"
+ }
+}
