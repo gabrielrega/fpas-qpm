@@ -6,6 +6,7 @@ on:
     paths:
       - "rodadas/*.json"
       - "!rodadas/*.resultado.json"
+      - "!rodadas/*.focus.json"
   workflow_dispatch:
     inputs:
       arquivo:
@@ -41,10 +42,13 @@ jobs:
           if [ -n "$ARQUIVO" ]; then
             lista="$ARQUIVO"
           else
-            lista=$(git diff --name-only --diff-filter=AM "$ANTES" "$GITHUB_SHA" -- 'rodadas/*.json' | grep -v '\.resultado\.json$' || true)
+            lista=$(git diff --name-only --diff-filter=AM "$ANTES" "$GITHUB_SHA" -- 'rodadas/*.json' | grep -v -E '\.(resultado|focus)\.json$' || true)
           fi
           echo "rodadas: $lista"
-          for f in $lista; do python -m qpm.congelar "$f"; done
+          for f in $lista; do
+            python -m qpm.congelar "$f"
+            python -m qpm.relatorio "${f%.json}.resultado.json"
+          done
       - name: Gravar resultado
         id: commit
         run: |

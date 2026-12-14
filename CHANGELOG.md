@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0 — 2026-12-14
+
+- Relatório da rodada (`qpm/relatorio.py`): Markdown e página imprimível gerados no congelamento, com projeção anual da casa × base × Focus, nota, tunes, ponto de partida, trajetória trimestral, método e fontes. Gerado também para a rodada 2026-12.
+
 ## 0.11.0 — 2026-12-14
 
 - Satélite de premissas externas dos EUA: fed funds, CPI e hiato a partir das medianas do FOMC e do potencial do CBO (FRED), com quadro no painel e sugestões de tune para 12 trimestres.

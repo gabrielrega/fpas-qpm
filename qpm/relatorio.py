@@ -1,0 +1,240 @@
+"""Relatório da rodada: documento da projeção da casa congelada.
+
+Uso: python -m qpm.relatorio rodadas/<arquivo>.resultado.json [--sem-focus]
+
+Grava, ao lado do resultado:
+- <arquivo>.relatorio.md   : o relatório (Padrão Macro: vírgula decimal, taxas
+  com 1 casa, sinal explícito nas diferenças, p.p., fonte e data nas tabelas);
+- <arquivo>.relatorio.html : a mesma coisa em página imprimível;
+- <arquivo>.focus.json     : o Focus usado na comparação, guardado no momento
+  em que o relatório foi feito (o congelamento roda logo depois da rodada).
+O resultado congelado não é alterado.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+from pathlib import Path
+
+import markdown
+
+from . import dados
+from . import modelo as M
+
+RAIZ = Path(__file__).resolve().parent.parent
+FOCUS_IND = {"IPCA": "ipca", "PIB Total": "pib", "Selic": "selic", "Câmbio": "cambio"}
+
+
+# ------------------------------------------------------------------ formatos
+def n(v, d=1):
+    if v is None:
+        return "–"
+    return f"{v:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def s(v, d=1):
+    if v is None:
+        return "–"
+    t = n(v, d)
+    return t if t.startswith("-") or t == n(0, d) else "+" + t
+
+
+def data_br(iso):
+    return dt.date.fromisoformat(iso[:10]).strftime("%d/%m/%Y")
+
+
+# ------------------------------------------------------------------ Focus
+def focus_anual(anos):
+    ini = (dt.date.today() - dt.timedelta(days=20)).isoformat()
+    filtro = ("(" + " or ".join(f"Indicador eq '{i}'" for i in FOCUS_IND) + ")"
+              f" and baseCalculo eq 0 and Data ge '{ini}'")
+    d = dados._olinda("ExpectativasMercadoAnuais", filtro, "Indicador,Data,DataReferencia,Mediana")
+    d = d.sort_values("Data").groupby(["Indicador", "DataReferencia"]).last().reset_index()
+    out = {"data": str(d["Data"].max())[:10], "valores": {}}
+    for _, l in d.iterrows():
+        if int(l["DataReferencia"]) in anos:
+            out["valores"].setdefault(str(int(l["DataReferencia"])), {})[FOCUS_IND[l["Indicador"]]] = float(l["Mediana"])
+    return out
+
+
+# ------------------------------------------------------------------ relatório
+def montar(res: dict, est: dict, focus: dict | None) -> str:
+    T = res["ultimo_trimestre"]
+    ano0 = int(T[:4]) + (1 if T.endswith("Q4") else 0)
+    anos = [ano0, ano0 + 1, ano0 + 2]
+    casa = {l["ano"]: l for l in res["anual"]}
+    base = {l["ano"]: l for l in est["anual_base"]}
+    fv = (focus or {}).get("valores", {})
+    fdata = data_br(focus["data"]) if focus and focus.get("data") else None
+    congel = data_br(res["congelado_em"])
+    fonte_tab = (f"Fonte: QPM do FPAS, rodada {res['rodada']} (vintage {res['base_vintage']}); "
+                 + (f"Focus/BCB de {fdata}." if fdata else "Focus indisponível."))
+
+    L = []
+    L.append(f"PROJEÇÃO DA CASA · RODADA {res['rodada']}")
+    ip = [casa[a]["ipca"] for a in anos[:2]]
+    L.append(f"# IPCA de {n(ip[0])}% em {anos[0]} e {n(ip[1])}% em {anos[1]}; Selic de {n(casa[anos[1]]['selic_4t'])}% no fim de {anos[1]}")
+    L.append(f"{res['autor']} · congelada em {congel} · vintage {res['base_vintage']} (dados até {T})"
+             + (f" · Focus de {fdata}" if fdata else ""))
+
+    # Síntese factual
+    a1 = anos[1]
+    frases = []
+    if fv.get(str(a1), {}).get("ipca") is not None:
+        d = casa[a1]["ipca"] - fv[str(a1)]["ipca"]
+        frases.append(f"Para {a1}, a casa projeta IPCA de {n(casa[a1]['ipca'])}%, {s(d)} p.p. em relação ao Focus "
+                      f"({n(fv[str(a1)]['ipca'])}%), e PIB de {n(casa[a1]['pib'])}%"
+                      + (f" contra {n(fv[str(a1)]['pib'])}% do mercado." if fv[str(a1)].get("pib") is not None else "."))
+    dj = casa[a1]["ipca"] - base[a1]["ipca"]
+    frases.append(f"Os {len(res['tunes'])} tunes mudaram o IPCA de {a1} em {s(dj)} p.p. e a Selic do fim de {a1} em "
+                  f"{s(casa[a1]['selic_4t'] - base[a1]['selic_4t'])} p.p. em relação à base do modelo.")
+    h = est["hist"]
+    frases.append(f"No ponto de partida ({T}), o modelo estima hiato de {s(h['L_GDP_GAP'][-1])}% e juro real ex ante de "
+                  f"{n(h['RR'][-1])}%, contra neutro de {n(h['RR_BAR'][-1])}%.")
+    L.append("> **Síntese.** " + " ".join(frases))
+
+    # 1. Projeção anual
+    L.append("## 1. Projeção anual")
+    linhas = [("PIB (%)", "pib", "pib", 1), ("IPCA (%)", "ipca", "ipca", 1),
+              ("Selic (%)", "selic_4t", "selic", 1), ("Câmbio (R$/US$)", "cambio_4t", "cambio", 2),
+              ("Hiato médio (%)", "hiato_medio", None, 1)]
+    cab = "| | " + " | ".join(f"{a} casa | {a} base | {a} Focus" for a in anos) + " |"
+    L.append(cab)
+    L.append("|---" * (1 + 3 * len(anos)) + "|")
+    for rot, k, fk, d in linhas:
+        cel = []
+        for a in anos:
+            f = fv.get(str(a), {}).get(fk) if fk else None
+            cel += [f"**{n(casa[a][k], d)}**", n(base[a][k], d), n(f, d)]
+        L.append(f"| {rot} | " + " | ".join(cel) + " |")
+    L.append(f"*{fonte_tab} PIB: média anual. IPCA da casa e da base: 4º tri sobre 4º tri, dessazonalizado; Focus: dezembro sobre dezembro. "
+             "Selic e câmbio da casa e da base: média do 4º tri; Focus: fim do ano.*")
+
+    # 2. Nota
+    L.append("## 2. Leitura do analista")
+    L.append(res.get("nota") or "Sem nota registrada nesta rodada.")
+
+    # 3. Julgamento
+    L.append("## 3. Julgamento: tunes aplicados")
+    if res["tunes"]:
+        L.append("| Variável | Trimestre | Casa | Base | Diferença | Motivo |")
+        L.append("|---|---|---|---|---|---|")
+        proj = est["trimestres_proj"]
+        for t in res["tunes"]:
+            i = proj.index(t["trimestre"]) if t["trimestre"] in proj else None
+            bv = est["base"].get(t["var"], [None] * len(proj))[i] if i is not None else None
+            d = 3 if t["var"] == "S" else 1
+            rot = M.TUNAVEIS.get(t["var"], {}).get("rotulo", t["var"])
+            L.append(f"| {rot} | {t['trimestre']} | {n(float(t['valor']), d)} | {n(bv, d)} | "
+                     f"{s(float(t['valor']) - bv, d) if bv is not None else '–'} | {t.get('motivo') or ''} |")
+        L.append(f"*Fonte: rodada {res['rodada']}; base do modelo da vintage {res['base_vintage']}.*")
+    else:
+        L.append("Sem tunes: a projeção da casa é a base do modelo.")
+
+    # 4. Ponto de partida
+    L.append(f"## 4. Ponto de partida ({T})")
+    pp = [("Hiato do produto (%)", "L_GDP_GAP", 1), ("IPCA 12 meses (%)", "D4L_CPI", 1),
+          ("Núcleo, 12 meses (%)", "D4L_CPIX", 1), ("Meta percebida (%)", "D4L_CPI_TAR", 1),
+          ("Selic (%)", "RS", 1), ("Juro real ex ante (%)", "RR", 1), ("Juro real neutro (%)", "RR_BAR", 1),
+          ("Hiato do câmbio real (%)", "L_Z_GAP", 1), ("Crescimento potencial (%)", "DLA_GDP_BAR", 1)]
+    L.append("| Indicador | Valor |")
+    L.append("|---|---|")
+    for rot, v, d in pp:
+        if v in h:
+            L.append(f"| {rot} | {n(h[v][-1], d)} |")
+    L.append(f"*Fonte: QPM do FPAS, filtro de Kalman sobre dados públicos (BCB, IBGE, FRED, Focus), vintage {res['base_vintage']}.*")
+
+    # 5. Trajetória trimestral
+    L.append("## 5. Trajetória trimestral da casa")
+    tr = res["trimestres_proj"][:8]
+    p = res["projecao"]
+    vs = [("IPCA 12 meses (%)", "D4L_CPI", 1), ("Núcleo, 12 meses (%)", "D4L_CPIX", 1),
+          ("PIB tri anualizado (%)", "DLA_GDP", 1), ("Hiato (%)", "L_GDP_GAP", 1),
+          ("Selic (%)", "RS", 1), ("Câmbio (R$/US$)", "S", 2)]
+    L.append("| | " + " | ".join(tr) + " |")
+    L.append("|---" * (1 + len(tr)) + "|")
+    for rot, v, d in vs:
+        if v in p:
+            L.append(f"| {rot} | " + " | ".join(n(x, d) for x in p[v][:8]) + " |")
+    L.append(f"*Fonte: QPM do FPAS, rodada {res['rodada']}.*")
+
+    # 6. Método e ressalvas
+    L.append("## 6. Método e ressalvas")
+    L.append("- QPM de economia aberta calibrado para o Brasil, com inflação em núcleo e não-núcleo, meta percebida pelo Focus "
+             "de longo prazo e bloco externo dos EUA. Só dados públicos.")
+    L.append("- Tunes exatos, não antecipados pelos agentes: cada um fixa a variável no trimestre com o choque da própria equação.")
+    L.append("- Parâmetros calibrados e revistos por testes fora da amostra (ver `analises/` e CHANGELOG), não estimados.")
+    L.append("- A avaliação ex post desta rodada aparece no painel quando saírem os dados dos trimestres projetados.")
+
+    L.append("## Fontes")
+    for k, v in est.get("fontes", {}).items():
+        L.append(f"- {k}: {v}")
+    if fdata:
+        L.append(f"- Focus/BCB, expectativas anuais (IPCA, PIB Total, Selic, Câmbio), medianas de {fdata}.")
+    # Linhas de tabela consecutivas ficam juntas; o resto, separado por linha em branco
+    blocos, atual = [], []
+    for x in L:
+        if x.startswith("|"):
+            atual.append(x)
+            continue
+        if atual:
+            blocos.append("\n".join(atual)); atual = []
+        blocos.append(x)
+    if atual:
+        blocos.append("\n".join(atual))
+    return "\n\n".join(blocos) + "\n"
+
+
+HTML = """<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo}</title>
+<style>
+body {{ font-family: "Inter", system-ui, sans-serif; color: #1d2329; max-width: 980px; margin: 32px auto; padding: 0 20px; font-size: 14px; line-height: 1.5; }}
+p:first-child {{ letter-spacing: .08em; font-size: 12px; color: #6b7378; }}
+h1 {{ font-size: 24px; margin: 4px 0 6px; }} h2 {{ font-size: 16px; margin-top: 28px; border-bottom: 1px solid #e2e0d8; padding-bottom: 4px; }}
+blockquote {{ margin: 16px 0; padding: 10px 14px; background: #f6f5f1; border-left: 3px solid #2f6fa8; }}
+table {{ border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }}
+th, td {{ padding: 5px 7px; border-bottom: 1px solid #e2e0d8; text-align: right; }} th:first-child, td:first-child {{ text-align: left; }}
+table:has(th:nth-child(6):last-child) td:last-child {{ text-align: left; }} em {{ color: #6b7378; font-size: 12px; }}
+@media print {{ body {{ margin: 0; }} }}
+</style></head><body>
+{corpo}
+</body></html>
+"""
+
+
+def gerar(arq: Path, com_focus=True):
+    res = json.loads(arq.read_text())
+    est = json.loads((RAIZ / "vintages" / res["base_vintage"] / "estado.json").read_text())
+    stem = arq.name.replace(".resultado.json", "")
+    ff = arq.with_name(stem + ".focus.json")
+    focus = None
+    if ff.exists():
+        focus = json.loads(ff.read_text())
+    elif com_focus:
+        T = res["ultimo_trimestre"]
+        a0 = int(T[:4]) + (1 if T.endswith("Q4") else 0)
+        try:
+            focus = focus_anual([a0, a0 + 1, a0 + 2])
+            ff.write_text(json.dumps(focus, ensure_ascii=False, indent=1))
+        except Exception as e:  # noqa: BLE001
+            print(f"Focus indisponível: {e}")
+    md = montar(res, est, focus)
+    arq.with_name(stem + ".relatorio.md").write_text(md)
+    titulo = md.split("\n", 3)[2].lstrip("# ")
+    corpo = markdown.markdown(md, extensions=["tables"])
+    arq.with_name(stem + ".relatorio.html").write_text(HTML.format(titulo=titulo, corpo=corpo))
+    print(f"relatório: {stem}.relatorio.md / .html")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("arquivo")
+    ap.add_argument("--sem-focus", action="store_true")
+    a = ap.parse_args()
+    gerar(Path(a.arquivo), not a.sem_focus)
+
+
+if __name__ == "__main__":
+    main()

@@ -454,7 +454,9 @@ function listaRodadas() {
     const box = $("#detalhe-rodada");
     box.hidden = false;
     const rot = (v) => E.tunaveis[v]?.rotulo || v;
+    const info = (INDICE.rodadas || []).find((r) => r.arquivo === tr.dataset.a) || {};
     box.innerHTML = `<h3>${esc(d.rodada)} · ${esc(d.autor)}</h3>
+      ${info.relatorio ? `<p><a href="data/rodadas/${esc(info.relatorio)}" target="_blank" rel="noopener">Abrir o relatório da rodada</a> <span class="dif">página imprimível; para PDF, use imprimir do navegador</span></p>` : ""}
       ${d.nota ? `<p>${esc(d.nota).replace(/\n/g, "<br>")}</p>` : ""}
       <table><thead><tr><th>Ano</th>${COLS.map((c) => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${
         d.anual.filter((l) => l.ano >= Number(d.ultimo_trimestre.slice(0, 4)) - 1).map((l) => `<tr><td>${l.ano}</td>${COLS.map(([k]) => `<td>${fmt(l[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>
