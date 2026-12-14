@@ -3,8 +3,7 @@
 ## 0.3.0 — 2026-12-14
 
 - Meta percebida no lugar da meta do CMN: mediana do Focus para o IPCA de 3 anos-calendário à frente; converge à meta de 3% com ρ = 0,95.
-- Bloco de curto prazo automático: IPCA do trimestre corrente e do seguinte (IBGE + Focus mensal dessazonalizado), Selic e câmbio do trimestre corrente. A base da vintage já vem condicionada; o analista pode desligar ou substituir.
-- Painel mostra os tunes automáticos e o IPCA que o modelo daria sem eles.
+- Retirado o bloco de curto prazo automático (Focus mensal e dados realizados como tunes), que tinha entrado por engano no mesmo commit. A vintage 2026-12-14-3 foi gerada com ele e fica como registro. O bloco de curto prazo virá de modelos próprios.
 
 ## 0.2.0 — 2026-12-14
 

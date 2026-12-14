@@ -269,15 +269,3 @@ def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None):
         X[p - 1] = prev
         x = prev
     return X, E
-
-
-def combinar(auto, analista, usar_auto=True):
-    """Junta os tunes do curto prazo automático com os do analista. Um tune do
-    analista no mesmo trimestre e no mesmo choque substitui o automático.
-    Mesma regra de site/motor.js (combinar)."""
-    analista = list(analista or [])
-    if not usar_auto:
-        return analista
-    ocupados = {(t["trimestre"], M.TUNAVEIS[t["var"]]["choque"]) for t in analista if t.get("var") in M.TUNAVEIS}
-    return analista + [dict(a) for a in auto or []
-                       if (a["trimestre"], M.TUNAVEIS[a["var"]]["choque"]) not in ocupados]

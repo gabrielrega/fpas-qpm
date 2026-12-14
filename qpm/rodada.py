@@ -80,16 +80,11 @@ def series_exibidas(m, X, extra_s=None):
     return out
 
 
-def montar_estado(base, m, sol, xs, vintage, meta, parcial, curto_prazo=None):
+def montar_estado(base, m, sol, xs, vintage, meta, parcial):
     T = base.index[-1]
     trim_hist = [str(q) for q in base.index]
     trim_proj = [str(T + i) for i in range(1, HORIZONTE + 1)]
-    # Cenário base: modelo condicionado ao bloco de curto prazo automático
-    curto_prazo = curto_prazo or []
-    tt = [{"var": t["var"], "passo": trim_proj.index(t["trimestre"]) + 1, "valor": t["valor"]}
-          for t in curto_prazo if t["trimestre"] in trim_proj]
-    Xb, _ = motor.projetar(sol, xs[-1], HORIZONTE, tt)
-    Xp, _ = motor.projetar(sol, xs[-1], HORIZONTE)  # modelo puro, só para referência
+    Xb, _ = motor.projetar(sol, xs[-1], HORIZONTE)
 
     hist = series_exibidas(m, xs, extra_s=base["PTAX"].to_numpy())
     proj = series_exibidas(m, Xb)
@@ -117,10 +112,6 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, curto_prazo=None):
         "base": proj,
         "anual_base": anual,
         "parcial": parcial,
-        "curto_prazo": curto_prazo,
-        "anual_modelo_puro": tabela_anual(trim_hist + trim_proj,
-                                          {k: hist[k] + v for k, v in series_exibidas(m, Xp).items()
-                                           if k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]}),
         "fontes": meta["fontes"],
         "parametros": M.PARAMETROS,
         "desvios_choques": M.CHOQUES,
@@ -171,9 +162,7 @@ def main(argv=None):
     csv = base.round(6).to_csv()
     # A vintage muda quando mudam os dados ou o próprio modelo
     modelo_txt = (RAIZ / "qpm" / "modelo.py").read_text() + (RAIZ / "qpm" / "motor.py").read_text()
-    cp = dados.curto_prazo(bruto, base.index[-1])
-    cp_txt = json.dumps([[t["var"], t["trimestre"], round(t["valor"], 2)] for t in cp])
-    h = hashlib.sha256((csv + modelo_txt + cp_txt).encode()).hexdigest()[:16]
+    h = hashlib.sha256((csv + modelo_txt).encode()).hexdigest()[:16]
 
     ult = _ultima_vintage()
     if ult and not args.forcar and (ult / "hash.txt").read_text().strip() == h:
@@ -188,7 +177,7 @@ def main(argv=None):
         vintage = f"{dt.date.today().isoformat()}-{n}"
         n += 1
     m, sol, xs = estimar(base)
-    estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]), cp)
+    estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]))
     velho = json.loads((ult / "estado.json").read_text()) if ult else None
     estado["mudancas"] = mudancas(estado, velho)
 

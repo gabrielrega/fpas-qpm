@@ -46,14 +46,6 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 `qpm/motor.py` lê as equações (sympy), resolve as expectativas racionais (iteração da equação matricial quadrática, com checagem de Blanchard-Kahn), roda o filtro e o suavizador de Kalman e projeta com tunes. `site/motor.js` repete a conta da projeção no navegador; o teste `test_paridade_python_js` garante que as duas dão o mesmo resultado.
 
-**Bloco de curto prazo.** A cada rodada, o pipeline monta tunes automáticos para o início da projeção (`dados.curto_prazo`):
-
-- IPCA dessazonalizado do trimestre corrente e do seguinte: meses já divulgados pelo IBGE; meses à frente pela mediana do Focus mensal, dessazonalizada com os fatores implícitos do IBGE.
-- Selic do trimestre corrente: meses realizados e, no resto, a meta vigente.
-- Câmbio do trimestre corrente: PTAX dos meses realizados e, no resto, o último mês.
-
-O cenário base da vintage já vem condicionado a eles. Na interface, o analista pode desligá-los, e um tune dele no mesmo trimestre e no mesmo choque substitui o automático. É aqui que entram choques de custos, tarifas ou guerras que a política monetária não controla.
-
 **Tunes.** Cada tune é exato e usa o choque da própria equação (Selic → choque de política, IPCA → choque de Phillips etc.). O choque é escolhido trimestre a trimestre e não é antecipado pelos agentes. Dois tunes no mesmo trimestre não podem usar o mesmo choque (ex.: IPCA 12 meses e IPCA trimestral).
 
 ## Dados
@@ -65,8 +57,6 @@ O cenário base da vintage já vem condicionado a eles. Na interface, o analista
 | Selic | BCB SGS 4189 |
 | Câmbio R$/US$ | BCB SGS 3698 (PTAX venda, média mensal) |
 | Meta percebida | BCB Focus, IPCA 3 anos à frente (Olinda) |
-| IPCA mensal esperado | BCB Focus mensal (Olinda) |
-| Meta Selic vigente | BCB SGS 432 |
 | Meta do CMN (referência e reserva) | em `qpm/dados.py` |
 | PIB e PIB potencial dos EUA | FRED GDPC1, GDPPOT (CBO) |
 | CPI dos EUA | FRED CPIAUCSL |
@@ -95,5 +85,6 @@ python -m qpm.publicar && python -m http.server -d site
 
 - **Calibração, não estimação.** Os parâmetros e as variâncias dos choques (que dividem tendência e hiato) são um ponto de partida e precisam ser revistos.
 - **Tunes não antecipados.** Uma trajetória de Selic imposta entra como surpresa a cada trimestre. A versão com choques antecipados (o mercado já conhece a trajetória) fica para depois.
+- **Sem bloco de curto prazo.** Os primeiros trimestres saem só do modelo. O bloco virá de modelos próprios (nowcast do PIB, IPCA bottom-up), entrando como tunes; até lá, o analista ajusta à mão.
 - **Sem bloco de energia, sem leque de incerteza, sem cenários alternativos e sem decomposição por choques.** Estão no plano das próximas fases.
 - **Petróleo e economia global** entram hoje só como tunes nas variáveis dos EUA.

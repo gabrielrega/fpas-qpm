@@ -25,8 +25,7 @@
   <section id="painel" class="aba ativa">
     <div class="grade2">
       <div class="cartao" id="mudou"><h3>O que mudou desde a última vintage</h3><div class="corpo"></div></div>
-      <div class="cartao"><div id="curto"><h3>Curto prazo automático</h3><p class="nota">Tunes aplicados à base: meses já divulgados e, onde faltam, o Focus.</p><div class="corpo"></div></div>
-        <div id="parcial"><div class="corpo"></div></div></div>
+      <div class="cartao" id="parcial"><h3>Trimestre corrente: dados já divulgados</h3><div class="corpo"></div></div>
     </div>
     <p class="legenda-graf"><span class="l-hist"></span>histórico (filtrado) <span class="l-base"></span>base do modelo <span class="l-casa"></span>projeção da casa</p>
     <div class="graficos" id="graf-painel"></div>
@@ -40,8 +39,6 @@
     <div class="cartao">
       <h3>Tunes</h3>
       <p class="nota">Cada tune fixa a variável no trimestre; o modelo escolhe o choque que leva até lá e refaz o resto da projeção. O rascunho fica salvo neste navegador.</p>
-      <label class="chk"><input type="checkbox" id="usar-cp" checked> Usar o curto prazo automático</label>
-      <ul id="cp-lista" class="lista-mud nota"></ul>
       <table class="tunes"><thead><tr><th>Variável</th><th>Trimestre</th><th>Valor</th><th>Base</th><th>Motivo</th><th></th></tr></thead><tbody id="tunes"></tbody></table>
       <div class="botoes">
         <button id="add-tune">+ tune</button>

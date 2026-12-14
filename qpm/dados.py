@@ -120,18 +120,6 @@ def focus_anual():
     return d.sort_values("Data").reset_index(drop=True)
 
 
-def focus_mensal(dias=45):
-    """Última mediana do Focus para o IPCA de cada mês à frente (% no mês)."""
-    ini = (pd.Timestamp.today() - pd.Timedelta(days=dias)).strftime("%Y-%m-%d")
-    d = _olinda("ExpectativaMercadoMensais",
-                f"Indicador eq 'IPCA' and baseCalculo eq 0 and Data ge '{ini}'",
-                "Data,DataReferencia,Mediana")
-    d["Data"] = pd.to_datetime(d["Data"])
-    d = d.sort_values("Data").groupby("DataReferencia").last().reset_index()
-    d["mes"] = pd.to_datetime(d["DataReferencia"], format="%m/%Y")
-    return d.set_index("mes")["Mediana"].sort_index().rename_axis("data")
-
-
 def meta_percebida(fa: pd.DataFrame) -> pd.Series:
     """Meta percebida trimestral: média no trimestre da mediana do Focus para o
     IPCA de HORIZONTE_META anos-calendário à frente."""
@@ -201,34 +189,20 @@ def baixar():
         else:
             bruto["ipca_sa"] = dessazonalizar(bruto["ipca"])
             meta["fontes"]["ipca_sa"] = f"IPCA (SGS 433) dessazonalizado pelo pipeline; SIDRA falhou: {e}"
-    # Focus (expectativas) e meta Selic vigente
-    for nome, func, rot in [
-        ("focus_anual", focus_anual, "BCB Focus, IPCA anual (Olinda)"),
-        ("focus_mensal", focus_mensal, "BCB Focus, IPCA mensal (Olinda)"),
-        ("selic_meta", lambda: sgs(432, (pd.Timestamp.today() - pd.Timedelta(days=120)).strftime("%d/%m/%Y")),
-         "BCB SGS 432 (meta Selic)"),
-    ]:
-        try:
-            bruto[nome] = func()
-            if nome == "focus_anual":
-                CACHE.mkdir(parents=True, exist_ok=True)
-                bruto[nome].to_csv(CACHE / "focus_anual.csv", index=False)
-            else:
-                _salvar_cache(nome, bruto[nome])
-            meta["fontes"][nome] = rot
-        except Exception as e:  # noqa: BLE001
-            f = CACHE / f"{nome}.csv"
-            if not f.exists():
-                meta["fontes"][nome] = f"{rot} indisponível: {e}"
-                continue
-            if nome == "focus_anual":
-                c = pd.read_csv(f, parse_dates=["Data"])
-                fim = c["Data"].max()
-            else:
-                c = _ler_cache(nome)
-                fim = c.index.max()
-            bruto[nome] = c
-            meta["fontes"][nome] = f"{rot}, cópia local até {fim:%d/%m/%Y} (download falhou: {e})"
+    # Focus de longo prazo, para a meta percebida
+    try:
+        bruto["focus_anual"] = focus_anual()
+        CACHE.mkdir(parents=True, exist_ok=True)
+        bruto["focus_anual"].to_csv(CACHE / "focus_anual.csv", index=False)
+        meta["fontes"]["focus_anual"] = "BCB Focus, IPCA anual (Olinda)"
+    except Exception as e:  # noqa: BLE001
+        f = CACHE / "focus_anual.csv"
+        if f.exists():
+            c = pd.read_csv(f, parse_dates=["Data"])
+            bruto["focus_anual"] = c
+            meta["fontes"]["focus_anual"] = f"BCB Focus, IPCA anual, cópia local até {c['Data'].max():%d/%m/%Y} (download falhou: {e})"
+        else:
+            meta["fontes"]["focus_anual"] = f"BCB Focus indisponível; meta percebida = meta do CMN: {e}"
 
     # Séries externas: se a fonte falhar, usa a última cópia baixada (dados/cache)
     fred_fora = None
@@ -327,67 +301,3 @@ def parcial(bruto, ultimo):
             out["series"][nome] = {"rotulo": rot, "valores": [round(float(v), 2) for v in s], "meses": meses}
     return out
 
-
-def fatores_sazonais_ipca(bruto, anos=5):
-    """Fator sazonal implícito do IBGE por mês (IPCA bruto − dessazonalizado),
-    média dos últimos `anos` anos. Serve para dessazonalizar o Focus mensal."""
-    dif = (bruto["ipca"] - bruto["ipca_sa"]).dropna()
-    dif = dif[dif.index >= dif.index.max() - pd.DateOffset(years=anos)]
-    return dif.groupby(dif.index.month).mean()
-
-
-def curto_prazo(bruto, ultimo):
-    """Bloco de curto prazo: tunes automáticos para os primeiros trimestres da
-    projeção, com dados já divulgados e, onde faltam, o Focus.
-
-    - IPCA (tri anualizado, dessazonalizado) em T+1 e T+2: meses divulgados do
-      IPCA dessazonalizado do IBGE; meses à frente pela mediana do Focus mensal,
-      dessazonalizada com os fatores implícitos do IBGE.
-    - Selic em T+1: média dos meses divulgados; meses à frente pela meta vigente.
-    - Câmbio em T+1: média da PTAX nos meses divulgados; meses à frente pelo último mês.
-    Devolve uma lista de tunes {"var", "trimestre", "valor", "fonte", "auto": True}.
-    """
-    tunes = []
-    fs = fatores_sazonais_ipca(bruto)
-    fm = bruto.get("focus_mensal")
-    for k in (1, 2):
-        q = ultimo + k
-        meses = pd.period_range(q.start_time, q.end_time, freq="M").to_timestamp()
-        vals, orig = [], []
-        for m in meses:
-            if m in bruto["ipca_sa"].index:
-                vals.append(bruto["ipca_sa"][m]); orig.append("IBGE")
-            elif fm is not None and m in fm.index:
-                vals.append(fm[m] - fs.get(m.month, 0.0)); orig.append("Focus")
-            else:
-                break
-        if len(vals) == 3:
-            fator = np.prod([1 + v / 100 for v in vals])
-            anual = (fator ** 4 - 1) * 100
-            desc = ", ".join(f"{m:%m/%y} {o}" for m, o in zip(meses, orig))
-            tunes.append({"var": "DLA_CPI", "trimestre": str(q), "valor": round(float(anual), 3),
-                          "fonte": f"IPCA dessaz.: {desc}", "auto": True})
-
-    q = ultimo + 1
-    meses = pd.period_range(q.start_time, q.end_time, freq="M").to_timestamp()
-    sel = bruto["selic"]
-    feitos = [m for m in meses if m in sel.index]
-    if feitos:
-        if "selic_meta" in bruto and len(bruto["selic_meta"]):
-            resto, rot = float(bruto["selic_meta"].iloc[-1]), "meta vigente"
-        else:
-            resto, rot = float(sel[feitos[-1]]), "último mês"
-        vals = [float(sel[m]) if m in sel.index else resto for m in meses]
-        desc = f"Selic: {len(feitos)} mês(es) realizados" + (
-            f"; demais pela {rot} ({resto:.2f}%)" if len(feitos) < 3 else "")
-        tunes.append({"var": "RS", "trimestre": str(q), "valor": round(float(np.mean(vals)), 3),
-                      "fonte": desc, "auto": True})
-    ptax = bruto["ptax"]
-    feitos = [m for m in meses if m in ptax.index]
-    if feitos:
-        ult = float(ptax[feitos[-1]])
-        vals = [float(ptax[m]) if m in ptax.index else ult for m in meses]
-        tunes.append({"var": "S", "trimestre": str(q), "valor": round(float(np.mean(vals)), 4),
-                      "fonte": f"PTAX: {len(feitos)} mês(es) realizados; demais pelo último mês",
-                      "auto": True})
-    return tunes
