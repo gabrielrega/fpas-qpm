@@ -34,7 +34,15 @@ def main():
                         "n_tunes": len(d.get("tunes", []))})
     rodadas.sort(key=lambda r: r["congelado_em"] or "")
 
-    indice = {"vintages": vintages, "ultima_vintage": vintages[-1] if vintages else None,
+    # Satélites: última saída de cada um
+    (destino / "satelites").mkdir(parents=True)
+    satelites = []
+    for f in sorted((RAIZ / "satelites").glob("*/saida/ultima.json")):
+        nome = f.parent.parent.name
+        shutil.copy(f, destino / "satelites" / f"{nome}.json")
+        satelites.append(nome)
+
+    indice = {"vintages": vintages, "satelites": satelites, "ultima_vintage": vintages[-1] if vintages else None,
               "rodadas": rodadas, "casa": rodadas[-1]["arquivo"] if rodadas else None}
     (destino / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
     print(f"site/data: {len(vintages)} vintages, {len(rodadas)} rodadas")

@@ -58,7 +58,18 @@ from qpm import dados as _dados
 
 
 def sgs(c):
-    return _dados.sgs(c, "01/01/2000")
+    """Série do SGS; se a API falhar, usa a última cópia em dados/cache/sgs_<código>.csv."""
+    f = _dados.CACHE / f"sgs_{c}.csv"
+    try:
+        s = _dados.sgs(c, "01/01/2000")
+        _dados.CACHE.mkdir(parents=True, exist_ok=True)
+        s.rename("valor").to_csv(f, index_label="data")
+        return s
+    except Exception:
+        if not f.exists():
+            raise
+        print(f"SGS {c}: download falhou; usando cópia local", flush=True)
+        return pd.read_csv(f, parse_dates=["data"]).set_index("data")["valor"]
 
 
 def olinda(ent, flt, sel):

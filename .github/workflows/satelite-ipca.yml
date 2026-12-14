@@ -1,0 +1,55 @@
+name: Satélite IPCA
+
+on:
+  schedule:
+    # Dias úteis, 10h07 de Brasília: o IPCA sai às 9h; só grava edição nova quando muda a origem
+    - cron: "7 13 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["satelites/ipca/*.py", ".github/workflows/satelite-ipca.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: commits
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  satelite:
+    runs-on: ubuntu-latest
+    outputs:
+      mudou: ${{ steps.commit.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Projeção bottom-up e avaliação
+        run: python -m satelites.ipca.rodar ${{ github.event_name == 'push' && '--forcar' || '' }}
+      - name: Gravar edição
+        id: commit
+        run: |
+          git config user.name "fpas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add satelites/ipca/saida
+          if git diff --cached --quiet; then
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "satélite IPCA: nova edição"
+            git pull --rebase
+            git push
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  publicar:
+    needs: satelite
+    if: needs.satelite.outputs.mudou == 'true'
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
