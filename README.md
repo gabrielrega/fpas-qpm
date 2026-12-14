@@ -55,6 +55,8 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 - **IPCA bottom-up** (`satelites/ipca`): a pipeline da skill `ipca-mensal` (alimentação no domicílio, industriais, serviços e administrados, com pesos, âncora no Focus 12 meses, eventos e pseudo-OOS). Edição mensal, quando sai o IPCA (`.github/workflows/satelite-ipca.yml`). Sugere o IPCA cheio e o núcleo, tri anualizados e dessazonalizados, para os trimestres com meses projetados; o painel mostra a avaliação contra sazonal ingênuo, modelo direto e Focus.
 
+- **Nowcast do PIB** (`satelites/pib`): a pipeline da skill `nowcast-pib-trimestral` (bridge equations com IBC-Br, PIM e PMC dessazonalizados, ragged edge por AR mensal, pseudo-OOS por meses de informação e Diebold-Mariano contra AR(1)). Edição nova quando sai um indicador do trimestre-alvo (`.github/workflows/satelite-pib.yml`). Sugere o PIB tri anualizado do primeiro trimestre sem PIB divulgado, pelo modelo de menor RMSE ex-COVID no conjunto de informação atual.
+
 **Tunes.** Cada tune é exato e usa o choque da própria equação (Selic → choque de política, IPCA → choque de Phillips etc.). O choque é escolhido trimestre a trimestre e não é antecipado pelos agentes. Dois tunes no mesmo trimestre não podem usar o mesmo choque (ex.: IPCA 12 meses e IPCA trimestral).
 
 ## Dados
@@ -96,7 +98,7 @@ python -m qpm.publicar && python -m http.server -d site
 
 - **Calibração, não estimação.** Os parâmetros e as variâncias dos choques (que dividem tendência e hiato) são um ponto de partida e precisam ser revistos. O teste da IS mostrou viés de ~1,5 p.p. para cima no PIB a 4 trimestres: o modelo fechava o hiato rápido demais depois de recessões (2017–19). Na 0.7.0, o potencial ficou mais flexível (ver Filtro), o que reduziu o viés; um modelo mais robusto do hiato é o próximo passo.
 - **Tunes não antecipados.** Uma trajetória de Selic imposta entra como surpresa a cada trimestre. A versão com choques antecipados (o mercado já conhece a trajetória) fica para depois.
-- **Curto prazo só para a inflação.** O satélite de IPCA já sugere tunes; nowcast do PIB e premissas externas ainda não.
+- **Curto prazo para inflação e PIB.** Os satélites de IPCA e de PIB sugerem tunes; premissas externas ainda não.
 - **Núcleo com pesos fixos.** Industriais e serviços são agregados com os pesos de ago/26 em toda a amostra, e o núcleo é dessazonalizado pelo pipeline, não pelo IBGE.
 - **Sem bloco de energia, sem leque de incerteza, sem cenários alternativos e sem decomposição por choques.** Estão no plano das próximas fases.
 - **Petróleo e economia global** entram hoje só como tunes nas variáveis dos EUA.

@@ -347,9 +347,15 @@ $("#baixar").addEventListener("click", () => {
 
 // --------------------------------------------------------------- satélites
 function satelites() {
+  satIpca();
+  satPib();
+  sugestoes();
+}
+
+function satIpca() {
   const S = SAT.ipca;
   const box = $("#sat-ipca");
-  if (!S) { box.innerHTML = "<p class='nota'>O satélite de IPCA ainda não publicou uma saída.</p>"; $("#sug").innerHTML = ""; return; }
+  if (!S) { box.innerHTML = "<p class='nota'>O satélite de IPCA ainda não publicou uma saída.</p>"; return; }
   const av = S.avaliacao, r = av.rmse_mensal_ex_covid;
   let h = `<p class='nota'>Origem: IPCA de ${S.origem} · Focus de ${S.focus_data} · ${av.aprovado ? "<b>passa</b>" : "<b class='alto'>não passa</b>"} no critério de avaliação (${esc(av.criterio)}).</p>`;
   h += `<table><thead><tr><th>Trimestre</th><th>IPCA</th><th>Núcleo</th><th>Alim. + adm.</th><th>Meses</th></tr></thead><tbody>${
@@ -362,17 +368,30 @@ function satelites() {
     Object.entries(r).map(([k, v]) => `<tr><td>h = ${k}</td><td>${fmt(v.bottom_up, 2)}</td><td>${fmt(v.direto, 2)}</td><td>${fmt(v.sazonal, 2)}</td><td>${fmt(v.focus, 2)}</td></tr>`).join("")}</tbody></table>`;
   h += "<p class='nota'>Pseudo-OOS desde dez/2012, sem 2020–21. O Focus tem ~15 dias a mais de informação no teste.</p>";
   box.innerHTML = h;
-  sugestoes();
+}
+
+function satPib() {
+  const S = SAT.pib;
+  const box = $("#sat-pib");
+  if (!S) { box.innerHTML = "<p class='nota'>O satélite de PIB ainda não publicou uma saída.</p>"; return; }
+  const av = S.avaliacao.por_modelo;
+  const dm = (d) => (d ? `${fmt(d.estat, 2)} (p ${fmt(d.p, 2)})` : "–");
+  let h = `<p class='nota'>Alvo: ${S.alvo} · informação: ${S.m_atual}/3 meses (${Object.entries(S.meses_disp).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(", ")}) · último PIB: ${S.ultimo_pib.trimestre} (${sinal(S.ultimo_pib.pib_qoq)}% QoQ) · ${S.avaliacao.aprovado ? "<b>passa</b>" : "<b class='alto'>não passa</b>"} no critério (${esc(S.avaliacao.criterio)}).</p>`;
+  h += `<table><thead><tr><th>Modelo</th><th>QoQ (%)</th><th>Banda 90%</th><th>RMSE m atual</th><th>RMSE m = 3</th><th>DM vs AR(1)</th></tr></thead><tbody>${
+    Object.entries(S.nowcast).map(([k, v]) => `<tr><td>${k === S.modelo_preferido ? `<b>${k}</b>` : k}</td><td>${sinal(v.pib_qoq)}</td><td>${fmt(v.ic90_lo)} a ${fmt(v.ic90_hi)}</td><td>${fmt(av[k].rmse_m_atual, 3)}</td><td>${fmt(av[k].rmse_m3, 3)}</td><td>${k === "AR(1)" ? "–" : dm(av[k].dm_m_atual)}</td></tr>`).join("")}</tbody></table>`;
+  const f = S.focus && S.focus.mediana_yoy != null ? `Focus a/a: ${fmt(S.focus.mediana_yoy)}% (boletim de ${S.focus.data_boletim})` : "Focus trimestral indisponível";
+  h += `<p class='nota'>Modelo preferido (em negrito): a/a sobre índice dessazonalizado ${fmt(S.nowcast_yoy_sa)}%. ${f}; o Focus é a/a sem ajuste, então a base difere. RMSE pseudo-OOS ex-COVID (p.p. de QoQ); DM negativo = melhor que o AR(1).</p>`;
+  if (S.avisos && S.avisos.length) h += `<p class='nota alto'>${S.avisos.map(esc).join(" ")}</p>`;
+  box.innerHTML = h;
 }
 
 function sugestoes() {
-  const S = SAT.ipca;
-  if (!S) return;
-  const ok = S.sugestoes.filter((t) => E.trimestres_proj.includes(t.trimestre));
-  if (!ok.length) { $("#sug").innerHTML = "<p class='nota'>Sem sugestões do satélite para os trimestres desta projeção.</p>"; return; }
+  const todas = Object.values(SAT).flatMap((S) => (S.sugestoes || []).map((t) => ({ ...t, sat: S.nome || "IPCA", ok: S.avaliacao ? S.avaliacao.aprovado : true })));
+  const ok = todas.filter((t) => E.trimestres_proj.includes(t.trimestre));
+  if (!ok.length) { $("#sug").innerHTML = "<p class='nota'>Sem sugestões dos satélites para os trimestres desta projeção.</p>"; return; }
   const usado = (t) => tunes.some((x) => x.var === t.var && x.trimestre === t.trimestre);
-  $("#sug").innerHTML = `<p class='nota'>Satélite de IPCA, origem ${S.origem}${S.avaliacao.aprovado ? "" : " (<b class='alto'>não passou na avaliação</b>)"}. Nada entra sozinho: aplique o que fizer sentido.</p>
-    <table class="tunes"><tbody>${ok.map((t, i) => `<tr><td>${t.trimestre}</td><td>${esc(E.tunaveis[t.var].rotulo)}</td><td>${fmt(t.valor, 2)}</td><td class="base-val">${esc(t.meses)}</td>
+  $("#sug").innerHTML = `<p class='nota'>Nada entra sozinho: aplique o que fizer sentido.</p>
+    <table class="tunes"><tbody>${ok.map((t, i) => `<tr><td>${esc(t.sat)}${t.ok ? "" : " <span class='alto'>(não passou na avaliação)</span>"}</td><td>${t.trimestre}</td><td>${esc(E.tunaveis[t.var].rotulo)}</td><td>${fmt(t.valor, 2)}</td><td class="base-val">${esc(t.meses)}</td>
       <td>${usado(t) ? "<span class='dif'>aplicado</span>" : `<button class="sec" data-i="${i}">Aplicar</button>`}</td></tr>`).join("")}</tbody></table>
     <div class="botoes"><button class="sec" id="sug-todas">Aplicar todas</button></div>`;
   const aplicar = (t) => {

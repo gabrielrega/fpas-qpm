@@ -1,0 +1,40 @@
+name: Satélite PIB
+
+on:
+  schedule:
+    # Dias úteis, 10h37 de Brasília: grava edição nova quando sai IBC-Br, PIM, PMC ou PIB
+    - cron: "37 13 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["satelites/pib/*.py", ".github/workflows/satelite-pib.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: commits
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  satelite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Nowcast e avaliação
+        run: python -m satelites.pib.rodar ${{ github.event_name == 'push' && '--forcar' || '' }}
+      - name: Gravar edição
+        run: |
+          git config user.name "fpas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add satelites/pib/saida dados/cache
+          if ! git diff --cached --quiet; then
+            git commit -m "satélite PIB: nova edição"
+            git pull --rebase
+            git push
+          fi

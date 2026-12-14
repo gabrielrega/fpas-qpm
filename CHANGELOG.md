@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 — 2026-12-14
+
+- Satélite de nowcast do PIB (pipeline da skill `nowcast-pib-trimestral`), com edição a cada indicador novo, quadro no painel (modelos, banda de 90%, RMSE por meses de informação, DM contra AR(1), Focus) e sugestão de tune do PIB tri anualizado.
+- Sugestões de todos os satélites reunidas na aba *Montar a projeção*.
+
 ## 0.7.0 — 2026-12-14
 
 - PIB potencial mais flexível: desvio dos choques de nível e de crescimento do potencial de 0,20/0,15 para 0,30/0,30. No pseudo-OOS, o erro do PIB em 4 trimestres cai de 3,91 para 3,32 p.p. e a revisão do hiato (na hora × amostra toda) de 2,06 para 1,32 p.p.

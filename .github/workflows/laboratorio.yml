@@ -27,6 +27,8 @@ jobs:
         run: python -m qpm.rodada --forcar
       - name: Satélite de IPCA
         run: python -m satelites.ipca.rodar --forcar
+      - name: Satélite de PIB
+        run: python -m satelites.pib.rodar --forcar
       - name: Gravar no branch
         run: |
           git config user.name "fpas-bot"

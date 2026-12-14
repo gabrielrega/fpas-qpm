@@ -5,7 +5,7 @@ Guia para o Claude Code neste repositório. As convenções gerais da pasta `pro
 ## Ficha
 
 - **Pergunta**: Qual é a projeção da casa para hiato, IPCA, Selic, PIB e câmbio, montada sobre um QPM com julgamento registrado?
-- **Status**: v0.7.0, na nuvem (Actions + Pages); calibração ainda em revisão.
+- **Status**: v0.8.0, na nuvem (Actions + Pages); calibração ainda em revisão.
 - **Entradas**: Dados públicos (BCB SGS e Focus, IBGE SIDRA, FRED); tunes dos analistas em `rodadas/*.json`.
 - **Saídas**: Vintages em `vintages/`, rodadas congeladas em `rodadas/*.resultado.json`, painel no GitHub Pages.
 - **Rodar**: `python -m pytest -q`; testes do modelo: `python -m analises.teste_curva_is --focus12m <csv>` e `python -m analises.teste_filtro_multivariado`; `python -m qpm.rodada --forcar`; `python -m qpm.congelar rodadas/<arquivo>.json`.
@@ -15,6 +15,6 @@ Guia para o Claude Code neste repositório. As convenções gerais da pasta `pro
 
 - Só dados públicos (regra da consultoria).
 - Mudou a conta da projeção em `qpm/motor.py` ou `qpm/rodada.py`? Mude igual em `site/motor.js`; o teste de paridade acusa diferença.
-- Satélites (`satelites/*`) só sugerem tunes; nada entra sozinho na base. O satélite de IPCA replica a skill `ipca-mensal`: mudança de especificação vale para os dois.
+- Satélites (`satelites/*`) só sugerem tunes; nada entra sozinho na base. Os satélites replicam skills: IPCA → `ipca-mensal`, PIB → `nowcast-pib-trimestral`; mudança de especificação vale para os dois lados.
 - Teste mudanças de modelo num branch `lab/*` antes do main: o main grava vintage a cada mudança do modelo.
 - Não editar vintages nem resultados de rodadas já gravados: são o registro para a avaliação ex post.
