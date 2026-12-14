@@ -4,7 +4,10 @@ on:
   push:
     branches: [main]
     paths: ["site/**", "qpm/publicar.py", ".github/workflows/pages.yml"]
-  workflow_call:
+  # Depois de cada rodada, satélite ou congelamento (publicar sem mudança é inofensivo)
+  workflow_run:
+    workflows: ["Rodada automática", "Satélite IPCA", "Congelar projeção da casa"]
+    types: [completed]
   workflow_dispatch:
 
 concurrency:
@@ -18,6 +21,7 @@ permissions:
 
 jobs:
   publicar:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

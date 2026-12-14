@@ -60,11 +60,3 @@ jobs:
             echo "mudou=true" >> "$GITHUB_OUTPUT"
           fi
 
-  publicar:
-    needs: congelar
-    if: needs.congelar.outputs.mudou == 'true'
-    uses: ./.github/workflows/pages.yml
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
