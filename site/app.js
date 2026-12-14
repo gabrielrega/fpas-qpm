@@ -404,6 +404,23 @@ function sugestoes() {
   $("#sug-todas").addEventListener("click", () => { ok.forEach(aplicar); montarTunes(); recalcular(); });
 }
 
+// ------------------------------------------------------- avaliação ex post
+async function avaliacaoHtml(arquivo) {
+  let a;
+  try { a = await json(`data/avaliacoes/${arquivo.replace(".resultado.json", ".json")}`); } catch { return ""; }
+  let h = `<h3 style="margin-top:14px">Avaliação ex post</h3>`;
+  if (a.status === "aguardando")
+    return h + `<p class='nota'>Aguardando dados: o primeiro trimestre avaliável é ${a.proximo}. A avaliação é refeita a cada vintage nova.</p>`;
+  h += `<p class='nota'>Com a vintage ${a.vintage_avaliacao}. Erro = realizado − casa, decomposto em: julgamento (base − casa, o efeito dos tunes com sinal trocado), revisão de dados (base com o histórico revisto − base) e modelo e choques (realizado − base com dados revistos). As três parcelas somam o erro.</p>`;
+  for (const [v, d] of Object.entries(a.variaveis)) {
+    if (!d.linhas.length) continue;
+    const dec = v === "S" ? 3 : 2;
+    h += `<p class='nota'><b>${esc(d.rotulo)}</b></p><table><thead><tr><th>Trimestre</th><th>Realizado</th><th>Casa</th><th>Erro</th><th>Julgamento</th><th>Dados</th><th>Modelo e choques</th></tr></thead><tbody>${
+      d.linhas.map((l) => `<tr><td>${l.trimestre}</td><td>${fmt(l.realizado, dec)}</td><td>${fmt(l.casa, dec)}</td><td><b>${sinal(l.erro, dec)}</b></td><td>${sinal(l.julgamento, dec)}</td><td>${sinal(l.dados, dec)}</td><td>${sinal(l.modelo_choques, dec)}</td></tr>`).join("")}</tbody></table>`;
+  }
+  return h;
+}
+
 // ---------------------------------------------------------------- rodadas
 function listaRodadas() {
   const rs = (INDICE.rodadas || []).slice().reverse();
@@ -422,6 +439,7 @@ function listaRodadas() {
       <h3 style="margin-top:14px">Tunes</h3>
       <table class="tunes"><thead><tr><th>Variável</th><th>Trimestre</th><th>Valor</th><th>Motivo</th></tr></thead><tbody>${
         d.tunes.map((t) => `<tr><td>${esc(rot(t.var))}</td><td>${t.trimestre}</td><td>${fmt(Number(t.valor), t.var === "S" ? 3 : 2)}</td><td>${esc(t.motivo)}</td></tr>`).join("") || "<tr><td colspan=4>sem tunes</td></tr>"}</tbody></table>`;
+    box.insertAdjacentHTML("beforeend", await avaliacaoHtml(tr.dataset.a));
     box.scrollIntoView({ behavior: "smooth" });
   }));
 }
