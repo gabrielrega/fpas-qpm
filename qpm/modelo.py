@@ -18,7 +18,7 @@ PARAMETROS = {
     "b3": 0.20,   # efeito do hiato externo
     "b4": 0.70,   # peso do juro real nas condições monetárias (resto: câmbio real)
     # Curva de Phillips
-    "a1": 0.75,   # peso da inflação passada (resto: expectativa)
+    "a1": 0.75,   # peso da inflação passada de 12 meses (resto: expectativa)
     "a2": 0.10,   # sensibilidade aos custos marginais reais
     "a3": 0.75,   # peso do hiato nos custos marginais (resto: hiato do câmbio real)
     "a4": 0.10,   # efeito de segunda ordem: repasse do choque de oferta passado ao núcleo
@@ -74,14 +74,17 @@ EQUACOES = [
     "DLA_GDP = 4*(L_GDP - L_GDP{-1})",
     "D4L_GDP = L_GDP - L_GDP{-4}",
     # --- Inflação
-    # Núcleo: curva de Phillips (inércia, expectativa, custos marginais, segunda ordem)
-    "DLA_CPIX = a1*DLA_CPIX{-1} + (1-a1)*DLA_CPIX{+1} + a2*RMC + a4*(DLA_CPIN{-1} - DLA_CPIX{-1}) + SHK_DLA_CPIX",
+    # Núcleo: curva de Phillips (inércia, expectativa, custos marginais, segunda ordem).
+    # Inércia e repasse do choque de oferta pela inflação de 12 meses, como na
+    # indexação brasileira (contratos, aluguéis e salários reajustados pelo acumulado)
+    "DLA_CPIX = a1*D4L_CPIX{-1} + (1-a1)*DLA_CPIX{+1} + a2*RMC + a4*(D4L_CPIN{-1} - D4L_CPIX{-1}) + SHK_DLA_CPIX",
     "RMC = a3*L_GDP_GAP + (1-a3)*L_Z_GAP",
     # Não-núcleo: choque de oferta que se dissipa, voltando ao ritmo do núcleo
     "DLA_CPIN = rho_n*DLA_CPIN{-1} + (1-rho_n)*DLA_CPIX + SHK_DLA_CPIN",
     "DLA_CPI = w_x*DLA_CPIX + (1-w_x)*DLA_CPIN",
     "D4L_CPI = (DLA_CPI + DLA_CPI{-1} + DLA_CPI{-2} + DLA_CPI{-3})/4",
     "D4L_CPIX = (DLA_CPIX + DLA_CPIX{-1} + DLA_CPIX{-2} + DLA_CPIX{-3})/4",
+    "D4L_CPIN = (DLA_CPIN + DLA_CPIN{-1} + DLA_CPIN{-2} + DLA_CPIN{-3})/4",
     "D4L_CPI_TAR = rho_tar*D4L_CPI_TAR{-1} + (1-rho_tar)*pi_ss + SHK_D4L_CPI_TAR",
     # --- Política monetária
     # O BC olha o núcleo: não reage diretamente a choques de oferta
@@ -161,7 +164,7 @@ ROTULOS = {
 # Variáveis em taxa contínua: exibição em % comum = (exp(x/100) - 1) * 100,
 # e o valor de um tune em % comum entra como 100*log(1 + v/100).
 TAXAS_LOG = [
-    "DLA_CPI", "D4L_CPI", "DLA_CPIX", "D4L_CPIX", "DLA_CPIN", "D4L_CPI_TAR", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
+    "DLA_CPI", "D4L_CPI", "DLA_CPIX", "D4L_CPIX", "DLA_CPIN", "D4L_CPIN", "D4L_CPI_TAR", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
     "RS", "RR", "RR_BAR", "PREM", "DLA_CPI_RW", "D4L_CPI_RW", "RS_RW", "RR_RW", "RR_RW_BAR",
 ]
 

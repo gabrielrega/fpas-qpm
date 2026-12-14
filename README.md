@@ -35,7 +35,7 @@ Equações em `qpm/modelo.py`, em texto, com `X{-1}` para defasagens e `X{+1}` p
 
 - **IS**: hiato depende do próprio passado, das condições monetárias reais (hiato do juro real e do câmbio real) e do hiato dos EUA.
 - **Inflação em dois blocos.** O IPCA cheio é a média ponderada do **núcleo** (bens industriais + serviços, 58,6%) e do **não-núcleo** (alimentação no domicílio + administrados).
-  - Núcleo: curva de Phillips híbrida (passado e expectativa), com custos marginais reais (hiato e câmbio real) e um repasse pequeno (a4 = 0,10) do choque de oferta do trimestre anterior.
+  - Núcleo: curva de Phillips híbrida (passado e expectativa), com custos marginais reais (hiato e câmbio real) e um repasse pequeno (a4 = 0,10) do choque de oferta. Inércia e repasse usam a inflação de 12 meses do trimestre anterior, como na indexação brasileira, para um trimestre atípico não passar direto para a projeção.
   - Não-núcleo: choque de oferta que se dissipa (ρ = 0,30), voltando ao ritmo do núcleo. É aqui que entram custos, tarifas, clima e guerras.
   - O QPM observa o IPCA cheio dessazonalizado (IBGE) e o núcleo (pipeline); o não-núcleo sai por diferença.
 - **Taylor**: Selic suavizada, reage ao **núcleo** esperado 3 trimestres à frente contra a meta percebida e ao hiato. O BC do modelo não reage diretamente a choques de oferta.
