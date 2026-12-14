@@ -35,14 +35,15 @@ Equações em `qpm/modelo.py`, em texto, com `X{-1}` para defasagens e `X{+1}` p
 
 - **IS**: hiato depende do próprio passado, do hiato do juro real e, pouco, do hiato dos EUA. O câmbio real ficou fora da IS: no teste de 14/12/26 (`analises/teste_curva_is.py`), o sinal estimado foi contrário ao do canal expansionista, e a projeção do PIB fora da amostra melhorou sem ele. O câmbio continua afetando a inflação pela curva de Phillips.
 - **Inflação em dois blocos.** O IPCA cheio é a média ponderada do **núcleo** (bens industriais + serviços, 58,6%) e do **não-núcleo** (alimentação no domicílio + administrados).
-  - Núcleo: curva de Phillips híbrida (passado e expectativa), com custos marginais reais (hiato e câmbio real) e um repasse pequeno (a4 = 0,10) do choque de oferta. Inércia e repasse usam a inflação de 12 meses do trimestre anterior, como na indexação brasileira, para um trimestre atípico não passar direto para a projeção.
-  - Não-núcleo: choque de oferta que se dissipa (ρ = 0,30), voltando ao ritmo do núcleo. É aqui que entram custos, tarifas, clima e guerras.
+  - Núcleo: curva de Phillips híbrida (passado e expectativa), com custos marginais reais (hiato e câmbio real) e um repasse (a4 = 0,25) do choque de oferta. Inércia e repasse usam a inflação de 12 meses do trimestre anterior, como na indexação brasileira, para um trimestre atípico não passar direto para a projeção.
+  - Não-núcleo: choque de oferta que se dissipa (ρ = 0,60), voltando ao ritmo do núcleo. É aqui que entram custos, tarifas, clima e guerras.
   - O QPM observa o IPCA cheio dessazonalizado (IBGE) e o núcleo (pipeline); o não-núcleo sai por diferença.
 - **Taylor**: Selic suavizada, reage ao **núcleo** esperado 3 trimestres à frente contra a meta percebida e ao hiato. O BC do modelo não reage diretamente a choques de oferta.
+- **Juro neutro de longo prazo**: 6,5% (juro neutro dos EUA 0,75% + prêmio 5,75%), revisto de 5% no teste de inflação de 14/12/26.
 - **Juro real ex ante**: Selic menos a inflação esperada para os próximos 12 meses (o mesmo para os EUA).
 - **UIP** em termos reais, com expectativa híbrida e prêmio de risco.
 - **Tendências**: PIB potencial, juro neutro (= juro neutro dos EUA + tendência do câmbio real + prêmio), câmbio real de equilíbrio e meta percebida.
-- **Meta percebida**: no lugar da meta do CMN, o modelo usa a mediana do Focus para o IPCA de 3 anos-calendário à frente (média do trimestre). Na projeção, ela converge devagar (ρ = 0,95) para a meta de 3%.
+- **Meta percebida**: no lugar da meta do CMN, o modelo usa a mediana do Focus para o IPCA de 3 anos-calendário à frente (média do trimestre). Na projeção, ela quase não volta a 3% (ρ = 0,995): o modelo trata a descrença do mercado como persistente.
 - **EUA**: hiato, CPI e Fed funds em processos simples.
 
 Taxas estão em capitalização contínua (100·log(1+r)); a interface converte para % a.a. comum. O câmbio nominal R$/US$ sai de uma identidade a partir do câmbio real e do diferencial de inflação.
