@@ -70,7 +70,7 @@ def sgs(codigo, inicio="01/01/2000"):
     urls = [f"{base}&dataInicial={inicio}", base]
     # A API do SGS às vezes devolve uma página HTML de erro com status 200;
     # alterna entre a consulta com e sem data inicial
-    for i in range(8):
+    for i in range(4):
         try:
             d = pd.DataFrame(json.loads(_get(urls[i % 2], tentativas=2)))
             break
@@ -163,6 +163,19 @@ def fatores_sazonais(m: pd.Series, anos=10) -> pd.Series:
     return f - f.mean()
 
 
+def desemprego_sidra():
+    """Taxa de desocupação da PNAD Contínua (IBGE SIDRA, tabela 6381,
+    trimestre móvel), mensal. Fonte primária; o SGS 24369 é a reserva."""
+    linhas = json.loads(_get("https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/all", timeout=90))
+    cab, dados_ = linhas[0], linhas[1:]
+    chave = {v: k for k, v in cab.items()}
+    k_per = next(chave[c] for c in chave if "Trimestre Móvel (Código)" in c or "(Código)" in c and "Trimestre" in c)
+    k_val = chave["Valor"]
+    idx = pd.to_datetime([l[k_per] for l in dados_], format="%Y%m")
+    val = pd.to_numeric(pd.Series([l[k_val] for l in dados_]), errors="coerce").values
+    return pd.Series(val, index=idx).dropna().sort_index()
+
+
 def dessazonalizar(m: pd.Series, anos=10):
     return m - m.index.month.map(fatores_sazonais(m, anos)).values
 
@@ -194,14 +207,26 @@ def _tri(s: pd.Series, como="media", completos=True):
 def baixar():
     """Baixa tudo e devolve (dict de séries brutas, dict de metadados)."""
     bruto, meta = {}, {"fontes": {}}
+    OPCIONAIS = {"desemp_pnad", "desemp_pme", "nuci"}  # sem elas, o filtro só perde informação
     for nome, cod in SGS.items():
         try:
+            if nome == "desemp_pnad":
+                try:
+                    bruto[nome] = desemprego_sidra()
+                    _salvar_cache(nome, bruto[nome])
+                    meta["fontes"][nome] = "IBGE SIDRA 6381 (PNAD Contínua)"
+                    continue
+                except Exception:  # noqa: BLE001
+                    pass
             bruto[nome] = sgs(cod)
             _salvar_cache(nome, bruto[nome])
             meta["fontes"][nome] = f"BCB SGS {cod}"
         except Exception as e:  # noqa: BLE001
             c = _ler_cache(nome)
             if c is None:
+                if nome in OPCIONAIS:
+                    meta["fontes"][nome] = f"BCB SGS {cod} indisponível, sem cópia local: {e}"
+                    continue
                 raise
             bruto[nome] = c
             meta["fontes"][nome] = f"BCB SGS {cod}, cópia local até {c.index.max():%m/%Y} (download falhou: {e})"
