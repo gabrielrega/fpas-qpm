@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-14
+
+- Inflação em dois blocos: núcleo (industriais + serviços) com curva de Phillips e não-núcleo (alimentação no domicílio + administrados) como choque de oferta que se dissipa. A regra de Taylor passa a olhar o núcleo.
+- Núcleo observado no filtro (grupos do IPCA, SGS 27863, 10844, 27864, 4449).
+- Satélite de IPCA bottom-up (pipeline da skill `ipca-mensal`), com edição mensal, avaliação pseudo-OOS e sugestões de tune na interface.
+- Workflow de laboratório: branches `lab/*` rodam rodada e satélites sem tocar no main.
+
 ## 0.3.0 — 2026-12-14
 
 - Meta percebida no lugar da meta do CMN: mediana do Focus para o IPCA de 3 anos-calendário à frente; converge à meta de 3% com ρ = 0,95.
