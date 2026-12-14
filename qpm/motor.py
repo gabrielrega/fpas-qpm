@@ -175,14 +175,16 @@ def _checar_unicidade(m: Modelo):
 # Filtro e suavizador de Kalman
 # ---------------------------------------------------------------------------
 def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
-           var_med=1e-4, var_inicial=1e4):
-    """Filtra e suaviza. Y: T x k, com NaN onde falta dado."""
+           var_med=1e-4, var_inicial=1e4, desvios=None):
+    """Filtra e suaviza. Y: T x k, com NaN onde falta dado. `desvios`: desvios-padrão
+    dos choques (padrão: modelo.CHOQUES); para refazer o filtro de uma vintage
+    antiga, passe os dela."""
     m = sol.modelo
     n = len(m.variaveis)
     H = np.zeros((len(observaveis), n))
     for j, v in enumerate(observaveis):
         H[j, m.idx(v)] = 1.0
-    sig = np.array([M.CHOQUES[s] for s in m.choques])
+    sig = np.array([(desvios or M.CHOQUES)[s] for s in m.choques])
     QQ = sol.Q @ np.diag(sig**2) @ sol.Q.T
     T_ = Y.shape[0]
 

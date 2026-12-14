@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0 — 2026-12-14
+
+- Avaliação ex post das projeções da casa (`qpm/avaliar.py`): erro por trimestre e variável (IPCA, PIB, Selic, câmbio) decomposto em julgamento, revisão de dados e modelo e choques; recalculada a cada publicação e mostrada no detalhe da rodada.
+- Vintages passam a gravar a lista de observáveis do filtro, para refazer o filtro de vintages antigas.
+
 ## 0.9.0 — 2026-12-14
 
 - Âncoras revistas pelo teste fora da amostra do IPCA e da Selic (`analises/teste_inflacao.py`): neutro de longo prazo 6,5% (era 5%), meta percebida quase sem volta a 3% (ρ 0,995; era 0,95), choque de oferta mais persistente (ρn 0,6; era 0,3) e com mais repasse ao núcleo (a4 0,25; era 0,10). Viés do IPCA em 4/8 trimestres de −0,9/−1,7 p.p. para −0,3/−0,9; da Selic de −1,1/−2,4 para −0,2/−0,9; RMSE praticamente igual.

@@ -42,6 +42,16 @@ def main():
         shutil.copy(f, destino / "satelites" / f"{nome}.json")
         satelites.append(nome)
 
+    # Avaliação ex post das rodadas (recalculada a cada publicação)
+    (destino / "avaliacoes").mkdir(parents=True)
+    try:
+        from .avaliar import avaliar_todas
+        for a in avaliar_todas(RAIZ):
+            (destino / "avaliacoes" / a["arquivo"].replace(".resultado.json", ".json")).write_text(
+                json.dumps(a, ensure_ascii=False))
+    except Exception as e:  # noqa: BLE001  (a avaliação não pode derrubar a publicação)
+        print(f"avaliação ex post falhou: {e}")
+
     indice = {"vintages": vintages, "satelites": satelites, "ultima_vintage": vintages[-1] if vintages else None,
               "rodadas": rodadas, "casa": rodadas[-1]["arquivo"] if rodadas else None}
     (destino / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))

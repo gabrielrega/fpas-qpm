@@ -29,6 +29,16 @@ Código próprio, só dados públicos.
 2. **Interface** (`site/`). Mostra o que mudou desde a vintage anterior, os meses já divulgados do trimestre corrente, os gráficos e a tabela anual. Na aba *Montar a projeção*, o analista fixa trajetórias (Selic, IPCA, PIB, hiato, câmbio, juro neutro, variáveis dos EUA) e o modelo refaz a projeção na hora, no próprio navegador. A tabela de choques mostra o tamanho, em desvios-padrão, do choque que cada tune exige.
 3. **Congelamento** (`.github/workflows/congelar.yml`). O botão *Enviar para congelar* abre o GitHub com o arquivo da rodada pronto em `rodadas/`. O commit registra quem fez. O Actions refaz a conta em Python, sobre a vintage de base (o resultado não muda se os dados forem atualizados depois), e a rodada vira a projeção da casa vigente.
 
+## Avaliação ex post
+
+A cada publicação, `qpm/avaliar.py` compara cada projeção da casa com os trimestres que já têm dado e decompõe o erro (realizado − casa) em três parcelas que somam o erro:
+
+- **Julgamento:** base do modelo − casa, o efeito dos tunes.
+- **Revisão de dados:** o mesmo modelo da rodada, refeito com o histórico revisto até o último trimestre da rodada, menos a base original.
+- **Modelo e choques:** realizado − base com dados revistos, o que o modelo não previu.
+
+O resultado aparece no detalhe de cada rodada congelada. Nada é gravado no repositório: é recalculado a cada vintage nova.
+
 ## Modelo
 
 Equações em `qpm/modelo.py`, em texto, com `X{-1}` para defasagens e `X{+1}` para expectativas:

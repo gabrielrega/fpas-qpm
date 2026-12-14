@@ -5,10 +5,10 @@ Guia para o Claude Code neste repositório. As convenções gerais da pasta `pro
 ## Ficha
 
 - **Pergunta**: Qual é a projeção da casa para hiato, IPCA, Selic, PIB e câmbio, montada sobre um QPM com julgamento registrado?
-- **Status**: v0.9.0, na nuvem (Actions + Pages); calibração ainda em revisão.
+- **Status**: v0.10.0, na nuvem (Actions + Pages); calibração ainda em revisão.
 - **Entradas**: Dados públicos (BCB SGS e Focus, IBGE SIDRA, FRED); tunes dos analistas em `rodadas/*.json`.
 - **Saídas**: Vintages em `vintages/`, rodadas congeladas em `rodadas/*.resultado.json`, painel no GitHub Pages.
-- **Rodar**: `python -m pytest -q`; testes do modelo: `python -m analises.teste_curva_is --focus12m <csv>`, `python -m analises.teste_inflacao --focus12m <csv>` e `python -m analises.teste_filtro_multivariado`; `python -m qpm.rodada --forcar`; `python -m qpm.congelar rodadas/<arquivo>.json`.
+- **Rodar**: `python -m pytest -q`; testes do modelo: `python -m analises.teste_curva_is --focus12m <csv>`, `python -m analises.teste_inflacao --focus12m <csv>` e `python -m analises.teste_filtro_multivariado`; `python -m qpm.rodada --forcar`; `python -m qpm.congelar rodadas/<arquivo>.json`; avaliação ex post: `python -m qpm.avaliar`.
 - **Pronto quando**: Testes passam (inclusive a paridade Python × JS), a rodada automática grava vintage e o congelamento gera o resultado.
 
 ## Regras

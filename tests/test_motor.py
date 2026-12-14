@@ -178,3 +178,29 @@ def test_satelite_trimestralizar():
     for t in tri:
         lg = lambda v: 100 * np.log1p(v / 100)
         assert lg(t["DLA_CPI"]) == pytest.approx(w * lg(t["DLA_CPIX"]) + (1 - w) * lg(t["DLA_CPIN"]), abs=2e-3)
+
+
+def test_avaliacao_ex_post(sol):
+    """Decomposição soma o erro; sem revisão de dados, a parcela de dados é zero."""
+    from qpm import avaliar
+    base, _ = base_simulada(sol, T=70, semente=3)
+    corte = base.index[55]
+    m, s, xs = rodada.estimar(base.loc[:corte])
+    est_r = json.loads(json.dumps(rodada.montar_estado(base.loc[:corte], m, s, xs, "r", {"fontes": {}}, {})))
+    m2, s2, xs2 = rodada.estimar(base)
+    est_now = json.loads(json.dumps(rodada.montar_estado(base, m2, s2, xs2, "agora", {"fontes": {}}, {})))
+    p = est_r["trimestres_proj"]
+    tunes = [{"var": "RS", "trimestre": p[0], "valor": 9.0}, {"var": "DLA_GDP", "trimestre": p[1], "valor": 0.5}]
+    serie, anual, _ = congelar.calcular(est_r, tunes)
+    rod = {"arquivo": "x.resultado.json", "base_vintage": "r", "tunes": tunes, "projecao": serie}
+    a = avaliar.avaliar(rod, est_r, est_now, base)
+    assert a["status"] == "avaliada" and len(a["trimestres"]) == len(base) - 56
+    for v, d in a["variaveis"].items():
+        for l in d["linhas"]:
+            assert l["erro"] == pytest.approx(l["julgamento"] + l["dados"] + l["modelo_choques"], abs=2e-3)
+            assert l["dados"] == pytest.approx(0, abs=2e-3), (v, l)
+    # Com revisão do histórico, a parcela de dados aparece
+    rev = base.copy()
+    rev.loc[base.index[50]:corte, "L_GDP"] += 1.0
+    b = avaliar.avaliar(rod, est_r, est_now, rev)
+    assert any(abs(l["dados"]) > 0.01 for l in b["variaveis"]["DLA_GDP"]["linhas"])

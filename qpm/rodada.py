@@ -115,6 +115,7 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial):
         "fontes": meta["fontes"],
         "parametros": M.PARAMETROS,
         "desvios_choques": M.CHOQUES,
+        "observaveis": M.OBSERVAVEIS,
     }
 
 
