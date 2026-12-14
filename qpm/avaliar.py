@@ -26,6 +26,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
+from . import chave_vintage
 from . import modelo as M
 from . import motor
 
@@ -99,7 +100,7 @@ def avaliar(rodada: dict, estado_r: dict, estado_agora: dict, base_agora: pd.Dat
 
 
 def avaliar_todas(raiz: Path = RAIZ):
-    vint = sorted(p.name for p in (raiz / "vintages").iterdir() if (p / "estado.json").exists())
+    vint = sorted((p.name for p in (raiz / "vintages").iterdir() if (p / "estado.json").exists()), key=chave_vintage)
     if not vint:
         return []
     agora = json.loads((raiz / "vintages" / vint[-1] / "estado.json").read_text())

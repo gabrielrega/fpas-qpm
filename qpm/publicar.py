@@ -9,6 +9,8 @@ import json
 import shutil
 from pathlib import Path
 
+from . import chave_vintage
+
 RAIZ = Path(__file__).resolve().parent.parent
 
 
@@ -19,8 +21,8 @@ def main():
     (destino / "vintages").mkdir(parents=True)
     (destino / "rodadas").mkdir(parents=True)
 
-    vintages = sorted(p.name for p in (RAIZ / "vintages").iterdir()
-                      if (p / "estado.json").exists()) if (RAIZ / "vintages").exists() else []
+    vintages = sorted((p.name for p in (RAIZ / "vintages").iterdir()
+                       if (p / "estado.json").exists()), key=chave_vintage) if (RAIZ / "vintages").exists() else []
     for v in vintages:
         shutil.copy(RAIZ / "vintages" / v / "estado.json", destino / "vintages" / f"{v}.json")
 

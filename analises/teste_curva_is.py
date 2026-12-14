@@ -18,6 +18,7 @@ import pandas as pd
 import statsmodels.api as sm
 from statsmodels.tsa.filters.hp_filter import hpfilter
 
+from qpm import chave_vintage
 from qpm import modelo as M
 from qpm import motor
 
@@ -26,7 +27,7 @@ COVID = pd.period_range("2020Q1", "2021Q2", freq="Q")
 
 
 def ler_base():
-    v = sorted(p.name for p in (RAIZ / "vintages").iterdir())[-1]
+    v = sorted((p.name for p in (RAIZ / "vintages").iterdir()), key=chave_vintage)[-1]
     b = pd.read_csv(RAIZ / "vintages" / v / "base.csv")
     b["trimestre"] = pd.PeriodIndex(b["trimestre"], freq="Q")
     return v, b.set_index("trimestre")

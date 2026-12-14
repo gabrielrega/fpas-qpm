@@ -204,3 +204,9 @@ def test_avaliacao_ex_post(sol):
     rev.loc[base.index[50]:corte, "L_GDP"] += 1.0
     b = avaliar.avaliar(rod, est_r, est_now, rev)
     assert any(abs(l["dados"]) > 0.01 for l in b["variaveis"]["DLA_GDP"]["linhas"])
+
+
+def test_ordem_vintages():
+    from qpm import chave_vintage
+    v = ["2026-12-14-10", "2026-12-14", "2026-12-14-2", "2026-12-13", "2027-01-02"]
+    assert sorted(v, key=chave_vintage) == ["2026-12-13", "2026-12-14", "2026-12-14-2", "2026-12-14-10", "2027-01-02"]

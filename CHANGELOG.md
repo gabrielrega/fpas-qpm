@@ -4,6 +4,7 @@
 
 - Avaliação ex post das projeções da casa (`qpm/avaliar.py`): erro por trimestre e variável (IPCA, PIB, Selic, câmbio) decomposto em julgamento, revisão de dados e modelo e choques; recalculada a cada publicação e mostrada no detalhe da rodada.
 - Vintages passam a gravar a lista de observáveis do filtro, para refazer o filtro de vintages antigas.
+- Correção: ordem das vintages com sufixo ("2026-12-14-10" vinha antes de "-2" na ordem alfabética, e a décima vintage do dia não seria a última).
 
 ## 0.9.0 — 2026-12-14
 
