@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 — 2026-12-14
+
+- Curva de Phillips do núcleo: inércia e repasse do choque de oferta pela inflação de 12 meses (antes, pelo último trimestre), como na indexação brasileira. A transição do histórico para a projeção deixa de herdar o trimestre atípico: na vintage de 14/12, o núcleo vai de 4,8% (3T26) para 4,5% no 4T26, em vez de 3,9%.
+
 ## 0.4.0 — 2026-12-14
 
 - Inflação em dois blocos: núcleo (industriais + serviços) com curva de Phillips e não-núcleo (alimentação no domicílio + administrados) como choque de oferta que se dissipa. A regra de Taylor passa a olhar o núcleo.

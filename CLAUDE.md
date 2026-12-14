@@ -5,7 +5,7 @@ Guia para o Claude Code neste repositório. As convenções gerais da pasta `pro
 ## Ficha
 
 - **Pergunta**: Qual é a projeção da casa para hiato, IPCA, Selic, PIB e câmbio, montada sobre um QPM com julgamento registrado?
-- **Status**: v0.4.0, na nuvem (Actions + Pages); calibração ainda em revisão.
+- **Status**: v0.5.0, na nuvem (Actions + Pages); calibração ainda em revisão.
 - **Entradas**: Dados públicos (BCB SGS e Focus, IBGE SIDRA, FRED); tunes dos analistas em `rodadas/*.json`.
 - **Saídas**: Vintages em `vintages/`, rodadas congeladas em `rodadas/*.resultado.json`, painel no GitHub Pages.
 - **Rodar**: `python -m pytest -q`; `python -m qpm.rodada --forcar`; `python -m qpm.congelar rodadas/<arquivo>.json`.
