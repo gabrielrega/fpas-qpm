@@ -158,3 +158,23 @@ console.log(JSON.stringify({{serie: r.serie, anual: r.anual}}));
                 assert b[k] is None
             else:
                 assert a[k] == pytest.approx(b[k], abs=0.011), (a["ano"], k)
+
+
+def test_satelite_trimestralizar():
+    """Satélite: trimestres anualizados a partir de meses observados e projetados;
+    não-núcleo por diferença, consistente com DLA_CPI = w·núcleo + (1−w)·não-núcleo."""
+    from satelites.ipca import rodar
+    idx = pd.date_range("2015-01-01", "2026-11-01", freq="MS")
+    rng = np.random.default_rng(0)
+    df = pd.DataFrame({g: 0.3 + 0.1 * rng.standard_normal(len(idx)) for g in ["alim", "ind", "serv", "adm"]}, index=idx)
+    df["ipca"] = sum(M.PESOS_GRUPOS[g] * df[g] for g in M.PESOS_GRUPOS)
+    fut = pd.date_range("2026-12-01", periods=6, freq="MS")
+    mensal = pd.DataFrame({c: 0.4 for c in ["alim", "ind", "serv", "adm", "ipca"]}, index=fut)
+    rodar.CACHE_SA = Path("/nao/existe")
+    tri, _ = rodar.trimestralizar(df, mensal)
+    assert [t["trimestre"] for t in tri] == ["2026Q3", "2026Q4", "2027Q1"]
+    assert [t["meses_projetados"] for t in tri] == [0, 1, 3]
+    w = M.PARAMETROS["w_x"]
+    for t in tri:
+        lg = lambda v: 100 * np.log1p(v / 100)
+        assert lg(t["DLA_CPI"]) == pytest.approx(w * lg(t["DLA_CPIX"]) + (1 - w) * lg(t["DLA_CPIN"]), abs=2e-3)

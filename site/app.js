@@ -3,18 +3,19 @@ import { calcular, validar } from "./motor.js";
 const INICIO_GRAF = "2010Q1";
 const GRAFS = [
   { v: "L_GDP_GAP", t: "Hiato do produto (%)" },
-  { v: "D4L_CPI", t: "IPCA 12 meses (%)", ref: "D4L_CPI_TAR", refT: "meta percebida" },
+  { v: "D4L_CPI", t: "IPCA 12 meses (%)", ref: "D4L_CPI_TAR", refT: "meta percebida", ref2: "D4L_CPIX", ref2T: "núcleo" },
   { v: "RS", t: "Selic (% a.a., média do tri)" },
   { v: "S", t: "Câmbio R$/US$ (média do tri)" },
   { v: "RR", t: "Juro real ex ante, expectativa 12 meses (% a.a.)", ref: "RR_BAR", refT: "neutro" },
   { v: "D4L_GDP", t: "PIB, variação em 4 trimestres (%)" },
 ];
-const COR = { hist: "#1d2329", base: "#2f6fa8", casa: "#c2571a", sua: "#2e8b57", ref: "#9aa0a3" };
+const COR = { hist: "#1d2329", base: "#2f6fa8", casa: "#c2571a", sua: "#2e8b57", ref: "#9aa0a3", nucleo: "#8a6bb8" };
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
 
 let E = null;        // estado da última vintage
 let CASA = null;     // última rodada congelada
 let INDICE = null;
+let SAT = {};        // saídas dos modelos satélite
 let tunes = [];
 const charts = {};
 
@@ -36,6 +37,9 @@ async function iniciar() {
     if (!INDICE.ultima_vintage) throw new Error("nenhuma vintage publicada ainda");
     E = await json(`data/vintages/${INDICE.ultima_vintage}.json`);
     if (INDICE.casa) CASA = await json(`data/rodadas/${INDICE.casa}`);
+    for (const nome of INDICE.satelites || []) {
+      try { SAT[nome] = await json(`data/satelites/${nome}.json`); } catch { /* satélite sem saída */ }
+    }
   } catch (e) {
     $("#meta").textContent = "Erro ao carregar os dados: " + e.message;
     return;
@@ -52,6 +56,7 @@ async function iniciar() {
   }
   ligarAbas();
   painel();
+  satelites();
   carregarRascunho();
   montarTunes();
   recalcular();
@@ -88,6 +93,10 @@ function desenhar(alvo, extras) {
     if (g.ref) {
       const ref = E.hist[g.ref].slice(i0).concat(E.base[g.ref]);
       ds.push({ label: g.refT, data: ref, borderColor: COR.ref, borderWidth: 1, borderDash: [2, 3] });
+    }
+    if (g.ref2 && E.hist[g.ref2]) {
+      const ref = E.hist[g.ref2].slice(i0).concat(E.base[g.ref2]);
+      ds.push({ label: g.ref2T, data: ref, borderColor: COR.nucleo, borderWidth: 1.2 });
     }
     const baseMap = Object.fromEntries(E.trimestres_proj.map((q, i) => [q, E.base[g.v][i]]));
     ds.push({ label: "base do modelo", data: serieProj(rotulos, nh, hist[nh - 1], baseMap), borderColor: COR.base, borderWidth: 1.6, borderDash: [5, 4] });
@@ -280,6 +289,7 @@ function recalcular() {
     $("#erros").textContent = e.message;
   }
   salvarRascunho();
+  sugestoes();
 }
 
 $("#add-tune").addEventListener("click", () => {
@@ -334,6 +344,46 @@ $("#baixar").addEventListener("click", () => {
   a.download = nome;
   a.click();
 });
+
+// --------------------------------------------------------------- satélites
+function satelites() {
+  const S = SAT.ipca;
+  const box = $("#sat-ipca");
+  if (!S) { box.innerHTML = "<p class='nota'>O satélite de IPCA ainda não publicou uma saída.</p>"; $("#sug").innerHTML = ""; return; }
+  const av = S.avaliacao, r = av.rmse_mensal_ex_covid;
+  let h = `<p class='nota'>Origem: IPCA de ${S.origem} · Focus de ${S.focus_data} · ${av.aprovado ? "<b>passa</b>" : "<b class='alto'>não passa</b>"} no critério de avaliação (${esc(av.criterio)}).</p>`;
+  h += `<table><thead><tr><th>Trimestre</th><th>IPCA</th><th>Núcleo</th><th>Alim. + adm.</th><th>Meses</th></tr></thead><tbody>${
+    S.trimestres.map((t) => `<tr><td>${t.trimestre}</td><td>${fmt(t.DLA_CPI, 1)}</td><td>${fmt(t.DLA_CPIX, 1)}</td><td>${fmt(t.DLA_CPIN, 1)}</td><td>${esc(t.meses)}</td></tr>`).join("")}</tbody></table>`;
+  h += "<p class='nota'>Tri anualizado e dessazonalizado (%). Núcleo = industriais + serviços; alim. + adm. por diferença.</p>";
+  const anos = Object.entries(S.anual);
+  h += `<table><thead><tr><th>Ano</th><th>IPCA</th><th>Faixa 80%</th><th>Focus</th><th>Livres</th><th>Adm.</th></tr></thead><tbody>${
+    anos.map(([a, v]) => `<tr><td>${a}</td><td>${fmt(v.ipca, 1)}</td><td>${fmt(v.b80[0], 1)}–${fmt(v.b80[1], 1)}</td><td>${fmt(v.focus.ipca, 1)}</td><td>${fmt(v.livres, 1)}</td><td>${fmt(v.adm, 1)}</td></tr>`).join("")}</tbody></table>`;
+  h += `<table><thead><tr><th>RMSE mensal (p.p.)</th><th>Bottom-up</th><th>Direto</th><th>Sazonal</th><th>Focus</th></tr></thead><tbody>${
+    Object.entries(r).map(([k, v]) => `<tr><td>h = ${k}</td><td>${fmt(v.bottom_up, 2)}</td><td>${fmt(v.direto, 2)}</td><td>${fmt(v.sazonal, 2)}</td><td>${fmt(v.focus, 2)}</td></tr>`).join("")}</tbody></table>`;
+  h += "<p class='nota'>Pseudo-OOS desde dez/2012, sem 2020–21. O Focus tem ~15 dias a mais de informação no teste.</p>";
+  box.innerHTML = h;
+  sugestoes();
+}
+
+function sugestoes() {
+  const S = SAT.ipca;
+  if (!S) return;
+  const ok = S.sugestoes.filter((t) => E.trimestres_proj.includes(t.trimestre));
+  if (!ok.length) { $("#sug").innerHTML = "<p class='nota'>Sem sugestões do satélite para os trimestres desta projeção.</p>"; return; }
+  const usado = (t) => tunes.some((x) => x.var === t.var && x.trimestre === t.trimestre);
+  $("#sug").innerHTML = `<p class='nota'>Satélite de IPCA, origem ${S.origem}${S.avaliacao.aprovado ? "" : " (<b class='alto'>não passou na avaliação</b>)"}. Nada entra sozinho: aplique o que fizer sentido.</p>
+    <table class="tunes"><tbody>${ok.map((t, i) => `<tr><td>${t.trimestre}</td><td>${esc(E.tunaveis[t.var].rotulo)}</td><td>${fmt(t.valor, 2)}</td><td class="base-val">${esc(t.meses)}</td>
+      <td>${usado(t) ? "<span class='dif'>aplicado</span>" : `<button class="sec" data-i="${i}">Aplicar</button>`}</td></tr>`).join("")}</tbody></table>
+    <div class="botoes"><button class="sec" id="sug-todas">Aplicar todas</button></div>`;
+  const aplicar = (t) => {
+    tunes = tunes.filter((x) => !(x.trimestre === t.trimestre && E.tunaveis[x.var].choque === E.tunaveis[t.var].choque));
+    tunes.push({ var: t.var, trimestre: t.trimestre, valor: t.valor, motivo: `${t.fonte} (${t.meses})` });
+  };
+  document.querySelectorAll("#sug button[data-i]").forEach((b) => b.addEventListener("click", () => {
+    aplicar(ok[Number(b.dataset.i)]); montarTunes(); recalcular();
+  }));
+  $("#sug-todas").addEventListener("click", () => { ok.forEach(aplicar); montarTunes(); recalcular(); });
+}
 
 // ---------------------------------------------------------------- rodadas
 function listaRodadas() {
