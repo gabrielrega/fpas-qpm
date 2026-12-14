@@ -29,6 +29,10 @@ SGS = {
     "ipca_ind": 27863,     # bens industriais
     "ipca_serv": 10844,    # serviços
     "ipca_adm": 4449,      # administrados
+    # Mercado de trabalho e capacidade (filtro multivariado)
+    "desemp_pnad": 24369,  # taxa de desocupação, PNAD Contínua (trimestre móvel, sem ajuste), desde 2012
+    "desemp_pme": 10777,   # taxa de desocupação, PME (dessazonalizada), 2002–2016
+    "nuci": 28561,         # utilização da capacidade instalada, ind. de transformação, dessazonalizada
 }
 FRED = {
     "us_pib": "GDPC1",      # PIB real dos EUA (tri)
@@ -305,9 +309,39 @@ def montar(bruto):
     else:
         base["RS_RW"] = np.nan
 
+    tc = trabalho_capacidade(bruto)
+    base["UNR"] = tc["UNR"]
+    base["NUCI"] = tc["NUCI"]
+
     base = base.loc[INICIO:]
     base.index.name = "trimestre"
     return base
+
+
+def trabalho_capacidade(bruto) -> pd.DataFrame:
+    """Desemprego e utilização da capacidade, trimestrais.
+
+    Desemprego: PNAD Contínua dessazonalizada pelo pipeline (meses de fim de
+    trimestre); antes de 2012, PME emendada pela regressão na sobreposição
+    2012–2016. Utilização da capacidade: média do trimestre da série
+    dessazonalizada."""
+    out = {}
+    if "desemp_pnad" in bruto:
+        pn = dessazonalizar(bruto["desemp_pnad"])
+        uq = pn[pn.index.month % 3 == 0]
+        uq.index = uq.index.to_period("Q")
+        if "desemp_pme" in bruto:
+            pme = bruto["desemp_pme"]
+            pq = pme.groupby(pme.index.to_period("Q")).mean()
+            j = pd.concat([uq.rename("pnad"), pq.rename("pme")], axis=1).dropna()
+            if len(j) >= 8:
+                b1, b0 = np.polyfit(j["pme"], j["pnad"], 1)
+                uq = uq.combine_first(b0 + b1 * pq)
+        out["UNR"] = uq
+    if "nuci" in bruto:
+        n = bruto["nuci"]
+        out["NUCI"] = n.groupby(n.index.to_period("Q")).mean()
+    return pd.DataFrame(out).reindex(columns=["UNR", "NUCI"])
 
 
 def parcial(bruto, ultimo):

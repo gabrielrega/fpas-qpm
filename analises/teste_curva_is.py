@@ -70,9 +70,13 @@ def variante(eq_is=None, params=None):
     return sol
 
 
-def pseudo_oos(base, sol, origens, H=8):
+def pseudo_oos(base, sol, origens, H=8, sem=()):
+    """sem: observáveis ignoradas pelo filtro (ex.: ("UNR", "NUCI") para o filtro univariado)."""
     m = sol.modelo
-    Y = base[M.OBSERVAVEIS].to_numpy(float)
+    Y = base.reindex(columns=M.OBSERVAVEIS).copy()
+    for c in sem:
+        Y[c] = np.nan
+    Y = Y.to_numpy(float)
     ig = m.idx("D4L_GDP")
     reg = []
     for o in origens:
