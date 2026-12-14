@@ -112,7 +112,8 @@ EQUACOES = [
     "L_Z_GAP = L_Z - L_Z_BAR",
     # Câmbio nominal: identidade, sem efeito sobre o resto do modelo
     "L_S = L_S{-1} + L_Z - L_Z{-1} + (DLA_CPI - DLA_CPI_RW)/4",
-    # --- Mercado de trabalho e capacidade: só informam o filtro sobre o hiato
+    # --- Mercado de trabalho e capacidade: informariam o filtro sobre o hiato;
+    # hoje fora das observáveis (ver OBSERVAVEIS)
     "UNR = UNR_BAR - UNR_GAP",
     "UNR_GAP = tau1*UNR_GAP{-1} + tau2*L_GDP_GAP + SHK_UNR_GAP",
     "UNR_BAR = UNR_BAR{-1} + SHK_UNR_BAR",
@@ -130,11 +131,15 @@ EQUACOES = [
 # D4L_CPI_TAR é a meta percebida, observada pela mediana do Focus para o IPCA
 # de 3 anos-calendário à frente (ver qpm/dados.py), e não a meta do CMN.
 
-# Variáveis observadas no filtro de Kalman
+# Variáveis observadas no filtro de Kalman. O bloco de desemprego e capacidade
+# (UNR, NUCI) está no modelo, mas fora do filtro: na decisão de 14/12/26, o
+# filtro univariado com potencial flexível projetou melhor o PIB. Para testar o
+# multivariado: analises/teste_filtro_multivariado.py (usa OBSERVAVEIS_MV).
 OBSERVAVEIS = [
-    "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "UNR", "NUCI", "RS", "L_Z",
+    "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "RS", "L_Z",
     "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW",
 ]
+OBSERVAVEIS_MV = OBSERVAVEIS[:4] + ["UNR", "NUCI"] + OBSERVAVEIS[4:]
 
 # Variáveis que o analista pode fixar (tunes) e o choque que absorve cada uma.
 # Tunes no mesmo trimestre precisam de choques diferentes.
@@ -173,9 +178,6 @@ ROTULOS = {
     "DLA_GDP_BAR": "Crescimento potencial (% a.a.)",
     "MCI": "Condições monetárias reais",
     "PREM": "Prêmio de risco (p.p.)",
-    "UNR": "Taxa de desemprego, dessaz. (%)",
-    "UNR_BAR": "Desemprego de equilíbrio (NAIRU, %)",
-    "NUCI": "Utilização da capacidade, dessaz. (%)",
     "L_GDP_RW_GAP": "Hiato dos EUA (%)",
     "DLA_CPI_RW": "CPI EUA tri anualizado (%)",
     "RS_RW": "Fed funds (% a.a.)",

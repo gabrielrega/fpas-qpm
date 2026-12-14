@@ -70,10 +70,11 @@ def variante(eq_is=None, params=None):
     return sol
 
 
-def pseudo_oos(base, sol, origens, H=8, sem=()):
-    """sem: observáveis ignoradas pelo filtro (ex.: ("UNR", "NUCI") para o filtro univariado)."""
+def pseudo_oos(base, sol, origens, H=8, sem=(), obs=None):
+    """sem: observáveis ignoradas pelo filtro; obs: lista de observáveis (padrão: M.OBSERVAVEIS)."""
     m = sol.modelo
-    Y = base.reindex(columns=M.OBSERVAVEIS).copy()
+    obs = obs or M.OBSERVAVEIS
+    Y = base.reindex(columns=obs).copy()
     for c in sem:
         Y[c] = np.nan
     Y = Y.to_numpy(float)
@@ -81,7 +82,7 @@ def pseudo_oos(base, sol, origens, H=8, sem=()):
     reg = []
     for o in origens:
         t = base.index.get_loc(o)
-        xs = motor.kalman(sol, Y[: t + 1], M.OBSERVAVEIS)
+        xs = motor.kalman(sol, Y[: t + 1], obs)
         X, _ = motor.projetar(sol, xs[-1], H)
         for h in range(1, H + 1):
             if t + h < len(base):
