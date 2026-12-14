@@ -76,6 +76,7 @@ python -m qpm.publicar && python -m http.server -d site
 - *Settings → Pages → Source*: **GitHub Actions**.
 - *Settings → Actions → General → Workflow permissions*: **Read and write**.
 - Rodar *Actions → Rodada automática → Run workflow* com "forçar" para criar a primeira vintage.
+- Recomendado: criar o secret `FRED_API_KEY` (chave gratuita em fred.stlouisfed.org). Sem ela, o pipeline usa o CSV público do FRED, que às vezes não responde a servidores do GitHub. Se a fonte falhar, a rodada usa a última cópia baixada em `dados/cache/` e registra isso nas fontes da vintage.
 
 ## Limites desta versão
 

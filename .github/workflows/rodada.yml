@@ -37,13 +37,15 @@ jobs:
       - name: Testes do motor
         run: python -m pytest -q
       - name: Baixar dados, filtrar e projetar
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -m qpm.rodada ${{ inputs.forcar && '--forcar' || '' }}
       - name: Gravar vintage
         id: commit
         run: |
           git config user.name "fpas-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vintages
+          git add vintages $( [ -d dados ] && echo dados )
           if git diff --cached --quiet; then
             echo "mudou=false" >> "$GITHUB_OUTPUT"
           else

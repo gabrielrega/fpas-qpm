@@ -6,8 +6,11 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import time
+import urllib.parse
 import urllib.request
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -33,12 +36,17 @@ METAS = {2004: 5.5, 2005: 4.5, **{a: 4.5 for a in range(2006, 2019)},
 META_CONTINUA = 3.0
 
 
-def _get(url, tentativas=4):
+CACHE = Path(__file__).resolve().parent.parent / "dados" / "cache"
+NAVEGADOR = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+             "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+
+
+def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
     erro = None
     for i in range(tentativas):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "fpas-qpm/0.1"})
-            with urllib.request.urlopen(req, timeout=60) as r:
+            req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001
             erro = e
@@ -63,12 +71,33 @@ def sgs(codigo, inicio="01/01/2000"):
 
 
 def fred(serie):
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"
-    d = pd.read_csv(io.BytesIO(_get(url)))
+    """Série do FRED. Usa a API oficial se houver FRED_API_KEY (gratuita);
+    senão, o CSV público do site, que às vezes não responde a servidores."""
+    chave = os.environ.get("FRED_API_KEY")
+    if chave:
+        q = urllib.parse.urlencode({"series_id": serie, "api_key": chave, "file_type": "json"})
+        obs = json.loads(_get(f"https://api.stlouisfed.org/fred/series/observations?{q}", timeout=90))["observations"]
+        d = pd.DataFrame(obs)[["date", "value"]]
+    else:
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"
+        d = pd.read_csv(io.BytesIO(_get(url, tentativas=3, timeout=120, ua=NAVEGADOR)))
     d.columns = ["data", "valor"]
     d["data"] = pd.to_datetime(d["data"])
     d["valor"] = pd.to_numeric(d["valor"], errors="coerce")
     return d.dropna().set_index("data")["valor"]
+
+
+def _salvar_cache(nome, s):
+    CACHE.mkdir(parents=True, exist_ok=True)
+    s.rename("valor").to_csv(CACHE / f"{nome}.csv", index_label="data")
+
+
+def _ler_cache(nome):
+    f = CACHE / f"{nome}.csv"
+    if not f.exists():
+        return None
+    d = pd.read_csv(f, parse_dates=["data"]).set_index("data")["valor"]
+    return d
 
 
 def ipca_dessaz_sidra():
@@ -118,12 +147,19 @@ def baixar():
     except Exception as e:  # noqa: BLE001
         bruto["ipca_sa"] = dessazonalizar(bruto["ipca"])
         meta["fontes"]["ipca_sa"] = f"IPCA (SGS 433) dessazonalizado pelo pipeline; SIDRA falhou: {e}"
+    # Séries externas: se a fonte falhar, usa a última cópia baixada (dados/cache)
     for nome, cod in FRED.items():
         try:
             bruto[nome] = fred(cod)
-            meta["fontes"][nome] = f"FRED {cod}"
+            _salvar_cache(nome, bruto[nome])
+            meta["fontes"][nome] = f"FRED {cod}" + (" (API)" if os.environ.get("FRED_API_KEY") else "")
         except Exception as e:  # noqa: BLE001
-            meta["fontes"][nome] = f"FRED {cod} indisponível: {e}"
+            c = _ler_cache(nome)
+            if c is not None:
+                bruto[nome] = c
+                meta["fontes"][nome] = f"FRED {cod}, cópia local até {c.index.max():%m/%Y} (download falhou: {e})"
+            else:
+                meta["fontes"][nome] = f"FRED {cod} indisponível: {e}"
     return bruto, meta
 
 
