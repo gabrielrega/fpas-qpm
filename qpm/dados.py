@@ -55,14 +55,15 @@ def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
 
 
 def sgs(codigo, inicio="01/01/2000"):
-    url = (f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
-           f"?formato=json&dataInicial={inicio}")
-    # A API do SGS às vezes devolve uma página HTML de erro com status 200
-    for i in range(6):
+    base = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json"
+    urls = [f"{base}&dataInicial={inicio}", base]
+    # A API do SGS às vezes devolve uma página HTML de erro com status 200;
+    # alterna entre a consulta com e sem data inicial
+    for i in range(8):
         try:
-            d = pd.DataFrame(json.loads(_get(url)))
+            d = pd.DataFrame(json.loads(_get(urls[i % 2], tentativas=2)))
             break
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, RuntimeError):
             time.sleep(5 * (i + 1))
     else:
         raise RuntimeError(f"SGS {codigo}: resposta inválida em todas as tentativas")
@@ -139,14 +140,28 @@ def baixar():
     """Baixa tudo e devolve (dict de séries brutas, dict de metadados)."""
     bruto, meta = {}, {"fontes": {}}
     for nome, cod in SGS.items():
-        bruto[nome] = sgs(cod)
-        meta["fontes"][nome] = f"BCB SGS {cod}"
+        try:
+            bruto[nome] = sgs(cod)
+            _salvar_cache(nome, bruto[nome])
+            meta["fontes"][nome] = f"BCB SGS {cod}"
+        except Exception as e:  # noqa: BLE001
+            c = _ler_cache(nome)
+            if c is None:
+                raise
+            bruto[nome] = c
+            meta["fontes"][nome] = f"BCB SGS {cod}, cópia local até {c.index.max():%m/%Y} (download falhou: {e})"
     try:
         bruto["ipca_sa"] = ipca_dessaz_sidra()
+        _salvar_cache("ipca_sa", bruto["ipca_sa"])
         meta["fontes"]["ipca_sa"] = "IBGE SIDRA 118 (IPCA dessazonalizado)"
     except Exception as e:  # noqa: BLE001
-        bruto["ipca_sa"] = dessazonalizar(bruto["ipca"])
-        meta["fontes"]["ipca_sa"] = f"IPCA (SGS 433) dessazonalizado pelo pipeline; SIDRA falhou: {e}"
+        c = _ler_cache("ipca_sa")
+        if c is not None and c.index.max() >= bruto["ipca"].index.max():
+            bruto["ipca_sa"] = c
+            meta["fontes"]["ipca_sa"] = f"IBGE SIDRA 118, cópia local até {c.index.max():%m/%Y} (download falhou: {e})"
+        else:
+            bruto["ipca_sa"] = dessazonalizar(bruto["ipca"])
+            meta["fontes"]["ipca_sa"] = f"IPCA (SGS 433) dessazonalizado pelo pipeline; SIDRA falhou: {e}"
     # Séries externas: se a fonte falhar, usa a última cópia baixada (dados/cache)
     fred_fora = None
     for nome, cod in FRED.items():
