@@ -5,7 +5,7 @@ Guia para o Claude Code neste repositório. As convenções gerais da pasta `pro
 ## Ficha
 
 - **Pergunta**: Qual é a projeção da casa para hiato, IPCA, Selic, PIB e câmbio, montada sobre um QPM com julgamento registrado?
-- **Status**: v0.3.0, na nuvem (Actions + Pages); calibração ainda em revisão.
+- **Status**: v0.4.0, na nuvem (Actions + Pages); calibração ainda em revisão.
 - **Entradas**: Dados públicos (BCB SGS e Focus, IBGE SIDRA, FRED); tunes dos analistas em `rodadas/*.json`.
 - **Saídas**: Vintages em `vintages/`, rodadas congeladas em `rodadas/*.resultado.json`, painel no GitHub Pages.
 - **Rodar**: `python -m pytest -q`; `python -m qpm.rodada --forcar`; `python -m qpm.congelar rodadas/<arquivo>.json`.
@@ -15,4 +15,6 @@ Guia para o Claude Code neste repositório. As convenções gerais da pasta `pro
 
 - Só dados públicos (regra da consultoria).
 - Mudou a conta da projeção em `qpm/motor.py` ou `qpm/rodada.py`? Mude igual em `site/motor.js`; o teste de paridade acusa diferença.
+- Satélites (`satelites/*`) só sugerem tunes; nada entra sozinho na base. O satélite de IPCA replica a skill `ipca-mensal`: mudança de especificação vale para os dois.
+- Teste mudanças de modelo num branch `lab/*` antes do main: o main grava vintage a cada mudança do modelo.
 - Não editar vintages nem resultados de rodadas já gravados: são o registro para a avaliação ex post.

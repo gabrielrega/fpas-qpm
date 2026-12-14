@@ -34,8 +34,11 @@ Código próprio, só dados públicos.
 Equações em `qpm/modelo.py`, em texto, com `X{-1}` para defasagens e `X{+1}` para expectativas:
 
 - **IS**: hiato depende do próprio passado, das condições monetárias reais (hiato do juro real e do câmbio real) e do hiato dos EUA.
-- **Phillips**: inflação trimestral anualizada, híbrida (passado e expectativa), com custos marginais reais (hiato e câmbio real).
-- **Taylor**: Selic suavizada, reage à inflação esperada 3 trimestres à frente contra a meta e ao hiato.
+- **Inflação em dois blocos.** O IPCA cheio é a média ponderada do **núcleo** (bens industriais + serviços, 58,6%) e do **não-núcleo** (alimentação no domicílio + administrados).
+  - Núcleo: curva de Phillips híbrida (passado e expectativa), com custos marginais reais (hiato e câmbio real) e um repasse pequeno (a4 = 0,10) do choque de oferta do trimestre anterior.
+  - Não-núcleo: choque de oferta que se dissipa (ρ = 0,30), voltando ao ritmo do núcleo. É aqui que entram custos, tarifas, clima e guerras.
+  - O QPM observa o IPCA cheio dessazonalizado (IBGE) e o núcleo (pipeline); o não-núcleo sai por diferença.
+- **Taylor**: Selic suavizada, reage ao **núcleo** esperado 3 trimestres à frente contra a meta percebida e ao hiato. O BC do modelo não reage diretamente a choques de oferta.
 - **Juro real ex ante**: Selic menos a inflação esperada para os próximos 12 meses (o mesmo para os EUA).
 - **UIP** em termos reais, com expectativa híbrida e prêmio de risco.
 - **Tendências**: PIB potencial, juro neutro (= juro neutro dos EUA + tendência do câmbio real + prêmio), câmbio real de equilíbrio e meta percebida.
@@ -46,6 +49,10 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 `qpm/motor.py` lê as equações (sympy), resolve as expectativas racionais (iteração da equação matricial quadrática, com checagem de Blanchard-Kahn), roda o filtro e o suavizador de Kalman e projeta com tunes. `site/motor.js` repete a conta da projeção no navegador; o teste `test_paridade_python_js` garante que as duas dão o mesmo resultado.
 
+**Satélites.** Modelos de curto prazo que rodam à parte e publicam sugestões de tune; nada entra sozinho na base, o analista aplica o que fizer sentido na aba *Montar a projeção*.
+
+- **IPCA bottom-up** (`satelites/ipca`): a pipeline da skill `ipca-mensal` (alimentação no domicílio, industriais, serviços e administrados, com pesos, âncora no Focus 12 meses, eventos e pseudo-OOS). Edição mensal, quando sai o IPCA (`.github/workflows/satelite-ipca.yml`). Sugere o IPCA cheio e o núcleo, tri anualizados e dessazonalizados, para os trimestres com meses projetados; o painel mostra a avaliação contra sazonal ingênuo, modelo direto e Focus.
+
 **Tunes.** Cada tune é exato e usa o choque da própria equação (Selic → choque de política, IPCA → choque de Phillips etc.). O choque é escolhido trimestre a trimestre e não é antecipado pelos agentes. Dois tunes no mesmo trimestre não podem usar o mesmo choque (ex.: IPCA 12 meses e IPCA trimestral).
 
 ## Dados
@@ -54,6 +61,7 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 |---|---|
 | PIB dessazonalizado | BCB SGS 22109 |
 | IPCA dessazonalizado | IBGE SIDRA 118 (reserva: SGS 433 dessazonalizado no pipeline) |
+| Grupos do IPCA (núcleo) | BCB SGS 27863 (industriais), 10844 (serviços), 27864 (alimentação no domicílio), 4449 (administrados) |
 | Selic | BCB SGS 4189 |
 | Câmbio R$/US$ | BCB SGS 3698 (PTAX venda, média mensal) |
 | Meta percebida | BCB Focus, IPCA 3 anos à frente (Olinda) |
@@ -85,6 +93,7 @@ python -m qpm.publicar && python -m http.server -d site
 
 - **Calibração, não estimação.** Os parâmetros e as variâncias dos choques (que dividem tendência e hiato) são um ponto de partida e precisam ser revistos.
 - **Tunes não antecipados.** Uma trajetória de Selic imposta entra como surpresa a cada trimestre. A versão com choques antecipados (o mercado já conhece a trajetória) fica para depois.
-- **Sem bloco de curto prazo.** Os primeiros trimestres saem só do modelo. O bloco virá de modelos próprios (nowcast do PIB, IPCA bottom-up), entrando como tunes; até lá, o analista ajusta à mão.
+- **Curto prazo só para a inflação.** O satélite de IPCA já sugere tunes; nowcast do PIB e premissas externas ainda não.
+- **Núcleo com pesos fixos.** Industriais e serviços são agregados com os pesos de ago/26 em toda a amostra, e o núcleo é dessazonalizado pelo pipeline, não pelo IBGE.
 - **Sem bloco de energia, sem leque de incerteza, sem cenários alternativos e sem decomposição por choques.** Estão no plano das próximas fases.
 - **Petróleo e economia global** entram hoje só como tunes nas variáveis dos EUA.
