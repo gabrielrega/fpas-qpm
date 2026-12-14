@@ -3,13 +3,13 @@ name: Publicar interface
 on:
   push:
     branches: [main]
-    paths: ["site/**", "qpm/publicar.py"]
+    paths: ["site/**", "qpm/publicar.py", ".github/workflows/pages.yml"]
   workflow_call:
   workflow_dispatch:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
