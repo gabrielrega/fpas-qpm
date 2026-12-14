@@ -1,0 +1,32 @@
+{
+ "rodada": "2026-12",
+ "base_vintage": "2026-12-14-8",
+ "autor": "Gabriel Rega",
+ "nota": "Primeira rodada congelada, aceitando as entradas do modelo de inflação integralmente.",
+ "tunes": [
+  {
+   "var": "DLA_CPI",
+   "trimestre": "2026Q4",
+   "valor": 3.391,
+   "motivo": "satélite IPCA bottom-up, origem 2026-11 (10/26 obs, 11/26 obs, 12/26 proj)"
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2026Q4",
+   "valor": 1.371,
+   "motivo": "satélite IPCA bottom-up, origem 2026-11 (10/26 obs, 11/26 obs, 12/26 proj)"
+  },
+  {
+   "var": "DLA_CPI",
+   "trimestre": "2027Q1",
+   "valor": 5.808,
+   "motivo": "satélite IPCA bottom-up, origem 2026-11 (01/27 proj, 02/27 proj, 03/27 proj)"
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2027Q1",
+   "valor": 4.62,
+   "motivo": "satélite IPCA bottom-up, origem 2026-11 (01/27 proj, 02/27 proj, 03/27 proj)"
+  }
+ ]
+}
