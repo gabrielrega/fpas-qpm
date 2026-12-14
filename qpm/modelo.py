@@ -29,7 +29,7 @@ PARAMETROS = {
     "e1": 0.40,   # peso do componente adaptativo na expectativa cambial
     # Tendências
     "rho_g": 0.90, "g_ss": 2.00,            # PIB potencial, % a.a.
-    "rho_tar": 0.90, "pi_ss": 2.956,        # meta de inflação (3% em log)
+    "rho_tar": 0.95, "pi_ss": 2.956,        # meta percebida converge devagar à meta de 3%
     "rho_prem": 0.95, "prem_ss": 4.25,      # prêmio de risco
     "rho_dz": 0.80, "dz_ss": 0.00,          # tendência do câmbio real, % a.a.
     # Bloco externo (EUA)
@@ -95,6 +95,9 @@ EQUACOES = [
     "RR_RW_BAR = rho_rrrw*RR_RW_BAR{-1} + (1-rho_rrrw)*rrrw_ss + SHK_RR_RW_BAR",
 ]
 
+# D4L_CPI_TAR é a meta percebida, observada pela mediana do Focus para o IPCA
+# de 3 anos-calendário à frente (ver qpm/dados.py), e não a meta do CMN.
+
 # Variáveis observadas no filtro de Kalman
 OBSERVAVEIS = [
     "L_GDP", "DLA_CPI", "D4L_CPI_TAR", "RS", "L_Z",
@@ -122,7 +125,7 @@ ROTULOS = {
     "L_GDP_GAP": "Hiato do produto (%)",
     "D4L_CPI": "IPCA 12 meses (%)",
     "DLA_CPI": "IPCA tri anualizado, dessaz. (%)",
-    "D4L_CPI_TAR": "Meta de inflação (%)",
+    "D4L_CPI_TAR": "Meta percebida: Focus 3 anos à frente (%)",
     "RS": "Selic (% a.a.)",
     "RR": "Juro real ex ante, expectativa 12 meses (% a.a.)",
     "RR_BAR": "Juro real neutro (% a.a.)",

@@ -141,12 +141,25 @@ export function tabelaAnual(trimestres, s) {
   return linhas;
 }
 
-export function calcular(estado, tunes) {
+// Junta o curto prazo automático da vintage com os tunes do analista. Um tune do
+// analista no mesmo trimestre e no mesmo choque substitui o automático.
+// Mesma regra de qpm/motor.py (combinar).
+export function combinar(estado, analista, usarAuto = true) {
+  const lista = (analista || []).slice();
+  if (!usarAuto) return lista;
+  const ch = (t) => t.trimestre + "|" + estado.tunaveis[t.var].choque;
+  const ocupados = new Set(lista.filter((t) => estado.tunaveis[t.var]).map(ch));
+  for (const a of estado.curto_prazo || []) if (!ocupados.has(ch(a))) lista.push({ ...a });
+  return lista;
+}
+
+export function calcular(estado, tunesAnalista, usarAuto = true) {
+  const tunes = combinar(estado, tunesAnalista, usarAuto);
   const { X, E } = projetar(estado, tunes);
   const serie = seriesExibidas(estado, X);
   const h = estado.hist;
   const comb = {};
   for (const k of ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]) comb[k] = h[k].concat(serie[k]);
   const anual = tabelaAnual(estado.trimestres_hist.concat(estado.trimestres_proj), comb);
-  return { serie, anual, E };
+  return { serie, anual, E, tunes };
 }

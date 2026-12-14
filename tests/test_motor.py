@@ -106,7 +106,11 @@ def test_kalman_recupera_hiato(sol):
 def estado(sol):
     base, _ = base_simulada(sol)
     m, s, xs = rodada.estimar(base)
-    return json.loads(json.dumps(rodada.montar_estado(base, m, s, xs, "2026-01-01", {"fontes": {}}, {})))
+    T = base.index[-1]
+    cp = [{"var": "DLA_CPI", "trimestre": str(T + 1), "valor": 5.0, "fonte": "teste", "auto": True},
+          {"var": "DLA_CPI", "trimestre": str(T + 2), "valor": 4.0, "fonte": "teste", "auto": True},
+          {"var": "RS", "trimestre": str(T + 1), "valor": 13.0, "fonte": "teste", "auto": True}]
+    return json.loads(json.dumps(rodada.montar_estado(base, m, s, xs, "2026-01-01", {"fontes": {}}, {}, cp)))
 
 
 TUNES = [{"var": "RS", "trimestre": None, "valor": 14.75},
@@ -135,7 +139,7 @@ def test_paridade_python_js(estado, tmp_path):
     """A interface (site/motor.js) precisa dar o mesmo resultado que o
     congelamento em Python."""
     tunes = _tunes(estado)
-    serie_py, anual_py, _ = congelar.calcular(estado, tunes)
+    serie_py, anual_py, _, _ = congelar.calcular(estado, tunes)
     (tmp_path / "estado.json").write_text(json.dumps(estado))
     (tmp_path / "tunes.json").write_text(json.dumps(tunes))
     script = f"""
@@ -158,3 +162,21 @@ console.log(JSON.stringify({{serie: r.serie, anual: r.anual}}));
                 assert b[k] is None
             else:
                 assert a[k] == pytest.approx(b[k], abs=0.011), (a["ano"], k)
+
+
+def test_combinar_curto_prazo(estado):
+    """Tune do analista substitui o automático no mesmo trimestre e choque."""
+    p = estado["trimestres_proj"]
+    analista = [{"var": "D4L_CPI", "trimestre": p[0], "valor": 4.0}]  # mesmo choque do DLA_CPI automático
+    t = motor.combinar(estado["curto_prazo"], analista)
+    assert [x["var"] for x in t if x["trimestre"] == p[0]].count("DLA_CPI") == 0
+    assert any(x["var"] == "RS" and x["trimestre"] == p[0] for x in t)
+    assert any(x["var"] == "DLA_CPI" and x["trimestre"] == p[1] for x in t)
+    assert motor.combinar(estado["curto_prazo"], analista, usar_auto=False) == analista
+
+
+def test_base_respeita_curto_prazo(estado):
+    i = estado["trimestres_proj"]
+    assert estado["base"]["DLA_CPI"][0] == pytest.approx(5.0, abs=1e-3)
+    assert estado["base"]["RS"][0] == pytest.approx(13.0, abs=1e-3)
+    assert estado["base"]["DLA_CPI"][1] == pytest.approx(4.0, abs=1e-3)

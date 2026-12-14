@@ -3,7 +3,7 @@ import { calcular, validar } from "./motor.js";
 const INICIO_GRAF = "2010Q1";
 const GRAFS = [
   { v: "L_GDP_GAP", t: "Hiato do produto (%)" },
-  { v: "D4L_CPI", t: "IPCA 12 meses (%)", ref: "D4L_CPI_TAR", refT: "meta" },
+  { v: "D4L_CPI", t: "IPCA 12 meses (%)", ref: "D4L_CPI_TAR", refT: "meta percebida" },
   { v: "RS", t: "Selic (% a.a., média do tri)" },
   { v: "S", t: "Câmbio R$/US$ (média do tri)" },
   { v: "RR", t: "Juro real ex ante, expectativa 12 meses (% a.a.)", ref: "RR_BAR", refT: "neutro" },
@@ -180,10 +180,20 @@ function painel() {
   }
   $("#mudou .corpo").innerHTML = h;
 
-  // Dados parciais
+  // Curto prazo automático e dados parciais
+  const cp = E.curto_prazo || [];
+  let c = cp.length
+    ? "<ul class='lista-mud'>" + cp.map((t) => `<li><b>${t.trimestre}</b> · ${esc(E.tunaveis[t.var].rotulo)}: ${fmt(t.valor, t.var === "S" ? 3 : 2)} <span class='dif'>${esc(t.fonte)}</span></li>`).join("") + "</ul>"
+    : "<p class='nota'>Sem tunes automáticos nesta vintage.</p>";
+  const pu = Object.fromEntries((E.anual_modelo_puro || []).map((l) => [l.ano, l]));
+  const ab = Object.fromEntries(E.anual_base.map((l) => [l.ano, l]));
+  const anos = Object.keys(pu).map(Number).filter((a) => a > Number(E.ultimo_trimestre.slice(0, 4)) && ab[a]).slice(0, 3);
+  if (anos.length) c += `<p class='nota'>Sem o curto prazo, o modelo daria IPCA de ${anos.map((a) => `${fmt(pu[a].ipca, 1)}% em ${a}`).join(", ")} (com ele: ${anos.map((a) => `${fmt(ab[a].ipca, 1)}%`).join(", ")}).</p>`;
+  $("#curto .corpo").innerHTML = c;
+
   const p = E.parcial;
   if (p && p.series && Object.keys(p.series).length) {
-    let t = `<p class='nota'>Meses de ${p.trimestre} já divulgados, para apoiar os tunes do trimestre.</p><ul class='lista-mud'>`;
+    let t = `<p class='nota'>Meses de ${p.trimestre} já divulgados.</p><ul class='lista-mud'>`;
     for (const s of Object.values(p.series)) {
       if (s.valor != null) t += `<li>${s.rotulo}: ${fmt(s.valor, s.rotulo.includes("R$") ? 3 : 2)} (média de ${s.meses.join(", ")})</li>`;
       else t += `<li>${s.rotulo}: ${s.valores.map((v, i) => `${fmt(v)} em ${s.meses[i]}`).join("; ")}</li>`;
@@ -203,9 +213,11 @@ function valorBase(v, q) {
   return i < 0 ? null : E.base[v === "S" ? "S" : v]?.[i];
 }
 
+const usarCP = () => $("#usar-cp").checked;
+
 function salvarRascunho() {
   try {
-    localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify({ vintage: E.vintage, tunes,
+    localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify({ vintage: E.vintage, tunes, usarCP: usarCP(),
       rodada: $("#f-rodada").value, autor: $("#f-autor").value, nota: $("#f-nota").value }));
   } catch { /* armazenamento indisponível */ }
 }
@@ -216,6 +228,7 @@ function carregarRascunho() {
     const r = JSON.parse(localStorage.getItem(CHAVE_RASCUNHO) || "null");
     if (!r) return;
     tunes = (r.tunes || []).filter((t) => E.trimestres_proj.includes(t.trimestre));
+    if (r.usarCP === false) $("#usar-cp").checked = false;
     if (r.autor) $("#f-autor").value = r.autor;
     if (r.nota) $("#f-nota").value = r.nota;
     if (r.rodada && r.vintage === E.vintage) $("#f-rodada").value = r.rodada;
@@ -259,7 +272,12 @@ function recalcular() {
   $("#erros").textContent = erros.join("\n");
   if (erros.length) return;
   try {
-    const r = calcular(E, tunes);
+    const r = calcular(E, tunes, usarCP());
+    const ocup = new Set(tunes.map((t) => t.trimestre + "|" + E.tunaveis[t.var].choque));
+    $("#cp-lista").innerHTML = (E.curto_prazo || []).map((t) => {
+      const sub = ocup.has(t.trimestre + "|" + E.tunaveis[t.var].choque);
+      return `<li class="${!usarCP() || sub ? "riscado" : ""}">${t.trimestre} · ${esc(E.tunaveis[t.var].rotulo)}: ${fmt(t.valor, t.var === "S" ? 3 : 2)}${sub ? " (substituído pelo seu tune)" : ""}</li>`;
+    }).join("");
     ultimo = r;
     desenhar("#graf-montar", [{ rotulo: "sua versão", cor: COR.sua, serie: r.serie, trimestres: E.trimestres_proj }]);
     const anoMin = Number(E.ultimo_trimestre.slice(0, 4)) - 1;
@@ -298,6 +316,7 @@ $("#carregar-casa").addEventListener("click", () => {
   if (fora) $("#erros").textContent = `${fora} tune(s) da rodada ${CASA.rodada} ficaram fora do horizonte desta vintage e não foram carregados.`;
 });
 ["#f-rodada", "#f-autor", "#f-nota"].forEach((s) => $(s).addEventListener("input", salvarRascunho));
+$("#usar-cp").addEventListener("change", recalcular);
 
 // ---------------------------------------------------------------- fechar
 function arquivoRodada() {
@@ -306,7 +325,7 @@ function arquivoRodada() {
   const slug = (autor || "analista").normalize("NFD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
   const nome = `${rodada}-${slug}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}`;
   const conteudo = {
-    rodada, base_vintage: E.vintage, autor, nota: $("#f-nota").value.trim(),
+    rodada, base_vintage: E.vintage, autor, nota: $("#f-nota").value.trim(), usar_curto_prazo: usarCP(),
     tunes: tunes.map(({ var: v, trimestre, valor, motivo }) => ({ var: v, trimestre, valor, motivo: motivo || "" })),
   };
   return { nome: `${nome}.json`, texto: JSON.stringify(conteudo, null, 1) + "\n" };
@@ -348,6 +367,7 @@ function listaRodadas() {
     const rot = (v) => E.tunaveis[v]?.rotulo || v;
     box.innerHTML = `<h3>${esc(d.rodada)} · ${esc(d.autor)}</h3>
       ${d.nota ? `<p>${esc(d.nota).replace(/\n/g, "<br>")}</p>` : ""}
+      <p class="nota">Curto prazo automático: ${d.usar_curto_prazo === false ? "desligado" : "ligado"}.</p>
       <table><thead><tr><th>Ano</th>${COLS.map((c) => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${
         d.anual.filter((l) => l.ano >= Number(d.ultimo_trimestre.slice(0, 4)) - 1).map((l) => `<tr><td>${l.ano}</td>${COLS.map(([k]) => `<td>${fmt(l[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>
       <h3 style="margin-top:14px">Tunes</h3>

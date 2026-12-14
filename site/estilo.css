@@ -58,3 +58,5 @@ button.x { background: none; border: 0; color: var(--sutil); padding: 2px 6px; f
 .rodada-item { cursor: pointer; } .rodada-item:hover { background: #fafaf7; }
 code { font-size: 12px; }
 .aviso { border-color: #e6b8b3; background: #fdf3f2; color: #5c1a14; }
+.chk { display: flex; gap: 6px; align-items: center; font-size: 13px; margin: 4px 0; }
+.riscado { text-decoration: line-through; opacity: .6; }

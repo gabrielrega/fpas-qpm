@@ -64,10 +64,12 @@ def validar(estado, rod):
     return erros
 
 
-def calcular(estado, tunes):
-    """Projeção com tunes, nas unidades exibidas. Mesma conta de site/motor.js."""
+def calcular(estado, tunes, usar_curto_prazo=True):
+    """Projeção com tunes, nas unidades exibidas. Mesma conta de site/motor.js.
+    Os tunes do analista se somam aos do curto prazo automático da vintage."""
     m, sol, x0 = solucao_da_vintage(estado)
     proj = estado["trimestres_proj"]
+    tunes = motor.combinar(estado.get("curto_prazo", []), tunes, usar_curto_prazo)
     tt = [{"var": t["var"], "passo": proj.index(t["trimestre"]) + 1, "valor": t["valor"]} for t in tunes]
     X, E = motor.projetar(sol, x0, len(proj), tt)
     series = rodada.series_exibidas(m, X)
@@ -75,7 +77,7 @@ def calcular(estado, tunes):
     anual = rodada.tabela_anual(estado["trimestres_hist"] + proj,
                                 {k: h[k] + series[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]})
     choques = {estado["choques"][j]: rodada._r(E[:, j]) for j in range(E.shape[1]) if np.any(E[:, j] != 0)}
-    return series, anual, choques
+    return series, anual, choques, tunes
 
 
 def main(argv=None):
@@ -91,7 +93,8 @@ def main(argv=None):
     if erros:
         print("\n".join(erros), file=sys.stderr)
         return 1
-    series, anual, choques = calcular(estado, rod.get("tunes", []))
+    usar_cp = bool(rod.get("usar_curto_prazo", True))
+    series, anual, choques, usados = calcular(estado, rod.get("tunes", []), usar_cp)
     res = {
         "arquivo": arq.name,
         "rodada": rod.get("rodada"),
@@ -101,6 +104,8 @@ def main(argv=None):
         "ultimo_trimestre": estado["ultimo_trimestre"],
         "congelado_em": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "tunes": rod.get("tunes", []),
+        "usar_curto_prazo": usar_cp,
+        "tunes_aplicados": usados,
         "trimestres_proj": estado["trimestres_proj"],
         "projecao": series,
         "anual": anual,
