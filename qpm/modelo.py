@@ -14,9 +14,10 @@ frente; defasagens e avanços maiores que 1 viram variáveis auxiliares.
 PARAMETROS = {
     # Curva IS
     "b1": 0.70,   # persistência do hiato
-    "b2": 0.20,   # sensibilidade às condições monetárias reais
-    "b3": 0.20,   # efeito do hiato externo
-    "b4": 0.70,   # peso do juro real nas condições monetárias (resto: câmbio real)
+    "b2": 0.15,   # sensibilidade ao juro real (teste da IS, 14/12/26: estimado −0,26; 0,15 projeta melhor)
+    "b3": 0.05,   # efeito do hiato externo (estimado 0,04, não significativo)
+    "b4": 1.00,   # peso do juro real nas condições monetárias (resto: câmbio real).
+                  # 1,0: câmbio fora da IS; o sinal estimado é contrário (depreciação contracionista)
     # Curva de Phillips
     "a1": 0.75,   # peso da inflação passada de 12 meses (resto: expectativa)
     "a2": 0.10,   # sensibilidade aos custos marginais reais

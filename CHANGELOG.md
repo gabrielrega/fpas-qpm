@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 — 2026-12-14
+
+- Curva IS revista a partir do teste em `analises/teste_curva_is.py` (IS estimada com hiato HP e juro real de mercado; pseudo-OOS do PIB contra AR(1)): câmbio real fora da IS (b4 = 1), peso do juro real 0,15 (era 0,14 via b2·b4) e hiato dos EUA 0,05 (era 0,20). O erro do PIB em 4 trimestres cai de 4,65 para 3,91 p.p.; o modelo passa a bater o AR(1) a 6–8 trimestres, mas não até 4.
+
 ## 0.5.0 — 2026-12-14
 
 - Curva de Phillips do núcleo: inércia e repasse do choque de oferta pela inflação de 12 meses (antes, pelo último trimestre), como na indexação brasileira. A transição do histórico para a projeção deixa de herdar o trimestre atípico: na vintage de 14/12, o núcleo vai de 4,8% (3T26) para 4,5% no 4T26, em vez de 3,9%.

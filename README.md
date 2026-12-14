@@ -33,7 +33,7 @@ Código próprio, só dados públicos.
 
 Equações em `qpm/modelo.py`, em texto, com `X{-1}` para defasagens e `X{+1}` para expectativas:
 
-- **IS**: hiato depende do próprio passado, das condições monetárias reais (hiato do juro real e do câmbio real) e do hiato dos EUA.
+- **IS**: hiato depende do próprio passado, do hiato do juro real e, pouco, do hiato dos EUA. O câmbio real ficou fora da IS: no teste de 14/12/26 (`analises/teste_curva_is.py`), o sinal estimado foi contrário ao do canal expansionista, e a projeção do PIB fora da amostra melhorou sem ele. O câmbio continua afetando a inflação pela curva de Phillips.
 - **Inflação em dois blocos.** O IPCA cheio é a média ponderada do **núcleo** (bens industriais + serviços, 58,6%) e do **não-núcleo** (alimentação no domicílio + administrados).
   - Núcleo: curva de Phillips híbrida (passado e expectativa), com custos marginais reais (hiato e câmbio real) e um repasse pequeno (a4 = 0,10) do choque de oferta. Inércia e repasse usam a inflação de 12 meses do trimestre anterior, como na indexação brasileira, para um trimestre atípico não passar direto para a projeção.
   - Não-núcleo: choque de oferta que se dissipa (ρ = 0,30), voltando ao ritmo do núcleo. É aqui que entram custos, tarifas, clima e guerras.
@@ -91,7 +91,7 @@ python -m qpm.publicar && python -m http.server -d site
 
 ## Limites desta versão
 
-- **Calibração, não estimação.** Os parâmetros e as variâncias dos choques (que dividem tendência e hiato) são um ponto de partida e precisam ser revistos.
+- **Calibração, não estimação.** Os parâmetros e as variâncias dos choques (que dividem tendência e hiato) são um ponto de partida e precisam ser revistos. O teste da IS mostrou viés de ~1,5 p.p. para cima no PIB a 4 trimestres: o modelo fecha o hiato rápido demais depois de recessões (2017–19). A próxima revisão é a divisão entre tendência e hiato.
 - **Tunes não antecipados.** Uma trajetória de Selic imposta entra como surpresa a cada trimestre. A versão com choques antecipados (o mercado já conhece a trajetória) fica para depois.
 - **Curto prazo só para a inflação.** O satélite de IPCA já sugere tunes; nowcast do PIB e premissas externas ainda não.
 - **Núcleo com pesos fixos.** Industriais e serviços são agregados com os pesos de ago/26 em toda a amostra, e o núcleo é dessazonalizado pelo pipeline, não pelo IBGE.
