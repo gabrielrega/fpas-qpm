@@ -21,6 +21,11 @@ PARAMETROS = {
     "a1": 0.75,   # peso da inflação passada (resto: expectativa)
     "a2": 0.10,   # sensibilidade aos custos marginais reais
     "a3": 0.75,   # peso do hiato nos custos marginais (resto: hiato do câmbio real)
+    "a4": 0.10,   # efeito de segunda ordem: repasse do choque de oferta passado ao núcleo
+    # Inflação cheia = núcleo (industriais + serviços) + não-núcleo (alimentação
+    # no domicílio + administrados), com os pesos do IPCA
+    "w_x": 0.586,  # peso do núcleo no IPCA
+    "rho_n": 0.30, # persistência do desvio do não-núcleo em relação ao núcleo
     # Regra de Taylor
     "g1": 0.80,   # suavização
     "g2": 1.50,   # resposta ao desvio da inflação esperada da meta
@@ -45,7 +50,8 @@ CHOQUES = {
     "SHK_L_GDP_GAP": 0.70,
     "SHK_L_GDP_BAR": 0.20,
     "SHK_DLA_GDP_BAR": 0.15,
-    "SHK_DLA_CPI": 1.50,
+    "SHK_DLA_CPIX": 0.80,   # choque no núcleo
+    "SHK_DLA_CPIN": 4.00,   # choque de oferta (alimentação no domicílio e administrados)
     "SHK_D4L_CPI_TAR": 0.10,
     "SHK_RS": 0.50,
     "SHK_PREM": 0.30,
@@ -68,12 +74,18 @@ EQUACOES = [
     "DLA_GDP = 4*(L_GDP - L_GDP{-1})",
     "D4L_GDP = L_GDP - L_GDP{-4}",
     # --- Inflação
-    "DLA_CPI = a1*DLA_CPI{-1} + (1-a1)*DLA_CPI{+1} + a2*RMC + SHK_DLA_CPI",
+    # Núcleo: curva de Phillips (inércia, expectativa, custos marginais, segunda ordem)
+    "DLA_CPIX = a1*DLA_CPIX{-1} + (1-a1)*DLA_CPIX{+1} + a2*RMC + a4*(DLA_CPIN{-1} - DLA_CPIX{-1}) + SHK_DLA_CPIX",
     "RMC = a3*L_GDP_GAP + (1-a3)*L_Z_GAP",
+    # Não-núcleo: choque de oferta que se dissipa, voltando ao ritmo do núcleo
+    "DLA_CPIN = rho_n*DLA_CPIN{-1} + (1-rho_n)*DLA_CPIX + SHK_DLA_CPIN",
+    "DLA_CPI = w_x*DLA_CPIX + (1-w_x)*DLA_CPIN",
     "D4L_CPI = (DLA_CPI + DLA_CPI{-1} + DLA_CPI{-2} + DLA_CPI{-3})/4",
+    "D4L_CPIX = (DLA_CPIX + DLA_CPIX{-1} + DLA_CPIX{-2} + DLA_CPIX{-3})/4",
     "D4L_CPI_TAR = rho_tar*D4L_CPI_TAR{-1} + (1-rho_tar)*pi_ss + SHK_D4L_CPI_TAR",
     # --- Política monetária
-    "RS = g1*RS{-1} + (1-g1)*(RR_BAR + D4L_CPI{+1} + g2*(D4L_CPI{+3} - D4L_CPI_TAR{+3}) + g3*L_GDP_GAP) + SHK_RS",
+    # O BC olha o núcleo: não reage diretamente a choques de oferta
+    "RS = g1*RS{-1} + (1-g1)*(RR_BAR + D4L_CPIX{+1} + g2*(D4L_CPIX{+3} - D4L_CPI_TAR{+3}) + g3*L_GDP_GAP) + SHK_RS",
     # Juro real ex ante: Selic menos a inflação esperada nos próximos 12 meses
     "RR = RS - D4L_CPI{+4}",
     "RR_GAP = RR - RR_BAR",
@@ -100,7 +112,7 @@ EQUACOES = [
 
 # Variáveis observadas no filtro de Kalman
 OBSERVAVEIS = [
-    "L_GDP", "DLA_CPI", "D4L_CPI_TAR", "RS", "L_Z",
+    "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "RS", "L_Z",
     "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW",
 ]
 
@@ -108,8 +120,10 @@ OBSERVAVEIS = [
 # Tunes no mesmo trimestre precisam de choques diferentes.
 TUNAVEIS = {
     "RS":           {"choque": "SHK_RS",           "rotulo": "Selic (% a.a., média do tri)"},
-    "D4L_CPI":      {"choque": "SHK_DLA_CPI",      "rotulo": "IPCA 12 meses (%)"},
-    "DLA_CPI":      {"choque": "SHK_DLA_CPI",      "rotulo": "IPCA tri anualizado, dessaz. (%)"},
+    "D4L_CPI":      {"choque": "SHK_DLA_CPIN",     "rotulo": "IPCA 12 meses (%)"},
+    "DLA_CPI":      {"choque": "SHK_DLA_CPIN",     "rotulo": "IPCA tri anualizado, dessaz. (%)"},
+    "DLA_CPIX":     {"choque": "SHK_DLA_CPIX",     "rotulo": "Núcleo (ind. + serv.) tri anualizado, dessaz. (%)"},
+    "DLA_CPIN":     {"choque": "SHK_DLA_CPIN",     "rotulo": "Alim. domicílio + administrados tri anualizado, dessaz. (%)"},
     "DLA_GDP":      {"choque": "SHK_L_GDP_GAP",    "rotulo": "PIB tri anualizado, dessaz. (%)"},
     "L_GDP_GAP":    {"choque": "SHK_L_GDP_GAP",    "rotulo": "Hiato do produto (%)"},
     "S":            {"choque": "SHK_L_Z",          "rotulo": "Câmbio R$/US$ (média do tri)"},
@@ -125,6 +139,9 @@ ROTULOS = {
     "L_GDP_GAP": "Hiato do produto (%)",
     "D4L_CPI": "IPCA 12 meses (%)",
     "DLA_CPI": "IPCA tri anualizado, dessaz. (%)",
+    "D4L_CPIX": "Núcleo (industriais e serviços), 12 meses (%)",
+    "DLA_CPIX": "Núcleo (industriais e serviços), tri anualizado, dessaz. (%)",
+    "DLA_CPIN": "Alimentação no domicílio e administrados, tri anualizado, dessaz. (%)",
     "D4L_CPI_TAR": "Meta percebida: Focus 3 anos à frente (%)",
     "RS": "Selic (% a.a.)",
     "RR": "Juro real ex ante, expectativa 12 meses (% a.a.)",
@@ -144,6 +161,12 @@ ROTULOS = {
 # Variáveis em taxa contínua: exibição em % comum = (exp(x/100) - 1) * 100,
 # e o valor de um tune em % comum entra como 100*log(1 + v/100).
 TAXAS_LOG = [
-    "DLA_CPI", "D4L_CPI", "D4L_CPI_TAR", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
+    "DLA_CPI", "D4L_CPI", "DLA_CPIX", "D4L_CPIX", "DLA_CPIN", "D4L_CPI_TAR", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
     "RS", "RR", "RR_BAR", "PREM", "DLA_CPI_RW", "D4L_CPI_RW", "RS_RW", "RR_RW", "RR_RW_BAR",
 ]
+
+# Pesos dos grupos do IPCA usados para montar núcleo e não-núcleo (fixos; vêm da
+# estimação de pesos do satélite de IPCA, origem ago/26). Ver qpm/dados.py.
+PESOS_GRUPOS = {"alim": 0.155, "ind": 0.221, "serv": 0.365, "adm": 0.260}
+NUCLEO = ["ind", "serv"]
+NAO_NUCLEO = ["alim", "adm"]
