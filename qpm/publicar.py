@@ -1,6 +1,6 @@
 """Monta site/data a partir das vintages e das rodadas congeladas.
 
-Uso: python -m qpm.publicar
+Uso: ``python -m qpm.publicar``
 Roda no deploy do GitHub Pages; site/data não vai para o repositório.
 """
 from __future__ import annotations
@@ -15,6 +15,12 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 
 def main():
+    """Monta ``site/data`` para o GitHub Pages.
+
+    Copia os estados das vintages, os resultados, relatórios e Focus das rodadas
+    congeladas e a última saída de cada satélite; recalcula a avaliação ex post
+    e grava ``indice.json``. ``site/data`` não vai para o repositório.
+    """
     destino = RAIZ / "site" / "data"
     if destino.exists():
         shutil.rmtree(destino)

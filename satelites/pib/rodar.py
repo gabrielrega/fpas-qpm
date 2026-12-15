@@ -2,7 +2,7 @@
 divulgado, por bridge equations (pipeline da skill nowcast-pib-trimestral),
 e sugestão de tune para o QPM.
 
-Uso: python -m satelites.pib.rodar [--forcar]
+Uso: ``python -m satelites.pib.rodar [--forcar]``
 
 Edição nova quando muda o conjunto de informação (trimestre-alvo ou meses
 divulgados de IBC-Br, PIM e PMC), salvo com --forcar. Nada entra sozinho no
@@ -34,6 +34,23 @@ def _tri(rotulo: str) -> str:
 
 
 def main(argv=None):
+    """Roda o nowcast do PIB e grava ``satelites/pib/saida``.
+
+    Edição nova quando muda o trimestre-alvo ou os meses divulgados de IBC-Br,
+    PIM e PMC, salvo com ``--forcar``. A sugestão é o PIB tri anualizado
+    (``DLA_GDP``, % a.a.) do modelo de menor RMSE ex-COVID no conjunto de
+    informação atual.
+
+    Parameters
+    ----------
+    argv : list of str, optional
+        ``--forcar``.
+
+    Returns
+    -------
+    int
+        Código de saída.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--forcar", action="store_true")
     a = ap.parse_args(argv)

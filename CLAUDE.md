@@ -5,11 +5,11 @@ Guia para o Claude Code neste repositório. As convenções gerais da pasta `pro
 ## Ficha
 
 - **Pergunta**: Qual é a projeção da casa para hiato, IPCA, Selic, PIB e câmbio, montada sobre um QPM com julgamento registrado?
-- **Status**: v1.0.0 (interface revista), na nuvem (Actions + Pages); calibração ainda em revisão.
+- **Status**: v1.1.0 (documentação completa), na nuvem (Actions + Pages); calibração ainda em revisão.
 - **Entradas**: Dados públicos (BCB SGS e Focus, IBGE SIDRA, FRED); tunes dos analistas em `rodadas/*.json`.
-- **Saídas**: Vintages em `vintages/`, rodadas congeladas em `rodadas/*.resultado.json` com relatório (`.relatorio.md`/`.html`), painel no GitHub Pages.
-- **Rodar**: `python -m pytest -q`; testes do modelo: `python -m analises.teste_curva_is --focus12m <csv>`, `python -m analises.teste_inflacao --focus12m <csv>` e `python -m analises.teste_filtro_multivariado`; `python -m qpm.rodada --forcar`; `python -m qpm.congelar rodadas/<arquivo>.json`; avaliação ex post: `python -m qpm.avaliar`; relatório da rodada: `python -m qpm.relatorio rodadas/<arquivo>.resultado.json`.
-- **Pronto quando**: Testes passam (inclusive a paridade Python × JS), a rodada automática grava vintage e o congelamento gera o resultado.
+- **Saídas**: Vintages em `vintages/`, rodadas congeladas em `rodadas/*.resultado.json` com relatório (`.relatorio.md`/`.html`), painel no GitHub Pages e documentação em `/docs/` do mesmo site.
+- **Rodar**: `python -m pytest -q`; testes do modelo: `python -m analises.teste_curva_is --focus12m <csv>`, `python -m analises.teste_inflacao --focus12m <csv>` e `python -m analises.teste_filtro_multivariado`; `python -m qpm.rodada --forcar`; `python -m qpm.congelar rodadas/<arquivo>.json`; avaliação ex post: `python -m qpm.avaliar`; relatório da rodada: `python -m qpm.relatorio rodadas/<arquivo>.resultado.json`; documentação: `mkdocs build --strict` (ou `mkdocs serve`), com `pip install -r requirements-docs.txt`.
+- **Pronto quando**: Testes passam (inclusive a paridade Python × JS e a cobertura da documentação), `mkdocs build --strict` passa, a rodada automática grava vintage e o congelamento gera o resultado.
 
 ## Regras
 
@@ -18,3 +18,10 @@ Guia para o Claude Code neste repositório. As convenções gerais da pasta `pro
 - Satélites (`satelites/*`) só sugerem tunes; nada entra sozinho na base. Os satélites replicam skills: IPCA → `ipca-mensal`, PIB → `nowcast-pib-trimestral`; mudança de especificação vale para os dois lados. O satélite EUA (`satelites/externo`) não tem skill.
 - Teste mudanças de modelo num branch `lab/*` antes do main: o main grava vintage a cada mudança do modelo.
 - Não editar vintages nem resultados de rodadas já gravados: são o registro para a avaliação ex post.
+- **Documentação a cada mudança, no mesmo commit.** Toda mudança no programa atualiza a documentação junto (ver `docs/guias/manter-a-documentacao.md`):
+  - docstrings no estilo NumPy em toda função, classe e módulo público, com unidades e frequência das séries;
+  - páginas de `docs/` afetadas (Diátaxis: `tutorial/`, `guias/`, `referencia/`, `explicacao/`); equação nova ou alterada vai em LaTeX na nota técnica (`docs/explicacao/nota-tecnica.md`);
+  - decisão de modelagem ou de arquitetura ganha um ADR novo em `docs/adr/` (contexto, decisão, alternativas, consequências), listado em `docs/adr/index.md` e no `nav` do `mkdocs.yml`; ADR aceito não se edita, é substituído por outro;
+  - parâmetro ou choque novo ganha descrição em `mkdocs_hooks.py` (as tabelas de calibração, choques, equações e tunáveis saem do código);
+  - `CHANGELOG.md` e, se for o caso, `README.md` e `ROADMAP.md`.
+  Os testes (`tests/test_documentacao.py`) e o `mkdocs build --strict` acusam o que faltar.

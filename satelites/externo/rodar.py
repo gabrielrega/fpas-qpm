@@ -14,7 +14,7 @@ públicas, como sugestões de tune (nada entra sozinho):
   FOMC e o crescimento potencial projetado pelo CBO.
 Depois do horizonte do FOMC (ano + 2), as medianas de longo prazo.
 
-Uso: python -m satelites.externo.rodar [--forcar]
+Uso: ``python -m satelites.externo.rodar [--forcar]``
 Precisa de FRED_API_KEY. Grava satelites/externo/saida/ultima.json quando as
 trajetórias mudam (nova reunião com projeções ou novo dado), salvo --forcar.
 """
@@ -40,7 +40,20 @@ HIST = {"pib": "GDPC1", "pot": "GDPPOT", "cpi": "CPIAUCSL", "pcepi": "PCEPI", "f
 
 
 def serie(cod):
-    """FRED com cópia local em dados/cache/fred_<código>.csv."""
+    """Série do FRED com cópia local em ``dados/cache/fred_<código>.csv``.
+
+    Parameters
+    ----------
+    cod : str
+        Código no FRED.
+
+    Returns
+    -------
+    serie : pandas.Series
+        Série na unidade e frequência do FRED.
+    fonte : str
+        Descrição da fonte efetiva (API ou cópia local).
+    """
     f = dados.CACHE / f"fred_{cod}.csv"
     try:
         s = dados.fred(cod)
@@ -55,6 +68,19 @@ def serie(cod):
 
 
 def atualizado_em(cod):
+    """Data da última atualização de uma série no FRED.
+
+    Parameters
+    ----------
+    cod : str
+        Código no FRED.
+
+    Returns
+    -------
+    str or None
+        Data ``AAAA-MM-DD``; ``None`` sem ``FRED_API_KEY`` ou se a consulta
+        falhar.
+    """
     chave = os.environ.get("FRED_API_KEY")
     if not chave:
         return None
@@ -66,10 +92,43 @@ def atualizado_em(cod):
 
 
 def por_ano(s):
+    """Série anual em dicionário por ano.
+
+    Parameters
+    ----------
+    s : pandas.Series
+        Série com índice de datas (uma observação por ano).
+
+    Returns
+    -------
+    dict of int to float
+        Valor por ano.
+    """
     return {int(d.year): float(v) for d, v in s.items()}
 
 
 def trajetorias():
+    """Trajetórias trimestrais do bloco externo para os próximos trimestres.
+
+    - Fed funds (``RS_RW``, % a.a.): interpolação linear entre a última média
+      trimestral efetiva, as medianas do FOMC para o 4º tri de cada ano e a
+      mediana de longo prazo um ano depois do último ano.
+    - CPI (``DLA_CPI_RW``, tri anualizado, %): inflação PCE do FOMC (4º tri/4º
+      tri) mais a diferença média CPI − PCE dos últimos 10 anos; no ano
+      corrente, o trimestre que falta fecha o ano dado o realizado.
+    - Hiato (``L_GDP_RW_GAP``, %): parte do último hiato (PIB / potencial do
+      CBO) e acumula a diferença entre o crescimento do FOMC e o potencial.
+
+    Returns
+    -------
+    linhas : list of dict
+        Um trimestre por linha (`HORIZONTE` + 2), com as três variáveis.
+    meta : dict
+        Medianas do FOMC por ano e de longo prazo, diferença CPI − PCE, último
+        hiato e último fed funds.
+    fontes : dict
+        Fonte efetiva de cada série.
+    """
     fontes = {}
     H = {}
     for k, c in HIST.items():
@@ -161,6 +220,22 @@ def trajetorias():
 
 
 def main(argv=None):
+    """Roda o satélite externo e grava ``satelites/externo/saida``.
+
+    Grava só quando as sugestões mudam (nova reunião com projeções ou dado
+    novo), salvo com ``--forcar``. É premissa oficial: não tem avaliação fora
+    da amostra.
+
+    Parameters
+    ----------
+    argv : list of str, optional
+        ``--forcar``.
+
+    Returns
+    -------
+    int
+        Código de saída.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--forcar", action="store_true")
     a = ap.parse_args(argv)

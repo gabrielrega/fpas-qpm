@@ -1,7 +1,7 @@
 """Satélite de IPCA do FPAS: roda a projeção mensal bottom-up (livres por grupo
 + administrados) e publica sugestões de tune trimestrais para o QPM.
 
-Uso: python -m satelites.ipca.rodar [--cache DIR] [--forcar]
+Uso: ``python -m satelites.ipca.rodar [--cache DIR] [--forcar]``
 
 Edição mensal: só grava saída nova quando sai um IPCA novo (muda a origem),
 salvo com --forcar. Nada entra sozinho no QPM: a interface mostra as
@@ -46,9 +46,26 @@ def _log(v):
 
 
 def fatores_ipca(ipca: pd.Series):
-    """Fatores sazonais do IPCA cheio: os implícitos no dessazonalizado do IBGE
-    (bruto − dessaz., média dos últimos 5 anos), como no QPM. Sem a série do
-    IBGE, os do pipeline."""
+    """Fatores sazonais do IPCA cheio.
+
+    Usa os fatores implícitos no dessazonalizado do IBGE (bruto − dessazonalizado,
+    média dos últimos 5 anos), como no QPM. Sem a série do IBGE em cache, usa os
+    do pipeline (`qpm.dados.fatores_sazonais`).
+
+    Parameters
+    ----------
+    ipca : pandas.Series
+        IPCA, variação mensal, %, sem ajuste.
+
+    Returns
+    -------
+    fatores : pandas.Series
+        Fator por mês do ano (1 a 12), p.p. da variação mensal.
+    sa : pandas.Series or None
+        IPCA dessazonalizado do IBGE, variação mensal, %, quando disponível.
+    descricao : str
+        Origem dos fatores, para o registro da saída.
+    """
     if CACHE_SA.exists():
         sa = pd.read_csv(CACHE_SA, parse_dates=["data"]).set_index("data")["valor"]
         dif = (ipca - sa).dropna()
@@ -58,6 +75,31 @@ def fatores_ipca(ipca: pd.Series):
 
 
 def trimestralizar(df: pd.DataFrame, mensal: pd.DataFrame):
+    """Passa a projeção mensal para os trimestres do QPM.
+
+    Junta observado e projetado, dessazonaliza e anualiza cada trimestre nas
+    mesmas definições das séries que o QPM observa. O não-núcleo sai por
+    diferença: ``DLA_CPIN = (DLA_CPI − w_x·DLA_CPIX) / (1 − w_x)``, em taxa
+    contínua.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Base mensal do satélite (variações mensais em %, sem ajuste), até a
+        origem.
+    mensal : pandas.DataFrame
+        Projeção mensal por grupo e do IPCA, %.
+
+    Returns
+    -------
+    linhas : list of dict
+        Um trimestre por linha, desde o último totalmente observado até
+        `N_TRIMESTRES` trimestres com algum mês projetado: ``DLA_CPI``,
+        ``DLA_CPIX`` e ``DLA_CPIN`` (tri anualizado, dessazonalizado, % a.a.),
+        meses e quantos foram projetados.
+    descricao : str
+        Origem dos fatores sazonais do IPCA cheio.
+    """
     origem = df.index[-1]
 
     def serie(c):
@@ -105,6 +147,22 @@ def trimestralizar(df: pd.DataFrame, mensal: pd.DataFrame):
 
 
 def main(argv=None):
+    """Roda o satélite de IPCA e grava ``satelites/ipca/saida``.
+
+    Só grava edição nova quando sai um IPCA novo (muda a origem), salvo com
+    ``--forcar``. A avaliação considera o satélite aprovado quando o bottom-up
+    bate o sazonal ingênuo em h = 1 e h = 3 (RMSE mensal, ex-COVID).
+
+    Parameters
+    ----------
+    argv : list of str, optional
+        ``--cache DIR`` e ``--forcar``.
+
+    Returns
+    -------
+    int
+        Código de saída.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default="")
     ap.add_argument("--forcar", action="store_true")

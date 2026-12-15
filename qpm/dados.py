@@ -66,6 +66,29 @@ def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
 
 
 def sgs(codigo, inicio="01/01/2000"):
+    """Série do Sistema Gerenciador de Séries Temporais (SGS) do Banco Central.
+
+    A API às vezes devolve uma página de erro com status 200; a função alterna
+    entre a consulta com e sem data inicial e tenta de novo.
+
+    Parameters
+    ----------
+    codigo : int
+        Código da série no SGS.
+    inicio : str, default "01/01/2000"
+        Data inicial no formato ``dd/mm/aaaa``.
+
+    Returns
+    -------
+    pandas.Series
+        Valores na unidade e frequência da série no SGS (por exemplo, variação
+        mensal em % no IPCA, índice trimestral no PIB), indexados pela data.
+
+    Raises
+    ------
+    RuntimeError
+        Se todas as tentativas falharem.
+    """
     base = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json"
     urls = [f"{base}&dataInicial={inicio}", base]
     # A API do SGS às vezes devolve uma página HTML de erro com status 200;
@@ -83,8 +106,22 @@ def sgs(codigo, inicio="01/01/2000"):
 
 
 def fred(serie):
-    """Série do FRED. Usa a API oficial se houver FRED_API_KEY (gratuita);
-    senão, o CSV público do site, que às vezes não responde a servidores."""
+    """Série do FRED (Federal Reserve Bank of St. Louis).
+
+    Usa a API oficial quando há ``FRED_API_KEY`` no ambiente; sem ela, o CSV
+    público do site, que às vezes não responde a servidores.
+
+    Parameters
+    ----------
+    serie : str
+        Código da série no FRED, por exemplo ``"GDPC1"``.
+
+    Returns
+    -------
+    pandas.Series
+        Valores na unidade e frequência da série no FRED, indexados pela data,
+        sem observações faltantes.
+    """
     chave = os.environ.get("FRED_API_KEY")
     if chave:
         q = urllib.parse.urlencode({"series_id": serie, "api_key": chave, "file_type": "json"})
@@ -123,7 +160,14 @@ def _olinda(recurso, filtro, campos):
 
 
 def focus_anual():
-    """Medianas diárias do Focus para o IPCA anual (Data, DataReferencia, Mediana)."""
+    """Medianas diárias do Focus para o IPCA anual (API Olinda do BCB).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Colunas ``Data`` (dia do boletim), ``DataReferencia`` (ano-calendário,
+        int) e ``Mediana`` (IPCA do ano, %), ordenadas por data.
+    """
     d = _olinda("ExpectativasMercadoAnuais", "Indicador eq 'IPCA' and baseCalculo eq 0",
                 "Data,DataReferencia,Mediana")
     d["Data"] = pd.to_datetime(d["Data"])
@@ -132,15 +176,34 @@ def focus_anual():
 
 
 def meta_percebida(fa: pd.DataFrame) -> pd.Series:
-    """Meta percebida trimestral: média no trimestre da mediana do Focus para o
-    IPCA de HORIZONTE_META anos-calendário à frente."""
+    """Meta percebida trimestral a partir do Focus.
+
+    Média, no trimestre, da mediana do Focus para o IPCA de `HORIZONTE_META`
+    anos-calendário à frente (3 anos). Entra no QPM como ``D4L_CPI_TAR``.
+
+    Parameters
+    ----------
+    fa : pandas.DataFrame
+        Saída de `focus_anual`.
+
+    Returns
+    -------
+    pandas.Series
+        Meta percebida, % a.a. comum, trimestral (índice ``PeriodIndex``).
+    """
     h = fa["DataReferencia"] - fa["Data"].dt.year
     s = fa[h == HORIZONTE_META].set_index("Data")["Mediana"]
     return s.groupby(s.index.to_period("Q")).mean()
 
 
 def ipca_dessaz_sidra():
-    """IPCA dessazonalizado do IBGE (SIDRA, tabela 118), variação mensal."""
+    """IPCA dessazonalizado do IBGE (SIDRA, tabela 118).
+
+    Returns
+    -------
+    pandas.Series
+        Variação mensal dessazonalizada, %, indexada pelo primeiro dia do mês.
+    """
     url = "https://apisidra.ibge.gov.br/values/t/118/n1/all/v/all/p/all"
     linhas = json.loads(_get(url))
     cab, dados = linhas[0], linhas[1:]
@@ -153,8 +216,23 @@ def ipca_dessaz_sidra():
 
 
 def fatores_sazonais(m: pd.Series, anos=10) -> pd.Series:
-    """Fatores aditivos por mês do ano (desvio da média móvel centrada de 12
-    meses, últimos `anos` anos), normalizados para somar zero."""
+    """Fatores sazonais aditivos por mês do ano.
+
+    Desvio da série em relação à média móvel centrada de 12 meses (2×12),
+    média por mês nos últimos `anos` anos, normalizada para somar zero.
+
+    Parameters
+    ----------
+    m : pandas.Series
+        Série mensal de variações, % (por exemplo, a variação mensal do núcleo).
+    anos : int, default 10
+        Janela, em anos, para estimar os fatores.
+
+    Returns
+    -------
+    pandas.Series
+        Fator de cada mês (índice 1 a 12), em p.p. da variação mensal.
+    """
     mm = m.rolling(13, center=True).apply(
         lambda x: (x[0] / 2 + x[1:-1].sum() + x[-1] / 2) / 12, raw=True)
     dev = (m - mm).dropna()
@@ -164,8 +242,16 @@ def fatores_sazonais(m: pd.Series, anos=10) -> pd.Series:
 
 
 def desemprego_sidra():
-    """Taxa de desocupação da PNAD Contínua (IBGE SIDRA, tabela 6381,
-    trimestre móvel), mensal. Fonte primária; o SGS 24369 é a reserva."""
+    """Taxa de desocupação da PNAD Contínua (IBGE SIDRA, tabela 6381).
+
+    Fonte primária do desemprego; o SGS 24369 é a reserva.
+
+    Returns
+    -------
+    pandas.Series
+        Taxa de desocupação, %, mensal (trimestre móvel terminado no mês), sem
+        ajuste sazonal.
+    """
     linhas = json.loads(_get("https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/all", timeout=90))
     cab, dados_ = linhas[0], linhas[1:]
     chave = {v: k for k, v in cab.items()}
@@ -177,13 +263,44 @@ def desemprego_sidra():
 
 
 def dessazonalizar(m: pd.Series, anos=10):
+    """Remove a sazonalidade de uma série mensal com `fatores_sazonais`.
+
+    Parameters
+    ----------
+    m : pandas.Series
+        Série mensal (variação em % ou taxa em %).
+    anos : int, default 10
+        Janela para estimar os fatores.
+
+    Returns
+    -------
+    pandas.Series
+        Série mensal dessazonalizada, na mesma unidade de `m`.
+    """
     return m - m.index.month.map(fatores_sazonais(m, anos)).values
 
 
 def composto(series: dict, grupos) -> pd.Series:
-    """Variação mensal de um agregado de grupos do IPCA, com os pesos fixos de
-    modelo.PESOS_GRUPOS (núcleo = industriais + serviços; não-núcleo =
-    alimentação no domicílio + administrados)."""
+    """Variação mensal de um agregado de grupos do IPCA.
+
+    Média ponderada com os pesos fixos de `modelo.PESOS_GRUPOS`. Núcleo =
+    industriais + serviços; não-núcleo = alimentação no domicílio +
+    administrados.
+
+    Parameters
+    ----------
+    series : dict of pandas.Series
+        Variação mensal (%) de cada grupo, com chaves ``alim``, ``ind``,
+        ``serv`` e ``adm``.
+    grupos : list of str
+        Grupos do agregado.
+
+    Returns
+    -------
+    pandas.Series
+        Variação mensal do agregado, %, sem ajuste sazonal, só nos meses em que
+        todos os grupos têm dado.
+    """
     from .modelo import PESOS_GRUPOS
     w = pd.Series({g: PESOS_GRUPOS[g] for g in grupos})
     df = pd.DataFrame({g: series[g] for g in grupos}).dropna()
@@ -191,6 +308,19 @@ def composto(series: dict, grupos) -> pd.Series:
 
 
 def grupos_ipca(bruto) -> dict:
+    """Separa os grupos do IPCA das séries brutas.
+
+    Parameters
+    ----------
+    bruto : dict of pandas.Series
+        Saída de `baixar`.
+
+    Returns
+    -------
+    dict of pandas.Series
+        Variação mensal (%) de ``alim``, ``ind``, ``serv`` e ``adm``, quando
+        disponíveis.
+    """
     return {g: bruto[f"ipca_{g}"] for g in ["alim", "ind", "serv", "adm"] if f"ipca_{g}" in bruto}
 
 
@@ -205,7 +335,27 @@ def _tri(s: pd.Series, como="media", completos=True):
 
 
 def baixar():
-    """Baixa tudo e devolve (dict de séries brutas, dict de metadados)."""
+    """Baixa todas as séries usadas pelo QPM.
+
+    Se uma fonte falhar, usa a última cópia em ``dados/cache/`` e registra isso
+    nos metadados (o painel mostra o aviso). Desemprego, PME e utilização da
+    capacidade são opcionais: sem elas o modelo continua (estão fora do filtro).
+
+    Returns
+    -------
+    bruto : dict
+        Séries brutas, cada uma na unidade e frequência da fonte (BCB SGS
+        mensal ou trimestral, IBGE SIDRA mensal, FRED mensal ou trimestral) e o
+        Focus anual (`focus_anual`).
+    meta : dict
+        ``{"fontes": {nome: descrição}}``, com a fonte efetiva de cada série e
+        eventuais falhas.
+
+    Raises
+    ------
+    Exception
+        Se uma série obrigatória falhar e não houver cópia local.
+    """
     bruto, meta = {}, {"fontes": {}}
     OPCIONAIS = {"desemp_pnad", "desemp_pme", "nuci"}  # sem elas, o filtro só perde informação
     for nome, cod in SGS.items():
@@ -278,7 +428,35 @@ def baixar():
 
 
 def montar(bruto):
-    """Base trimestral nas unidades do modelo (ver qpm/modelo.py)."""
+    """Base trimestral nas unidades do modelo.
+
+    Agrega as séries mensais por trimestre (só trimestres completos) e converte
+    para as unidades do QPM. A amostra começa em `INICIO` (2004T1).
+
+    Parameters
+    ----------
+    bruto : dict
+        Saída de `baixar`.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Índice trimestral (``PeriodIndex``, nome ``trimestre``) e colunas:
+
+        - ``L_GDP``: PIB dessazonalizado, 100·log, base 2004T1 = 0;
+        - ``DLA_CPI``, ``DLA_CPIX``: IPCA cheio (IBGE) e núcleo dessazonalizados,
+          variação trimestral anualizada contínua (400·Δlog), % a.a.;
+        - ``D4L_CPI_TAR``: meta percebida, % a.a. contínua; ``META_CMN`` e
+          ``META_PERCEBIDA`` em % a.a. comum, para referência;
+        - ``RS``: Selic, média do trimestre, % a.a. contínua; ``RS_RW``: fed
+          funds, idem;
+        - ``L_Z``: câmbio real bilateral (PTAX × CPI EUA / IPCA), 100·log, base
+          2004T1 = 0; ``PTAX``: R$/US$, média do trimestre;
+        - ``L_GDP_RW_GAP``: hiato dos EUA (PIB / potencial do CBO), %;
+          ``DLA_CPI_RW``: CPI dos EUA, 400·Δlog, % a.a.;
+        - ``UNR``: desocupação, %; ``NUCI``: utilização da capacidade, %
+          (coletadas, fora do filtro).
+    """
     def taxa(x):  # % comum -> 100*log(1+x/100)
         return 100 * np.log1p(x / 100)
 
@@ -346,10 +524,22 @@ def montar(bruto):
 def trabalho_capacidade(bruto) -> pd.DataFrame:
     """Desemprego e utilização da capacidade, trimestrais.
 
-    Desemprego: PNAD Contínua dessazonalizada pelo pipeline (meses de fim de
-    trimestre); antes de 2012, PME emendada pela regressão na sobreposição
+    Desemprego: PNAD Contínua dessazonalizada pelo pipeline, no mês de fim de
+    cada trimestre; antes de 2012, PME emendada pela regressão na sobreposição
     2012–2016. Utilização da capacidade: média do trimestre da série
-    dessazonalizada."""
+    dessazonalizada do BCB.
+
+    Parameters
+    ----------
+    bruto : dict
+        Saída de `baixar`.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Colunas ``UNR`` (taxa de desocupação, %) e ``NUCI`` (utilização da
+        capacidade instalada, %), trimestrais.
+    """
     out = {}
     if "desemp_pnad" in bruto:
         pn = dessazonalizar(bruto["desemp_pnad"])
@@ -370,8 +560,25 @@ def trabalho_capacidade(bruto) -> pd.DataFrame:
 
 
 def parcial(bruto, ultimo):
-    """Médias do trimestre seguinte ao último da base, com os meses já
-    divulgados. Ajudam o analista a decidir os tunes do trimestre corrente."""
+    """Meses já divulgados do trimestre seguinte ao último da base.
+
+    Ajudam o analista a decidir os tunes do trimestre corrente; o painel mostra
+    esses valores, mas eles não entram sozinhos na projeção.
+
+    Parameters
+    ----------
+    bruto : dict
+        Saída de `baixar`.
+    ultimo : pandas.Period
+        Último trimestre da base.
+
+    Returns
+    -------
+    dict
+        ``{"trimestre": str, "series": {...}}`` com Selic (% a.a., média dos
+        meses), câmbio (R$/US$, média dos meses) e IPCA (variação mensal, %, mês
+        a mês).
+    """
     alvo = ultimo + 1
     out = {"trimestre": str(alvo), "series": {}}
     for nome, rot, como in [("selic", "Selic (% a.a.)", "media"),

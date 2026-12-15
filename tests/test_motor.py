@@ -210,3 +210,15 @@ def test_ordem_vintages():
     from qpm import chave_vintage
     v = ["2026-12-14-10", "2026-12-14", "2026-12-14-2", "2026-12-13", "2027-01-02"]
     assert sorted(v, key=chave_vintage) == ["2026-12-13", "2026-12-14", "2026-12-14-2", "2026-12-14-10", "2027-01-02"]
+
+
+def test_assinatura_ignora_documentacao(tmp_path):
+    """Mudar docstrings ou comentários do modelo não gera vintage nova;
+    mudar a calibração gera."""
+    orig = (RAIZ / "qpm" / "modelo.py").read_text()
+    base = rodada.codigo_sem_documentacao(RAIZ / "qpm" / "modelo.py")
+    f = tmp_path / "modelo.py"
+    f.write_text('"""outra docstring"""\n# comentário novo\n' + orig.replace('"b1": 0.70,', '"b1": 0.70,  # outro comentário'))
+    assert rodada.codigo_sem_documentacao(f) == base
+    f.write_text(orig.replace('"b1": 0.70,', '"b1": 0.71,'))
+    assert rodada.codigo_sem_documentacao(f) != base

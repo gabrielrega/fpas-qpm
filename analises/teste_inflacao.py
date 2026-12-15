@@ -9,7 +9,7 @@ Pseudo-OOS (dados finais, filtro e projeção refeitos a cada origem, origens
 Variantes: parâmetros do choque de oferta (rho_n, a4), meta do CMN no lugar
 da meta percebida e inércia pelo último trimestre.
 
-Uso: python -m analises.teste_inflacao --focus12m <csv trimestral do Focus 12m>
+Uso: ``python -m analises.teste_inflacao --focus12m <csv trimestral do Focus 12m>``
 """
 from __future__ import annotations
 
@@ -27,6 +27,20 @@ H = [1, 2, 4, 8]
 
 
 def variante(subs=None, params=None):
+    """Resolve o modelo com equações ou parâmetros alternativos.
+
+    Parameters
+    ----------
+    subs : list of tuple, optional
+        Pares (início da equação, equação nova).
+    params : dict, optional
+        Parâmetros a trocar.
+
+    Returns
+    -------
+    qpm.motor.Solucao
+        Solução da variante.
+    """
     eqs = list(M.EQUACOES); P0 = dict(M.PARAMETROS)
     try:
         for ini, nova in (subs or []):
@@ -39,6 +53,23 @@ def variante(subs=None, params=None):
 
 
 def projecoes(base, sol, origens):
+    """Projeções pseudo-OOS do IPCA e da Selic.
+
+    Parameters
+    ----------
+    base : pandas.DataFrame
+        Base trimestral.
+    sol : qpm.motor.Solucao
+        Solução do modelo.
+    origens : list of pandas.Period
+        Origens.
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``origem``, ``h``, ``alvo``, ``ipca`` (4 trimestres, % comum) e
+        ``selic`` (média do trimestre, % a.a. comum), para h em `H`.
+    """
     m = sol.modelo
     Y = base.reindex(columns=M.OBSERVAVEIS).to_numpy(float)
     reg = []
@@ -55,12 +86,41 @@ def projecoes(base, sol, origens):
 
 
 def realizados(base):
+    """Valores realizados nas mesmas medidas das projeções.
+
+    Parameters
+    ----------
+    base : pandas.DataFrame
+        Base trimestral.
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``ipca`` (4 trimestres, %) e ``selic`` (% a.a.), trimestrais.
+    """
     pi = base["DLA_CPI"]
     d4 = pi.rolling(4).mean()
     return pd.DataFrame({"ipca": np.expm1(d4 / 100) * 100, "selic": np.expm1(base["RS"] / 100) * 100})
 
 
 def benchmarks(base, origens, focus12):
+    """Benchmarks do IPCA e da Selic: Focus 12 meses (h = 4), passeio aleatório e
+    AR(1) da inflação trimestral.
+
+    Parameters
+    ----------
+    base : pandas.DataFrame
+        Base trimestral.
+    origens : list of pandas.Period
+        Origens.
+    focus12 : pandas.Series
+        Focus 12 meses, trimestral, %.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Previsões de cada benchmark por origem e horizonte.
+    """
     real = realizados(base)
     pi = base["DLA_CPI"]
     reg = []
@@ -81,6 +141,26 @@ def benchmarks(base, origens, focus12):
 
 
 def erros(prev, real, col, alvo_col):
+    """RMSE e viés por horizonte, sem alvos da COVID.
+
+    Parameters
+    ----------
+    prev : pandas.DataFrame
+        Previsões.
+    real : pandas.DataFrame
+        Saída de `realizados`.
+    col : str
+        Coluna da previsão.
+    alvo_col : str
+        Coluna do realizado.
+
+    Returns
+    -------
+    rmse : pandas.Series
+        RMSE por horizonte, p.p.
+    vies : pandas.Series
+        Erro médio (previsto − realizado) por horizonte, p.p.
+    """
     d = prev.copy()
     d["real"] = d["alvo"].map(real[alvo_col])
     d = d[~d["alvo"].isin(T.COVID)]
@@ -90,6 +170,7 @@ def erros(prev, real, col, alvo_col):
 
 
 def main():
+    """Linha de comando: ``python -m analises.teste_inflacao --focus12m <csv>``."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--focus12m", required=True)
     a = ap.parse_args()

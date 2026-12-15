@@ -2,7 +2,7 @@
 // A conta da projeção fica em motor.js (paridade com qpm/motor.py); aqui só a interface.
 import { calcular, validar } from "./motor.js";
 
-const VERSAO = "1.0.0";
+const VERSAO = "1.1.0";
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
 const CHAVE_PREFS = "fpas-qpm-prefs";
 

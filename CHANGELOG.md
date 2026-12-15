@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 — 2026-12-15
+
+Documentação completa. Nada muda nas contas do modelo nem nos números das vintages.
+
+- `docs/` no Diátaxis: tutorial (primeira projeção da casa), guias (rodar localmente, congelar, testar uma mudança no modelo, criar um satélite, fonte fora do ar, manter a documentação), referência (variáveis e unidades, formatos de arquivo, linha de comando, automação e API) e explicação (nota técnica do modelo com equações e calibração, arquitetura, julgamento e avaliação).
+- `docs/adr/` com 20 ADRs: 19 escritos retroativamente a partir do código, do CHANGELOG e dos testes em `analises/` (marcados para revisão) e o da própria documentação.
+- Docstrings no estilo NumPy em todas as funções, classes e módulos públicos de `qpm/`, `satelites/` e `analises/`, com unidades e frequência das séries; docstrings de atributo nas listas e na calibração de `qpm/modelo.py`.
+- Site em MkDocs + Material + mkdocstrings, publicado em `/docs/` junto com o painel; tabelas de calibração, choques, equações, tunáveis e séries geradas do código no build (`mkdocs_hooks.py`). Link para a documentação no painel.
+- Testes de documentação (`tests/test_documentacao.py`): docstring e seção `Parameters` completas, descrição de cada parâmetro e choque, ADRs no índice com as quatro seções. O workflow *Testes* roda também o `mkdocs build --strict`.
+- Assinatura da vintage passa a ignorar docstrings e comentários de `qpm/modelo.py` e `qpm/motor.py` (`qpm.rodada.assinatura`). A troca gera uma única vintage nova, com os mesmos números.
+- Regra no `CLAUDE.md`: toda mudança no programa atualiza a documentação no mesmo commit.
+
 ## 1.0.0 — 2026-12-15
 
 Revisão completa da interface. O modelo, a conta da projeção (`site/motor.js`) e o formato dos arquivos de rodada não mudam; rascunhos salvos no navegador continuam valendo.

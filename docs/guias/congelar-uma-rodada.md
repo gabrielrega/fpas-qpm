@@ -1,0 +1,42 @@
+# Congelar uma rodada
+
+A rodada congelada vira a projeção da casa vigente. Há dois caminhos; os dois terminam com o mesmo arquivo em `rodadas/`.
+
+## Pelo painel
+
+1. Monte a projeção na aba **Montar a projeção** (ver o [tutorial](../tutorial/primeira-projecao.md)).
+2. Em **Fechar a rodada**, preencha rodada, autor e nota.
+3. Clique em **Enviar para congelar no GitHub** e confirme o commit no `main`.
+
+O workflow *Congelar projeção da casa* roda sozinho quando um arquivo novo chega em `rodadas/`.
+
+Sem acesso de escrita, use **Baixar o arquivo** e envie para quem tem.
+
+## Pela linha de comando
+
+Escreva o arquivo da rodada ([formato](../referencia/formatos-de-arquivo.md#arquivo-da-rodada)):
+
+```json
+{
+ "rodada": "2026-12",
+ "base_vintage": "2026-12-14-10",
+ "autor": "Gabriel Rega",
+ "nota": "Selic estável até março; IPCA do satélite.",
+ "tunes": [
+  {"var": "RS", "trimestre": "2027Q1", "valor": 13.5, "motivo": "comunicação do Copom"}
+ ]
+}
+```
+
+Congele e gere o relatório:
+
+```bash
+python -m qpm.congelar rodadas/2026-12-gabriel.json
+python -m qpm.relatorio rodadas/2026-12-gabriel.resultado.json
+```
+
+O congelamento refaz a conta sobre a vintage de base: o resultado não muda se os dados forem atualizados depois. Erros de validação (variável não tunável, trimestre fora do horizonte, dois tunes com o mesmo choque) param o congelamento com a lista dos problemas.
+
+## Desfazer uma rodada
+
+Não edite nem apague resultados congelados: eles são o registro da avaliação ex post. Para corrigir, congele uma rodada nova; a mais recente é a vigente.

@@ -15,7 +15,7 @@ choques da vintage da rodada, sobre a base da vintage mais recente cortada no
 último trimestre da rodada. O resultado não fica no repositório: é recalculado
 a cada publicação (qpm/publicar.py).
 
-Uso: python -m qpm.avaliar  (imprime um resumo)
+Uso: ``python -m qpm.avaliar``  (imprime um resumo)
 """
 from __future__ import annotations
 
@@ -50,7 +50,24 @@ def _exibir(estado, v, x):
 
 
 def base_revista(estado_r, base_agora: pd.DataFrame):
-    """Projeção do modelo da vintage da rodada com o histórico revisto."""
+    """Projeção do modelo da rodada com o histórico revisto.
+
+    Refaz o filtro e a projeção com a solução e os desvios dos choques da
+    vintage da rodada, sobre a base mais recente cortada no último trimestre da
+    rodada. Isola o efeito da revisão de dados.
+
+    Parameters
+    ----------
+    estado_r : dict
+        ``estado.json`` da vintage de base da rodada.
+    base_agora : pandas.DataFrame
+        Base trimestral da vintage mais recente, nas unidades do modelo.
+
+    Returns
+    -------
+    dict of numpy.ndarray
+        Projeção trimestral, na unidade exibida, das variáveis de `VARIAVEIS`.
+    """
     s = estado_r["solucao"]
     var = estado_r["variaveis"]
     m = SimpleNamespace(variaveis=var, choques=estado_r["choques"], idx=var.index)
@@ -68,6 +85,31 @@ def base_revista(estado_r, base_agora: pd.DataFrame):
 
 
 def avaliar(rodada: dict, estado_r: dict, estado_agora: dict, base_agora: pd.DataFrame) -> dict:
+    """Avaliação ex post de uma rodada congelada.
+
+    Para cada trimestre projetado que já tem dado, o erro (realizado − casa) se
+    decompõe em julgamento (base − casa), revisão de dados (base revista −
+    base) e modelo e choques (realizado − base revista). As três parcelas somam
+    o erro.
+
+    Parameters
+    ----------
+    rodada : dict
+        Resultado congelado (``.resultado.json``), com a chave ``arquivo``.
+    estado_r : dict
+        Estado da vintage de base da rodada.
+    estado_agora : dict
+        Estado da vintage mais recente.
+    base_agora : pandas.DataFrame
+        Base trimestral da vintage mais recente.
+
+    Returns
+    -------
+    dict
+        ``status`` (``"aguardando"`` ou ``"avaliada"``) e, por variável, linhas
+        trimestrais com realizado, casa, base, base revista e as três parcelas,
+        na unidade exibida (%, % a.a., R$/US$).
+    """
     proj = estado_r["trimestres_proj"]
     hist_agora = estado_agora["trimestres_hist"]
     comuns = [q for q in proj if q in hist_agora]
@@ -100,6 +142,18 @@ def avaliar(rodada: dict, estado_r: dict, estado_agora: dict, base_agora: pd.Dat
 
 
 def avaliar_todas(raiz: Path = RAIZ):
+    """Avalia todas as rodadas congeladas contra a vintage mais recente.
+
+    Parameters
+    ----------
+    raiz : pathlib.Path, optional
+        Raiz do repositório.
+
+    Returns
+    -------
+    list of dict
+        Uma avaliação por rodada (ver `avaliar`).
+    """
     vint = sorted((p.name for p in (raiz / "vintages").iterdir() if (p / "estado.json").exists()), key=chave_vintage)
     if not vint:
         return []
@@ -119,6 +173,7 @@ def avaliar_todas(raiz: Path = RAIZ):
 
 
 def main():
+    """Imprime o resumo da avaliação ex post de todas as rodadas."""
     for a in avaliar_todas():
         if a["status"] == "aguardando":
             print(f"{a['arquivo']}: aguardando dados (primeiro trimestre avaliável: {a['proximo']})")

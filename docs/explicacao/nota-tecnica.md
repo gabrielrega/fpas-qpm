@@ -1,0 +1,243 @@
+# Nota técnica do modelo
+
+O núcleo do FPAS é um *Quarterly Projection Model* (QPM) de economia aberta, na linha de Berg, Karam e Laxton (2006), calibrado para o Brasil e com um bloco externo dos EUA ([ADR 0001](../adr/0001-qpm-canonico-calibrado.md)). É um modelo semiestrutural: cada equação tem leitura econômica clara, as expectativas são racionais e o modelo se divide em tendências e hiatos. Ele não é estimado de uma vez: os parâmetros são calibrados e revistos por testes fora da amostra (`analises/`).
+
+Esta nota descreve as equações, as unidades, a calibração vigente, o filtro que estima o ponto de partida e a forma como a projeção é condicionada pelo julgamento do analista.
+
+!!! info "O que é gerado do código"
+    As tabelas de calibração, de choques e de variáveis tunáveis e a lista das equações em texto são montadas a partir de `qpm/modelo.py` na hora do build. Elas estão sempre iguais ao código. As equações em notação matemática, abaixo, são escritas à mão e precisam ser atualizadas junto com o código ([guia](../guias/manter-a-documentacao.md)).
+
+## Unidades e notação
+
+Todas as séries são **trimestrais**.
+
+- **Níveis** (PIB, câmbio real, câmbio nominal) estão em 100·log. A diferença entre dois níveis é, portanto, uma variação percentual em log.
+- **Taxas** (inflação, juros, crescimento) estão em % a.a. com capitalização contínua: \(x = 100\,\log(1 + r/100)\), em que \(r\) é a taxa comum em % a.a. Com isso a equação de Fisher e as anualizações ficam exatas ([ADR 0004](../adr/0004-taxas-em-capitalizacao-continua.md)). A interface converte de volta para % a.a. comum.
+- **Variações trimestrais anualizadas** (prefixo `DLA_`) são \(400\,\Delta\log\); **variações em 4 trimestres** (`D4L_`) são a média das últimas quatro taxas anualizadas.
+- **Hiatos** (`_GAP`) são desvios percentuais em relação à tendência (`_BAR`).
+
+| Símbolo | Variável no código | Significado |
+|---|---|---|
+| \(\hat y_t\) | `L_GDP_GAP` | hiato do produto, % |
+| \(\bar y_t\), \(\Delta\bar y_t\) | `L_GDP_BAR`, `DLA_GDP_BAR` | PIB potencial (100·log) e seu crescimento (% a.a.) |
+| \(\pi^x_t\), \(\pi^n_t\), \(\pi_t\) | `DLA_CPIX`, `DLA_CPIN`, `DLA_CPI` | núcleo, não-núcleo e IPCA cheio, tri anualizados |
+| \(\pi^{4}_t\) | `D4L_CPI` (e `D4L_CPIX`, `D4L_CPIN`) | inflação em 4 trimestres |
+| \(\pi^{tar}_t\) | `D4L_CPI_TAR` | meta percebida |
+| \(i_t\) | `RS` | Selic, média do trimestre |
+| \(r_t\), \(\bar r_t\), \(\hat r_t\) | `RR`, `RR_BAR`, `RR_GAP` | juro real ex ante, neutro e hiato do juro |
+| \(z_t\), \(\bar z_t\), \(\hat z_t\) | `L_Z`, `L_Z_BAR`, `L_Z_GAP` | câmbio real (alta = depreciação), equilíbrio e hiato |
+| \(s_t\) | `L_S` | câmbio nominal R$/US$ |
+| \(prem_t\) | `PREM` | prêmio de risco |
+| \(mci_t\), \(rmc_t\) | `MCI`, `RMC` | condições monetárias e custos marginais reais |
+| \(\hat y^*_t\), \(\pi^*_t\), \(i^*_t\), \(\bar r^*_t\) | `L_GDP_RW_GAP`, `DLA_CPI_RW`, `RS_RW`, `RR_RW_BAR` | hiato, CPI, fed funds e neutro dos EUA |
+
+Os \(\varepsilon\) são os choques (`SHK_*`), independentes e com média zero. \(E_t\) é a expectativa racional.
+
+## Equações
+
+### Demanda agregada (curva IS)
+
+$$
+\hat y_t = b_1\,\hat y_{t-1} - b_2\,mci_t + b_3\,\hat y^*_t + \varepsilon^{y}_t
+$$
+
+$$
+mci_t = b_4\,\hat r_t + (1 - b_4)\,(-\hat z_t)
+$$
+
+Com \(b_4 = 1\), o câmbio real sai da IS: no teste de 14/12/2026, o sinal estimado do câmbio foi o contrário do canal expansionista, e a projeção do PIB melhorou sem ele ([ADR 0010](../adr/0010-cambio-real-fora-da-is.md)). O câmbio continua afetando a inflação pela curva de Phillips.
+
+O PIB se divide em potencial e hiato, com o crescimento potencial voltando devagar ao de longo prazo:
+
+$$
+y_t = \bar y_t + \hat y_t, \qquad
+\bar y_t = \bar y_{t-1} + \tfrac{1}{4}\,\Delta\bar y_t + \varepsilon^{\bar y}_t, \qquad
+\Delta\bar y_t = \rho_g\,\Delta\bar y_{t-1} + (1-\rho_g)\,g^{ss} + \varepsilon^{g}_t
+$$
+
+### Inflação em dois blocos
+
+O IPCA é a média ponderada do **núcleo** (bens industriais e serviços, peso \(w_x\)) e do **não-núcleo** (alimentação no domicílio e administrados) ([ADR 0008](../adr/0008-inflacao-em-dois-blocos.md)).
+
+Núcleo: curva de Phillips híbrida, com inércia pela inflação de 12 meses do trimestre anterior, como na indexação brasileira ([ADR 0009](../adr/0009-inercia-em-12-meses.md)), custos marginais reais e um repasse do choque de oferta passado:
+
+$$
+\pi^x_t = a_1\,\pi^{x,4}_{t-1} + (1-a_1)\,E_t\,\pi^x_{t+1} + a_2\,rmc_t + a_4\,\big(\pi^{n,4}_{t-1} - \pi^{x,4}_{t-1}\big) + \varepsilon^{x}_t
+$$
+
+$$
+rmc_t = a_3\,\hat y_t + (1-a_3)\,\hat z_t
+$$
+
+Não-núcleo: choque de oferta que se dissipa, voltando ao ritmo do núcleo. É aqui que entram custos, tarifas, clima e guerras:
+
+$$
+\pi^n_t = \rho_n\,\pi^n_{t-1} + (1-\rho_n)\,\pi^x_t + \varepsilon^{n}_t,
+\qquad
+\pi_t = w_x\,\pi^x_t + (1-w_x)\,\pi^n_t
+$$
+
+As inflações em 4 trimestres são médias móveis: \(\pi^4_t = \tfrac14(\pi_t + \pi_{t-1} + \pi_{t-2} + \pi_{t-3})\), e o mesmo para o núcleo e o não-núcleo.
+
+### Meta percebida
+
+No lugar da meta do CMN, o modelo usa a mediana do Focus para o IPCA de três anos-calendário à frente ([ADR 0006](../adr/0006-meta-percebida.md)). Na projeção ela quase não volta a 3% (\(\rho_{tar} = 0{,}995\)): o modelo trata a descrença do mercado como persistente ([ADR 0013](../adr/0013-ancoras-pelo-teste-fora-da-amostra.md)).
+
+$$
+\pi^{tar}_t = \rho_{tar}\,\pi^{tar}_{t-1} + (1-\rho_{tar})\,\pi^{ss} + \varepsilon^{tar}_t
+$$
+
+### Política monetária
+
+A Selic segue uma regra de Taylor suavizada que reage ao **núcleo** esperado três trimestres à frente contra a meta percebida e ao hiato. O Banco Central do modelo não reage diretamente a choques de oferta:
+
+$$
+i_t = g_1\,i_{t-1} + (1-g_1)\Big[\bar r_t + E_t\,\pi^{x,4}_{t+1} + g_2\big(E_t\,\pi^{x,4}_{t+3} - E_t\,\pi^{tar}_{t+3}\big) + g_3\,\hat y_t\Big] + \varepsilon^{i}_t
+$$
+
+O juro real ex ante usa a inflação esperada para os próximos 12 meses ([ADR 0005](../adr/0005-juro-real-ex-ante-12-meses.md)):
+
+$$
+r_t = i_t - E_t\,\pi^4_{t+4}, \qquad \hat r_t = r_t - \bar r_t
+$$
+
+O juro neutro é o neutro dos EUA mais a tendência do câmbio real e o prêmio de risco:
+
+$$
+\bar r_t = \bar r^*_t + \Delta\bar z_t + prem_t, \qquad
+prem_t = \rho_{prem}\,prem_{t-1} + (1-\rho_{prem})\,prem^{ss} + \varepsilon^{prem}_t
+$$
+
+No longo prazo, \(\bar r = r^{*ss} + dz^{ss} + prem^{ss} = 0{,}75 + 0 + 5{,}75 = 6{,}5\%\) a.a. (contínua).
+
+### Câmbio
+
+Paridade descoberta de juros em termos reais, com expectativa híbrida (parte racional, parte adaptativa) e prêmio de risco:
+
+$$
+z_t = (1-e_1)\,E_t z_{t+1} + e_1\Big(z_{t-1} + \tfrac{2}{4}\,\Delta\bar z_t\Big) - \tfrac14\big(r_t - r^*_t - prem_t\big) + \varepsilon^{z}_t
+$$
+
+$$
+\bar z_t = \bar z_{t-1} + \tfrac14\,\Delta\bar z_t + \varepsilon^{\bar z}_t, \qquad
+\Delta\bar z_t = \rho_{dz}\,\Delta\bar z_{t-1} + (1-\rho_{dz})\,dz^{ss} + \varepsilon^{dz}_t, \qquad
+\hat z_t = z_t - \bar z_t
+$$
+
+O câmbio nominal é uma identidade, sem efeito sobre o resto do modelo ([ADR 0018](../adr/0018-cambio-real-bilateral-e-nominal-por-identidade.md)):
+
+$$
+s_t = s_{t-1} + (z_t - z_{t-1}) + \tfrac14\,(\pi_t - \pi^*_t)
+$$
+
+### Desemprego e utilização da capacidade (fora do filtro)
+
+O bloco existe no modelo e as séries são coletadas em toda vintage, mas não entram no filtro ([ADR 0012](../adr/0012-filtro-univariado.md)):
+
+$$
+u_t = \bar u_t - \hat u_t, \qquad \hat u_t = \tau_1\,\hat u_{t-1} + \tau_2\,\hat y_t + \varepsilon^{\hat u}_t, \qquad \bar u_t = \bar u_{t-1} + \varepsilon^{\bar u}_t
+$$
+
+$$
+nuci_t = \overline{nuci}_t + \kappa\,\hat y_t + \varepsilon^{nuci}_t, \qquad
+\overline{nuci}_t = \rho_{nuci}\,\overline{nuci}_{t-1} + (1-\rho_{nuci})\,nuci^{ss} + \varepsilon^{\overline{nuci}}_t
+$$
+
+### Bloco externo (EUA)
+
+Processos simples, que o [satélite de premissas externas](../referencia/api/satelites.md) condiciona com as medianas do FOMC e o potencial do CBO ([ADR 0016](../adr/0016-premissas-externas-so-eua.md)):
+
+$$
+\hat y^*_t = \rho_{yrw}\,\hat y^*_{t-1} + \varepsilon^{y*}_t, \qquad
+\pi^*_t = \rho_{pirw}\,\pi^*_{t-1} + (1-\rho_{pirw})\,\pi^{*ss} + \varepsilon^{\pi*}_t
+$$
+
+$$
+i^*_t = \rho_{rsrw}\,i^*_{t-1} + (1-\rho_{rsrw})\Big[\bar r^*_t + \pi^*_t + 0{,}5\,(\pi^*_t - \pi^{*ss}) + 0{,}5\,\hat y^*_t\Big] + \varepsilon^{i*}_t
+$$
+
+$$
+r^*_t = i^*_t - E_t\,\pi^{*,4}_{t+4}, \qquad
+\bar r^*_t = \rho_{rrrw}\,\bar r^*_{t-1} + (1-\rho_{rrrw})\,r^{*ss} + \varepsilon^{\bar r*}_t
+$$
+
+### As equações no código
+
+O modelo lê exatamente estas linhas de `qpm/modelo.py` (`X{-1}` é a defasagem; `X{+1}`, a expectativa um trimestre à frente):
+
+<!-- gerado:equacoes -->
+
+## Calibração
+
+Valores vigentes no código. Cada mudança relevante tem um ADR com o teste que a sustentou.
+
+<!-- gerado:calibracao -->
+
+### Choques
+
+Os desvios-padrão dividem tendência e hiato no filtro de Kalman e medem, em desvios-padrão, o tamanho dos tunes do analista.
+
+<!-- gerado:choques -->
+
+## Solução
+
+O motor (`qpm/motor.py`) lê as equações com sympy e monta a forma estrutural
+
+$$
+A\,E_t\,x_{t+1} + B\,x_t + C\,x_{t-1} + D\,\varepsilon_t + k = 0 .
+$$
+
+Defasagens e avanços maiores que um viram variáveis auxiliares. A solução de expectativas racionais tem a forma
+
+$$
+x_t = c + P\,x_{t-1} + Q\,\varepsilon_t ,
+$$
+
+em que \(P\) resolve \(A P^2 + B P + C = 0\). O motor itera \(P \leftarrow -(B + A P)^{-1} C\) até convergir, confere o resíduo, exige raízes de \(P\) dentro do círculo unitário (as tendências têm raiz unitária) e verifica a condição de Blanchard-Kahn pela decomposição QZ. Depois, \(Q = -(AP + B)^{-1} D\) e \(c = -(AP + A + B)^{-1} k\).
+
+É essa forma reduzida (\(c\), \(P\), \(Q\) e o estado inicial) que cada vintage grava e que a interface usa para refazer a projeção no navegador ([ADR 0002](../adr/0002-nuvem-actions-pages-motor-duplicado.md)).
+
+## Filtro e ponto de partida
+
+O hiato, o potencial, o juro neutro e o câmbio real de equilíbrio não são observados. O filtro e o suavizador de Kalman os estimam a partir das observáveis:
+
+<!-- gerado:observaveis -->
+
+A equação de medida é \(y_t = H x_t + u_t\), com \(H\) selecionando as observáveis e erro de medida pequeno (variância \(10^{-4}\)). O estado começa em zero com variância grande (inicialização quase difusa), e os trimestres com dado faltante são tratados um a um. O suavizador é o de Rauch-Tung-Striebel. O último estado suavizado é o ponto de partida da projeção; o câmbio nominal desse trimestre vem direto da PTAX.
+
+Os desvios dos choques do PIB potencial (0,30 no nível e no crescimento) fazem o potencial absorver mais das recessões, o que reduziu o viés da projeção do PIB ([ADR 0011](../adr/0011-potencial-flexivel.md)).
+
+## Projeção e tunes
+
+Sem julgamento, a projeção é \(x_{t+h} = c + P\,x_{t+h-1}\): o cenário base do modelo, gravado em cada vintage.
+
+O analista condiciona a projeção com **tunes**: fixa o valor de uma variável num trimestre. Cada variável tunável tem um choque associado. No trimestre do tune, o motor escolhe o choque que leva a variável exatamente ao valor pedido:
+
+$$
+x_{t+h} = c + P\,x_{t+h-1} + Q_{\cdot,j}\,\varepsilon_j, \qquad
+\varepsilon_j \text{ tal que } x^{(i)}_{t+h} = \text{valor do tune}.
+$$
+
+Com vários tunes no mesmo trimestre, o motor resolve um sistema linear com um choque por tune; dois tunes não podem usar o mesmo choque. Os choques são escolhidos trimestre a trimestre e **não são antecipados** pelos agentes ([ADR 0014](../adr/0014-tunes-exatos-nao-antecipados.md)). O tamanho do choque, em desvios-padrão, mostra quão improvável é o tune para o modelo.
+
+<!-- gerado:tunaveis -->
+
+## Tabela anual
+
+A tabela anual da interface, do relatório e do congelamento usa as mesmas convenções em Python (`qpm.rodada.tabela_anual`) e no navegador (`site/motor.js`):
+
+- **PIB**: crescimento da média anual do nível, reconstruído das taxas trimestrais;
+- **IPCA**: variação do 4º trimestre sobre o 4º trimestre do ano anterior, dessazonalizada;
+- **Selic e câmbio**: média do 4º trimestre;
+- **Hiato**: média do ano.
+
+## Limites desta versão
+
+- Calibração, não estimação conjunta; as variâncias dos choques são um ponto de partida.
+- Tunes não antecipados: uma trajetória de Selic imposta entra como surpresa a cada trimestre.
+- Sem bloco de energia, sem canal fiscal, sem leque de incerteza e sem decomposição por choques (ver o [roadmap](../roadmap.md)).
+- Núcleo com pesos fixos de ago/26 ([ADR 0019](../adr/0019-nucleo-com-pesos-fixos.md)).
+
+## Referência
+
+Berg, A., Karam, P. e Laxton, D. (2006). *A Practical Model-Based Approach to Monetary Policy Analysis — Overview*. IMF Working Paper 06/80.

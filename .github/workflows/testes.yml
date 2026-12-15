@@ -4,7 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["qpm/**", "site/motor.js", "tests/**"]
+    paths: ["qpm/**", "satelites/**", "analises/**", "site/motor.js", "tests/**", "docs/**",
+            "mkdocs.yml", "mkdocs_hooks.py", "ROADMAP.md", "CHANGELOG.md", ".github/workflows/testes.yml"]
 
 jobs:
   testes:
@@ -15,5 +16,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r requirements-docs.txt
       - run: python -m pytest -q
+      - name: Documentação
+        run: mkdocs build --strict

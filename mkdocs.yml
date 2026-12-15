@@ -1,0 +1,139 @@
+site_name: FPAS · QPM Brasil
+site_description: Documentação do QPM do FPAS — modelo, satélites, interface e decisões.
+site_url: https://gabrielrega.github.io/fpas-qpm/docs/
+repo_url: https://github.com/gabrielrega/fpas-qpm
+repo_name: gabrielrega/fpas-qpm
+edit_uri: edit/main/docs/
+copyright: Código próprio, só dados públicos.
+
+docs_dir: docs
+site_dir: site/docs
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: deep orange
+      toggle: {icon: material/weather-night, name: Tema escuro}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: deep orange
+      toggle: {icon: material/weather-sunny, name: Tema claro}
+
+hooks:
+  - mkdocs_hooks.py
+
+plugins:
+  - search:
+      lang: pt
+  - mkdocstrings:
+      default_handler: python
+      handlers:
+        python:
+          paths: [.]
+          options:
+            docstring_style: numpy
+            docstring_section_style: table
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: true
+            heading_level: 2
+            members_order: source
+            filters: ["!^_"]
+            show_if_no_docstring: false
+            show_signature_annotations: true
+            separate_signature: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  painel: https://gabrielrega.github.io/fpas-qpm/
+
+nav:
+  - Início: index.md
+  - Tutorial:
+      - tutorial/index.md
+      - Sua primeira projeção da casa: tutorial/primeira-projecao.md
+  - Guias:
+      - guias/index.md
+      - Rodar localmente: guias/rodar-localmente.md
+      - Congelar uma rodada: guias/congelar-uma-rodada.md
+      - Testar uma mudança no modelo: guias/testar-mudanca-no-modelo.md
+      - Criar um satélite: guias/criar-um-satelite.md
+      - Quando uma fonte sai do ar: guias/fonte-fora-do-ar.md
+      - Manter a documentação: guias/manter-a-documentacao.md
+  - Referência:
+      - referencia/index.md
+      - Variáveis e unidades: referencia/variaveis-e-unidades.md
+      - Formatos de arquivo: referencia/formatos-de-arquivo.md
+      - Linha de comando: referencia/linha-de-comando.md
+      - Automação (Actions): referencia/automacao.md
+      - API:
+          - Modelo e motor: referencia/api/modelo-e-motor.md
+          - Dados: referencia/api/dados.md
+          - Rodada e congelamento: referencia/api/rodada-e-congelamento.md
+          - Avaliação, relatório e publicação: referencia/api/avaliacao-e-relatorio.md
+          - Satélites: referencia/api/satelites.md
+          - Análises: referencia/api/analises.md
+  - Explicação:
+      - explicacao/index.md
+      - Nota técnica do modelo: explicacao/nota-tecnica.md
+      - Arquitetura do FPAS: explicacao/arquitetura.md
+      - Julgamento e avaliação: explicacao/julgamento-e-avaliacao.md
+  - Decisões (ADR):
+      - adr/index.md
+      - adr/0001-qpm-canonico-calibrado.md
+      - adr/0002-nuvem-actions-pages-motor-duplicado.md
+      - adr/0003-vintages-imutaveis.md
+      - adr/0004-taxas-em-capitalizacao-continua.md
+      - adr/0005-juro-real-ex-ante-12-meses.md
+      - adr/0006-meta-percebida.md
+      - adr/0007-sem-curto-prazo-automatico.md
+      - adr/0008-inflacao-em-dois-blocos.md
+      - adr/0009-inercia-em-12-meses.md
+      - adr/0010-cambio-real-fora-da-is.md
+      - adr/0011-potencial-flexivel.md
+      - adr/0012-filtro-univariado.md
+      - adr/0013-ancoras-pelo-teste-fora-da-amostra.md
+      - adr/0014-tunes-exatos-nao-antecipados.md
+      - adr/0015-satelites-so-sugerem.md
+      - adr/0016-premissas-externas-so-eua.md
+      - adr/0017-avaliacao-ex-post-em-tres-parcelas.md
+      - adr/0018-cambio-real-bilateral-e-nominal-por-identidade.md
+      - adr/0019-nucleo-com-pesos-fixos.md
+      - adr/0020-documentacao-como-parte-do-programa.md
+  - Roadmap: roadmap.md
+  - Histórico: changelog.md

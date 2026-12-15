@@ -1,12 +1,13 @@
 """Rodada automática: baixa os dados, filtra, projeta o cenário base do modelo
 e grava a vintage e os dados do painel.
 
-Uso: python -m qpm.rodada [--forcar]
+Uso: ``python -m qpm.rodada [--forcar]``
 Só grava uma vintage nova quando a base de dados mudou (ou com --forcar).
 """
 from __future__ import annotations
 
 import argparse
+import ast
 import datetime as dt
 import hashlib
 import json
@@ -32,6 +33,24 @@ def _r(a, n=4):
 
 
 def estimar(base: pd.DataFrame):
+    """Resolve o modelo e filtra a base.
+
+    Parameters
+    ----------
+    base : pandas.DataFrame
+        Base trimestral de `dados.montar`, nas unidades do modelo.
+
+    Returns
+    -------
+    m : motor.Modelo
+        Forma estrutural.
+    sol : motor.Solucao
+        Forma reduzida.
+    xs : numpy.ndarray
+        Estado suavizado, T × n, trimestral. No último trimestre, ``L_S`` (câmbio
+        nominal) vem direto da PTAX, porque o câmbio nominal é uma identidade fora
+        do filtro.
+    """
     m = motor.ler_modelo()
     sol = motor.resolver(m)
     Y = base[M.OBSERVAVEIS].to_numpy(float)
@@ -45,8 +64,23 @@ def estimar(base: pd.DataFrame):
 def tabela_anual(trimestres, series):
     """Tabela anual a partir de séries trimestrais na unidade exibida.
 
-    series: dict com DLA_GDP, D4L_CPI, RS, S, L_GDP_GAP (listas alinhadas a
-    `trimestres`, histórico e projeção juntos)."""
+    Parameters
+    ----------
+    trimestres : list of str
+        Trimestres (``"2026Q3"``), histórico e projeção juntos.
+    series : dict of list
+        ``DLA_GDP`` (PIB, % a.a. tri anualizado), ``D4L_CPI`` (IPCA 12 meses, %),
+        ``RS`` (Selic, % a.a.), ``S`` (R$/US$) e ``L_GDP_GAP`` (hiato, %),
+        alinhadas a `trimestres`.
+
+    Returns
+    -------
+    list of dict
+        Uma linha por ano completo, com ``pib`` (crescimento da média anual,
+        %), ``ipca`` (4º tri sobre 4º tri, %), ``selic_4t`` (média do 4º tri,
+        % a.a.), ``cambio_4t`` (média do 4º tri, R$/US$) e ``hiato_medio`` (%).
+        A mesma conta está em ``site/motor.js``.
+    """
     df = pd.DataFrame(series, index=pd.PeriodIndex(trimestres, freq="Q"))
     # Nível do PIB a partir das taxas trimestrais anualizadas
     nivel = (1 + df["DLA_GDP"] / 100) ** 0.25
@@ -71,6 +105,24 @@ def tabela_anual(trimestres, series):
 
 
 def series_exibidas(m, X, extra_s=None):
+    """Séries do painel na unidade exibida.
+
+    Parameters
+    ----------
+    m : motor.Modelo
+        Forma estrutural (para os índices das variáveis).
+    X : numpy.ndarray
+        Estado ou projeção, trimestral, nas unidades do modelo.
+    extra_s : array_like, optional
+        Câmbio nominal (R$/US$) para substituir o reconstruído pelo modelo (no
+        histórico, a PTAX observada).
+
+    Returns
+    -------
+    dict of list
+        Uma lista por variável de `modelo.ROTULOS`, mais ``S`` (R$/US$),
+        arredondadas a 4 casas, com ``None`` onde não há valor finito.
+    """
     out = {}
     for v in MOSTRAR:
         out[v] = _r(motor.exibir(v, X[:, m.idx(v)]))
@@ -81,6 +133,33 @@ def series_exibidas(m, X, extra_s=None):
 
 
 def montar_estado(base, m, sol, xs, vintage, meta, parcial):
+    """Monta o ``estado.json`` da vintage.
+
+    Parameters
+    ----------
+    base : pandas.DataFrame
+        Base trimestral nas unidades do modelo.
+    m : motor.Modelo
+        Forma estrutural.
+    sol : motor.Solucao
+        Forma reduzida.
+    xs : numpy.ndarray
+        Estado suavizado (T × n).
+    vintage : str
+        Nome da vintage.
+    meta : dict
+        Metadados de `dados.baixar` (fontes).
+    parcial : dict
+        Saída de `dados.parcial`.
+
+    Returns
+    -------
+    dict
+        Tudo o que a interface e o congelamento precisam: trimestres do
+        histórico e da projeção (`HORIZONTE` trimestres), solução (c, P, Q, x0),
+        séries exibidas do histórico e da base, tabela anual, tunáveis, fontes,
+        parâmetros e desvios dos choques.
+    """
     T = base.index[-1]
     trim_hist = [str(q) for q in base.index]
     trim_proj = [str(T + i) for i in range(1, HORIZONTE + 1)]
@@ -120,7 +199,23 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial):
 
 
 def mudancas(novo, velho):
-    """O que mudou no cenário base desde a vintage anterior."""
+    """O que mudou no cenário base desde a vintage anterior.
+
+    Parameters
+    ----------
+    novo : dict
+        Estado da vintage nova.
+    velho : dict or None
+        Estado da vintage anterior.
+
+    Returns
+    -------
+    dict or None
+        Diferenças anuais da base (mesmas chaves de `tabela_anual`), revisão do
+        hiato, do juro neutro, do hiato do câmbio real e do crescimento potencial
+        no último trimestre comum, e os trimestres novos. ``None`` na primeira
+        vintage.
+    """
     if not velho:
         return None
     out = {"vintage_anterior": velho["vintage"], "anual": [], "ultimo_trimestre": {}}
@@ -146,6 +241,55 @@ def mudancas(novo, velho):
     return out
 
 
+def codigo_sem_documentacao(caminho: Path) -> str:
+    """Código de um módulo sem docstrings nem comentários.
+
+    Usado na assinatura da vintage: mudar só a documentação de
+    ``qpm/modelo.py`` ou ``qpm/motor.py`` não pode gerar vintage nova.
+
+    Parameters
+    ----------
+    caminho : pathlib.Path
+        Arquivo Python.
+
+    Returns
+    -------
+    str
+        Código normalizado por ``ast.unparse``, sem comentários e sem nenhuma
+        string solta usada como documentação (de módulo, classe, função ou
+        atributo).
+    """
+    arv = ast.parse(caminho.read_text())
+    for no in ast.walk(arv):
+        corpo = getattr(no, "body", None)
+        if isinstance(corpo, list):
+            corpo = [c for c in corpo if not (isinstance(c, ast.Expr) and isinstance(c.value, ast.Constant)
+                                              and isinstance(c.value.value, str))]
+            no.body = corpo or [ast.Pass()]
+    return ast.unparse(arv)
+
+
+def assinatura(csv: str) -> str:
+    """Assinatura da vintage: dados e código do modelo.
+
+    A vintage muda quando mudam os dados ou o próprio modelo (equações,
+    calibração ou motor), e não quando muda só a documentação.
+
+    Parameters
+    ----------
+    csv : str
+        Base trimestral em CSV (valores com 6 casas).
+
+    Returns
+    -------
+    str
+        Primeiros 16 caracteres do SHA-256 da base e do código de
+        ``qpm/modelo.py`` e ``qpm/motor.py`` sem documentação.
+    """
+    codigo = "".join(codigo_sem_documentacao(RAIZ / "qpm" / f) for f in ("modelo.py", "motor.py"))
+    return hashlib.sha256((csv + codigo).encode()).hexdigest()[:16]
+
+
 def _ultima_vintage():
     if not VINTAGES.exists():
         return None
@@ -154,6 +298,22 @@ def _ultima_vintage():
 
 
 def main(argv=None):
+    """Rodada automática: baixa, filtra, projeta e grava a vintage.
+
+    Só grava quando a assinatura (base de dados + código do modelo, ver
+    `assinatura`) mudou, salvo com ``--forcar``. Uma vintage nunca é
+    sobrescrita: a segunda do mesmo dia recebe sufixo.
+
+    Parameters
+    ----------
+    argv : list of str, optional
+        Argumentos da linha de comando (``--forcar``).
+
+    Returns
+    -------
+    int
+        Código de saída (0 em caso de sucesso).
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--forcar", action="store_true")
     args = ap.parse_args(argv)
@@ -161,9 +321,7 @@ def main(argv=None):
     bruto, meta = dados.baixar()
     base = dados.montar(bruto)
     csv = base.round(6).to_csv()
-    # A vintage muda quando mudam os dados ou o próprio modelo
-    modelo_txt = (RAIZ / "qpm" / "modelo.py").read_text() + (RAIZ / "qpm" / "motor.py").read_text()
-    h = hashlib.sha256((csv + modelo_txt).encode()).hexdigest()[:16]
+    h = assinatura(csv)
 
     ult = _ultima_vintage()
     if ult and not args.forcar and (ult / "hash.txt").read_text().strip() == h:

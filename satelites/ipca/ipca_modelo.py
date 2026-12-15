@@ -8,8 +8,8 @@ Projecao mensal do IPCA - livres (alimentacao no domicilio, industriais,
 servicos) e administrados (agregado). Replica em Python a pipeline R
 (00_setup a 05_resultados) para rodar na sessao sem R.
 
-Uso: python3 ipca_sessao.py --saida DIR [--cache DIR]
-Depois: python3 figura.py --saida DIR  (fan chart do IPCA 12m no Padrao Macro)
+Uso: ``python3 ipca_sessao.py --saida DIR [--cache DIR]``
+Depois: ``python3 figura.py --saida DIR`` (fan chart do IPCA 12m no Padrao Macro)
 """
 import argparse, json, os, time, urllib.request, urllib.parse
 import numpy as np, pandas as pd
@@ -47,6 +47,18 @@ ANCORA_AGREGADA = True            # media de longo prazo do IPCA = expectativa 1
 
 
 def periodo(d):
+    """Subperíodo de uma data para a avaliação: pré-COVID, COVID ou pós-COVID.
+
+    Parameters
+    ----------
+    d : pandas.Timestamp
+        Data (mês).
+
+    Returns
+    -------
+    str
+        ``"pre-COVID"``, ``"COVID"`` (2020–2021) ou ``"pos-COVID"``.
+    """
     if d < pd.Timestamp(CORTE_COVID[0]): return "pre-COVID"
     if d <= pd.Timestamp(CORTE_COVID[1]): return "COVID"
     return "pos-COVID"
@@ -58,7 +70,18 @@ from qpm import dados as _dados
 
 
 def sgs(c):
-    """Série do SGS; se a API falhar, usa a última cópia em dados/cache/sgs_<código>.csv."""
+    """Série do SGS pela coleta do QPM, com cópia local de reserva.
+
+    Parameters
+    ----------
+    c : int
+        Código da série no SGS.
+
+    Returns
+    -------
+    pandas.Series
+        Série na unidade e frequência do SGS (mensal no satélite).
+    """
     f = _dados.CACHE / f"sgs_{c}.csv"
     try:
         s = _dados.sgs(c, "01/01/2000")
@@ -73,9 +96,39 @@ def sgs(c):
 
 
 def olinda(ent, flt, sel):
+    """Consulta à API Olinda de expectativas do BCB.
+
+    Parameters
+    ----------
+    ent : str
+        Recurso (por exemplo, ``"ExpectativaMercadoMensais"``).
+    flt : str
+        Filtro OData.
+    sel : str
+        Campos, separados por vírgula.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Registros devolvidos pela API.
+    """
     return _dados._olinda(ent, flt, sel)
 
 def coleta(cache):
+    """Coleta as séries mensais do satélite e o Focus.
+
+    Parameters
+    ----------
+    cache : str
+        Pasta de cache (``dados.pkl``); vazia para não usar cache.
+
+    Returns
+    -------
+    dict
+        ``df``: IPCA, grupos, livres, PTAX e IC-Br (variação mensal em % ou
+        nível), mensal, mais a expectativa 12 meses do Focus (``exp12``, %);
+        ``fm`` e ``fa``: Focus mensal e anual.
+    """
     f = os.path.join(cache, "dados.pkl")
     if cache and os.path.exists(f):
         return pd.read_pickle(f)
@@ -95,6 +148,21 @@ def coleta(cache):
 
 # ---------------- 02_tratamento ----------------
 def tratamento(df):
+    """Variáveis derivadas da base mensal.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Saída de `coleta` (``df``).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Base mensal desde `DATA_INICIO`, com IC-Br em dólar, 100·Δlog de PTAX e
+        IC-Br (``d_*``, %), IPCA 12 meses (%), âncora mensal (expectativa 12
+        meses do Focus em taxa mensal equivalente, %) e o desvio do IPCA 12 meses
+        em relação à expectativa (``gap12``, p.p., defasado um mês).
+    """
     df = df.loc[DATA_INICIO:].copy()
     for s in ["icbr", "icbr_agro", "icbr_energia", "icbr_metal"]:
         df[s + "_usd"] = df[s] / df["ptax"]
@@ -110,8 +178,30 @@ def tratamento(df):
 
 # ---------------- pesos ----------------
 def estima_pesos(df, T, comps=COMPONENTES, alvo="ipca"):
-    """Pesos-ancora no inicio da janela, propagados por precos relativos.
-    Resolve min sum_t (sum_c w0_c R_c,t (pi_c,t - pi_t))^2, sum w0 = 1, w0 >= 0."""
+    """Pesos dos grupos do IPCA a partir da identidade de agregação.
+
+    Resolve ``min Σ_t (Σ_c w0_c·R_c,t·(π_c,t − π_t))²`` com ``Σ w0 = 1`` e
+    ``w0 ≥ 0`` na janela de `JANELA_PESOS` meses e propaga os pesos pelos
+    preços relativos até T+1.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Base mensal (variações em %).
+    T : pandas.Timestamp
+        Último mês observado.
+    comps : list of str, optional
+        Componentes.
+    alvo : str, default "ipca"
+        Agregado.
+
+    Returns
+    -------
+    pesos : pandas.Series
+        Pesos válidos para T+1 (somam 1).
+    erro : float
+        Raiz do erro quadrático médio da identidade na janela, p.p. por mês.
+    """
     j = df.loc[:T].tail(JANELA_PESOS)
     P = j[comps].values / 100; pi = j[alvo].values / 100
     R = np.vstack([np.ones(len(comps)), np.cumprod(1 + P, axis=0)[:-1]])
@@ -126,7 +216,20 @@ def estima_pesos(df, T, comps=COMPONENTES, alvo="ipca"):
 
 # ---------------- 04_estimacao ----------------
 def ajusta_eventos(df, pesos_adm):
-    """Remove do administrados o impacto de eventos conhecidos (vira serie 'normal')."""
+    """Remove do administrados o impacto de eventos conhecidos.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Base mensal.
+    pesos_adm : float
+        Peso do administrados no IPCA.
+
+    Returns
+    -------
+    pandas.Series
+        Variação mensal do administrados, %, sem os eventos de `EVENTOS`.
+    """
     adj = df["adm"].copy()
     for _, e in EVENTOS.iterrows():
         if e["date"] in adj.index:
@@ -134,7 +237,29 @@ def ajusta_eventos(df, pesos_adm):
     return adj
 
 def monta_X(y, df, c, idx):
-    """Matriz de regressores para as datas idx (y inclui historico + previsoes)."""
+    """Regressores de um componente para as datas pedidas.
+
+    Dummies mensais, `AR_P` defasagens do próprio componente, defasagens 1 a 3
+    dos drivers (`DRIVERS`) e, nos serviços, o desvio do IPCA 12 meses em
+    relação à expectativa.
+
+    Parameters
+    ----------
+    y : pandas.Series
+        Componente (desvio em relação à âncora, p.p. por mês), histórico e
+        previsões.
+    df : pandas.DataFrame
+        Base mensal com os drivers.
+    c : str
+        Componente (``alim``, ``ind``, ``serv`` ou ``adm``).
+    idx : pandas.DatetimeIndex
+        Meses.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Matriz de regressores, mensal.
+    """
     cols = {}
     mes = np.array([d.month for d in idx])
     for m in range(1, 13): cols[f"m{m}"] = (mes == m).astype(float)
@@ -148,6 +273,22 @@ def monta_X(y, df, c, idx):
     return pd.DataFrame(cols, index=idx)
 
 def mascara_exclusao(idx, excl, nlag):
+    """Marca meses excluídos da estimação e os que dependem deles por defasagem.
+
+    Parameters
+    ----------
+    idx : pandas.DatetimeIndex
+        Meses da amostra.
+    excl : list of pandas.Timestamp
+        Meses excluídos (COVID e outliers).
+    nlag : int
+        Maior defasagem do modelo.
+
+    Returns
+    -------
+    pandas.Series of bool
+        ``True`` nos meses a excluir.
+    """
     ex = pd.Series(False, index=idx)
     for d in excl:
         for l in range(0, nlag + 1):
@@ -156,6 +297,28 @@ def mascara_exclusao(idx, excl, nlag):
     return ex
 
 def estima_componente(y, df, c, T):
+    """Estima o modelo de um componente por MQO robusto a outliers.
+
+    Exclui 2020 (COVID) e, em duas passagens, os resíduos acima de
+    `LIMIAR_OUTLIER` desvios robustos (MAD).
+
+    Parameters
+    ----------
+    y : pandas.Series
+        Componente em desvio da âncora, p.p. por mês.
+    df : pandas.DataFrame
+        Base mensal.
+    c : str
+        Componente.
+    T : pandas.Timestamp
+        Último mês da estimação.
+
+    Returns
+    -------
+    dict
+        Coeficientes (``b``), observações, desvio dos resíduos (p.p. por mês),
+        R², outliers, resíduos e valores ajustados.
+    """
     idx = y.loc[:T].index
     X = monta_X(y, df, c, idx)
     covid = [d for d in idx if pd.Timestamp(EXCLUI_COVID[0]) <= d <= pd.Timestamp(EXCLUI_COVID[1])]
@@ -177,8 +340,24 @@ def estima_componente(y, df, c, T):
                 r2=float(1 - resid.var() / y.loc[idx][m].var()), outliers=outl, resid=resid, fitted=fitted)
 
 def aplica_ancora(modelos, w):
-    """Desloca as sazonais de cada componente para que a media de longo prazo
-    ponderada dos desvios (componente - expectativa) seja zero."""
+    """Ancora a média de longo prazo do IPCA na expectativa 12 meses.
+
+    Desloca as sazonais de cada componente para que a média de longo prazo
+    ponderada dos desvios (componente − expectativa) seja zero; os componentes
+    mantêm os desvios relativos entre si.
+
+    Parameters
+    ----------
+    modelos : dict
+        Modelos de `estima_componente`, por componente (alterados no lugar).
+    w : pandas.Series
+        Pesos dos componentes.
+
+    Returns
+    -------
+    float
+        Deslocamento aplicado, p.p. por mês.
+    """
     meses = [f"m{m}" for m in range(1, 13)]; lr = {}
     for c, m in modelos.items():
         phi = sum(m["b"].get(f"ar{p}", 0) for p in range(1, AR_P + 1))
@@ -189,7 +368,40 @@ def aplica_ancora(modelos, w):
     return delta
 
 def projeta(df, T, H, eventos_futuros=True, eventos_ate=None, ancora=None):
-    """Projeta componentes e IPCA de T+1 a T+H. Drivers futuros com dlog = 0."""
+    """Projeta os componentes e o IPCA, mês a mês, de T+1 a T+H.
+
+    Os drivers futuros (câmbio e commodities) ficam constantes (Δlog = 0) e a
+    expectativa 12 meses fica no valor de T. Eventos futuros conhecidos entram no
+    administrados. Os pesos evoluem com os preços relativos projetados.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Base mensal.
+    T : pandas.Timestamp
+        Origem (último mês observado).
+    H : int
+        Horizonte, em meses.
+    eventos_futuros : bool, default True
+        Somar os eventos posteriores a `eventos_ate`.
+    eventos_ate : pandas.Timestamp, optional
+        Último mês com eventos já conhecidos (padrão: T).
+    ancora : bool, optional
+        Aplicar `aplica_ancora` (padrão: `ANCORA_AGREGADA`).
+
+    Returns
+    -------
+    P : pandas.DataFrame
+        Projeção mensal de cada componente, do IPCA e dos livres, %.
+    w : pandas.Series
+        Pesos em T+1.
+    erro_id : float
+        Erro da identidade dos pesos, p.p. por mês.
+    modelos : dict
+        Modelos estimados.
+    pesos_t : pandas.DataFrame
+        Pesos mês a mês na projeção.
+    """
     w, err_id = estima_pesos(df, T)
     datas = pd.date_range(T + pd.DateOffset(months=1), periods=H, freq="MS")
     dfx = df.loc[:T].copy().reindex(df.loc[:T].index.append(datas))
@@ -243,6 +455,23 @@ def projeta(df, T, H, eventos_futuros=True, eventos_ate=None, ancora=None):
 
 # benchmarks
 def direto(df, T, H):
+    """Benchmark: modelo direto do IPCA cheio (sazonais e AR sobre o desvio da
+    âncora).
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Base mensal.
+    T : pandas.Timestamp
+        Origem.
+    H : int
+        Horizonte, em meses.
+
+    Returns
+    -------
+    pandas.Series
+        IPCA projetado, variação mensal, %.
+    """
     y = (df["ipca"] - df["e_mensal"]).copy()
     idx = y.loc[:T].index
     e_fut = 100 * ((1 + df.loc[T, "exp12"] / 100) ** (1 / 12) - 1)
@@ -262,11 +491,45 @@ def direto(df, T, H):
     return pd.Series(out, index=datas)
 
 def sazonal_ingenuo(df, T, H, anos=5):
+    """Benchmark: média do mesmo mês nos últimos anos.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Base mensal.
+    T : pandas.Timestamp
+        Origem.
+    H : int
+        Horizonte, em meses.
+    anos : int, default 5
+        Anos na média.
+
+    Returns
+    -------
+    pandas.Series
+        IPCA projetado, variação mensal, %.
+    """
     datas = pd.date_range(T + pd.DateOffset(months=1), periods=H, freq="MS")
     h = df["ipca"].loc[:T]
     return pd.Series([h[h.index.month == d.month].tail(anos).mean() for d in datas], index=datas)
 
 def focus_mensal_em(fm, data_corte, datas):
+    """Focus mensal do IPCA disponível numa data de corte.
+
+    Parameters
+    ----------
+    fm : pandas.DataFrame
+        Focus mensal (`coleta`).
+    data_corte : pandas.Timestamp
+        Data da informação.
+    datas : pandas.DatetimeIndex
+        Meses de referência.
+
+    Returns
+    -------
+    pandas.Series
+        Mediana do último boletim até o corte, variação mensal, %.
+    """
     f = fm[fm["Data"] <= data_corte]
     if f.empty: return pd.Series(np.nan, index=datas)
     ult = f["Data"].max(); f = f[f["Data"] == ult]
@@ -274,15 +537,65 @@ def focus_mensal_em(fm, data_corte, datas):
     return pd.Series([mp.get(d, np.nan) for d in datas], index=datas)
 
 def focus_anual_em(fa, data_corte, ano, ind="IPCA"):
+    """Focus anual disponível numa data de corte.
+
+    Parameters
+    ----------
+    fa : pandas.DataFrame
+        Focus anual (`coleta`).
+    data_corte : pandas.Timestamp
+        Data da informação.
+    ano : int
+        Ano de referência.
+    ind : str, default "IPCA"
+        Indicador do Focus.
+
+    Returns
+    -------
+    float
+        Mediana do último boletim até o corte, % no ano (NaN se não houver).
+    """
     f = fa[(fa["Indicador"] == ind) & (fa["Data"] <= data_corte) & (fa["DataReferencia"] == str(ano))]
     if f.empty: return np.nan
     return float(f.loc[f["Data"] == f["Data"].max(), "Mediana"].iloc[0])
 
-def acum(x): return 100 * (np.prod(1 + np.asarray(x) / 100) - 1)
+def acum(x):
+    """Variação acumulada de uma sequência de variações.
+
+    Parameters
+    ----------
+    x : array_like
+        Variações por período, %.
+
+    Returns
+    -------
+    float
+        Variação acumulada, %.
+    """
+    return 100 * (np.prod(1 + np.asarray(x) / 100) - 1)
 
 def dm_test(e1, e2, h=1):
-    """Diebold-Mariano, perda quadratica, HAC Newey-West com h-1 lags. H0: igual acuracia.
-    d = e1^2 - e2^2 ; estatistica < 0 => modelo 1 melhor."""
+    """Teste de Diebold-Mariano com perda quadrática.
+
+    Variância de longo prazo de Newey-West com h − 1 defasagens. H0: mesma
+    acurácia.
+
+    Parameters
+    ----------
+    e1, e2 : array_like
+        Erros de previsão do modelo e do comparador.
+    h : int, default 1
+        Horizonte (meses).
+
+    Returns
+    -------
+    estat : float
+        Estatística; negativa indica que o modelo 1 erra menos.
+    p : float
+        Valor-p bicaudal (t de Student, n − 1 graus de liberdade).
+    n : int
+        Número de pares válidos (estatística NaN se n < 10).
+    """
     d = np.asarray(e1) ** 2 - np.asarray(e2) ** 2; d = d[~np.isnan(d)]; n = len(d)
     if n < 10: return np.nan, np.nan, n
     g0 = np.var(d); lrv = g0
@@ -293,6 +606,10 @@ def dm_test(e1, e2, h=1):
 
 # ---------------- 03 + 05 ----------------
 def main():
+    """Pipeline completa da skill ``ipca-mensal``: coleta, estimação, projeção até
+    dezembro do ano seguinte e avaliação pseudo-OOS. Grava ``resultados.json`` e
+    ``base.pkl`` em ``--saida``.
+    """
     ap = argparse.ArgumentParser(); ap.add_argument("--saida", required=True); ap.add_argument("--cache", default="")
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
     raw = coleta(a.cache); df = tratamento(raw["df"])
