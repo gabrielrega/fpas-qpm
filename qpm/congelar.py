@@ -1,6 +1,6 @@
 """Congela a projeção da casa a partir de um arquivo de tunes.
 
-Uso: python -m qpm.congelar rodadas/2026-12-15-gabriel.json
+Uso: ``python -m qpm.congelar rodadas/2026-12-15-gabriel.json``
 
 O arquivo de tunes (gerado pela interface) tem o formato:
 {
@@ -32,6 +32,22 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 
 def solucao_da_vintage(estado):
+    """Reconstrói a solução gravada numa vintage.
+
+    Parameters
+    ----------
+    estado : dict
+        ``estado.json`` da vintage.
+
+    Returns
+    -------
+    m : types.SimpleNamespace
+        Variáveis, choques e ``idx`` (mesma interface de `motor.Modelo`).
+    sol : types.SimpleNamespace
+        ``c``, ``P`` e ``Q`` da vintage (mesma interface de `motor.Solucao`).
+    x0 : numpy.ndarray
+        Estado no último trimestre do histórico, nas unidades do modelo.
+    """
     s = estado["solucao"]
     m = SimpleNamespace(variaveis=estado["variaveis"], choques=estado["choques"],
                         idx=lambda v: estado["variaveis"].index(v))
@@ -40,6 +56,22 @@ def solucao_da_vintage(estado):
 
 
 def validar(estado, rod):
+    """Confere os tunes de uma rodada.
+
+    Parameters
+    ----------
+    estado : dict
+        ``estado.json`` da vintage de base.
+    rod : dict
+        Arquivo da rodada (``rodadas/<nome>.json``).
+
+    Returns
+    -------
+    list of str
+        Mensagens de erro: variável não tunável, trimestre fora do horizonte,
+        valor inválido ou dois tunes com o mesmo choque no mesmo trimestre.
+        Vazia se a rodada estiver correta.
+    """
     erros = []
     proj = estado["trimestres_proj"]
     vistos = {}
@@ -65,7 +97,27 @@ def validar(estado, rod):
 
 
 def calcular(estado, tunes):
-    """Projeção com tunes, nas unidades exibidas. Mesma conta de site/motor.js."""
+    """Projeção da casa com tunes, nas unidades exibidas.
+
+    Mesma conta de ``site/motor.js``; o teste de paridade garante que as duas
+    dão o mesmo resultado.
+
+    Parameters
+    ----------
+    estado : dict
+        ``estado.json`` da vintage de base.
+    tunes : list of dict
+        Tunes com ``var``, ``trimestre`` e ``valor`` (unidade exibida).
+
+    Returns
+    -------
+    series : dict of list
+        Projeção trimestral de cada série exibida.
+    anual : list of dict
+        Tabela anual (histórico e projeção), como em `rodada.tabela_anual`.
+    choques : dict of list
+        Choques usados por trimestre, só os não nulos, nas unidades dos choques.
+    """
     m, sol, x0 = solucao_da_vintage(estado)
     proj = estado["trimestres_proj"]
     tt = [{"var": t["var"], "passo": proj.index(t["trimestre"]) + 1, "valor": t["valor"]} for t in tunes]
@@ -79,6 +131,19 @@ def calcular(estado, tunes):
 
 
 def main(argv=None):
+    """Congela uma rodada: grava ``rodadas/<nome>.resultado.json``.
+
+    Parameters
+    ----------
+    argv : list of str, optional
+        Caminho do arquivo da rodada.
+
+    Returns
+    -------
+    int
+        0 em caso de sucesso; 1 se a vintage de base não existir ou os tunes
+        forem inválidos.
+    """
     argv = argv if argv is not None else sys.argv[1:]
     arq = Path(argv[0])
     rod = json.loads(arq.read_text())

@@ -52,8 +52,25 @@ from qpm import dados as _dados  # noqa: E402  (coleta do QPM: tenta de novo e u
 
 
 def sgs(codigo, ini=DATA_INICIO, fim=None, tentativas=4):
-    """Série do SGS pela coleta do QPM; se a API falhar, usa a última cópia em
-    dados/cache/sgs_<código>.csv. Recorta a partir de `ini`, como a original."""
+    """Série do SGS pela coleta do QPM, com cópia local de reserva.
+
+    Parameters
+    ----------
+    codigo : int
+        Código da série no SGS.
+    ini : str, default DATA_INICIO
+        Data inicial, ``dd/mm/aaaa``.
+    fim : str, optional
+        Não usado; mantido pela assinatura da skill.
+    tentativas : int, default 4
+        Não usado; a coleta do QPM tem as próprias tentativas.
+
+    Returns
+    -------
+    pandas.Series
+        Série na unidade e frequência do SGS (índices dessazonalizados, mensais
+        ou trimestrais), a partir de `ini`.
+    """
     f = _dados.CACHE / f"sgs_{codigo}.csv"
     try:
         s = _dados.sgs(codigo, ini)
@@ -69,8 +86,22 @@ def sgs(codigo, ini=DATA_INICIO, fim=None, tentativas=4):
 
 
 def focus_trimestral_pib(ref):
-    """Mediana Focus mais recente para 'PIB Total' no trimestre ref ('T/AAAA').
-    O Focus trimestral de PIB e' variacao interanual (a/a), nao QoQ."""
+    """Mediana do Focus mais recente para o PIB de um trimestre.
+
+    O Focus trimestral do PIB é variação interanual (a/a), sem ajuste sazonal,
+    e não QoQ.
+
+    Parameters
+    ----------
+    ref : str
+        Trimestre no formato do Focus, ``"T/AAAA"``.
+
+    Returns
+    -------
+    dict
+        ``data_boletim``, ``mediana_yoy`` (% a/a) e ``respondentes``; ou
+        ``erro``.
+    """
     base = ("https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/"
             "ExpectativasMercadoTrimestrais")
     q = (f"?$top=1&$filter=Indicador%20eq%20'PIB%20Total'%20and%20"
@@ -89,8 +120,23 @@ def focus_trimestral_pib(ref):
 
 # ---------------------------------------------------------------- validacao
 def teste_sazonalidade(s):
-    """F de dummies mensais sobre a variacao m/m (ex-2020/21).
-    Serie SA deve ter p alto; p < 0.01 indica serie NAO dessazonalizada."""
+    """Teste F de dummies mensais sobre a variação mensal, ex-2020/21.
+
+    Uma série dessazonalizada deve ter valor-p alto; p < 0,01 indica série sem
+    ajuste.
+
+    Parameters
+    ----------
+    s : pandas.Series
+        Índice mensal (nível).
+
+    Returns
+    -------
+    F : float
+        Estatística F.
+    p : float
+        Valor-p.
+    """
     m = (np.log(s).diff() * 100).dropna()
     m = m[(m.index.year < 2020) | (m.index.year > 2021)]
     df = pd.DataFrame({"y": m.values, "mes": m.index.month})
@@ -100,9 +146,29 @@ def teste_sazonalidade(s):
 
 # ---------------------------------------------------------------- ragged edge
 def ar_fill(s, ate, n_meses_alvo_fim):
-    """Estende a serie mensal (nivel) ate n_meses_alvo_fim usando AR(p) em
-    100*dlog, p por AIC <= AR_P_MAX, estimado com dados ate 'ate' e sem os
-    meses COVID. Retorna (serie estendida, p escolhido, meses previstos)."""
+    """Completa a série mensal até o fim do trimestre-alvo (ragged edge).
+
+    AR(p) em 100·Δlog, p ≤ `AR_P_MAX` escolhido por AIC, estimado com dados até
+    `ate` e sem os meses da COVID.
+
+    Parameters
+    ----------
+    s : pandas.Series
+        Índice mensal dessazonalizado (nível).
+    ate : pandas.Timestamp
+        Último mês de informação.
+    n_meses_alvo_fim : pandas.Timestamp
+        Último mês do trimestre-alvo.
+
+    Returns
+    -------
+    nivel : pandas.Series
+        Série mensal estendida (nível).
+    p : int
+        Ordem do AR escolhida.
+    previstos : list of tuple
+        Meses previstos e variação mensal prevista, %.
+    """
     s = s[s.index <= ate].dropna()
     y = np.log(s).diff() * 100
     ini, fim = map(pd.Timestamp, EXCLUI_AR_MENSAL)
@@ -136,6 +202,18 @@ def ar_fill(s, ate, n_meses_alvo_fim):
 
 
 def media_trimestral(s):
+    """Média trimestral de uma série mensal e quantos meses ela tem.
+
+    Parameters
+    ----------
+    s : pandas.Series
+        Série mensal (nível).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Colunas ``mean`` e ``count``, indexadas pelo primeiro dia do trimestre.
+    """
     q = s.groupby(s.index.to_period("Q")).agg(["mean", "count"])
     q.index = q.index.to_timestamp()
     return q
@@ -143,6 +221,27 @@ def media_trimestral(s):
 
 # ---------------------------------------------------------------- avaliacao
 def ajusta_e_preve(formula, treino, teste):
+    """Estima uma bridge equation e prevê o trimestre de teste.
+
+    Preditores sem variância no treino (por exemplo, dummies de COVID antes de
+    2020) saem da equação.
+
+    Parameters
+    ----------
+    formula : str
+        Fórmula do statsmodels, com ``pib_qoq`` à esquerda.
+    treino : pandas.DataFrame
+        Trimestres de estimação (variações QoQ, %).
+    teste : pandas.DataFrame
+        Trimestre a prever.
+
+    Returns
+    -------
+    previsao : float
+        PIB QoQ dessazonalizado previsto, %.
+    modelo : statsmodels.regression.linear_model.RegressionResultsWrapper
+        Modelo estimado.
+    """
     alvo, rhs = formula.split("~")
     preds = [p.strip() for p in rhs.split("+")]
     # dummies (ou qualquer preditor) sem variancia no treino saem da equacao
@@ -153,8 +252,23 @@ def ajusta_e_preve(formula, treino, teste):
 
 
 def dm_test(e_modelo, e_bench, h=1):
-    """Diebold-Mariano com correcao de Harvey-Leybourne-Newbold, perda
-    quadratica. H0: mesma acuracia. Estatistica < 0 => modelo melhor."""
+    """Teste de Diebold-Mariano com a correção de Harvey, Leybourne e Newbold.
+
+    Perda quadrática; H0: mesma acurácia.
+
+    Parameters
+    ----------
+    e_modelo, e_bench : array_like
+        Erros do modelo e do benchmark (p.p. de QoQ).
+    h : int, default 1
+        Horizonte.
+
+    Returns
+    -------
+    dict or None
+        ``estat`` (negativa: modelo melhor), ``p`` e ``n``; ``None`` se n < 8 ou
+        variância não positiva.
+    """
     d = np.asarray(e_modelo) ** 2 - np.asarray(e_bench) ** 2
     n = len(d)
     if n < 8:
@@ -171,6 +285,18 @@ def dm_test(e_modelo, e_bench, h=1):
 
 
 def periodo(d):
+    """Subperíodo de uma data: pré-COVID, COVID (2020–2021) ou pós-COVID.
+
+    Parameters
+    ----------
+    d : pandas.Timestamp
+        Data (trimestre).
+
+    Returns
+    -------
+    str
+        Rótulo do subperíodo.
+    """
     if d < pd.Timestamp(CORTE_COVID_INI):
         return "pre-COVID"
     if d <= pd.Timestamp(CORTE_COVID_FIM):
@@ -179,6 +305,18 @@ def periodo(d):
 
 
 def metricas(df):
+    """Métricas de erro de previsão.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Coluna ``erro`` (previsto − realizado, p.p. de QoQ).
+
+    Returns
+    -------
+    dict
+        RMSE, MAE, viés e número de observações.
+    """
     e = df["erro"].dropna()
     return {"RMSE": round(float(np.sqrt((e ** 2).mean())), 3),
             "MAE": round(float(e.abs().mean()), 3),
@@ -187,6 +325,10 @@ def metricas(df):
 
 # ---------------------------------------------------------------- main
 def main():
+    """Pipeline completa da skill ``nowcast-pib-trimestral``: coleta, ragged edge,
+    nowcast por modelo, pseudo-OOS por meses de informação e Diebold-Mariano.
+    Grava ``resultados.json`` e o CSV longo em ``--saida``.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--saida", required=True)
     args = ap.parse_args()

@@ -4,6 +4,8 @@ Modelo central do FPAS da consultoria: um QPM de economia aberta (Berg, Karam e 
 
 Código próprio, só dados públicos.
 
+**Documentação:** <https://gabrielrega.github.io/fpas-qpm/docs/> — tutorial, guias, referência (com a API gerada das docstrings), nota técnica do modelo e decisões (ADRs). Fonte em `docs/`.
+
 ## Como funciona
 
 ```
@@ -101,10 +103,19 @@ O câmbio real é bilateral: PTAX × CPI dos EUA / IPCA. Amostra a partir de 200
 
 ```
 pip install -r requirements.txt
-python -m pytest -q              # testes do motor (sem rede; inclui paridade com o JS, se houver node)
+python -m pytest -q              # testes (sem rede; paridade com o JS, se houver node, e documentação)
 python -m qpm.rodada --forcar    # baixa dados e grava vintage
 python -m qpm.congelar rodadas/<arquivo>.json
 python -m qpm.publicar && python -m http.server -d site
+```
+
+## Documentação
+
+`docs/` segue o Diátaxis (tutorial, guias, referência e explicação) e tem os ADRs em `docs/adr/`. O site é feito com MkDocs + mkdocstrings e publicado em `/docs/`, junto com o painel. As tabelas de calibração, choques, equações e tunáveis são geradas do código (`mkdocs_hooks.py`). Toda mudança no programa atualiza a documentação no mesmo commit; os testes e o `mkdocs build --strict` acusam o que faltar.
+
+```
+pip install -r requirements-docs.txt
+mkdocs serve
 ```
 
 ## Configuração do repositório (uma vez)

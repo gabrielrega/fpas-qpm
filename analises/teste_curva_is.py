@@ -6,7 +6,7 @@
 2. Pseudo-OOS do PIB (variação em 4 trimestres) com variantes da IS, contra
    AR(1) do crescimento trimestral. Dados finais (não em tempo real).
 
-Uso: python -m analises.teste_curva_is --focus12m <csv trimestral do Focus 12m>
+Uso: ``python -m analises.teste_curva_is --focus12m <csv trimestral do Focus 12m>``
 """
 from __future__ import annotations
 
@@ -27,6 +27,15 @@ COVID = pd.period_range("2020Q1", "2021Q2", freq="Q")
 
 
 def ler_base():
+    """Base trimestral da vintage mais recente.
+
+    Returns
+    -------
+    vintage : str
+        Nome da vintage.
+    base : pandas.DataFrame
+        Base trimestral nas unidades do modelo (`qpm.dados.montar`).
+    """
     v = sorted((p.name for p in (RAIZ / "vintages").iterdir()), key=chave_vintage)[-1]
     b = pd.read_csv(RAIZ / "vintages" / v / "base.csv")
     b["trimestre"] = pd.PeriodIndex(b["trimestre"], freq="Q")
@@ -34,6 +43,25 @@ def ler_base():
 
 
 def estimacao(base, focus12):
+    """Estima a IS com medidas independentes do modelo.
+
+    Hiato e hiato do câmbio real pelo filtro HP (λ = 1600); juro real ex ante
+    de mercado (Selic − Focus 12 meses), com o neutro pela tendência HP. MQO com
+    erros HAC (4 defasagens) e dummies de 2020T1–2021T2, para defasagens 0 a 2
+    do juro e do câmbio.
+
+    Parameters
+    ----------
+    base : pandas.DataFrame
+        Base trimestral nas unidades do modelo.
+    focus12 : pandas.Series
+        Focus 12 meses, trimestral, %.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Coeficientes, erros-padrão, n e R² por defasagem.
+    """
     hp = lambda s: hpfilter(s.dropna(), 1600)[0].reindex(s.index)
     d = pd.DataFrame(index=base.index)
     d["gap"] = hp(base["L_GDP"])
@@ -59,6 +87,22 @@ def estimacao(base, focus12):
 
 
 def variante(eq_is=None, params=None):
+    """Resolve o modelo com uma IS ou parâmetros alternativos.
+
+    Altera `qpm.modelo` temporariamente e restaura no fim.
+
+    Parameters
+    ----------
+    eq_is : str, optional
+        Equação IS alternativa, no formato de `qpm.modelo.EQUACOES`.
+    params : dict, optional
+        Parâmetros a trocar.
+
+    Returns
+    -------
+    qpm.motor.Solucao
+        Solução da variante.
+    """
     eqs = list(M.EQUACOES); P0 = dict(M.PARAMETROS)
     try:
         if eq_is:
@@ -72,7 +116,31 @@ def variante(eq_is=None, params=None):
 
 
 def pseudo_oos(base, sol, origens, H=8, sem=(), obs=None):
-    """sem: observáveis ignoradas pelo filtro; obs: lista de observáveis (padrão: M.OBSERVAVEIS)."""
+    """Projeções pseudo-fora da amostra do PIB.
+
+    Para cada origem, filtra com dados até ela (dados finais, não em tempo
+    real) e projeta H trimestres.
+
+    Parameters
+    ----------
+    base : pandas.DataFrame
+        Base trimestral.
+    sol : qpm.motor.Solucao
+        Solução do modelo.
+    origens : list of pandas.Period
+        Trimestres de origem.
+    H : int, default 8
+        Horizonte, em trimestres.
+    sem : tuple of str, optional
+        Observáveis ignoradas pelo filtro.
+    obs : list of str, optional
+        Observáveis (padrão: `qpm.modelo.OBSERVAVEIS`).
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``origem``, ``h``, ``alvo`` e ``prev`` (PIB em 4 trimestres, 100·Δ4 log).
+    """
     m = sol.modelo
     obs = obs or M.OBSERVAVEIS
     Y = base.reindex(columns=obs).copy()
@@ -92,6 +160,22 @@ def pseudo_oos(base, sol, origens, H=8, sem=(), obs=None):
 
 
 def ar1(base, origens, H=8):
+    """Benchmark: AR(1) do crescimento trimestral do PIB, sem a COVID.
+
+    Parameters
+    ----------
+    base : pandas.DataFrame
+        Base trimestral.
+    origens : list of pandas.Period
+        Origens.
+    H : int, default 8
+        Horizonte.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Mesmo formato de `pseudo_oos`.
+    """
     g = base["L_GDP"].diff()
     reg = []
     for o in origens:
@@ -111,6 +195,20 @@ def ar1(base, origens, H=8):
 
 
 def rmse(reg, base):
+    """RMSE por horizonte do PIB em 4 trimestres, sem alvos da COVID.
+
+    Parameters
+    ----------
+    reg : pandas.DataFrame
+        Saída de `pseudo_oos` ou `ar1`.
+    base : pandas.DataFrame
+        Base trimestral.
+
+    Returns
+    -------
+    pandas.Series
+        RMSE por horizonte, p.p.
+    """
     real = (base["L_GDP"] - base["L_GDP"].shift(4))
     reg = reg.copy()
     reg["real"] = reg["alvo"].map(real)
@@ -120,6 +218,7 @@ def rmse(reg, base):
 
 
 def main():
+    """Linha de comando: ``python -m analises.teste_curva_is --focus12m <csv>``."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--focus12m", required=True)
     a = ap.parse_args()

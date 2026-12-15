@@ -1,0 +1,28 @@
+# Linha de comando
+
+Todos os comandos rodam na raiz do repositório.
+
+| Comando | O que faz |
+|---|---|
+| `python -m pytest -q` | Testes (sem rede): motor, paridade Python × JS, satélites, avaliação e documentação |
+| `python -m qpm.rodada [--forcar]` | Baixa os dados, filtra, projeta e grava a vintage se a assinatura mudou |
+| `python -m qpm.congelar rodadas/<arquivo>.json` | Congela a rodada sobre a vintage de base |
+| `python -m qpm.relatorio rodadas/<arquivo>.resultado.json [--sem-focus]` | Gera o relatório da rodada (Markdown, HTML e Focus) |
+| `python -m qpm.avaliar` | Imprime a avaliação ex post de todas as rodadas |
+| `python -m qpm.publicar` | Monta `site/data` para o painel |
+| `python -m satelites.ipca.rodar [--cache DIR] [--forcar]` | Satélite de IPCA |
+| `python -m satelites.pib.rodar [--forcar]` | Satélite de nowcast do PIB |
+| `python -m satelites.externo.rodar [--forcar]` | Satélite de premissas externas (precisa de `FRED_API_KEY`) |
+| `python -m analises.teste_curva_is --focus12m <csv>` | Teste da curva IS |
+| `python -m analises.teste_inflacao --focus12m <csv>` | Teste fora da amostra do IPCA e da Selic |
+| `python -m analises.teste_filtro_multivariado [--base csv]` | Teste do filtro com desemprego e capacidade |
+| `mkdocs build --strict` / `mkdocs serve` | Constrói / serve esta documentação |
+
+O CSV do Focus 12 meses dos testes tem duas colunas: trimestre (`2012Q4`) e a mediana trimestral, %.
+
+## Variáveis de ambiente
+
+| Variável | Uso |
+|---|---|
+| `FRED_API_KEY` | API oficial do FRED (recomendada; obrigatória no satélite externo) |
+| `GITHUB_REPOSITORY` | Gravado na vintage; o painel usa para abrir o GitHub no congelamento |

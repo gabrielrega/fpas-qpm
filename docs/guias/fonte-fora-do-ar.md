@@ -1,0 +1,19 @@
+# Quando uma fonte sai do ar
+
+As APIs do BCB, do IBGE e do FRED às vezes falham ou devolvem página de erro.
+
+## O que o pipeline já faz
+
+- Tenta de novo (o SGS alterna a consulta com e sem data inicial).
+- Se a fonte falhar, usa a última cópia baixada em `dados/cache/` e registra isso na vintage. O painel mostra um aviso no topo e o selo "cópia local" em *Método e fontes*.
+- Desemprego, PME e utilização da capacidade são opcionais: sem elas o modelo roda.
+- No FRED, se a primeira série falhar, não insiste nas outras.
+
+## O que fazer
+
+1. Confira em *Método e fontes* quais séries vieram da cópia local e até quando vão.
+2. Se for só atraso da fonte, espere a próxima rodada automática (dias úteis, 10h17 e 18h17).
+3. Para o FRED, crie o secret `FRED_API_KEY` no repositório (chave gratuita em fred.stlouisfed.org): a API oficial é mais estável que o CSV público.
+4. Para forçar uma rodada quando a fonte voltar: *Actions → Rodada automática → Run workflow*.
+
+Uma vintage feita com cópia local continua válida como registro; a próxima, com a fonte de volta, mostra as revisões em *O que mudou*.

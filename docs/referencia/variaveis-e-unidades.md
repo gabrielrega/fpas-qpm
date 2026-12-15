@@ -1,0 +1,52 @@
+# Variáveis e unidades
+
+Todas as séries do modelo são **trimestrais**. Dentro do modelo, níveis estão em 100·log e taxas em % a.a. com capitalização contínua; a interface mostra % a.a. comum ([ADR 0004](../adr/0004-taxas-em-capitalizacao-continua.md)).
+
+## Séries do painel
+
+| Variável | Significado | Unidade exibida | Frequência |
+|---|---|---|---|
+| `L_GDP_GAP` | Hiato do produto | % do potencial | trimestral |
+| `DLA_GDP` | PIB dessazonalizado | % a.a., variação tri anualizada | trimestral |
+| `D4L_GDP` | PIB | %, variação em 4 trimestres | trimestral |
+| `DLA_GDP_BAR` | Crescimento potencial | % a.a. | trimestral |
+| `DLA_CPI` | IPCA dessazonalizado (IBGE) | % a.a., variação tri anualizada | trimestral |
+| `D4L_CPI` | IPCA | %, 12 meses (média das 4 taxas tri anualizadas) | trimestral |
+| `DLA_CPIX`, `D4L_CPIX` | Núcleo: industriais + serviços | % a.a. tri anualizada; % em 12 meses | trimestral |
+| `DLA_CPIN` | Não-núcleo: alimentação no domicílio + administrados | % a.a., tri anualizada | trimestral |
+| `D4L_CPI_TAR` | Meta percebida (Focus 3 anos à frente) | % | trimestral |
+| `RS` | Selic | % a.a., média do trimestre | trimestral |
+| `RR`, `RR_BAR`, `RR_GAP` | Juro real ex ante (expectativa 12 meses), neutro e hiato | % a.a.; p.p. | trimestral |
+| `L_Z_GAP` | Hiato do câmbio real | % (alta = depreciação) | trimestral |
+| `S` | Câmbio nominal | R$/US$, média do trimestre | trimestral |
+| `PREM` | Prêmio de risco | p.p. | trimestral |
+| `MCI` | Condições monetárias reais | índice (p.p.) | trimestral |
+| `L_GDP_RW_GAP` | Hiato dos EUA | % do potencial (CBO) | trimestral |
+| `DLA_CPI_RW` | CPI dos EUA | % a.a., variação tri anualizada | trimestral |
+| `RS_RW` | Fed funds | % a.a., média do trimestre | trimestral |
+
+## Variáveis tunáveis
+
+Geradas de `qpm.modelo.TUNAVEIS`:
+
+<!-- gerado:tunaveis -->
+
+## Séries coletadas
+
+Geradas de `qpm.dados.SGS` e `qpm.dados.FRED`. Frequência na fonte: mensal, salvo PIB do Brasil, PIB e potencial dos EUA (trimestrais) e Focus (diário). Na base, tudo é agregado por trimestre (média, ou produto das variações no caso dos preços), só com trimestres completos.
+
+<!-- gerado:series -->
+
+O câmbio real é bilateral: PTAX × CPI dos EUA / IPCA ([ADR 0018](../adr/0018-cambio-real-bilateral-e-nominal-por-identidade.md)). A amostra começa em 2004T1.
+
+## Convenções da tabela anual
+
+| Coluna | Conta |
+|---|---|
+| PIB (%) | crescimento da média anual do nível |
+| IPCA (%) | 4º trimestre sobre o 4º trimestre do ano anterior, dessazonalizado |
+| Selic 4º tri (%) | média do 4º trimestre |
+| R$/US$ 4º tri | média do 4º trimestre |
+| Hiato médio (%) | média do ano |
+
+No Focus, o IPCA é dezembro sobre dezembro e Selic e câmbio são de fim de ano; as comparações com a casa carregam essa diferença de definição.

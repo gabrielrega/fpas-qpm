@@ -1,0 +1,165 @@
+"""Hooks do MkDocs: tabelas da documentação geradas do próprio código.
+
+Marcadores numa página (``<!-- gerado:calibracao -->`` etc.) são trocados,
+na hora do build, por tabelas montadas a partir de `qpm.modelo` e
+`qpm.dados`. Assim a calibração, as equações e as variáveis da documentação
+nunca divergem do código. As descrições ficam aqui; um teste
+(``tests/test_documentacao.py``) falha se um parâmetro ou choque novo ficar
+sem descrição.
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent
+
+
+def _caminho():
+    """Garante a raiz do repositório no ``sys.path`` (o MkDocs restaura o
+    caminho depois de carregar os hooks)."""
+    if str(RAIZ) not in sys.path:
+        sys.path.insert(0, str(RAIZ))
+
+DESCRICAO_PARAMETROS = {
+    # bloco, descrição
+    "b1": ("Curva IS", "persistência do hiato"),
+    "b2": ("Curva IS", "sensibilidade do hiato às condições monetárias"),
+    "b3": ("Curva IS", "efeito do hiato dos EUA"),
+    "b4": ("Curva IS", "peso do juro real nas condições monetárias (1 = câmbio real fora da IS)"),
+    "a1": ("Phillips do núcleo", "peso da inflação passada de 12 meses (resto: expectativa)"),
+    "a2": ("Phillips do núcleo", "sensibilidade aos custos marginais reais"),
+    "a3": ("Phillips do núcleo", "peso do hiato nos custos marginais (resto: hiato do câmbio real)"),
+    "a4": ("Phillips do núcleo", "repasse do choque de oferta passado ao núcleo"),
+    "w_x": ("Inflação cheia", "peso do núcleo (industriais + serviços) no IPCA"),
+    "rho_n": ("Inflação cheia", "persistência do desvio do não-núcleo em relação ao núcleo"),
+    "g1": ("Regra de Taylor", "suavização da Selic"),
+    "g2": ("Regra de Taylor", "resposta ao núcleo esperado 3 trimestres à frente contra a meta percebida"),
+    "g3": ("Regra de Taylor", "resposta ao hiato"),
+    "e1": ("Câmbio (UIP)", "peso do componente adaptativo na expectativa cambial"),
+    "rho_g": ("Tendências", "persistência do crescimento potencial"),
+    "g_ss": ("Tendências", "crescimento potencial de longo prazo (% a.a. contínua)"),
+    "rho_tar": ("Tendências", "persistência da meta percebida (meia-vida de cerca de 35 anos)"),
+    "pi_ss": ("Tendências", "inflação de longo prazo (% a.a. contínua; 3% em taxa comum)"),
+    "rho_prem": ("Tendências", "persistência do prêmio de risco"),
+    "prem_ss": ("Tendências", "prêmio de risco de longo prazo (p.p.)"),
+    "rho_dz": ("Tendências", "persistência da tendência do câmbio real"),
+    "dz_ss": ("Tendências", "tendência do câmbio real de longo prazo (% a.a.)"),
+    "tau1": ("Desemprego e capacidade (fora do filtro)", "persistência do hiato do desemprego"),
+    "tau2": ("Desemprego e capacidade (fora do filtro)", "lei de Okun: hiato do desemprego por 1% de hiato do produto"),
+    "kappa": ("Desemprego e capacidade (fora do filtro)", "utilização da capacidade por 1% de hiato do produto"),
+    "rho_nuci": ("Desemprego e capacidade (fora do filtro)", "persistência da utilização de equilíbrio"),
+    "nuci_ss": ("Desemprego e capacidade (fora do filtro)", "utilização da capacidade de longo prazo (%)"),
+    "rho_yrw": ("EUA", "persistência do hiato"),
+    "rho_pirw": ("EUA", "persistência do CPI"),
+    "pirw_ss": ("EUA", "CPI de longo prazo (% a.a.)"),
+    "rho_rsrw": ("EUA", "suavização do fed funds"),
+    "rho_rrrw": ("EUA", "persistência do juro neutro"),
+    "rrrw_ss": ("EUA", "juro neutro de longo prazo (% a.a.)"),
+}
+
+DESCRICAO_CHOQUES = {
+    "SHK_L_GDP_GAP": "demanda (hiato), p.p.",
+    "SHK_L_GDP_BAR": "nível do PIB potencial, %",
+    "SHK_DLA_GDP_BAR": "crescimento potencial, p.p. a.a.",
+    "SHK_DLA_CPIX": "núcleo (industriais + serviços), p.p. a.a.",
+    "SHK_DLA_CPIN": "oferta: alimentação no domicílio + administrados, p.p. a.a.",
+    "SHK_D4L_CPI_TAR": "meta percebida, p.p.",
+    "SHK_RS": "política monetária, p.p. a.a.",
+    "SHK_PREM": "prêmio de risco, p.p.",
+    "SHK_DLA_Z_BAR": "tendência do câmbio real, p.p. a.a.",
+    "SHK_L_Z_BAR": "câmbio real de equilíbrio, %",
+    "SHK_L_Z": "câmbio real (UIP), %",
+    "SHK_UNR_GAP": "hiato do desemprego, p.p.",
+    "SHK_UNR_BAR": "NAIRU, p.p.",
+    "SHK_NUCI": "utilização da capacidade, p.p.",
+    "SHK_NUCI_BAR": "utilização de equilíbrio, p.p.",
+    "SHK_L_GDP_RW_GAP": "demanda dos EUA, p.p.",
+    "SHK_DLA_CPI_RW": "inflação dos EUA, p.p. a.a.",
+    "SHK_RS_RW": "fed funds, p.p. a.a.",
+    "SHK_RR_RW_BAR": "juro neutro dos EUA, p.p.",
+}
+
+
+def _num(v):
+    t = f"{v:.4f}".rstrip("0").rstrip(".")
+    return t.replace(".", ",")
+
+
+def tabela_calibracao():
+    _caminho()
+    from qpm import modelo as M
+    linhas = ["| Bloco | Parâmetro | Descrição | Valor |", "|---|---|---|---|"]
+    for k, v in M.PARAMETROS.items():
+        bloco, desc = DESCRICAO_PARAMETROS.get(k, ("?", "sem descrição"))
+        linhas.append(f"| {bloco} | `{k}` | {desc} | {_num(v)} |")
+    return "\n".join(linhas)
+
+
+def tabela_choques():
+    _caminho()
+    from qpm import modelo as M
+    tun = {}
+    for v, d in M.TUNAVEIS.items():
+        tun.setdefault(d["choque"], []).append(f"`{v}`")
+    linhas = ["| Choque | O que move (unidade) | Desvio-padrão | Absorve tunes de |", "|---|---|---|---|"]
+    for k, v in M.CHOQUES.items():
+        linhas.append(f"| `{k}` | {DESCRICAO_CHOQUES.get(k, 'sem descrição')} | {_num(v)} | {', '.join(tun.get(k, [])) or '–'} |")
+    return "\n".join(linhas)
+
+
+def tabela_equacoes():
+    _caminho()
+    from qpm import modelo as M
+    return "```text\n" + "\n".join(M.EQUACOES) + "\n```"
+
+
+def tabela_tunaveis():
+    _caminho()
+    from qpm import modelo as M
+    linhas = ["| Variável | Rótulo na interface | Choque usado |", "|---|---|---|"]
+    for v, d in M.TUNAVEIS.items():
+        linhas.append(f"| `{v}` | {d['rotulo']} | `{d['choque']}` |")
+    return "\n".join(linhas)
+
+
+def tabela_observaveis():
+    _caminho()
+    from qpm import modelo as M
+    return ", ".join(f"`{v}`" for v in M.OBSERVAVEIS)
+
+
+def tabela_series():
+    _caminho()
+    from qpm import dados as D
+    linhas = ["| Nome no pipeline | Fonte | Código |", "|---|---|---|"]
+    for k, c in D.SGS.items():
+        linhas.append(f"| `{k}` | BCB SGS | {c} |")
+    for k, c in D.FRED.items():
+        linhas.append(f"| `{k}` | FRED | {c} |")
+    linhas.append("| `ipca_sa` | IBGE SIDRA | tabela 118 |")
+    linhas.append("| `desemp_pnad` (primária) | IBGE SIDRA | tabela 6381 |")
+    linhas.append("| `focus_anual` | BCB Focus (Olinda) | IPCA anual |")
+    return "\n".join(linhas)
+
+
+GERADORES = {
+    "calibracao": tabela_calibracao,
+    "choques": tabela_choques,
+    "equacoes": tabela_equacoes,
+    "tunaveis": tabela_tunaveis,
+    "observaveis": tabela_observaveis,
+    "series": tabela_series,
+}
+_MARCA = re.compile(r"<!--\s*gerado:(\w+)\s*-->")
+
+
+def on_page_markdown(markdown, page, config, files):
+    """Troca os marcadores ``<!-- gerado:nome -->`` pelas tabelas do código."""
+    def troca(m):
+        nome = m.group(1)
+        if nome not in GERADORES:
+            raise KeyError(f"{page.file.src_path}: marcador desconhecido gerado:{nome}")
+        return GERADORES[nome]()
+    return _MARCA.sub(troca, markdown)

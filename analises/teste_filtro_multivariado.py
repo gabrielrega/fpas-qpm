@@ -5,7 +5,7 @@ Compara o filtro com e sem as novas observáveis:
    estimado com a amostra toda (o problema das pontas).
 2. Pseudo-OOS do PIB em 4 trimestres, como em teste_curva_is.
 
-Uso: python -m analises.teste_filtro_multivariado [--base base.csv]
+Uso: ``python -m analises.teste_filtro_multivariado [--base base.csv]``
 A base precisa ter as colunas UNR e NUCI (vintages a partir da 0.7.0). O modelo
 em produção usa o filtro univariado; este teste liga UNR e NUCI só aqui.
 """
@@ -23,6 +23,26 @@ from . import teste_curva_is as T
 
 
 def revisoes(base, sol, origens, sem=()):
+    """Revisão do hiato: estimado na hora contra o da amostra toda.
+
+    Parameters
+    ----------
+    base : pandas.DataFrame
+        Base trimestral com ``UNR`` e ``NUCI``.
+    sol : qpm.motor.Solucao
+        Solução do modelo.
+    origens : list of pandas.Period
+        Origens.
+    sem : tuple of str, optional
+        Observáveis ignoradas (``("UNR", "NUCI")`` dá o filtro univariado).
+
+    Returns
+    -------
+    revisoes : pandas.DataFrame
+        Hiato na hora e final por origem, %.
+    final : numpy.ndarray
+        Hiato com a amostra toda, %, trimestral.
+    """
     m = sol.modelo
     obs = M.OBSERVAVEIS_MV
     Y = base.reindex(columns=obs).copy()
@@ -40,6 +60,7 @@ def revisoes(base, sol, origens, sem=()):
 
 
 def main():
+    """Linha de comando: ``python -m analises.teste_filtro_multivariado [--base csv]``."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="")
     a = ap.parse_args()

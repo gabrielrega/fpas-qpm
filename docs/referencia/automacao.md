@@ -1,0 +1,22 @@
+# Automação (GitHub Actions)
+
+Horários em Brasília (os crons estão em UTC). Os workflows que gravam no repositório compartilham o grupo de concorrência `commits`, para não colidirem.
+
+| Workflow | Arquivo | Quando roda | O que faz |
+|---|---|---|---|
+| Rodada automática | `rodada.yml` | dias úteis, 10h17 e 18h17; push em `qpm/modelo.py`, `motor.py`, `dados.py`, `rodada.py` | `qpm.rodada`; commit da vintage se houver |
+| Satélite IPCA | `satelite-ipca.yml` | dias úteis, 10h07; push em `satelites/ipca/` | edição nova quando sai um IPCA |
+| Satélite PIB | `satelite-pib.yml` | dias úteis, 10h37; push em `satelites/pib/` | edição nova quando muda a informação |
+| Satélite EUA | `satelite-externo.yml` | dias úteis, 11h17; push em `satelites/externo/` | edição nova quando as trajetórias mudam |
+| Congelar projeção da casa | `congelar.yml` | push de arquivo novo em `rodadas/`; manual | `qpm.congelar` e `qpm.relatorio` |
+| Publicar interface | `pages.yml` | push no painel, na documentação ou no código; ao fim dos workflows acima | `qpm.publicar`, `mkdocs build --strict` e deploy no Pages |
+| Testes | `testes.yml` | pull request; push no código, testes ou documentação | `pytest` e `mkdocs build --strict` |
+| Laboratório | `laboratorio.yml` | push em `lab/**` | testes, rodada e satélites no próprio branch |
+
+## Configuração do repositório (uma vez)
+
+- *Settings → Pages → Source*: **GitHub Actions**.
+- *Settings → Actions → General → Workflow permissions*: **Read and write**.
+- Secret `FRED_API_KEY` (recomendado).
+
+O painel fica em `https://gabrielrega.github.io/fpas-qpm/` e esta documentação em `/docs/`.

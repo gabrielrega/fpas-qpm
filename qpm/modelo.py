@@ -1,13 +1,13 @@
 """Especificação do QPM: economia aberta canônica (Berg, Karam e Laxton, 2006),
 calibrada para o Brasil, com bloco externo dos EUA.
 
-Unidades: níveis em 100*log; taxas (juros, inflação, crescimento) em
-100*log(1 + taxa/100), isto é, % a.a. com capitalização contínua. Assim a
+Unidades: níveis em 100·log; taxas (juros, inflação, crescimento) em
+100·log(1 + taxa/100), isto é, % a.a. com capitalização contínua. Assim a
 equação de Fisher e as anualizações ficam exatas. A interface converte de volta
-para % a.a. comum (ver TAXAS_LOG). Variações trimestrais são anualizadas
-(DLA_ = 400 * variação trimestral do log).
+para % a.a. comum (ver `TAXAS_LOG`). Variações trimestrais são anualizadas
+(``DLA_`` = 400 × variação trimestral do log).
 
-Sintaxe das equações: X{-1} é a defasagem, X{+1} a expectativa um trimestre à
+Sintaxe das equações: ``X{-1}`` é a defasagem, ``X{+1}`` a expectativa um trimestre à
 frente; defasagens e avanços maiores que 1 viram variáveis auxiliares.
 """
 
@@ -51,6 +51,7 @@ PARAMETROS = {
     "rho_rrrw": 0.95, "rrrw_ss": 0.75,
 }
 
+"""Calibração do QPM, por bloco. Taxas de longo prazo (``g_ss``, ``pi_ss``, ``prem_ss``, ``dz_ss``, ``pirw_ss``, ``rrrw_ss``) em % a.a. contínua; ``nuci_ss`` em %; os demais são adimensionais. Ver a nota técnica."""
 # Desvios-padrão dos choques (mesmas unidades das variáveis). Definem a divisão
 # entre tendência e hiato no filtro de Kalman.
 CHOQUES = {
@@ -75,6 +76,7 @@ CHOQUES = {
     "SHK_RR_RW_BAR": 0.15,
 }
 
+"""Desvios-padrão dos choques, nas unidades da equação de cada um (p.p. de hiato, p.p. a.a. de inflação ou de juros, % do câmbio real). Dividem tendência e hiato no filtro e medem o tamanho dos tunes."""
 EQUACOES = [
     # --- Demanda agregada
     "L_GDP_GAP = b1*L_GDP_GAP{-1} - b2*MCI + b3*L_GDP_RW_GAP + SHK_L_GDP_GAP",
@@ -128,6 +130,7 @@ EQUACOES = [
     "RR_RW_BAR = rho_rrrw*RR_RW_BAR{-1} + (1-rho_rrrw)*rrrw_ss + SHK_RR_RW_BAR",
 ]
 
+"""Equações do modelo, trimestrais, em texto: ``X{-1}`` é a defasagem e ``X{+1}`` a expectativa um trimestre à frente. Lidas por `qpm.motor.ler_modelo`."""
 # D4L_CPI_TAR é a meta percebida, observada pela mediana do Focus para o IPCA
 # de 3 anos-calendário à frente (ver qpm/dados.py), e não a meta do CMN.
 
@@ -139,7 +142,9 @@ OBSERVAVEIS = [
     "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "RS", "L_Z",
     "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW",
 ]
+"""Variáveis observadas no filtro de Kalman (filtro univariado do hiato)."""
 OBSERVAVEIS_MV = OBSERVAVEIS[:4] + ["UNR", "NUCI"] + OBSERVAVEIS[4:]
+"""Observáveis do filtro multivariado (com desemprego e utilização da capacidade), usado só em ``analises/teste_filtro_multivariado.py``."""
 
 # Variáveis que o analista pode fixar (tunes) e o choque que absorve cada uma.
 # Tunes no mesmo trimestre precisam de choques diferentes.
@@ -158,6 +163,7 @@ TUNAVEIS = {
     "DLA_CPI_RW":   {"choque": "SHK_DLA_CPI_RW",   "rotulo": "CPI EUA tri anualizado (%)"},
     "RS_RW":        {"choque": "SHK_RS_RW",        "rotulo": "Fed funds (% a.a.)"},
 }
+"""Variáveis tunáveis: choque que absorve cada tune e rótulo exibido. Tunes no mesmo trimestre precisam de choques diferentes."""
 
 # Séries mostradas no painel
 ROTULOS = {
@@ -182,6 +188,7 @@ ROTULOS = {
     "DLA_CPI_RW": "CPI EUA tri anualizado (%)",
     "RS_RW": "Fed funds (% a.a.)",
 }
+"""Séries mostradas no painel e seus rótulos, com a unidade exibida."""
 
 # Variáveis em taxa contínua: exibição em % comum = (exp(x/100) - 1) * 100,
 # e o valor de um tune em % comum entra como 100*log(1 + v/100).
@@ -189,9 +196,11 @@ TAXAS_LOG = [
     "DLA_CPI", "D4L_CPI", "DLA_CPIX", "D4L_CPIX", "DLA_CPIN", "D4L_CPIN", "D4L_CPI_TAR", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
     "RS", "RR", "RR_BAR", "PREM", "DLA_CPI_RW", "D4L_CPI_RW", "RS_RW", "RR_RW", "RR_RW_BAR",
 ]
+"""Variáveis em taxa contínua (100·log(1 + r/100)); a interface mostra em % a.a. comum."""
 
 # Pesos dos grupos do IPCA usados para montar núcleo e não-núcleo (fixos; vêm da
 # estimação de pesos do satélite de IPCA, origem ago/26). Ver qpm/dados.py.
 PESOS_GRUPOS = {"alim": 0.155, "ind": 0.221, "serv": 0.365, "adm": 0.260}
+"""Pesos fixos dos grupos do IPCA (alimentação no domicílio, industriais, serviços e administrados), origem ago/26."""
 NUCLEO = ["ind", "serv"]
 NAO_NUCLEO = ["alim", "adm"]

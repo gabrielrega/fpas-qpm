@@ -1,0 +1,45 @@
+# Decisões (ADR)
+
+Cada decisão de modelagem e de arquitetura fica registrada num ADR (*Architecture Decision Record*): contexto, decisão, alternativas consideradas e consequências. Os ADRs não são editados depois de aceitos; uma decisão nova que muda outra ganha um ADR próprio, que cita o anterior.
+
+Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do código, do CHANGELOG e dos testes em `analises/`. Estão marcados como "a revisar" até a revisão do autor.
+
+| ADR | Decisão | Data | Status |
+|---|---|---|---|
+| [0001](0001-qpm-canonico-calibrado.md) | QPM canônico de economia aberta, calibrado, em Python, só com dados públicos | 2026-11 | Aceita, a revisar |
+| [0002](0002-nuvem-actions-pages-motor-duplicado.md) | Nuvem sem servidor: GitHub Actions, painel estático e motor duplicado em JavaScript | 2026-12-13 | Aceita, a revisar |
+| [0003](0003-vintages-imutaveis.md) | Vintages imutáveis, gravadas só quando os dados ou o modelo mudam | 2026-12-13 | Aceita, a revisar |
+| [0004](0004-taxas-em-capitalizacao-continua.md) | Taxas em capitalização contínua dentro do modelo | 2026-12-13 | Aceita, a revisar |
+| [0005](0005-juro-real-ex-ante-12-meses.md) | Juro real ex ante pela inflação esperada para 12 meses | 2026-12-14 | Aceita, a revisar |
+| [0006](0006-meta-percebida.md) | Meta percebida no lugar da meta do CMN | 2026-12-14 | Aceita, a revisar |
+| [0007](0007-sem-curto-prazo-automatico.md) | Curto prazo por modelos próprios, sem Focus nem realizado automático | 2026-12-14 | Aceita, a revisar |
+| [0008](0008-inflacao-em-dois-blocos.md) | Inflação em dois blocos: núcleo com Phillips e choque de oferta que se dissipa | 2026-12-14 | Aceita, a revisar |
+| [0009](0009-inercia-em-12-meses.md) | Inércia do núcleo pela inflação de 12 meses | 2026-12-14 | Aceita, a revisar |
+| [0010](0010-cambio-real-fora-da-is.md) | Câmbio real fora da curva IS; IS recalibrada pelo teste | 2026-12-14 | Aceita, a revisar |
+| [0011](0011-potencial-flexivel.md) | PIB potencial mais flexível | 2026-12-14 | Aceita, a revisar |
+| [0012](0012-filtro-univariado.md) | Filtro univariado; desemprego e capacidade fora do filtro | 2026-12-14 | Aceita, a revisar |
+| [0013](0013-ancoras-pelo-teste-fora-da-amostra.md) | Âncoras revistas pelo teste fora da amostra do IPCA e da Selic | 2026-12-14 | Aceita, a revisar |
+| [0014](0014-tunes-exatos-nao-antecipados.md) | Tunes exatos, um choque por equação, não antecipados | 2026-12-13 | Aceita, a revisar |
+| [0015](0015-satelites-so-sugerem.md) | Satélites só sugerem tunes e replicam as skills | 2026-12-14 | Aceita, a revisar |
+| [0016](0016-premissas-externas-so-eua.md) | Premissas externas só dos EUA, por fontes oficiais | 2026-12-14 | Aceita, a revisar |
+| [0017](0017-avaliacao-ex-post-em-tres-parcelas.md) | Avaliação ex post em três parcelas, recalculada a cada vintage | 2026-12-14 | Aceita, a revisar |
+| [0018](0018-cambio-real-bilateral-e-nominal-por-identidade.md) | Câmbio real bilateral com os EUA; câmbio nominal por identidade | 2026-12-13 | Aceita, a revisar |
+| [0019](0019-nucleo-com-pesos-fixos.md) | Núcleo com pesos fixos e dessazonalização própria | 2026-12-14 | Aceita, a revisar |
+| [0020](0020-documentacao-como-parte-do-programa.md) | Documentação como parte do programa | 2026-12-15 | Aceita |
+
+## Como escrever um ADR novo
+
+Copie o modelo abaixo para `docs/adr/NNNN-titulo-curto.md`, com o próximo número, e inclua o arquivo nesta tabela e no `nav` do `mkdocs.yml`. Os testes acusam ADR fora do índice ou sem uma das quatro seções.
+
+```markdown
+# ADR NNNN — Título da decisão
+
+- **Status:** Proposta | Aceita | Substituída pelo ADR NNNN
+- **Data da decisão:** AAAA-MM-DD
+- **Origem:** versão, teste em analises/, discussão
+
+## Contexto
+## Decisão
+## Alternativas
+## Consequências
+```

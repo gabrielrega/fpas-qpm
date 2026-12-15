@@ -1,6 +1,6 @@
 """Relatório da rodada: documento da projeção da casa congelada.
 
-Uso: python -m qpm.relatorio rodadas/<arquivo>.resultado.json [--sem-focus]
+Uso: ``python -m qpm.relatorio rodadas/<arquivo>.resultado.json [--sem-focus]``
 
 Grava, ao lado do resultado:
 - <arquivo>.relatorio.md   : o relatório (Padrão Macro: vírgula decimal, taxas
@@ -28,12 +28,40 @@ FOCUS_IND = {"IPCA": "ipca", "PIB Total": "pib", "Selic": "selic", "Câmbio": "c
 
 # ------------------------------------------------------------------ formatos
 def n(v, d=1):
+    """Número no padrão brasileiro (vírgula decimal, ponto de milhar).
+
+    Parameters
+    ----------
+    v : float or None
+        Valor.
+    d : int, default 1
+        Casas decimais.
+
+    Returns
+    -------
+    str
+        Número formatado, ou ``"–"`` se `v` for ``None``.
+    """
     if v is None:
         return "–"
     return f"{v:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 def s(v, d=1):
+    """Número com sinal explícito (``+0,3``), para diferenças.
+
+    Parameters
+    ----------
+    v : float or None
+        Valor.
+    d : int, default 1
+        Casas decimais.
+
+    Returns
+    -------
+    str
+        Número formatado com sinal, ou ``"–"``.
+    """
     if v is None:
         return "–"
     t = n(v, d)
@@ -41,11 +69,37 @@ def s(v, d=1):
 
 
 def data_br(iso):
+    """Data ISO em ``dd/mm/aaaa``.
+
+    Parameters
+    ----------
+    iso : str
+        Data ou data-hora ISO 8601.
+
+    Returns
+    -------
+    str
+        Data no formato brasileiro.
+    """
     return dt.date.fromisoformat(iso[:10]).strftime("%d/%m/%Y")
 
 
 # ------------------------------------------------------------------ Focus
 def focus_anual(anos):
+    """Medianas do Focus mais recentes para IPCA, PIB, Selic e câmbio.
+
+    Parameters
+    ----------
+    anos : list of int
+        Anos-calendário de referência.
+
+    Returns
+    -------
+    dict
+        ``{"data": "AAAA-MM-DD", "valores": {ano: {"ipca", "pib", "selic",
+        "cambio"}}}``. IPCA e PIB em % no ano; Selic em % a.a. e câmbio em
+        R$/US$ no fim do ano.
+    """
     ini = (dt.date.today() - dt.timedelta(days=20)).isoformat()
     filtro = ("(" + " or ".join(f"Indicador eq '{i}'" for i in FOCUS_IND) + ")"
               f" and baseCalculo eq 0 and Data ge '{ini}'")
@@ -60,6 +114,23 @@ def focus_anual(anos):
 
 # ------------------------------------------------------------------ relatório
 def montar(res: dict, est: dict, focus: dict | None) -> str:
+    """Texto Markdown do relatório da rodada, no Padrão Macro.
+
+    Parameters
+    ----------
+    res : dict
+        Resultado congelado.
+    est : dict
+        Estado da vintage de base.
+    focus : dict or None
+        Saída de `focus_anual` (ou o ``.focus.json`` guardado).
+
+    Returns
+    -------
+    str
+        Relatório em Markdown: síntese, projeção anual casa × base × Focus, nota,
+        tunes, ponto de partida, trajetória trimestral, método e fontes.
+    """
     T = res["ultimo_trimestre"]
     ano0 = int(T[:4]) + (1 if T.endswith("Q4") else 0)
     anos = [ano0, ano0 + 1, ano0 + 2]
@@ -205,6 +276,18 @@ table:has(th:nth-child(6):last-child) td:last-child {{ text-align: left; }} em {
 
 
 def gerar(arq: Path, com_focus=True):
+    """Gera o relatório da rodada ao lado do resultado.
+
+    Grava ``<rodada>.relatorio.md``, ``<rodada>.relatorio.html`` e, se ainda
+    não existir, ``<rodada>.focus.json`` com o Focus do momento.
+
+    Parameters
+    ----------
+    arq : pathlib.Path
+        Caminho do ``.resultado.json``.
+    com_focus : bool, default True
+        Buscar o Focus quando não houver ``.focus.json``.
+    """
     res = json.loads(arq.read_text())
     est = json.loads((RAIZ / "vintages" / res["base_vintage"] / "estado.json").read_text())
     stem = arq.name.replace(".resultado.json", "")
@@ -229,6 +312,7 @@ def gerar(arq: Path, com_focus=True):
 
 
 def main():
+    """Linha de comando: ``python -m qpm.relatorio <resultado> [--sem-focus]``."""
     ap = argparse.ArgumentParser()
     ap.add_argument("arquivo")
     ap.add_argument("--sem-focus", action="store_true")

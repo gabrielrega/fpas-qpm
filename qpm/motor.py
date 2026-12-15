@@ -52,6 +52,28 @@ def _expandir(equacoes, choques):
 
 @dataclass
 class Modelo:
+    """Forma estrutural linear do QPM.
+
+    O sistema é ``A·E[x(t+1)] + B·x(t) + C·x(t-1) + D·e(t) + k = 0``, com uma
+    equação por variável, todas trimestrais e nas unidades do modelo (níveis em
+    100·log; taxas em % a.a. com capitalização contínua; ver `qpm.modelo`).
+
+    Attributes
+    ----------
+    variaveis : list of str
+        Variáveis endógenas, na ordem das equações (inclui as auxiliares
+        ``AUX_*`` criadas para defasagens e avanços maiores que 1).
+    choques : list of str
+        Choques estruturais (``SHK_*``), na ordem de `modelo.CHOQUES`.
+    A, B, C : numpy.ndarray
+        Matrizes n × n dos coeficientes de x(t+1), x(t) e x(t-1).
+    D : numpy.ndarray
+        Matriz n × m dos coeficientes dos choques.
+    k : numpy.ndarray
+        Vetor n de constantes.
+    params : dict
+        Parâmetros usados na montagem (`modelo.PARAMETROS` com eventuais trocas).
+    """
     variaveis: list[str]
     choques: list[str]
     A: np.ndarray  # coeficientes de x_{t+1}
@@ -62,10 +84,45 @@ class Modelo:
     params: dict = field(default_factory=dict)
 
     def idx(self, v):
+        """Posição de uma variável no vetor de estado.
+
+        Parameters
+        ----------
+        v : str
+            Nome da variável.
+
+        Returns
+        -------
+        int
+            Índice de `v` em `variaveis`.
+        """
         return self.variaveis.index(v)
 
 
 def ler_modelo(params=None) -> Modelo:
+    """Monta a forma estrutural a partir das equações em texto de `qpm.modelo`.
+
+    Cada equação é lida com sympy, os parâmetros são substituídos e os
+    coeficientes de x(t+1), x(t), x(t-1) e dos choques vão para as matrizes
+    A, B, C e D. Defasagens e avanços maiores que 1 viram variáveis auxiliares.
+
+    Parameters
+    ----------
+    params : dict, optional
+        Parâmetros que substituem os de `modelo.PARAMETROS` (útil nos testes de
+        variantes). Os demais ficam como estão.
+
+    Returns
+    -------
+    Modelo
+        Matrizes do sistema, trimestrais, nas unidades do modelo.
+
+    Raises
+    ------
+    ValueError
+        Se uma variável for definida duas vezes, se aparecer símbolo
+        desconhecido ou se uma equação não for linear.
+    """
     params = dict(M.PARAMETROS, **(params or {}))
     choques = list(M.CHOQUES)
     eqs = _expandir(M.EQUACOES, choques)
@@ -121,6 +178,23 @@ def ler_modelo(params=None) -> Modelo:
 # ---------------------------------------------------------------------------
 @dataclass
 class Solucao:
+    """Solução de expectativas racionais do QPM.
+
+    Forma reduzida ``x(t) = c + P·x(t-1) + Q·e(t)``, trimestral, nas unidades do
+    modelo. É o que a vintage grava e o que ``site/motor.js`` usa para refazer a
+    projeção no navegador.
+
+    Attributes
+    ----------
+    modelo : Modelo
+        Forma estrutural de origem.
+    c : numpy.ndarray
+        Vetor n de constantes.
+    P : numpy.ndarray
+        Matriz n × n de transição.
+    Q : numpy.ndarray
+        Matriz n × m de impacto dos choques.
+    """
     modelo: Modelo
     c: np.ndarray
     P: np.ndarray
@@ -128,9 +202,35 @@ class Solucao:
 
 
 def resolver(m: Modelo, tol=1e-12, max_iter=200000) -> Solucao:
-    """Resolve A P² + B P + C = 0 pela iteração P ← -(B + A P)⁻¹ C, que
-    converge para a solução estável quando ela existe e é única (raízes
-    unitárias das tendências contam como estáveis)."""
+    """Resolve as expectativas racionais do modelo.
+
+    Encontra P em ``A·P² + B·P + C = 0`` pela iteração ``P ← −(B + A·P)⁻¹·C``,
+    que converge para a solução estável quando ela existe e é única. Raízes
+    unitárias das tendências (PIB potencial, câmbio real de equilíbrio) contam
+    como estáveis. Depois verifica a condição de Blanchard-Kahn e calcula
+    ``Q = −(A·P + B)⁻¹·D`` e ``c = −(A·P + A + B)⁻¹·k``.
+
+    Parameters
+    ----------
+    m : Modelo
+        Forma estrutural.
+    tol : float, default 1e-12
+        Critério de convergência (máxima diferença absoluta entre iterações).
+    max_iter : int, default 200000
+        Número máximo de iterações.
+
+    Returns
+    -------
+    Solucao
+        Forma reduzida trimestral, nas unidades do modelo.
+
+    Raises
+    ------
+    RuntimeError
+        Se a iteração não convergir, se o resíduo da equação matricial passar de
+        1e-8, se a solução for explosiva ou se a condição de Blanchard-Kahn
+        falhar.
+    """
     n = len(m.variaveis)
     P = np.zeros((n, n))
     for it in range(max_iter):
@@ -176,9 +276,36 @@ def _checar_unicidade(m: Modelo):
 # ---------------------------------------------------------------------------
 def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
            var_med=1e-4, var_inicial=1e4, desvios=None):
-    """Filtra e suaviza. Y: T x k, com NaN onde falta dado. `desvios`: desvios-padrão
-    dos choques (padrão: modelo.CHOQUES); para refazer o filtro de uma vintage
-    antiga, passe os dela."""
+    """Filtro e suavizador de Kalman sobre a forma reduzida.
+
+    Estado ``x(t) = c + P·x(t-1) + Q·e(t)``, com ``e ~ N(0, diag(σ²))``;
+    medida ``y(t) = H·x(t) + u(t)``, em que H seleciona as observáveis e u tem
+    variância `var_med`. Dados faltantes (NaN) são tratados trimestre a
+    trimestre. O suavizador é o de Rauch-Tung-Striebel.
+
+    Parameters
+    ----------
+    sol : Solucao
+        Solução do modelo.
+    Y : numpy.ndarray
+        Matriz T × k das observáveis, trimestral, nas unidades do modelo
+        (níveis em 100·log; taxas em % a.a. contínuas), com NaN onde falta dado.
+    observaveis : list of str
+        Nome das k colunas de `Y` (variáveis do modelo).
+    var_med : float, default 1e-4
+        Variância do erro de medida, igual para todas as observáveis.
+    var_inicial : float, default 1e4
+        Variância inicial do estado (inicialização quase difusa, com estado
+        inicial zero).
+    desvios : dict, optional
+        Desvios-padrão dos choques por nome. Padrão: `modelo.CHOQUES`. Para
+        refazer o filtro de uma vintage antiga, passe os dela.
+
+    Returns
+    -------
+    numpy.ndarray
+        Estado suavizado, T × n, trimestral, nas unidades do modelo.
+    """
     m = sol.modelo
     n = len(m.variaveis)
     H = np.zeros((len(observaveis), n))
@@ -218,7 +345,24 @@ def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
 # Projeção com tunes
 # ---------------------------------------------------------------------------
 def alvo_linha(sol: Solucao, var: str):
-    """Linha (sobre o vetor de estado) e transformação do valor para um tune."""
+    """Linha do vetor de estado e conversão de unidade para um tune.
+
+    Parameters
+    ----------
+    sol : Solucao
+        Solução do modelo.
+    var : str
+        Variável tunável (`modelo.TUNAVEIS`). ``"S"`` é o câmbio nominal R$/US$.
+
+    Returns
+    -------
+    int
+        Índice da variável no estado (``L_S`` para ``"S"``).
+    callable
+        Converte o valor do tune da unidade exibida para a do modelo: R$/US$ para
+        100·log; % a.a. comum para 100·log(1 + v/100) nas taxas de
+        `modelo.TAXAS_LOG`; identidade nas demais.
+    """
     m = sol.modelo
     if var == "S":
         return m.idx("L_S"), lambda v: 100.0 * np.log(v)
@@ -228,7 +372,22 @@ def alvo_linha(sol: Solucao, var: str):
 
 
 def exibir(var: str, valores):
-    """Converte da unidade do modelo para a unidade mostrada ao analista."""
+    """Converte da unidade do modelo para a unidade mostrada ao analista.
+
+    Parameters
+    ----------
+    var : str
+        Nome da variável. ``"S"`` e ``"L_S"`` são o câmbio nominal.
+    valores : array_like
+        Valores na unidade do modelo.
+
+    Returns
+    -------
+    numpy.ndarray
+        Câmbio em R$/US$ (``exp(x/100)``); taxas de `modelo.TAXAS_LOG` em % a.a.
+        comum (``(exp(x/100) − 1)·100``); demais variáveis sem mudança (hiatos em
+        %, prêmio em p.p.).
+    """
     v = np.asarray(valores, float)
     if var == "S" or var == "L_S":
         return np.exp(v / 100.0)
@@ -238,12 +397,39 @@ def exibir(var: str, valores):
 
 
 def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None):
-    """Projeta h trimestres a partir do estado x0.
+    """Projeta o modelo a partir de um estado, com tunes exatos.
 
-    tunes: lista de dicts {"var", "passo" (1..h), "valor"}. Cada tune fixa a
-    variável exatamente; o choque associado é escolhido a cada trimestre, sem
-    ser antecipado pelos agentes nos trimestres anteriores.
-    Devolve (trajetória h x n, choques h x m).
+    A cada trimestre, a projeção sem choque é ``c + P·x(t-1)``. Se houver tunes
+    no trimestre, resolve o sistema ``Q[linhas, choques]·e = alvo − previsão``
+    para os choques associados (`modelo.TUNAVEIS`), um choque por tune. Os
+    choques não são antecipados pelos agentes nos trimestres anteriores.
+
+    Parameters
+    ----------
+    sol : Solucao
+        Solução do modelo.
+    x0 : numpy.ndarray
+        Estado no último trimestre do histórico (unidades do modelo).
+    h : int
+        Horizonte, em trimestres.
+    tunes : list of dict, optional
+        Cada tune tem ``"var"`` (variável tunável), ``"passo"`` (1 a h) e
+        ``"valor"`` (na unidade exibida: % a.a. comum, %, R$/US$).
+
+    Returns
+    -------
+    X : numpy.ndarray
+        Trajetória h × n, trimestral, nas unidades do modelo.
+    E : numpy.ndarray
+        Choques usados, h × m, nas unidades dos choques (divida pelo desvio para
+        ter em desvios-padrão).
+
+    Raises
+    ------
+    ValueError
+        Se dois tunes do mesmo trimestre usarem o mesmo choque.
+    numpy.linalg.LinAlgError
+        Se o sistema dos tunes for singular.
     """
     m = sol.modelo
     n, ns = len(m.variaveis), len(m.choques)
