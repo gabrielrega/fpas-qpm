@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 — 2026-12-15
+
+Fase 1 do roadmap, primeiro satélite novo.
+
+- **Satélite Copom** (`satelites/copom`, ADR 0026): probit ordenado da mudança de ritmo das decisões desde 2006, com o calendário das reuniões tirado do Focus. Probabilidades da próxima decisão, trajetória simulada da meta nas próximas oito reuniões (mediana, média e faixa de 90%) e sugestão de Selic efetiva média para os quatro próximos trimestres. Modo condicionado à expectativa de inflação e à atividade da casa. Na avaliação pseudo-fora da amostra desde 2014, erra menos que repetir a última decisão de uma a quatro reuniões à frente. Workflow `satelite-copom.yml`, também no laboratório e nos gatilhos do Pages.
+- **Assinatura da vintage** passa a incluir o código do leque, da decomposição e dos blocos a jusante (`rodada.ARQUIVOS_MODELO`), e a rodada automática dispara com mudanças neles.
+
 ## 1.3.0 — 2026-12-15
 
 Fase 1 do roadmap, blocos centrais: a projeção ganha incerteza e história.

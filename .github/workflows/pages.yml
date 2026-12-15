@@ -3,11 +3,11 @@ name: Publicar interface
 on:
   push:
     branches: [main]
-    paths: ["site/**", "qpm/**", "satelites/**", "analises/**", "docs/**", "mkdocs.yml", "mkdocs_hooks.py",
+    paths: ["site/**", "qpm/**", "satelites/**", "blocos/**", "fpas/**", "analises/**", "docs/**", "mkdocs.yml", "mkdocs_hooks.py",
             "ROADMAP.md", "CHANGELOG.md", "requirements-docs.txt", ".github/workflows/pages.yml"]
   # Depois de cada rodada, satélite ou congelamento (publicar sem mudança é inofensivo)
   workflow_run:
-    workflows: ["Rodada automática", "Satélite IPCA", "Satélite PIB", "Satélite EUA", "Congelar projeção da casa"]
+    workflows: ["Rodada automática", "Satélite IPCA", "Satélite PIB", "Satélite Copom", "Satélite EUA", "Congelar projeção da casa"]
     types: [completed]
   workflow_dispatch:
 

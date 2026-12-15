@@ -16,6 +16,7 @@ Revisto em 15/12/2026 (energia movida para a Fase 6; Fase 0 feita na 1.2.0). As 
 |---|---|---|---|---|
 | IPCA bottom-up (`satelites/ipca`) | IPCA mensal por grupo até dez do ano seguinte; sugere IPCA cheio e núcleo para 2 trimestres | mensal | pseudo-OOS contra sazonal ingênuo, modelo direto e Focus | `ipca-mensal` |
 | Nowcast do PIB (`satelites/pib`) | PIB do trimestre corrente por bridge equations | a cada indicador | pseudo-OOS por meses de informação, DM contra AR(1) | `nowcast-pib-trimestral` |
+| Copom (`satelites/copom`) | probabilidades das próximas decisões e Selic média de 4 trimestres, por probit ordenado do ritmo | semanal e a cada reunião | pseudo-OOS contra repetir a última decisão, manutenção e Focus | — |
 | Premissas externas, EUA (`satelites/externo`) | fed funds, CPI e hiato dos EUA pelo FOMC e pelo CBO, 12 trimestres | a cada reunião com projeções | premissa oficial | — |
 
 Desde a 1.2.0, os três seguem o contrato comum (ficha, edição padrão, relatório próprio, página gerada no painel); o de IPCA tem também o modo condicionado ao câmbio da casa. Na 1.3.0, a projeção ganhou leque de incerteza e decomposição por choques (blocos centrais da Fase 1).
@@ -71,7 +72,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Copom | O que o Copom faz nas próximas reuniões? | Probit ordenado das decisões com inflação, expectativas, hiato e câmbio; curva de DI só como referência | Atas e decisões (BCB), Focus, ETTJ (Anbima) | `RS` | 1 |
+| Copom | O que o Copom faz nas próximas reuniões? | Feito na 1.4.0: probit ordenado da mudança de ritmo das decisões, com expectativas, juro real e atividade; Focus só como referência | Atas e decisões (BCB), Focus, ETTJ (Anbima) | `RS` | 1 |
 | Curva de juros | Quanto da curva é expectativa de Selic e quanto é prêmio? | Nelson-Siegel dinâmico e decomposição em prêmio de prazo | ETTJ (Anbima), Tesouro Direto | `PREM` (referência) | 4 |
 | Crédito e condições financeiras | As condições financeiras estão apertando além da Selic? | Índice de condições financeiras com spreads, concessões, inadimplência e bolsa | BCB (crédito), B3 (Ibovespa) | `L_GDP_GAP` (choque de demanda) | 4 |
 

@@ -7,7 +7,7 @@ on:
   # Mudança no modelo ou na coleta gera vintage nova (o hash inclui o modelo)
   push:
     branches: [main]
-    paths: ["qpm/modelo.py", "qpm/motor.py", "qpm/dados.py", "qpm/rodada.py", ".github/workflows/rodada.yml"]
+    paths: ["qpm/modelo.py", "qpm/motor.py", "qpm/leque.py", "qpm/decomposicao.py", "qpm/dados.py", "qpm/rodada.py", "blocos/**", ".github/workflows/rodada.yml"]
   workflow_dispatch:
     inputs:
       forcar:

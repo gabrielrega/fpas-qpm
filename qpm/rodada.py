@@ -25,6 +25,9 @@ VINTAGES = RAIZ / "vintages"
 SITE_DADOS = RAIZ / "site" / "data"
 HORIZONTE = 16
 DECOMPOR_DESDE = "2015Q1"
+ARQUIVOS_MODELO = ["qpm/modelo.py", "qpm/motor.py", "qpm/leque.py", "qpm/decomposicao.py",
+                   "blocos/mercado.py", "blocos/pib_nominal.py", "blocos/trabalho.py", "blocos/jusante.py"]
+"""Arquivos cujo código (sem documentação) entra na assinatura da vintage."""
 
 MOSTRAR = list(M.ROTULOS)
 
@@ -312,7 +315,8 @@ def assinatura(csv: str) -> str:
     """Assinatura da vintage: dados e código do modelo.
 
     A vintage muda quando mudam os dados ou o próprio modelo (equações,
-    calibração ou motor), e não quando muda só a documentação.
+    calibração, motor, leque, decomposição e blocos a jusante), e não quando
+    muda só a documentação.
 
     Parameters
     ----------
@@ -322,10 +326,10 @@ def assinatura(csv: str) -> str:
     Returns
     -------
     str
-        Primeiros 16 caracteres do SHA-256 da base e do código de
-        ``qpm/modelo.py`` e ``qpm/motor.py`` sem documentação.
+        Primeiros 16 caracteres do SHA-256 da base e do código, sem
+        documentação, de `ARQUIVOS_MODELO`.
     """
-    codigo = "".join(codigo_sem_documentacao(RAIZ / "qpm" / f) for f in ("modelo.py", "motor.py"))
+    codigo = "".join(codigo_sem_documentacao(RAIZ / f) for f in ARQUIVOS_MODELO)
     return hashlib.sha256((csv + codigo).encode()).hexdigest()[:16]
 
 
