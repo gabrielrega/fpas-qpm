@@ -19,7 +19,7 @@ def sol():
     return motor.resolver(motor.ler_modelo())
 
 
-def estado_ss(sol, n=3000):
+def estado_ss(sol, n=20000):   # dívida volta devagar (autovalor ~0,996)
     x = np.zeros(len(sol.modelo.variaveis))
     for _ in range(n):
         x = sol.c + sol.P @ x
@@ -338,3 +338,44 @@ console.log(JSON.stringify({{serie: r.serie, dec: r.decomposicao}}));
     for v, d in dec_py["tunes"].items():
         for g, x in d.items():
             assert np.allclose(x, out["dec"]["tunes"][v][g], atol=2e-4), (v, g)
+
+
+def test_bloco_fiscal_estado_estacionario(sol):
+    """Dívida, primário e prêmio voltam ao longo prazo; o primário de equilíbrio estabiliza a dívida."""
+    m = sol.modelo
+    x = estado_ss(sol)
+    p = M.PARAMETROS
+    assert x[m.idx("DIV")] == pytest.approx(p["div_ss"], abs=1e-4)
+    assert x[m.idx("PRIM")] == pytest.approx(p["prim_ss"], abs=1e-4)
+    assert x[m.idx("PREM")] == pytest.approx(p["prem_ss"], abs=1e-4)
+    assert x[m.idx("IMP")] == pytest.approx(0, abs=1e-6)
+    assert x[m.idx("E12")] == pytest.approx(p["pi_ss"], abs=1e-4)
+    # primário que estabiliza a dívida: d · (r − g)
+    assert p["prim_ss"] == pytest.approx(p["div_ss"] / 100 * (x[m.idx("RR_BAR")] - p["g_ss"]), abs=1e-3)
+
+
+def test_bloco_fiscal_canais(sol):
+    """Contração do primário: hiato cai no curto prazo, dívida cai e o prêmio cede."""
+    m = sol.modelo
+    x0 = estado_ss(sol)
+    e = np.zeros(len(m.choques))
+    e[m.choques.index("SHK_PRIM")] = 1.0
+    X = [sol.c + sol.P @ x0 + sol.Q @ e]
+    for _ in range(11):
+        X.append(sol.c + sol.P @ X[-1])
+    X = np.array(X) - x0
+    assert X[0, m.idx("PRIM")] == pytest.approx(1.0, abs=1e-8)
+    assert X[0, m.idx("L_GDP_GAP")] < 0          # impulso negativo
+    assert X[11, m.idx("DIV")] < 0               # dívida menor
+    assert X[0, m.idx("PREM")] < 0               # prêmio cai com o primário acima do de equilíbrio
+
+
+def test_credibilidade_endogena(sol):
+    """Inflação acima da meta percebida puxa a meta percebida para cima."""
+    m = sol.modelo
+    x0 = estado_ss(sol)
+    e = np.zeros(len(m.choques))
+    e[m.choques.index("SHK_DLA_CPIN")] = 5.0
+    x1 = sol.c + sol.P @ x0 + sol.Q @ e
+    x2 = sol.c + sol.P @ x1
+    assert x2[m.idx("D4L_CPI_TAR")] > x0[m.idx("D4L_CPI_TAR")] + 1e-4

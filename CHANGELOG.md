@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.10.0 — 2026-12-15
+
+Fase 3 do roadmap, blocos centrais.
+
+- **Bloco fiscal** (ADR 0034): primário estrutural persistente que reage devagar à dívida, primário observado (NFSP primária do governo geral em 12 meses, SGS 5793), impulso fiscal na curva IS (`b5`), dívida bruta (DBGG, SGS 13762) pela dinâmica de r − g e prêmio de risco ligado à dívida e ao primário abaixo do que estabiliza a dívida (3,6% do PIB). Primário e dívida no filtro e tunáveis.
+- **Credibilidade endógena:** a meta percebida sobe quando a inflação de 12 meses fica acima dela (`c_cred`), e passa a ser tunável.
+- **Focus 12 meses no filtro** (`E12`, Olinda), com uma cunha em relação à expectativa do modelo.
+- Desvios dos choques reestimados com as observáveis novas (método do ADR 0033). Precisão fora da amostra praticamente igual (IPCA, Selic e PIB a 4 trimestres: 2,34, 2,06 e 3,16 p.p., contra 2,30, 2,02 e 3,26); na vintage de 15/12, o prêmio filtrado sobe para 6,5 p.p., a Selic de longo prazo fica perto de 1 p.p. acima e a dívida bruta vai a cerca de 98% do PIB em quatro anos.
+- Decomposição por choques com os grupos Fiscal e Expectativas de mercado; painel com primário, dívida e meta percebida na grade de tunes e o bloco fiscal na calibração.
+
 ## 1.9.0 — 2026-12-15
 
 - **Desvios dos choques estimados** (ADR 0033): máxima verossimilhança a posteriori pelo filtro de Kalman, com os parâmetros fixos e priori log-normal em torno da calibração anterior (`analises/estimar_variancias.py`). A log-verossimilhança sobe de −1.877 para −1.287 e o leque, antes estreito demais, passa a cobrir perto do nominal no passado (faixa de 70%: IPCA 77%, Selic 72%, PIB 68%, contra 57%, 53% e 55%). O hiato e a projeção central quase não mudam; as faixas ficam mais largas e os tunes parecem menores em desvios-padrão.
