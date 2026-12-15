@@ -1,6 +1,6 @@
 # Nowcast do PIB
 
-<span class='sub'>Edição 2026T4-m1 · independente · 2026T4, 1/3 meses · gerada em 2026-12-15 10:35 UTC</span>
+<span class='sub'>Edição 2026T4-m1 · independente · 2026T4, 1/3 meses · gerada em 2026-12-15 11:38 UTC</span>
 
 > Quanto o PIB cresce no trimestre ainda não divulgado, com os indicadores mensais já disponíveis?
 
@@ -93,6 +93,6 @@ AR(1) em dois passos.
 - **SGS 24364**: BCB SGS 24364
 - **SGS 28503**: BCB SGS 28503
 - **SGS 28473**: BCB SGS 28473
-- **IMFNow**: GitHub gabrielrega/imfnow-teste@resultados/rodada-bridge-48972683108
+- **IMFNow**: cópia local de gabrielrega/imfnow-teste/rodada-bridge-48972683108 (download falhou: falha ao baixar https://api.github.com/repos/gabrielrega/imfnow-teste/git/trees/resultados?recursive=1: HTTP Error 403: rate limit exceeded)
 
 *FPAS · satélite pib · só dados públicos.*

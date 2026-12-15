@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-14 · independente · dados até 14/12/2026 · gerada em 2026-12-15 10:35 UTC</span>
+<span class='sub'>Edição 2026-12-14 · independente · dados até 14/12/2026 · gerada em 2026-12-15 11:41 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global?
 
@@ -95,7 +95,7 @@ da projeção da casa.
 
 - **PTAX**: BCB SGS 1
 - **Treasury 10 anos**: FRED DGS10 (API)
-- **Juro 10 anos Brasil**: Tesouro Direto (prefixados)
+- **Juro 10 anos Brasil**: Tesouro Direto (prefixados), cópia local até 14/12/2026 (download falhou: <urlopen error [Errno 110] Connection timed out>)
 - **S&P 500**: Yahoo Finance ^GSPC
 - **Ibovespa**: Yahoo Finance ^BVSP
 - **BZ=F**: Yahoo Finance BZ=F
