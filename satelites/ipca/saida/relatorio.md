@@ -1,6 +1,6 @@
 # IPCA bottom-up
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11; Focus de 2026-12-11 · gerada em 2026-12-15 04:52 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11; Focus de 2026-12-11 · gerada em 2026-12-15 09:40 UTC</span>
 
 > Quanto vai ser o IPCA mês a mês até dezembro do ano seguinte, por grupo?
 
@@ -98,6 +98,17 @@ constante.
 
 ## Fontes
 
+- **SGS 433**: BCB SGS 433
+- **SGS 11428**: BCB SGS 11428
+- **SGS 4449**: BCB SGS 4449
+- **SGS 27864**: BCB SGS 27864
+- **SGS 27863**: BCB SGS 27863
+- **SGS 10844**: BCB SGS 10844
+- **SGS 3698**: BCB SGS 3698
+- **SGS 27574**: BCB SGS 27574
+- **SGS 27575**: BCB SGS 27575
+- **SGS 27576**: BCB SGS 27576
+- **SGS 27577**: BCB SGS 27577
 - **Focus**: BCB Olinda, boletim de 2026-12-11
 - **dessazonalização**: fatores implícitos do IBGE (SIDRA 118)
 
