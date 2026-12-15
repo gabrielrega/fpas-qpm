@@ -373,6 +373,64 @@ def serie_fred(codigo):
     return com_copia(f"fred_{codigo}", lambda: fred(codigo), f"FRED {codigo}{sufixo}")
 
 
+URL_TESOURO_DIRETO = ("https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/"
+                      "resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv")
+"""Preços e taxas diários dos títulos do Tesouro Direto (Tesouro Transparente, dados abertos)."""
+
+TIPOS_TESOURO = {
+    "Tesouro Prefixado": "LTN",
+    "Tesouro Prefixado com Juros Semestrais": "NTN-F",
+    "Tesouro IPCA+": "NTN-B Principal",
+    "Tesouro IPCA+ com Juros Semestrais": "NTN-B",
+}
+"""Títulos usados na curva (nome no Tesouro Direto → sigla)."""
+
+
+def _tesouro_fim_de_mes(conteudo):
+    import io
+    t = pd.read_csv(io.BytesIO(conteudo), sep=";", decimal=",", encoding="latin-1")
+    t.columns = [c.strip() for c in t.columns]
+    t = t[t["Tipo Titulo"].isin(TIPOS_TESOURO)].copy()
+    t["data"] = pd.to_datetime(t["Data Base"], dayfirst=True)
+    t["vencimento"] = pd.to_datetime(t["Data Vencimento"], dayfirst=True)
+    t["taxa"] = pd.to_numeric(t["Taxa Compra Manha"], errors="coerce")
+    t = t[t["taxa"] > 0]
+    fim = t.groupby(t["data"].dt.to_period("M"))["data"].transform("max")
+    t = t[t["data"] == fim]
+    t["tipo"] = t["Tipo Titulo"].map(TIPOS_TESOURO)
+    return t[["data", "tipo", "vencimento", "taxa"]].sort_values(["data", "tipo", "vencimento"]).reset_index(drop=True)
+
+
+def tesouro_direto():
+    """Taxas dos títulos prefixados e indexados ao IPCA no último dia útil de cada mês.
+
+    Baixa o arquivo diário do Tesouro Direto (`URL_TESOURO_DIRETO`), fica com
+    os títulos de `TIPOS_TESOURO` e o último dia de cada mês, e guarda a cópia
+    em ``dados/cache/tesouro_direto.csv``. Se o download falhar, usa a cópia.
+
+    Returns
+    -------
+    tabela : pandas.DataFrame
+        Colunas ``data`` (último dia útil do mês), ``tipo`` (sigla),
+        ``vencimento`` e ``taxa`` (taxa de compra da manhã, % a.a., base 252;
+        real para os títulos IPCA+).
+    fonte : str
+        Fonte efetiva.
+    """
+    arq = CACHE / "tesouro_direto.csv"
+    desc = "Tesouro Direto (Tesouro Transparente), taxas de compra"
+    try:
+        t = _tesouro_fim_de_mes(baixar(URL_TESOURO_DIRETO, timeout=180, navegador=True))
+        CACHE.mkdir(parents=True, exist_ok=True)
+        t.to_csv(arq, index=False)
+        return t, desc
+    except Exception as e:  # noqa: BLE001
+        if not arq.exists():
+            raise
+        t = pd.read_csv(arq, parse_dates=["data", "vencimento"])
+        return t, f"{desc}, cópia local até {t['data'].max():%d/%m/%Y} (download falhou: {e})"
+
+
 def informacao(series):
     """Conjunto de informação de uma edição: último dado e assinatura de cada série.
 

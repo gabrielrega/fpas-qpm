@@ -41,6 +41,8 @@ jobs:
         run: |
           python -m satelites.fiscal.rodar --forcar
           python -m satelites.fiscal.rodar --modo condicionado --forcar
+      - name: Curva de juros (coleta do Tesouro Direto)
+        run: python -c "from fpas import dados; t, f = dados.tesouro_direto(); print(f, len(t), t['data'].max())"
       - name: Satélite de crédito
         run: |
           python -m satelites.credito.rodar --forcar
