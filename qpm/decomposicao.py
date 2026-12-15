@@ -175,7 +175,7 @@ def para_estado(sol, xs: np.ndarray, desde: str, trimestres, variaveis=M.DECOMPO
     }
 
 
-def projecao(sol, dec: dict, E: np.ndarray, variaveis=None):
+def projecao(sol, dec: dict, E: np.ndarray, variaveis=None, EA=None):
     """Continua a decomposição na projeção.
 
     Parameters
@@ -188,6 +188,9 @@ def projecao(sol, dec: dict, E: np.ndarray, variaveis=None):
         Choques da projeção (h × m): zero na base, os dos tunes na casa.
     variaveis : list of str, optional
         Padrão: as de `dec`.
+    EA : numpy.ndarray, optional
+        Choques antecipados dos tunes (h × m), somados ao grupo de cada um
+        pela resposta antecipada (`motor.resposta`).
 
     Returns
     -------
@@ -202,6 +205,14 @@ def projecao(sol, dec: dict, E: np.ndarray, variaveis=None):
     x0, z = contribuicoes(sol, dec["x0_final"], E, dec["z_final"])
     _, zt = contribuicoes(sol, np.zeros(len(m.variaveis)), E)
     # a parte "inicial" de zt é c acumulado; só interessa a dos choques
+    if EA is not None and np.any(EA):
+        from .motor import resposta
+        h = EA.shape[0]
+        for g, ix in grupos_indices(m).items():
+            for p, j in zip(*np.nonzero(EA[:, ix])):
+                r_ = EA[p, ix[j]] * resposta(sol, ix[j], p + 1, h, antecipado=True)
+                z[g] = z[g] + r_
+                zt[g] = zt[g] + r_
     r = lambda a: [round(float(v), 4) for v in a]
     return {
         "inicial": {v: r(x0[:, m.idx(v)]) for v in variaveis},

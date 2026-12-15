@@ -218,7 +218,15 @@ x_{t+h} = c + P\,x_{t+h-1} + Q_{\cdot,j}\,\varepsilon_j, \qquad
 \varepsilon_j \text{ tal que } x^{(i)}_{t+h} = \text{valor do tune}.
 $$
 
-Com vários tunes no mesmo trimestre, o motor resolve um sistema linear com um choque por tune; dois tunes não podem usar o mesmo choque. Os choques são escolhidos trimestre a trimestre e **não são antecipados** pelos agentes ([ADR 0014](../adr/0014-tunes-exatos-nao-antecipados.md)). O tamanho do choque, em desvios-padrão, mostra quão improvável é o tune para o modelo.
+Todos os tunes são resolvidos juntos, num sistema linear com um choque por tune; dois tunes não podem usar o mesmo choque no mesmo trimestre. O tamanho do choque, em desvios-padrão, mostra quão improvável é o tune para o modelo.
+
+Por padrão, o choque é uma **surpresa** no trimestre do tune ([ADR 0014](../adr/0014-tunes-exatos-nao-antecipados.md)). Um tune **antecipado** é conhecido pelos agentes desde o início da projeção ([ADR 0031](../adr/0031-tunes-antecipados.md)). Para a forma estrutural \(A\,E_t x_{t+1} + B\,x_t + C\,x_{t-1} + D\,\varepsilon_t + k = 0\), a solução com choques conhecidos é
+
+$$
+x_t = c + P\,x_{t-1} + \sum_{j \ge 0} J^{j} Q\,\varepsilon_{t+j}, \qquad J = -(A P + B)^{-1} A,
+$$
+
+de modo que um choque antecipado no trimestre \(s\) entra em cada trimestre \(p \le s\) da projeção como \(J^{s-p} Q\,\varepsilon_s\) e se propaga por \(P\). Como a trajetória é linear nos choques, surpresas e antecipados são resolvidos no mesmo sistema.
 
 <!-- gerado:tunaveis -->
 
@@ -265,7 +273,7 @@ A tabela anual da interface, do relatório e do congelamento usa as mesmas conve
 ## Limites desta versão
 
 - Calibração, não estimação conjunta; as variâncias dos choques são um ponto de partida.
-- Tunes não antecipados: uma trajetória de Selic imposta entra como surpresa a cada trimestre.
+- Tunes antecipados são conhecidos desde o início da projeção; ainda não há antecipação parcial (conhecida só alguns trimestres antes).
 - Sem bloco de energia e sem canal fiscal (ver o [roadmap](../roadmap.md)).
 - O leque de incerteza usa as variâncias calibradas dos choques e não inclui a incerteza dos parâmetros nem a do julgamento.
 - Núcleo com pesos fixos de ago/26 ([ADR 0019](../adr/0019-nucleo-com-pesos-fixos.md)).

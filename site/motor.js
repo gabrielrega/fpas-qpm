@@ -58,50 +58,63 @@ export function validar(estado, tunes) {
   return erros;
 }
 
-// Devolve {X: h x n (unidade do modelo), E: h x m (choques)}
-export function projetar(estado, tunes = []) {
-  const { c, P, Q, x0 } = estado.solucao;
-  const n = c.length, ns = Q[0].length;
-  const h = estado.trimestres_proj.length;
-  const porPasso = {};
-  for (const t of tunes) {
-    const p = estado.trimestres_proj.indexOf(t.trimestre) + 1;
-    (porPasso[p] = porPasso[p] || []).push(t);
+// Efeito de um choque unitário (coluna, passo) na trajetória (qpm/motor.py: resposta).
+// Surpresa: x(passo) = Q·e. Antecipado: x(p) = P·x(p−1) + J^(passo−p)·Q·e para p ≤ passo.
+export function resposta(estado, coluna, passo, h, antecipado = false) {
+  const { P, Q, J } = estado.solucao;
+  const n = P.length;
+  const mv = (M, x) => M.map((l) => l.reduce((s, a, k) => s + a * x[k], 0));
+  const q = Q.map((l) => l[coluna]);
+  const g = [q];
+  if (antecipado) for (let k = 1; k < passo; k++) g.push(mv(J, g[k - 1]));
+  const out = [];
+  let y = new Array(n).fill(0);
+  for (let p = 1; p <= h; p++) {
+    y = mv(P, y);
+    if (antecipado && p <= passo) y = y.map((v, i) => v + g[passo - p][i]);
+    else if (!antecipado && p === passo) y = y.map((v, i) => v + q[i]);
+    out.push(y);
   }
-  const X = [], E = [];
+  return out;
+}
+
+// Devolve {X: h x n (unidade do modelo), E: h x m (choques-surpresa), EA: h x m (antecipados)}.
+// Todos os tunes são resolvidos juntos (sistema linear, um choque por tune).
+export function projetar(estado, tunes = []) {
+  const { c, P, x0, J } = estado.solucao;
+  const n = c.length, ns = estado.choques.length;
+  const h = estado.trimestres_proj.length;
+  const X = [];
   let x = x0.slice();
   for (let p = 1; p <= h; p++) {
-    const prev = new Array(n);
-    for (let i = 0; i < n; i++) {
-      let s = c[i];
-      const Pi = P[i];
-      for (let j = 0; j < n; j++) s += Pi[j] * x[j];
-      prev[i] = s;
-    }
-    const e = new Array(ns).fill(0);
-    const tp = porPasso[p] || [];
-    if (tp.length) {
-      const linhas = [], alvos = [], cols = [];
-      for (const t of tp) {
-        const i = linhaTune(estado, t.var);
-        const ch = estado.choques.indexOf(estado.tunaveis[t.var].choque);
-        if (cols.includes(ch)) throw new Error(`dois tunes no passo ${p} usam o mesmo choque`);
-        linhas.push(i); alvos.push(paraModelo(estado, t.var, Number(t.valor))); cols.push(ch);
-      }
-      const G = linhas.map((i) => cols.map((j) => Q[i][j]));
-      const b = linhas.map((i, k) => alvos[k] - prev[i]);
-      const sol = solve(G, b);
-      cols.forEach((j, k) => { e[j] = sol[k]; });
-      for (let i = 0; i < n; i++) {
-        let s = 0;
-        for (let k = 0; k < cols.length; k++) s += Q[i][cols[k]] * sol[k];
-        prev[i] += s;
-      }
-    }
-    X.push(prev); E.push(e);
-    x = prev;
+    x = P.map((l, i) => c[i] + l.reduce((s, a, k) => s + a * x[k], 0));
+    X.push(x);
   }
-  return { X, E };
+  const E = Array.from({ length: h }, () => new Array(ns).fill(0));
+  const EA = Array.from({ length: h }, () => new Array(ns).fill(0));
+  if (!tunes.length) return { X, E, EA };
+  const vistos = new Set(), linhas = [], alvos = [], resp = [], meta = [];
+  for (const t of tunes) {
+    const passo = estado.trimestres_proj.indexOf(t.trimestre) + 1;
+    const i = linhaTune(estado, t.var);
+    const ch = estado.choques.indexOf(estado.tunaveis[t.var].choque);
+    if (vistos.has(`${passo}|${ch}`)) throw new Error(`dois tunes no passo ${passo} usam o mesmo choque`);
+    vistos.add(`${passo}|${ch}`);
+    const ant = !!t.antecipado;
+    if (ant && !J) throw new Error("a vintage não aceita tunes antecipados");
+    linhas.push([passo - 1, i]); alvos.push(paraModelo(estado, t.var, Number(t.valor)));
+    resp.push(resposta(estado, ch, passo, h, ant)); meta.push([passo - 1, ch, ant]);
+  }
+  const G = linhas.map(([p, i]) => resp.map((r) => r[p][i]));
+  const b = linhas.map(([p, i], k) => alvos[k] - X[p][i]);
+  const e = solve(G, b);
+  e.forEach((ek, k) => {
+    const r = resp[k];
+    for (let p = 0; p < h; p++) for (let i = 0; i < n; i++) X[p][i] += ek * r[p][i];
+    const [p, ch, ant] = meta[k];
+    (ant ? EA : E)[p][ch] += ek;
+  });
+  return { X, E, EA };
 }
 
 const r4 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 1e4) / 1e4);
@@ -143,7 +156,8 @@ export function tabelaAnual(trimestres, s) {
 }
 
 export function calcular(estado, tunes) {
-  const { X, E } = projetar(estado, tunes);
+  const { X, E: Es, EA } = projetar(estado, tunes);
+  const E = Es.map((l, p) => l.map((v, j) => v + EA[p][j]));
   const serie = seriesExibidas(estado, X);
   const h = estado.hist;
   const comb = {};
@@ -151,7 +165,7 @@ export function calcular(estado, tunes) {
   const tri = estado.trimestres_hist.concat(estado.trimestres_proj);
   const anual = tabelaAnual(tri, comb);
   const mercado = anualMercado(tri, comb);
-  return { serie, anual, mercado, E, leque: leque(estado, X, comb), decomposicao: decompor(estado, E) };
+  return { serie, anual, mercado, E, leque: leque(estado, X, comb), decomposicao: decompor(estado, Es, EA) };
 }
 
 // Definições de mercado (blocos/mercado.py): IPCA dez/dez, Selic meta no fim
@@ -353,12 +367,28 @@ function propagar(estado, xIni, E, zIni) {
   return { x0, z };
 }
 
-export function decompor(estado, E) {
+export function decompor(estado, E, EA = null) {
   const dec = estado.decomposicao;
   if (!dec || !estado.grupos_choques) return null;
   const n = estado.variaveis.length;
   const a = propagar(estado, dec.x0_final, E, dec.z_final);
   const b = propagar(estado, new Array(n).fill(0), E, null);
+  if (EA && EA.some((l) => l.some((v) => v))) {
+    const h = EA.length;
+    for (const g of dec.grupos) {
+      for (const s of estado.grupos_choques[g]) {
+        const j = estado.choques.indexOf(s);
+        for (let p = 0; p < h; p++) {
+          if (!EA[p][j]) continue;
+          const r = resposta(estado, j, p + 1, h, true);
+          for (let t = 0; t < h; t++) for (let i = 0; i < n; i++) {
+            a.z[g][t][i] += EA[p][j] * r[t][i];
+            b.z[g][t][i] += EA[p][j] * r[t][i];
+          }
+        }
+      }
+    }
+  }
   const col = (M, v) => M.map((x) => r(x[estado.variaveis.indexOf(v)], 4));
   const out = { inicial: {}, contrib: {}, tunes: {} };
   for (const v of dec.variaveis) {

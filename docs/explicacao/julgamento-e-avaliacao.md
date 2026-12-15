@@ -12,7 +12,7 @@ Três consequências práticas:
 - **Custo visível.** O choque exigido, em desvios-padrão, aparece ao lado de cada tune. Acima de 2 desvios, o tune é pouco provável para o modelo: ou o analista sabe algo que o modelo não sabe (e escreve no motivo), ou vale rever o tune.
 - **Um choque por trimestre e equação.** IPCA 12 meses, IPCA trimestral e não-núcleo usam o mesmo choque de oferta: só um deles pode ser fixado por trimestre. A interface troca o anterior e avisa.
 
-Os tunes não são antecipados: uma trajetória de Selic imposta para quatro trimestres entra como quatro surpresas, e não como uma trajetória anunciada que o mercado já precifica ([ADR 0014](../adr/0014-tunes-exatos-nao-antecipados.md)). A versão com choques antecipados está no plano.
+Por padrão, os tunes são surpresas: uma trajetória de Selic imposta para quatro trimestres entra como quatro surpresas ([ADR 0014](../adr/0014-tunes-exatos-nao-antecipados.md)). Quando os agentes já conhecem o choque (uma trajetória anunciada, um reajuste contratado), marque o tune como **antecipado**: as expectativas reagem desde o início da projeção, e a inflação esperada, o juro real e o câmbio se movem antes do trimestre do tune ([ADR 0031](../adr/0031-tunes-antecipados.md)).
 
 ## Satélites: julgamento com modelo
 

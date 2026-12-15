@@ -44,14 +44,16 @@ def solucao_da_vintage(estado):
     m : types.SimpleNamespace
         Variáveis, choques e ``idx`` (mesma interface de `motor.Modelo`).
     sol : types.SimpleNamespace
-        ``c``, ``P`` e ``Q`` da vintage (mesma interface de `motor.Solucao`).
+        ``c``, ``P``, ``Q`` e ``J`` (``None`` em vintages anteriores à 1.7.0)
+        da vintage (mesma interface de `motor.Solucao`).
     x0 : numpy.ndarray
         Estado no último trimestre do histórico, nas unidades do modelo.
     """
     s = estado["solucao"]
     m = SimpleNamespace(variaveis=estado["variaveis"], choques=estado["choques"],
                         idx=lambda v: estado["variaveis"].index(v))
-    sol = SimpleNamespace(modelo=m, c=np.array(s["c"]), P=np.array(s["P"]), Q=np.array(s["Q"]))
+    sol = SimpleNamespace(modelo=m, c=np.array(s["c"]), P=np.array(s["P"]), Q=np.array(s["Q"]),
+                          J=np.array(s["J"]) if "J" in s else None)
     return m, sol, np.array(s["x0"])
 
 
@@ -69,7 +71,8 @@ def validar(estado, rod):
     -------
     list of str
         Mensagens de erro: variável não tunável, trimestre fora do horizonte,
-        valor inválido ou dois tunes com o mesmo choque no mesmo trimestre.
+        valor inválido, dois tunes com o mesmo choque no mesmo trimestre ou
+        tune antecipado numa vintage sem a matriz J.
         Vazia se a rodada estiver correta.
     """
     erros = []
@@ -89,11 +92,20 @@ def validar(estado, rod):
         except (KeyError, TypeError, ValueError):
             erros.append(f"tune {i + 1}: valor inválido")
             continue
+        if t.get("antecipado") and "J" not in estado["solucao"]:
+            erros.append(f"tune {i + 1}: a vintage {estado.get('vintage')} não aceita tunes antecipados (anterior à 1.7.0)")
+            continue
         ch = (t["trimestre"], M.TUNAVEIS[t["var"]]["choque"])
         if ch in vistos:
             erros.append(f"tune {i + 1}: {t['var']} e {vistos[ch]} em {t['trimestre']} usam o mesmo choque")
         vistos[ch] = t["var"]
     return erros
+
+
+def _passos(tunes, proj):
+    """Tunes com o passo (1 a h) no lugar do trimestre, para `motor.projetar`."""
+    return [{"var": t["var"], "passo": proj.index(t["trimestre"]) + 1, "valor": t["valor"],
+             "antecipado": bool(t.get("antecipado"))} for t in tunes]
 
 
 def calcular(estado, tunes):
@@ -107,7 +119,8 @@ def calcular(estado, tunes):
     estado : dict
         ``estado.json`` da vintage de base.
     tunes : list of dict
-        Tunes com ``var``, ``trimestre`` e ``valor`` (unidade exibida).
+        Tunes com ``var``, ``trimestre``, ``valor`` (unidade exibida) e,
+        opcionalmente, ``antecipado``.
 
     Returns
     -------
@@ -120,8 +133,7 @@ def calcular(estado, tunes):
     """
     m, sol, x0 = solucao_da_vintage(estado)
     proj = estado["trimestres_proj"]
-    tt = [{"var": t["var"], "passo": proj.index(t["trimestre"]) + 1, "valor": t["valor"]} for t in tunes]
-    X, E = motor.projetar(sol, x0, len(proj), tt)
+    X, E = motor.projetar(sol, x0, len(proj), _passos(tunes, proj))
     series = rodada.series_exibidas(m, X)
     h = estado["hist"]
     anual = rodada.tabela_anual(estado["trimestres_hist"] + proj,
@@ -177,8 +189,7 @@ def historia(estado, tunes):
     out = {}
     m, sol, x0 = solucao_da_vintage(estado)
     proj = estado["trimestres_proj"]
-    tt = [{"var": t["var"], "passo": proj.index(t["trimestre"]) + 1, "valor": t["valor"]} for t in tunes]
-    X, E = motor.projetar(sol, x0, len(proj), tt)
+    X, E, EA = motor.projetar(sol, x0, len(proj), _passos(tunes, proj), separar=True)
     if "P0" in estado["solucao"]:
         series = rodada.series_exibidas(m, X)
         h = estado["hist"]
@@ -186,7 +197,7 @@ def historia(estado, tunes):
         out["leque"] = leque.leque(sol, np.array(estado["solucao"]["P0"]), X, estado["trimestres_hist"], proj,
                                    comb, list(estado["rotulos"]), estado.get("desvios_choques"))
     if "decomposicao" in estado:
-        out["decomposicao"] = decomposicao.projecao(sol, estado["decomposicao"], E)
+        out["decomposicao"] = decomposicao.projecao(sol, estado["decomposicao"], E, EA=EA)
     return out
 
 

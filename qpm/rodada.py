@@ -177,8 +177,8 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
     -------
     dict
         Tudo o que a interface e o congelamento precisam: trimestres do
-        histórico e da projeção (`HORIZONTE` trimestres), solução (c, P, Q, x0
-        e a covariância P0), séries exibidas do histórico e da base, tabela
+        histórico e da projeção (`HORIZONTE` trimestres), solução (c, P, Q, x0,
+        J dos choques antecipados e a covariância P0), séries exibidas do histórico e da base, tabela
         anual, leque de incerteza da base (`qpm.leque`), decomposição por
         choques do histórico (`qpm.decomposicao`, desde `DECOMPOR_DESDE`),
         tunáveis, fontes, parâmetros e desvios dos choques.
@@ -199,6 +199,8 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
 
     solucao = {"c": _r(sol.c, 10), "P": [_r(l, 10) for l in sol.P],
                "Q": [_r(l, 10) for l in sol.Q], "x0": _r(xs[-1], 8)}
+    if getattr(sol, "J", None) is not None:
+        solucao["J"] = [_r(l, 10) for l in sol.J]
     extras = {}
     if P0 is not None:
         solucao["P0"] = [_r(l, 10) for l in P0]

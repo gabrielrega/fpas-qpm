@@ -116,7 +116,7 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 |---|---|---|---|---|
 | Leque de incerteza | Feito na 1.3.0: covariância analítica do erro de projeção (estado inicial do filtro + choques), faixas por variável na base e na casa, cobertura na avaliação ex post | A projeção da casa hoje é um ponto, sem a incerteza que o próprio modelo já estima | — | 1 |
 | Decomposição por choques | Feito na 1.3.0: contribuição de cada grupo de choques para o histórico e para o desvio da casa em relação à base | Contar a história da projeção ("a Selic está alta por causa de quê?") | — | 1 |
-| Choques antecipados | Tunes conhecidos pelos agentes (trajetória de Selic anunciada, preços administrados contratados) | Hoje toda imposição entra como surpresa, o que subestima o efeito pelas expectativas | — | 2 |
+| Choques antecipados | Feito na 1.7.0: tunes conhecidos pelos agentes desde o início da projeção, resolvidos junto com as surpresas | Hoje toda imposição entra como surpresa, o que subestima o efeito pelas expectativas | — | 2 |
 | Energia | Brent → combustíveis domésticos → administrados; termos de troca no câmbio de equilíbrio | O choque de petróleo é o mais relevante para a casa e hoje só entra como tune | satélites de petróleo, combustíveis e commodities | 6 |
 | Fiscal | Impulso fiscal na IS, prêmio de risco ligado à dívida e ao primário em relação à meta | A política fiscal hoje só entra por julgamento | satélite fiscal | 3 |
 | Expectativas e credibilidade | Focus observado no filtro; credibilidade da meta endógena ao desempenho da inflação | A meta percebida hoje é exógena e quase não volta a 3% | — | 3 |
