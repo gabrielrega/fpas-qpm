@@ -1,0 +1,850 @@
+{
+ "satelite": "credito",
+ "nome": "Crédito e condições financeiras",
+ "edicao": "10-2026",
+ "modo": "condicionado",
+ "casa": "2026-12-gabriel-rega-202612151248.resultado.json",
+ "origem": "crédito até 10/2026",
+ "chave": {
+  "mes": "10/2026",
+  "focus": "2026-12-11",
+  "casa": "2026-12-gabriel-rega-202612151248.resultado.json"
+ },
+ "gerado_em": "2026-12-15T19:25:52+00:00",
+ "resumo": [
+  "Spread médio de 21,2 p.p. em 2026T3; condições financeiras apertadas (ICF 1,37 d.p.; além da Selic, 0,33)",
+  "Inadimplência de 4,97% e concessões reais 5,8% em 4 trimestres",
+  "Spread projetado de 21,1 p.p. em 2027T3 e 20,2 p.p. em 2028T3, com a Selic da casa indo a 12,23%",
+  "Condicionado à Selic da projeção da casa (2026-12-gabriel-rega-202612151248.resultado.json)."
+ ],
+ "tabelas": [
+  {
+   "chave": "spread",
+   "titulo": "Spread projetado",
+   "colunas": [
+    "Trimestre",
+    "Selic (% a.a.)",
+    "Spread (p.p.)",
+    "Banda de 90%"
+   ],
+   "linhas": [
+    [
+     "2026T4",
+     13.65,
+     21.03,
+     "19,8 a 22,3"
+    ],
+    [
+     "2027T1",
+     13.66,
+     21.03,
+     "19,0 a 23,1"
+    ],
+    [
+     "2027T2",
+     13.72,
+     21.06,
+     "18,3 a 23,9"
+    ],
+    [
+     "2027T3",
+     13.82,
+     21.12,
+     "17,5 a 24,7"
+    ],
+    [
+     "2027T4",
+     13.32,
+     20.8,
+     "16,7 a 24,9"
+    ],
+    [
+     "2028T1",
+     12.91,
+     20.54,
+     "16,1 a 25,0"
+    ],
+    [
+     "2028T2",
+     12.55,
+     20.34,
+     "15,7 a 25,0"
+    ],
+    [
+     "2028T3",
+     12.23,
+     20.21,
+     "15,4 a 25,0"
+    ]
+   ],
+   "nota": "Spread médio do crédito, média do trimestre. Selic da casa; repasse de 0,63 p.p. de spread por p.p. de Selic em 4 trimestres.",
+   "decimais": 2
+  },
+  {
+   "chave": "icf",
+   "titulo": "Índice de condições financeiras",
+   "colunas": [
+    "Trimestre",
+    "Spread",
+    "Inadimplência",
+    "Concessões",
+    "Crédito/PIB",
+    "ICF",
+    "Explicado pela Selic",
+    "Além da Selic"
+   ],
+   "linhas": [
+    [
+     "2024T4",
+     -0.18,
+     -0.42,
+     -1.03,
+     -0.69,
+     -0.68,
+     0.22,
+     -0.9
+    ],
+    [
+     "2025T1",
+     0.23,
+     -0.06,
+     -0.54,
+     -0.8,
+     -0.3,
+     0.35,
+     -0.65
+    ],
+    [
+     "2025T2",
+     0.72,
+     0.59,
+     -0.42,
+     -0.56,
+     0.25,
+     0.64,
+     -0.39
+    ],
+    [
+     "2025T3",
+     0.78,
+     1.3,
+     0.17,
+     -0.3,
+     0.73,
+     0.95,
+     -0.21
+    ],
+    [
+     "2025T4",
+     0.92,
+     1.59,
+     -0.29,
+     -0.24,
+     0.83,
+     1.1,
+     -0.27
+    ],
+    [
+     "2026T1",
+     1.14,
+     2.26,
+     -0.53,
+     -0.25,
+     1.11,
+     1.26,
+     -0.15
+    ],
+    [
+     "2026T2",
+     1.16,
+     2.51,
+     -0.45,
+     -0.3,
+     1.2,
+     1.21,
+     -0.01
+    ],
+    [
+     "2026T3",
+     1.0,
+     3.15,
+     -0.44,
+     -0.26,
+     1.37,
+     1.04,
+     0.33
+    ]
+   ],
+   "nota": "Desvios-padrão desde 2012; + = apertado (concessões e crédito/PIB com o sinal trocado). Pesos: spr 0,34, inad 0,26, conc 0,15, cred 0,26; o primeiro componente explica 51% da variância.",
+   "decimais": 2
+  },
+  {
+   "chave": "dados",
+   "titulo": "Crédito nos últimos trimestres",
+   "colunas": [
+    "Trimestre",
+    "Spread (p.p.)",
+    "ICC (% a.a.)",
+    "Inadimplência (%)",
+    "Concessões reais (% em 4 tri)",
+    "Crédito/PIB (%)",
+    "Selic (% a.a.)"
+   ],
+   "linhas": [
+    [
+     "2025T4",
+     21.0,
+     23.64,
+     4.21,
+     4.46,
+     55.14,
+     14.9
+    ],
+    [
+     "2026T1",
+     21.59,
+     24.08,
+     4.53,
+     6.59,
+     55.37,
+     14.87
+    ],
+    [
+     "2026T2",
+     21.62,
+     24.23,
+     4.66,
+     5.92,
+     55.34,
+     14.44
+    ],
+    [
+     "2026T3",
+     21.21,
+     24.17,
+     4.97,
+     5.81,
+     55.19,
+     13.96
+    ]
+   ],
+   "nota": "Médias trimestrais do SGS.",
+   "decimais": 2
+  }
+ ],
+ "graficos": [
+  {
+   "chave": "spread",
+   "titulo": "Spread médio do crédito",
+   "x": [
+    "2020T4",
+    "2021T1",
+    "2021T2",
+    "2021T3",
+    "2021T4",
+    "2022T1",
+    "2022T2",
+    "2022T3",
+    "2022T4",
+    "2023T1",
+    "2023T2",
+    "2023T3",
+    "2023T4",
+    "2024T1",
+    "2024T2",
+    "2024T3",
+    "2024T4",
+    "2025T1",
+    "2025T2",
+    "2025T3",
+    "2025T4",
+    "2026T1",
+    "2026T2",
+    "2026T3",
+    "2026T4",
+    "2027T1",
+    "2027T2",
+    "2027T3",
+    "2027T4",
+    "2028T1",
+    "2028T2",
+    "2028T3"
+   ],
+   "series": [
+    {
+     "nome": "realizado",
+     "valores": [
+      14.25,
+      15.25,
+      14.54,
+      14.35,
+      15.3,
+      16.63,
+      17.28,
+      18.54,
+      19.5,
+      20.09,
+      21.29,
+      20.63,
+      19.78,
+      19.3,
+      18.8,
+      18.42,
+      18.11,
+      19.19,
+      20.48,
+      20.62,
+      21.0,
+      21.59,
+      21.62,
+      21.21,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nome": "projeção",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      21.21,
+      21.03,
+      21.03,
+      21.06,
+      21.12,
+      20.8,
+      20.54,
+      20.34,
+      20.21
+     ],
+     "cor": "#c2571a",
+     "inferior": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      19.77,
+      19.0,
+      18.26,
+      17.55,
+      16.68,
+      16.12,
+      15.73,
+      15.42
+     ],
+     "superior": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      22.28,
+      23.06,
+      23.87,
+      24.7,
+      24.92,
+      24.96,
+      24.96,
+      24.99
+     ]
+    }
+   ],
+   "unidade": "p.p.",
+   "nota": "Faixa de 90% pelo erro fora da amostra."
+  },
+  {
+   "chave": "icf",
+   "titulo": "Condições financeiras",
+   "x": [
+    "2020T4",
+    "2021T1",
+    "2021T2",
+    "2021T3",
+    "2021T4",
+    "2022T1",
+    "2022T2",
+    "2022T3",
+    "2022T4",
+    "2023T1",
+    "2023T2",
+    "2023T3",
+    "2023T4",
+    "2024T1",
+    "2024T2",
+    "2024T3",
+    "2024T4",
+    "2025T1",
+    "2025T2",
+    "2025T3",
+    "2025T4",
+    "2026T1",
+    "2026T2",
+    "2026T3"
+   ],
+   "series": [
+    {
+     "nome": "ICF",
+     "valores": [
+      -2.51,
+      -2.16,
+      -2.37,
+      -1.74,
+      -1.35,
+      -1.23,
+      -1.1,
+      -0.87,
+      -0.35,
+      0.2,
+      0.9,
+      0.77,
+      0.38,
+      0.02,
+      -0.36,
+      -0.51,
+      -0.68,
+      -0.3,
+      0.25,
+      0.73,
+      0.83,
+      1.11,
+      1.2,
+      1.37
+     ]
+    },
+    {
+     "nome": "além da Selic",
+     "valores": [
+      -1.01,
+      -0.32,
+      -0.23,
+      0.59,
+      0.84,
+      0.4,
+      0.2,
+      -0.18,
+      -0.71,
+      -0.49,
+      -0.07,
+      -0.3,
+      -0.27,
+      -0.53,
+      -0.8,
+      -0.76,
+      -0.9,
+      -0.65,
+      -0.39,
+      -0.21,
+      -0.27,
+      -0.15,
+      -0.01,
+      0.33
+     ],
+     "estilo": "tracejado",
+     "cor": "#7d5fb0"
+    }
+   ],
+   "unidade": "desvios-padrão",
+   "nota": "+ = apertado."
+  }
+ ],
+ "avaliacao": {
+  "status": "passa",
+  "aprovado": true,
+  "criterio": "passa se a projeção do spread, condicional à Selic, erra menos que o passeio aleatório fora da amostra em 4 trimestres",
+  "tabela": {
+   "titulo": "Avaliação fora da amostra",
+   "colunas": [
+    "Horizonte",
+    "Repasse da Selic",
+    "Passeio aleatório",
+    "Origens"
+   ],
+   "linhas": [
+    [
+     "1 trimestre",
+     0.763,
+     0.945,
+     38
+    ],
+    [
+     "2 trimestres",
+     1.235,
+     1.645,
+     37
+    ],
+    [
+     "3 trimestres",
+     1.707,
+     2.272,
+     36
+    ],
+    [
+     "4 trimestres",
+     2.173,
+     2.813,
+     35
+    ],
+    [
+     "5 trimestres",
+     2.505,
+     3.247,
+     34
+    ],
+    [
+     "6 trimestres",
+     2.689,
+     3.51,
+     33
+    ],
+    [
+     "7 trimestres",
+     2.805,
+     3.633,
+     32
+    ],
+    [
+     "8 trimestres",
+     2.908,
+     3.618,
+     31
+    ]
+   ],
+   "nota": "Pseudo-fora da amostra desde 2015, condicional à Selic realizada no horizonte (a projeção usa a Selic do Focus ou da casa), sem alvos em 2020–21. O ICF além da Selic não melhorou a previsão do hiato do IBC-Br (RMSE com e sem: 1 tri 0,92 e 0,86; 2 tri 1,66 e 1,63; 4 tri 5,40 e 2,81): é um termômetro, não um previsor.",
+   "unidade": "RMSE do spread, p.p."
+  }
+ },
+ "sugestoes": [
+  {
+   "var": "SPR",
+   "trimestre": "2026Q4",
+   "valor": 21.0284,
+   "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
+   "meses": "repasse da Selic ao spread",
+   "detalhe": "repasse da Selic ao spread",
+   "banda": [
+    19.7733,
+    22.2836
+   ]
+  },
+  {
+   "var": "SPR",
+   "trimestre": "2027Q1",
+   "valor": 21.0288,
+   "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
+   "meses": "repasse da Selic ao spread",
+   "detalhe": "repasse da Selic ao spread",
+   "banda": [
+    18.9972,
+    23.0603
+   ]
+  },
+  {
+   "var": "SPR",
+   "trimestre": "2027Q2",
+   "valor": 21.0641,
+   "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
+   "meses": "repasse da Selic ao spread",
+   "detalhe": "repasse da Selic ao spread",
+   "banda": [
+    18.256,
+    23.8721
+   ]
+  },
+  {
+   "var": "SPR",
+   "trimestre": "2027Q3",
+   "valor": 21.1229,
+   "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
+   "meses": "repasse da Selic ao spread",
+   "detalhe": "repasse da Selic ao spread",
+   "banda": [
+    17.5483,
+    24.6974
+   ]
+  },
+  {
+   "var": "SPR",
+   "trimestre": "2027Q4",
+   "valor": 20.7981,
+   "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
+   "meses": "repasse da Selic ao spread",
+   "detalhe": "repasse da Selic ao spread",
+   "banda": [
+    16.6774,
+    24.9189
+   ]
+  },
+  {
+   "var": "SPR",
+   "trimestre": "2028Q1",
+   "valor": 20.5407,
+   "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
+   "meses": "repasse da Selic ao spread",
+   "detalhe": "repasse da Selic ao spread",
+   "banda": [
+    16.1173,
+    24.9641
+   ]
+  },
+  {
+   "var": "SPR",
+   "trimestre": "2028Q2",
+   "valor": 20.3443,
+   "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
+   "meses": "repasse da Selic ao spread",
+   "detalhe": "repasse da Selic ao spread",
+   "banda": [
+    15.7301,
+    24.9585
+   ]
+  },
+  {
+   "var": "SPR",
+   "trimestre": "2028Q3",
+   "valor": 20.2083,
+   "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
+   "meses": "repasse da Selic ao spread",
+   "detalhe": "repasse da Selic ao spread",
+   "banda": [
+    15.4247,
+    24.992
+   ]
+  }
+ ],
+ "informacao": {
+  "spread": {
+   "ultimo": "2026-10-01",
+   "n": 188,
+   "hash": "0ab9d61e3655"
+  },
+  "icc": {
+   "ultimo": "2026-10-01",
+   "n": 166,
+   "hash": "c0347f5e49c4"
+  },
+  "conc": {
+   "ultimo": "2026-10-01",
+   "n": 188,
+   "hash": "28dd818f2adb"
+  },
+  "inad": {
+   "ultimo": "2026-10-01",
+   "n": 188,
+   "hash": "d3f4c461fa61"
+  },
+  "cred_pib": {
+   "ultimo": "2026-10-01",
+   "n": 322,
+   "hash": "ff0a9c25dc62"
+  },
+  "selic": {
+   "ultimo": "2026-12-01",
+   "n": 324,
+   "hash": "06725a984716"
+  },
+  "ipca": {
+   "ultimo": "2026-11-01",
+   "n": 323,
+   "hash": "ec8718fe6c5c"
+  },
+  "ibc": {
+   "ultimo": "2026-10-01",
+   "n": 286,
+   "hash": "86b4a85270b6"
+  }
+ },
+ "fontes": {
+  "spread": "BCB SGS 20783",
+  "icc": "BCB SGS 25351",
+  "conc": "BCB SGS 20631",
+  "inad": "BCB SGS 21082",
+  "cred_pib": "BCB SGS 20622",
+  "selic": "BCB SGS 4189",
+  "ipca": "BCB SGS 433",
+  "ibc": "BCB SGS 24364",
+  "focus": "BCB Focus (Olinda), 2026-12-11"
+ },
+ "avisos": [],
+ "dados": {
+  "ultimo_trimestre": "2026Q3",
+  "repasse": {
+   "1": 0.5920933108946708,
+   "2": 0.6061913784444615,
+   "3": 0.6187220732073401,
+   "4": 0.6307584628645082,
+   "5": 0.6446806138390466,
+   "6": 0.6366309763568629,
+   "7": 0.6143510605510571,
+   "8": 0.5810581308291901
+  },
+  "selic": [
+   13.65,
+   13.6577,
+   13.7208,
+   13.8185,
+   13.3178,
+   12.9053,
+   12.5475,
+   12.2328
+  ],
+  "spread": [
+   21.028,
+   21.029,
+   21.064,
+   21.123,
+   20.798,
+   20.541,
+   20.344,
+   20.208
+  ],
+  "trimestres": [
+   "2026Q4",
+   "2027Q1",
+   "2027Q2",
+   "2027Q3",
+   "2027Q4",
+   "2028Q1",
+   "2028Q2",
+   "2028Q3"
+  ],
+  "icf": {
+   "pesos": {
+    "spr": 0.33502437723476886,
+    "inad": 0.25656242251425526,
+    "conc": 0.14901360820583617,
+    "cred": 0.2593995920451397
+   },
+   "var": 0.5098384398204486,
+   "beta": {
+    "const": -1.1540356872975144,
+    "rr": 0.06069809162263631,
+    "rr1": 0.16534524261501854
+   }
+  },
+  "avaliacao_spread": {
+   "1": {
+    "modelo": 0.763,
+    "passeio": 0.945,
+    "n": 38
+   },
+   "2": {
+    "modelo": 1.235,
+    "passeio": 1.645,
+    "n": 37
+   },
+   "3": {
+    "modelo": 1.707,
+    "passeio": 2.272,
+    "n": 36
+   },
+   "4": {
+    "modelo": 2.173,
+    "passeio": 2.813,
+    "n": 35
+   },
+   "5": {
+    "modelo": 2.505,
+    "passeio": 3.247,
+    "n": 34
+   },
+   "6": {
+    "modelo": 2.689,
+    "passeio": 3.51,
+    "n": 33
+   },
+   "7": {
+    "modelo": 2.805,
+    "passeio": 3.633,
+    "n": 32
+   },
+   "8": {
+    "modelo": 2.908,
+    "passeio": 3.618,
+    "n": 31
+   }
+  },
+  "avaliacao_hiato": {
+   "1": {
+    "base": 0.863,
+    "icf": 0.918,
+    "n": 37
+   },
+   "2": {
+    "base": 1.633,
+    "icf": 1.656,
+    "n": 35
+   },
+   "4": {
+    "base": 2.805,
+    "icf": 5.403,
+    "n": 31
+   }
+  }
+ }
+}
