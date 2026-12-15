@@ -35,6 +35,9 @@ SGS = {
     "desemp_pnad": 24369,  # taxa de desocupação, PNAD Contínua (trimestre móvel, sem ajuste), desde 2012
     "desemp_pme": 10777,   # taxa de desocupação, PME (dessazonalizada), 2002–2016
     "nuci": 28561,         # utilização da capacidade instalada, ind. de transformação, dessazonalizada
+    # Fiscal (bloco fiscal, desde a 1.10.0)
+    "nfsp_primario": 5793, # NFSP primária do setor público consolidado, 12 meses, % do PIB (+ = déficit)
+    "dbgg": 13762,         # dívida bruta do governo geral, % do PIB (fim do mês)
 }
 FRED = {
     "us_pib": "GDPC1",      # PIB real dos EUA (tri)
@@ -66,6 +69,23 @@ def focus_anual():
     d["Data"] = pd.to_datetime(d["Data"])
     d["DataReferencia"] = d["DataReferencia"].astype(int)
     return d.sort_values("Data").reset_index(drop=True)
+
+
+def focus_12m():
+    """Mediana suavizada do Focus para o IPCA dos próximos 12 meses, média mensal.
+
+    Returns
+    -------
+    pandas.Series
+        Mensal (início do mês), %.
+    """
+    d = _olinda("ExpectativasMercadoInflacao12Meses", "Indicador eq 'IPCA' and Suavizada eq 'S' and baseCalculo eq 0",
+                "Data,Mediana")
+    s = d.assign(Data=pd.to_datetime(d["Data"])).set_index("Data")["Mediana"].sort_index()
+    out = s.resample("MS").mean().dropna()
+    out.name = "valor"
+    out.index.name = "data"
+    return out
 
 
 def meta_percebida(fa: pd.DataFrame) -> pd.Series:
@@ -250,7 +270,7 @@ def baixar():
         Se uma série obrigatória falhar e não houver cópia local.
     """
     bruto, meta = {}, {"fontes": {}}
-    OPCIONAIS = {"desemp_pnad", "desemp_pme", "nuci"}  # sem elas, o filtro só perde informação
+    OPCIONAIS = {"desemp_pnad", "desemp_pme", "nuci", "nfsp_primario", "dbgg"}  # sem elas, o filtro só perde informação
     for nome, cod in SGS.items():
         try:
             if nome == "desemp_pnad":
@@ -300,6 +320,19 @@ def baixar():
         else:
             meta["fontes"]["focus_anual"] = f"BCB Focus indisponível; meta percebida = meta do CMN: {e}"
 
+    # Focus 12 meses, observado no filtro (expectativa de inflação)
+    try:
+        bruto["focus12"] = focus_12m()
+        _salvar_cache("focus12", bruto["focus12"])
+        meta["fontes"]["focus12"] = "BCB Focus, IPCA 12 meses à frente (Olinda)"
+    except Exception as e:  # noqa: BLE001
+        c = _ler_cache("focus12")
+        if c is not None:
+            bruto["focus12"] = c
+            meta["fontes"]["focus12"] = f"BCB Focus 12 meses, cópia local até {c.index.max():%m/%Y} (download falhou: {e})"
+        else:
+            meta["fontes"]["focus12"] = f"BCB Focus 12 meses indisponível: {e}"
+
     # Séries externas: se a fonte falhar, usa a última cópia baixada (dados/cache)
     fred_fora = None
     for nome, cod in FRED.items():
@@ -348,7 +381,12 @@ def montar(bruto):
         - ``L_GDP_RW_GAP``: hiato dos EUA (PIB / potencial do CBO), %;
           ``DLA_CPI_RW``: CPI dos EUA, 400·Δlog, % a.a.;
         - ``UNR``: desocupação, %; ``NUCI``: utilização da capacidade, %
-          (coletadas, fora do filtro).
+          (coletadas, fora do filtro);
+        - ``PRIM_T``: resultado primário do setor público consolidado em 12
+          meses, % do PIB (+ = superávit), no fim do trimestre; ``DIV``: dívida
+          bruta do governo geral, % do PIB, no fim do trimestre;
+        - ``E12``: Focus para o IPCA dos próximos 12 meses, média do trimestre,
+          % a.a. contínua.
     """
     def taxa(x):  # % comum -> 100*log(1+x/100)
         return 100 * np.log1p(x / 100)
@@ -408,6 +446,14 @@ def montar(bruto):
     tc = trabalho_capacidade(bruto)
     base["UNR"] = tc["UNR"]
     base["NUCI"] = tc["NUCI"]
+
+    # Fiscal e expectativas (desde a 1.10.0): fim do trimestre e média do trimestre
+    def fim_tri(s):
+        s = s.dropna(); g = s.groupby(s.index.to_period("Q"))
+        return g.last()[g.count() == 3]
+    base["PRIM_T"] = -fim_tri(bruto["nfsp_primario"]) if "nfsp_primario" in bruto else np.nan
+    base["DIV"] = fim_tri(bruto["dbgg"]) if "dbgg" in bruto else np.nan
+    base["E12"] = taxa(_tri(bruto["focus12"])) if "focus12" in bruto else np.nan
 
     base = base.loc[INICIO:]
     base.index.name = "trimestre"

@@ -57,6 +57,15 @@ DESCRICAO_PARAMETROS = {
     "rho_rsrw": ("EUA", "suavização do fed funds"),
     "rho_rrrw": ("EUA", "persistência do juro neutro"),
     "rrrw_ss": ("EUA", "juro neutro de longo prazo (% a.a.)"),
+    "b5": ("Curva IS", "peso do impulso fiscal (variação do primário estrutural em 4 trimestres) no hiato"),
+    "c_cred": ("Expectativas", "quanto a inflação acima da meta desloca a meta percebida (credibilidade endógena)"),
+    "rho_prim": ("Fiscal", "persistência do primário estrutural"),
+    "f_div": ("Fiscal", "reação do primário estrutural à dívida acima da de longo prazo (p.p. do PIB por p.p.)"),
+    "f_cic": ("Fiscal", "componente cíclico do primário (p.p. do PIB por 1% de hiato); zerado na 1.10.0"),
+    "div_ss": ("Fiscal", "DBGG de longo prazo (% do PIB)"),
+    "f_prem": ("Fiscal", "prêmio de risco por p.p. de dívida acima da de longo prazo"),
+    "f_prim": ("Fiscal", "prêmio de risco por p.p. de primário abaixo do que estabiliza a dívida"),
+    "prim_ss": ("Fiscal", "primário que estabiliza a dívida no longo prazo (% do PIB), derivado de div_ss e de r − g"),
 }
 
 DESCRICAO_CHOQUES = {
@@ -79,6 +88,9 @@ DESCRICAO_CHOQUES = {
     "SHK_DLA_CPI_RW": "inflação dos EUA, p.p. a.a.",
     "SHK_RS_RW": "fed funds, p.p. a.a.",
     "SHK_RR_RW_BAR": "juro neutro dos EUA, p.p.",
+    "SHK_PRIM": "primário estrutural, p.p. do PIB",
+    "SHK_DIV": "ajustes patrimoniais da dívida (câmbio, reservas, bancos públicos), p.p. do PIB",
+    "SHK_E12": "cunha entre o Focus 12 meses e a expectativa do modelo, p.p.",
 }
 
 

@@ -18,6 +18,7 @@ PARAMETROS = {
     "b3": 0.05,   # efeito do hiato externo (estimado 0,04, não significativo)
     "b4": 1.00,   # peso do juro real nas condições monetárias (resto: câmbio real).
                   # 1,0: câmbio fora da IS; o sinal estimado é contrário (depreciação contracionista)
+    "b5": 0.10,   # impulso fiscal na IS: 1 p.p. do PIB de impulso em 12 meses → 0,1 p.p. de hiato por trimestre
     # Curva de Phillips
     "a1": 0.75,   # peso da inflação passada de 12 meses (resto: expectativa)
     "a2": 0.10,   # sensibilidade aos custos marginais reais
@@ -36,7 +37,15 @@ PARAMETROS = {
     # Tendências
     "rho_g": 0.90, "g_ss": 2.00,            # PIB potencial, % a.a.
     "rho_tar": 0.995, "pi_ss": 2.956,       # meta percebida quase não volta a 3% (meia-vida ~35 anos)
+    "c_cred": 0.02,  # credibilidade: a meta percebida anda 2% do desvio da inflação de 12 meses a cada trimestre
     "rho_prem": 0.95, "prem_ss": 5.75,      # prêmio de risco
+    # Bloco fiscal (1.10.0): dívida bruta, primário estrutural e o prêmio de risco
+    "rho_prim": 0.97,  # persistência do primário estrutural
+    "f_div": 0.03,     # reação do primário à dívida (p.p. do PIB por p.p. de dívida acima de div_ss)
+    "f_cic": 0.00,     # componente cíclico do primário (p.p. do PIB por 1% de hiato); 0,20 piorou o PIB no filtro (teste de 15/12/26)
+    "div_ss": 80.0,    # dívida bruta de referência, % do PIB
+    "f_prem": 0.03,    # prêmio de risco por p.p. de dívida acima de div_ss, p.p. a.a.
+    "f_prim": 0.25,    # prêmio de risco por p.p. de primário estrutural abaixo do de equilíbrio, p.p. a.a.
     "rho_dz": 0.80, "dz_ss": 0.00,          # tendência do câmbio real, % a.a.
     # Filtro multivariado: desemprego (lei de Okun) e utilização da capacidade.
     # Calibrados por MQO com hiatos HP, 2004–2026 sem COVID (teste de 14/12/26).
@@ -52,34 +61,42 @@ PARAMETROS = {
 }
 
 """Calibração do QPM, por bloco. Taxas de longo prazo (``g_ss``, ``pi_ss``, ``prem_ss``, ``dz_ss``, ``pirw_ss``, ``rrrw_ss``) em % a.a. contínua; ``nuci_ss`` em %; os demais são adimensionais. Ver a nota técnica."""
+# Primário estrutural de equilíbrio: o que estabiliza a dívida em div_ss com o
+# juro real neutro e o crescimento potencial de longo prazo, em % do PIB
+PARAMETROS["prim_ss"] = PARAMETROS["div_ss"] / 100 * (PARAMETROS["rrrw_ss"] + PARAMETROS["dz_ss"]
+                                                       + PARAMETROS["prem_ss"] - PARAMETROS["g_ss"])
+
 # Desvios-padrão dos choques (mesmas unidades das variáveis). Definem a divisão
 # entre tendência e hiato no filtro de Kalman.
 CHOQUES = {
-    "SHK_L_GDP_GAP": 1.37,   # estimado na 1.9.0 (calibrado: 0.70)
-    "SHK_L_GDP_BAR": 0.33,   # estimado na 1.9.0 (calibrado: 0.30)
-    "SHK_DLA_GDP_BAR": 0.49,   # estimado na 1.9.0 (calibrado: 0.30)
-    "SHK_DLA_CPIX": 1.58,   # estimado na 1.9.0 (calibrado: 0.80)
-    "SHK_DLA_CPIN": 5.74,   # estimado na 1.9.0 (calibrado: 4.00)
-    "SHK_D4L_CPI_TAR": 0.15,   # estimado na 1.9.0 (calibrado: 0.10)
-    "SHK_RS": 0.50,   # estimado na 1.9.0 (calibrado: 0.50)
-    "SHK_PREM": 0.49,   # estimado na 1.9.0 (calibrado: 0.30)
-    "SHK_DLA_Z_BAR": 0.66,   # estimado na 1.9.0 (calibrado: 0.50)
-    "SHK_L_Z_BAR": 6.78,   # estimado na 1.9.0 (calibrado: 2.00)
-    "SHK_L_Z": 3.89,   # estimado na 1.9.0 (calibrado: 4.00)
+    "SHK_L_GDP_GAP": 1.38,   # estimado na 1.10.0 (calibrado: 0.70)
+    "SHK_L_GDP_BAR": 0.33,   # estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_DLA_GDP_BAR": 0.48,   # estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_DLA_CPIX": 1.57,   # estimado na 1.10.0 (calibrado: 0.80)
+    "SHK_DLA_CPIN": 5.74,   # estimado na 1.10.0 (calibrado: 4.00)
+    "SHK_D4L_CPI_TAR": 0.15,   # estimado na 1.10.0 (calibrado: 0.10)
+    "SHK_RS": 0.49,   # estimado na 1.10.0 (calibrado: 0.50)
+    "SHK_PREM": 0.60,   # estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_DLA_Z_BAR": 0.65,   # estimado na 1.10.0 (calibrado: 0.50)
+    "SHK_L_Z_BAR": 6.92,   # estimado na 1.10.0 (calibrado: 2.00)
+    "SHK_L_Z": 3.63,   # estimado na 1.10.0 (calibrado: 4.00)
     "SHK_UNR_GAP": 0.34,   # calibrado: não move as observáveis do filtro
     "SHK_UNR_BAR": 0.40,    # NAIRU: passeio aleatório
     "SHK_NUCI": 0.97,   # calibrado: não move as observáveis do filtro
     "SHK_NUCI_BAR": 0.30,   # calibrado: não move as observáveis do filtro
-    "SHK_L_GDP_RW_GAP": 1.20,   # estimado na 1.9.0 (calibrado: 0.50)
-    "SHK_DLA_CPI_RW": 2.36,   # estimado na 1.9.0 (calibrado: 1.50)
-    "SHK_RS_RW": 0.74,   # estimado na 1.9.0 (calibrado: 0.30)
-    "SHK_RR_RW_BAR": 0.26,   # estimado na 1.9.0 (calibrado: 0.15)
+    "SHK_L_GDP_RW_GAP": 1.20,   # estimado na 1.10.0 (calibrado: 0.50)
+    "SHK_DLA_CPI_RW": 2.36,   # estimado na 1.10.0 (calibrado: 1.50)
+    "SHK_RS_RW": 0.75,   # estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_RR_RW_BAR": 0.23,   # estimado na 1.10.0 (calibrado: 0.15)
+    "SHK_PRIM": 0.95,   # primário estrutural, p.p. do PIB (estimado na 1.10.0; calibrado: 0.40)
+    "SHK_DIV": 1.82,    # ajustes patrimoniais da dívida (câmbio, reservas, bancos públicos), p.p. do PIB  # estimado na 1.10.0 (calibrado: 1.50)
+    "SHK_E12": 1.52,    # cunha entre o Focus 12 meses e a expectativa do modelo, p.p.  # estimado na 1.10.0 (calibrado: 0.50)
 }
 
 """Desvios-padrão dos choques, nas unidades da equação de cada um (p.p. de hiato, p.p. a.a. de inflação ou de juros, % do câmbio real). Dividem tendência e hiato no filtro, medem o tamanho dos tunes e dão a largura do leque. Desde a 1.9.0, os que movem as observáveis são estimados por máxima verossimilhança a posteriori, com priori log-normal em torno da calibração anterior (`analises/estimar_variancias.py`, ADR 0033)."""
 EQUACOES = [
     # --- Demanda agregada
-    "L_GDP_GAP = b1*L_GDP_GAP{-1} - b2*MCI + b3*L_GDP_RW_GAP + SHK_L_GDP_GAP",
+    "L_GDP_GAP = b1*L_GDP_GAP{-1} - b2*MCI + b3*L_GDP_RW_GAP + b5*IMP + SHK_L_GDP_GAP",
     "MCI = b4*RR_GAP + (1-b4)*(-L_Z_GAP)",
     "L_GDP = L_GDP_BAR + L_GDP_GAP",
     "L_GDP_BAR = L_GDP_BAR{-1} + DLA_GDP_BAR/4 + SHK_L_GDP_BAR",
@@ -98,7 +115,10 @@ EQUACOES = [
     "D4L_CPI = (DLA_CPI + DLA_CPI{-1} + DLA_CPI{-2} + DLA_CPI{-3})/4",
     "D4L_CPIX = (DLA_CPIX + DLA_CPIX{-1} + DLA_CPIX{-2} + DLA_CPIX{-3})/4",
     "D4L_CPIN = (DLA_CPIN + DLA_CPIN{-1} + DLA_CPIN{-2} + DLA_CPIN{-3})/4",
-    "D4L_CPI_TAR = rho_tar*D4L_CPI_TAR{-1} + (1-rho_tar)*pi_ss + SHK_D4L_CPI_TAR",
+    # Meta percebida: volta devagar à meta e anda com a inflação realizada (credibilidade)
+    "D4L_CPI_TAR = rho_tar*D4L_CPI_TAR{-1} + (1-rho_tar)*pi_ss + c_cred*(D4L_CPI{-1} - D4L_CPI_TAR{-1}) + SHK_D4L_CPI_TAR",
+    # Focus 12 meses: expectativa do modelo mais uma cunha
+    "E12 = D4L_CPI{+4} + SHK_E12",
     # --- Política monetária
     # O BC olha o núcleo: não reage diretamente a choques de oferta
     "RS = g1*RS{-1} + (1-g1)*(RR_BAR + D4L_CPIX{+1} + g2*(D4L_CPIX{+3} - D4L_CPI_TAR{+3}) + g3*L_GDP_GAP) + SHK_RS",
@@ -106,7 +126,12 @@ EQUACOES = [
     "RR = RS - D4L_CPI{+4}",
     "RR_GAP = RR - RR_BAR",
     "RR_BAR = RR_RW_BAR + DLA_Z_BAR + PREM",
-    "PREM = rho_prem*PREM{-1} + (1-rho_prem)*prem_ss + SHK_PREM",
+    "PREM = rho_prem*PREM{-1} + (1-rho_prem)*(prem_ss + f_prem*(DIV - div_ss) + f_prim*(prim_ss - PRIM)) + SHK_PREM",
+    # --- Fiscal: primário estrutural, impulso e dívida bruta (% do PIB)
+    "PRIM = rho_prim*PRIM{-1} + (1-rho_prim)*(prim_ss + f_div*(DIV{-1} - div_ss)) + SHK_PRIM",
+    "PRIM_T = PRIM + f_cic*L_GDP_GAP",
+    "IMP = PRIM{-4} - PRIM",
+    "DIV = DIV{-1} + div_ss/400*(RS - DLA_CPI - DLA_GDP) - PRIM_T/4 + SHK_DIV",
     # --- Câmbio real (R$/US$, alta = depreciação)
     "L_Z = (1-e1)*L_Z{+1} + e1*(L_Z{-1} + 2*DLA_Z_BAR/4) - (RR - RR_RW - PREM)/4 + SHK_L_Z",
     "L_Z_BAR = L_Z_BAR{-1} + DLA_Z_BAR/4 + SHK_L_Z_BAR",
@@ -140,7 +165,7 @@ EQUACOES = [
 # multivariado: analises/teste_filtro_multivariado.py (usa OBSERVAVEIS_MV).
 OBSERVAVEIS = [
     "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "RS", "L_Z",
-    "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW",
+    "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW", "PRIM_T", "DIV", "E12",
 ]
 """Variáveis observadas no filtro de Kalman (filtro univariado do hiato)."""
 OBSERVAVEIS_MV = OBSERVAVEIS[:4] + ["UNR", "NUCI"] + OBSERVAVEIS[4:]
@@ -162,6 +187,9 @@ TUNAVEIS = {
     "L_GDP_RW_GAP": {"choque": "SHK_L_GDP_RW_GAP", "rotulo": "Hiato dos EUA (%)"},
     "DLA_CPI_RW":   {"choque": "SHK_DLA_CPI_RW",   "rotulo": "CPI EUA tri anualizado (%)"},
     "RS_RW":        {"choque": "SHK_RS_RW",        "rotulo": "Fed funds (% a.a.)"},
+    "PRIM_T":       {"choque": "SHK_PRIM",         "rotulo": "Resultado primário, 12 meses (% do PIB)"},
+    "DIV":          {"choque": "SHK_DIV",          "rotulo": "Dívida bruta (% do PIB)"},
+    "D4L_CPI_TAR":  {"choque": "SHK_D4L_CPI_TAR",  "rotulo": "Meta percebida (Focus 3 anos, %)"},
 }
 """Variáveis tunáveis: choque que absorve cada tune e rótulo exibido. Tunes no mesmo trimestre precisam de choques diferentes."""
 
@@ -187,13 +215,18 @@ ROTULOS = {
     "L_GDP_RW_GAP": "Hiato dos EUA (%)",
     "DLA_CPI_RW": "CPI EUA tri anualizado (%)",
     "RS_RW": "Fed funds (% a.a.)",
+    "PRIM_T": "Resultado primário, 12 meses (% do PIB)",
+    "PRIM": "Primário estrutural (% do PIB)",
+    "IMP": "Impulso fiscal em 12 meses (p.p. do PIB)",
+    "DIV": "Dívida bruta (% do PIB)",
+    "E12": "Focus: IPCA 12 meses à frente (%)",
 }
 """Séries mostradas no painel e seus rótulos, com a unidade exibida."""
 
 # Variáveis em taxa contínua: exibição em % comum = (exp(x/100) - 1) * 100,
 # e o valor de um tune em % comum entra como 100*log(1 + v/100).
 TAXAS_LOG = [
-    "DLA_CPI", "D4L_CPI", "DLA_CPIX", "D4L_CPIX", "DLA_CPIN", "D4L_CPIN", "D4L_CPI_TAR", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
+    "DLA_CPI", "D4L_CPI", "DLA_CPIX", "D4L_CPIX", "DLA_CPIN", "D4L_CPIN", "D4L_CPI_TAR", "E12", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
     "RS", "RR", "RR_BAR", "PREM", "DLA_CPI_RW", "D4L_CPI_RW", "RS_RW", "RR_RW", "RR_RW_BAR",
 ]
 """Variáveis em taxa contínua (100·log(1 + r/100)); a interface mostra em % a.a. comum."""
@@ -216,6 +249,8 @@ GRUPOS_CHOQUES = {
     "EUA": ["SHK_L_GDP_RW_GAP", "SHK_DLA_CPI_RW", "SHK_RS_RW", "SHK_RR_RW_BAR"],
     "Potencial": ["SHK_L_GDP_BAR", "SHK_DLA_GDP_BAR"],
     "Trabalho e capacidade": ["SHK_UNR_GAP", "SHK_UNR_BAR", "SHK_NUCI", "SHK_NUCI_BAR"],
+    "Fiscal": ["SHK_PRIM", "SHK_DIV"],
+    "Expectativas de mercado": ["SHK_E12"],
 }
 """Grupos de choques da decomposição (`qpm.decomposicao`), na ordem dos gráficos. Todo choque do modelo está em exatamente um grupo."""
 
