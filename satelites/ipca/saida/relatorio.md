@@ -1,6 +1,6 @@
 # IPCA bottom-up
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11; Focus de 2026-12-11 · gerada em 2026-12-15 16:21 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11; Focus de 2026-12-11 · gerada em 2026-12-15 16:31 UTC</span>
 
 > Quanto vai ser o IPCA mês a mês até dezembro do ano seguinte, por grupo?
 
