@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.0 — 2026-12-15
+
+Revisão completa da interface. O modelo, a conta da projeção (`site/motor.js`) e o formato dos arquivos de rodada não mudam; rascunhos salvos no navegador continuam valendo.
+
+- **Visão geral** no lugar da *Rodada automática*: a projeção da casa vem primeiro, em quadros por ano (IPCA, PIB, Selic, câmbio) com casa, base do modelo de hoje e Focus do congelamento. Um alerta avisa quando a base com dados novos se afasta da casa além de limites (IPCA e PIB 0,3 p.p.; Selic 0,5 p.p.; câmbio R$ 0,15) e leva direto a uma nova rodada a partir da casa.
+- **Grade de tunes** na montagem: variáveis × trimestres, como planilha. Clique e digite para fixar; Enter, Tab, setas, Delete e Esc pelo teclado. Tunes em laranja, efeito dos tunes sombreado. Dois tunes com o mesmo choque no trimestre: o novo substitui o anterior, com aviso, em vez de travar a conta.
+- Desfazer (botão e Ctrl+Z) para tunes, sugestões, limpar e carregar a casa.
+- Tunes ativos com base, diferença, choque em desvios-padrão e motivo na mesma tabela; motivo vazio fica marcado.
+- Sugestões dos satélites com o valor atual da sua versão e a diferença.
+- Fechar a rodada com lista de conferência (autor, motivos, choques acima de 2 dp, nota).
+- Gráficos com legenda própria, área de projeção sombreada, marcação dos trimestres com tune e escolha do início (2010, 2016, 2021); casa vigente opcional na montagem.
+- Tabela anual com modos (casa, base, base − casa) e comparação da sua versão com base, casa ou Focus. Números no Padrão Macro: uma casa decimal, câmbio com duas.
+- Abas novas: *Satélites* (os três quadros, com selo de avaliação e atalho para as sugestões) e *Método e fontes* (situação de cada fonte, calibração por bloco com descrição, desvios dos choques, convenções e vintages).
+- Rodadas em lista lateral; o detalhe traz casa × Focus × base de hoje, tunes com a base da vintage de origem e o choque em dp, e o botão *Usar como ponto de partida*.
+- Endereços por aba (`#montar`, `#rodadas`…), navegação por teclado, tema escuro automático, layout para celular e impressão.
+- `qpm/publicar.py` publica o Focus guardado no congelamento (`.focus.json`) para a interface.
+
 ## 0.12.0 — 2026-12-14
 
 - Relatório da rodada (`qpm/relatorio.py`): Markdown e página imprimível gerados no congelamento, com projeção anual da casa × base × Focus, nota, tunes, ponto de partida, trajetória trimestral, método e fontes. Gerado também para a rodada 2026-12.
