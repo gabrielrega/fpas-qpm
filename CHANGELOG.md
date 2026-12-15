@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0 — 2026-12-15
+
+- **Desvios dos choques estimados** (ADR 0033): máxima verossimilhança a posteriori pelo filtro de Kalman, com os parâmetros fixos e priori log-normal em torno da calibração anterior (`analises/estimar_variancias.py`). A log-verossimilhança sobe de −1.877 para −1.287 e o leque, antes estreito demais, passa a cobrir perto do nominal no passado (faixa de 70%: IPCA 77%, Selic 72%, PIB 68%, contra 57%, 53% e 55%). O hiato e a projeção central quase não mudam; as faixas ficam mais largas e os tunes parecem menores em desvios-padrão.
+- Roadmap: satélites de administrados, alimentos e serviços adiados, com o resultado da avaliação inicial.
+
 ## 1.8.0 — 2026-12-15
 
 Fase 2 do roadmap, blocos a jusante.

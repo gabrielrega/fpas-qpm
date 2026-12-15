@@ -205,7 +205,17 @@ O hiato, o potencial, o juro neutro e o câmbio real de equilíbrio não são ob
 
 A equação de medida é \(y_t = H x_t + u_t\), com \(H\) selecionando as observáveis e erro de medida pequeno (variância \(10^{-4}\)). O estado começa em zero com variância grande (inicialização quase difusa), e os trimestres com dado faltante são tratados um a um. O suavizador é o de Rauch-Tung-Striebel. O último estado suavizado é o ponto de partida da projeção; o câmbio nominal desse trimestre vem direto da PTAX.
 
-Os desvios dos choques do PIB potencial (0,30 no nível e no crescimento) fazem o potencial absorver mais das recessões, o que reduziu o viés da projeção do PIB ([ADR 0011](../adr/0011-potencial-flexivel.md)).
+Os desvios dos choques do PIB potencial fazem o potencial absorver parte das recessões, o que reduziu o viés da projeção do PIB ([ADR 0011](../adr/0011-potencial-flexivel.md)).
+
+### Estimação dos desvios dos choques
+
+Desde a 1.9.0, os desvios \(\sigma\) dos choques que movem as observáveis são estimados por máxima verossimilhança a posteriori ([ADR 0033](../adr/0033-desvios-dos-choques-estimados.md)), com os parâmetros estruturais fixos:
+
+$$
+\hat\sigma = \arg\max_{\sigma}\; \sum_{t > 8} -\tfrac12\left(\log\lvert S_t\rvert + v_t' S_t^{-1} v_t\right) \;-\; \sum_j \frac{(\log\sigma_j - \log\sigma^{cal}_j)^2}{2 \cdot 0{,}25^2},
+$$
+
+com \(v_t\) e \(S_t\) o erro de previsão do filtro e a variância dele, e \(\sigma^{cal}\) a calibração até a 1.8.0. Os choques de desemprego e de capacidade não movem as observáveis e ficam calibrados.
 
 ## Projeção e tunes
 

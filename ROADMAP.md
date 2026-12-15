@@ -122,7 +122,7 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 | Expectativas e credibilidade | Focus observado no filtro; credibilidade da meta endógena ao desempenho da inflação | A meta percebida hoje é exógena e quase não volta a 3% | — | 3 |
 | Condições financeiras | Spread de crédito nas condições monetárias da IS | A transmissão da Selic varia com o ciclo de crédito | satélite de crédito | 4 |
 | Mercado de trabalho no filtro | Volta do bloco de Okun e NUCI ao filtro, com dados melhores ou peso calibrado | Hiato mais estável na ponta ([ADR 0012](https://gabrielrega.github.io/fpas-qpm/docs/adr/0012-filtro-univariado/)) | conjunto de estimativas do hiato | 5 |
-| Estimação das variâncias | Máxima verossimilhança das variâncias dos choques, com a calibração como priori | A divisão entre tendência e hiato hoje é calibrada à mão | leque de incerteza | 5 |
+| Estimação das variâncias | Feito na 1.9.0 (antecipado da Fase 5): máxima verossimilhança a posteriori dos desvios dos choques, com a calibração como priori; cobertura do leque perto do nominal | A divisão entre tendência e hiato era calibrada à mão | leque de incerteza | 5 |
 
 ## Blocos a jusante
 
@@ -147,11 +147,13 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 |---|---|---|---|---|---|
 | 0 | Fundação | contrato, dados, avaliação e relatório comuns para os três atuais | — | definições de mercado | feita (1.2.0) |
 | 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | feita (1.3.0 a 1.5.0) |
-| 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | |
+| 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | blocos feitos (1.7.0 e 1.8.0); satélites adiados |
 | 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | |
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | |
-| 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | |
+| 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias feita (1.9.0) |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | |
+
+Os satélites de administrados, alimentos e serviços e salários foram adiados em 15/12/2026. Na avaliação inicial (fora da amostra desde 2012, com séries públicas do SGS), só alimentos, com as commodities agrícolas em reais, bateu um AR(1) (erro de 5,5 contra 5,8 p.p. em 4 trimestres); administrados com energia e IGP-M, serviços com salários, expectativas e desemprego e o núcleo inteiro perderam. Voltam com dados próprios (reajustes da Aneel e da ANS, preços da ANP, clima) ou só com o de alimentos; a base comum e a avaliação ficam no ramo `lab/fase2-satelites`.
 
 A energia foi para o fim por decisão de 15/12/2026: depende do contrato e dos satélites de preço e de commodities, e o restante do sistema tem prioridade.
 
