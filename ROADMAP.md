@@ -133,8 +133,8 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Definições de mercado | IPCA dezembro sobre dezembro, Selic e câmbio de fim de período, médias anuais, para comparar com o Focus na mesma definição | IPCA, Selic e câmbio trimestrais, mais o perfil mensal do satélite de IPCA e o calendário do Copom | 0 |
 | PIB nominal e deflator | Feito na 1.3.0 (anual): PIB nominal, deflator implícito ancorado no IPCA médio | PIB real, IPCA e termos de troca | 1 |
 | Trabalho e renda | Desemprego por Okun feito na 1.3.0, com o satélite de trabalho nos dois primeiros trimestres desde a 1.6.0; massa salarial real e rendimento ficam com o satélite | hiato, IPCA e satélite de trabalho | 1 |
-| Inflação por grupo | IPCA por grupo e livres × administrados coerentes com núcleo e não-núcleo da casa | núcleo, não-núcleo e pesos do IPCA | 2 |
-| Demanda e oferta | Consumo, investimento, exportações e importações; agro, indústria e serviços | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
+| Inflação por grupo | Feito na 1.8.0: IPCA por grupo e livres coerentes com núcleo e não-núcleo da casa | núcleo, não-núcleo e pesos do IPCA | 2 |
+| Demanda e oferta | Feito na 1.8.0: consumo, governo, investimento, exportações e importações; agro, indústria e serviços (sem fechar a identidade) | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
 | Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 6 |
 | Contas fiscais | Receita pela elasticidade ao PIB nominal, juros nominais pela Selic, primário e dívida bruta pela dinâmica de r − g | PIB nominal, Selic, IPCA e satélite fiscal | 3 |
 | Contas externas | Balança comercial, conta corrente e necessidade de financiamento em % do PIB | hiato, câmbio real, termos de troca e satélite externo | 4 |

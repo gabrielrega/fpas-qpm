@@ -42,7 +42,7 @@ Ao congelar uma rodada, o Actions gera o relatório (`qpm/relatorio.py`) ao lado
 
 Desde a 1.3.0, cada projeção tem um leque de incerteza calculado pelo próprio modelo (incerteza do ponto de partida no filtro de Kalman mais a dos choques futuros; `qpm/leque.py`) e uma decomposição por choques (`qpm/decomposicao.py`): no painel, faixas de 70% e 90% nos gráficos e o cartão *História da projeção*, que mostra de onde vem cada trajetória e o que os tunes mudaram em relação à base.
 
-O cartão *Contas derivadas* traz os blocos a jusante: PIB nominal e deflator, e desemprego, que nos dois primeiros trimestres segue o satélite de trabalho e depois a lei de Okun do modelo sobre o hiato da casa ou da base.
+O cartão *Contas derivadas* traz os blocos a jusante: PIB nominal e deflator; desemprego, que nos dois primeiros trimestres segue o satélite de trabalho e depois a lei de Okun do modelo sobre o hiato da casa ou da base; IPCA por grupo e livres, coerentes com o núcleo e o não-núcleo; e os componentes da demanda e da oferta.
 
 ## Avaliação ex post
 

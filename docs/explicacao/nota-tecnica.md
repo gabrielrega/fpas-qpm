@@ -261,6 +261,22 @@ No histórico, \(x^0\) parte do primeiro trimestre da amostra e os choques são 
 
 <!-- gerado:grupos_choques -->
 
+## Blocos a jusante de inflação por grupo e de demanda
+
+O IPCA por grupo divide o núcleo \(x\) (industriais \(a\) e serviços \(b\)) e o não-núcleo (alimentação no domicílio e administrados) pela diferença \(d = b - a\), que segue um AR(1) com média \(\mu\) ([ADR 0032](../adr/0032-inflacao-por-grupo-e-demanda-e-oferta.md)):
+
+$$
+d_t = \mu + \rho\,(d_{t-1} - \mu), \qquad a_t = x_t - w_b\,d_t, \qquad b_t = x_t + w_a\,d_t,
+$$
+
+com \(w_a\) e \(w_b\) os pesos relativos dos grupos no bloco; \(w_a a_t + w_b b_t = x_t\). Os componentes do PIB crescem em 4 trimestres segundo
+
+$$
+g_{k,t} = \alpha_k + \beta_k\,g^{PIB}_t + \gamma_k\,\Delta_4 z_t + \delta_k\,y^*_t,
+$$
+
+com \(\Delta_4 z\) a variação do hiato do câmbio real em 4 trimestres e \(y^*\) o hiato dos EUA (só nas exportações).
+
 ## Tabela anual
 
 A tabela anual da interface, do relatório e do congelamento usa as mesmas convenções em Python (`qpm.rodada.tabela_anual`) e no navegador (`site/motor.js`):

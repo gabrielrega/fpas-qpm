@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0 — 2026-12-15
+
+Fase 2 do roadmap, blocos a jusante.
+
+- **Inflação por grupo** (`blocos.inflacao_grupos`, ADR 0032): alimentação no domicílio, industriais, serviços, administrados e livres, tri anualizados e dezembro sobre dezembro, coerentes com o núcleo e o não-núcleo da projeção (as diferenças entre grupos seguem um AR(1) até a média histórica).
+- **Demanda e oferta** (`blocos.demanda_oferta`): consumo das famílias e do governo, investimento, exportações, importações, agropecuária, indústria e serviços, por elasticidades ao PIB, ao câmbio real e ao hiato dos EUA (índices dessazonalizados do SGS).
+- Os dois entram nos insumos e nos resultados da vintage e do congelamento (`blocos.jusante`), no cartão *Contas derivadas* e no relatório, e o código deles entra na assinatura da vintage.
+
 ## 1.7.0 — 2026-12-15
 
 Fase 2 do roadmap, primeiro item.
