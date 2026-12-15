@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.12.0 — 2026-12-15
+
+Fase 4 do roadmap, segunda entrega: curva e juros de mercado.
+
+- **Satélite de curva** (`satelites/curva`, ADR 0039): curvas prefixada e real do Tesouro Direto (dados abertos; `fpas.dados.tesouro_direto`, último dia útil de cada mês) pelo Nelson-Siegel; prêmio de prazo em relação à Selic esperada no Focus; inflação implícita. Mede, não projeta: o Nelson-Siegel dinâmico e o prêmio como previsor perderam para o passeio aleatório. Workflow `satelite-curva.yml`, também no laboratório (antes da rodada).
+- **Juros de mercado a jusante** (`blocos.juros_mercado`, ADR 0040): prefixados de 1, 2 e 5 anos no fim de cada ano, pela Selic média projetada mais o prêmio de prazo voltando à média; no cartão Contas derivadas e no relatório.
+
 ## 1.11.0 — 2026-12-15
 
 Fase 4 do roadmap, primeira entrega: crédito e condições financeiras.

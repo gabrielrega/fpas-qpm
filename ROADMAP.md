@@ -76,7 +76,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
 | Copom | O que o Copom faz nas próximas reuniões? | Feito na 1.4.0: probit ordenado da mudança de ritmo das decisões, com expectativas, juro real e atividade; Focus só como referência | Atas e decisões (BCB), Focus, ETTJ (Anbima) | `RS` | 1 |
-| Curva de juros | Quanto da curva é expectativa de Selic e quanto é prêmio? | Nelson-Siegel dinâmico e decomposição em prêmio de prazo | ETTJ (Anbima), Tesouro Direto | `PREM` (referência) | 4 |
+| Curva de juros | Quanto da curva é expectativa de Selic e quanto é prêmio? | Feito na 1.12.0: Nelson-Siegel no Tesouro Direto e prêmio de prazo pelo Focus (o dinâmico não bateu o passeio aleatório) | Tesouro Direto | — (insumo de juros de mercado) | 4 |
 | Crédito e condições financeiras | As condições financeiras estão apertando além da Selic? | Feito na 1.11.0: ICF com spread, inadimplência, concessões e crédito/PIB (sem bolsa: Ibovespa fora do SGS); spread pelo repasse da Selic | BCB (crédito) | `SPR` | 4 |
 
 ### Setor externo e câmbio
@@ -139,7 +139,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 6 |
 | Contas fiscais | Feito na 1.10.0: juros nominais pela taxa implícita histórica em relação à Selic, resultado nominal, primário em reais e meta (primário e dívida vêm do modelo central); receita pela elasticidade ao PIB nominal fica para depois, com o RTN | PIB nominal, Selic, primário e dívida do modelo | 3 |
 | Contas externas | Balança comercial, conta corrente e necessidade de financiamento em % do PIB | hiato, câmbio real, termos de troca e satélite externo | 4 |
-| Juros de mercado | Curva de DI coerente com a trajetória de Selic da casa e o prêmio de prazo do satélite | Selic e satélite de curva | 4 |
+| Juros de mercado | Feito na 1.12.0: prefixados de 1, 2 e 5 anos pela Selic da casa e o prêmio de prazo voltando à média | Selic e satélite de curva | 4 |
 | Cenários para clientes | Tabelas no formato de cada cliente (energia, varejo, crédito) a partir da projeção da casa | todos os anteriores | 5 |
 
 ## Ordem de execução
@@ -150,7 +150,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | feita (1.3.0 a 1.5.0) |
 | 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | blocos feitos (1.7.0 e 1.8.0); satélites adiados |
 | 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | feita (1.10.0) |
-| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras feitos (1.11.0) |
+| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0) feitos |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias feita (1.9.0) |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | |
 
