@@ -17,13 +17,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import chave_vintage, dados, motor
+from . import chave_vintage, dados, decomposicao, leque, motor
 from . import modelo as M
 
 RAIZ = Path(__file__).resolve().parent.parent
 VINTAGES = RAIZ / "vintages"
 SITE_DADOS = RAIZ / "site" / "data"
 HORIZONTE = 16
+DECOMPOR_DESDE = "2015Q1"
 
 MOSTRAR = list(M.ROTULOS)
 
@@ -32,13 +33,16 @@ def _r(a, n=4):
     return [None if (x is None or not np.isfinite(x)) else round(float(x), n) for x in a]
 
 
-def estimar(base: pd.DataFrame):
+def estimar(base: pd.DataFrame, cov_final=False):
     """Resolve o modelo e filtra a base.
 
     Parameters
     ----------
     base : pandas.DataFrame
         Base trimestral de `dados.montar`, nas unidades do modelo.
+    cov_final : bool, default False
+        Se verdadeiro, devolve também a covariância do estado no último
+        trimestre, já condicionada ao câmbio nominal observado (`qpm.leque`).
 
     Returns
     -------
@@ -50,14 +54,20 @@ def estimar(base: pd.DataFrame):
         Estado suavizado, T × n, trimestral. No último trimestre, ``L_S`` (câmbio
         nominal) vem direto da PTAX, porque o câmbio nominal é uma identidade fora
         do filtro.
+    P0 : numpy.ndarray
+        Só com ``cov_final=True``: covariância n × n do estado no último
+        trimestre, nas unidades do modelo ao quadrado.
     """
     m = motor.ler_modelo()
     sol = motor.resolver(m)
     Y = base[M.OBSERVAVEIS].to_numpy(float)
-    xs = motor.kalman(sol, Y, M.OBSERVAVEIS)
+    xs, P0 = motor.kalman(sol, Y, M.OBSERVAVEIS, cov_final=True)
     # Câmbio nominal: identidade fora do filtro; nível vem direto da PTAX
     if "PTAX" in base and np.isfinite(base["PTAX"].iloc[-1]):
         xs[-1, m.idx("L_S")] = 100 * np.log(base["PTAX"].iloc[-1])
+        P0 = leque.condicionar(P0, m.idx("L_S"))
+    if cov_final:
+        return m, sol, xs, P0
     return m, sol, xs
 
 
@@ -133,7 +143,7 @@ def series_exibidas(m, X, extra_s=None):
     return out
 
 
-def montar_estado(base, m, sol, xs, vintage, meta, parcial):
+def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None):
     """Monta o ``estado.json`` da vintage.
 
     Parameters
@@ -152,14 +162,19 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial):
         Metadados de `dados.baixar` (fontes).
     parcial : dict
         Saída de `dados.parcial`.
+    P0 : numpy.ndarray, optional
+        Covariância do estado no último trimestre (`estimar` com
+        ``cov_final=True``). Sem ela, a vintage sai sem leque de incerteza.
 
     Returns
     -------
     dict
         Tudo o que a interface e o congelamento precisam: trimestres do
-        histórico e da projeção (`HORIZONTE` trimestres), solução (c, P, Q, x0),
-        séries exibidas do histórico e da base, tabela anual, tunáveis, fontes,
-        parâmetros e desvios dos choques.
+        histórico e da projeção (`HORIZONTE` trimestres), solução (c, P, Q, x0
+        e a covariância P0), séries exibidas do histórico e da base, tabela
+        anual, leque de incerteza da base (`qpm.leque`), decomposição por
+        choques do histórico (`qpm.decomposicao`, desde `DECOMPOR_DESDE`),
+        tunáveis, fontes, parâmetros e desvios dos choques.
     """
     T = base.index[-1]
     trim_hist = [str(q) for q in base.index]
@@ -175,6 +190,17 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial):
     from blocos.mercado import anual_mercado
     mercado = anual_mercado(trim_hist + trim_proj, {k: hist[k] + proj[k] for k in ["D4L_CPI", "RS", "S"]})
 
+    solucao = {"c": _r(sol.c, 10), "P": [_r(l, 10) for l in sol.P],
+               "Q": [_r(l, 10) for l in sol.Q], "x0": _r(xs[-1], 8)}
+    extras = {}
+    if P0 is not None:
+        solucao["P0"] = [_r(l, 10) for l in P0]
+        comb = {k: hist[k] + proj[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]}
+        extras["leque_base"] = leque.leque(sol, P0, Xb, trim_hist, trim_proj, comb, MOSTRAR + ["S"])
+    dec = decomposicao.para_estado(sol, xs, DECOMPOR_DESDE, trim_hist)
+    extras["decomposicao"] = dec
+    extras["decomposicao_base"] = decomposicao.projecao(sol, dec, np.zeros((HORIZONTE, len(m.choques))))
+
     return {
         "vintage": vintage,
         "gerado_em": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -187,8 +213,7 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial):
         "taxas_log": M.TAXAS_LOG,
         "tunaveis": M.TUNAVEIS,
         "rotulos": dict(M.ROTULOS, S="Câmbio R$/US$ (média do tri)"),
-        "solucao": {"c": _r(sol.c, 10), "P": [_r(l, 10) for l in sol.P],
-                    "Q": [_r(l, 10) for l in sol.Q], "x0": _r(xs[-1], 8)},
+        "solucao": solucao,
         "hist": hist,
         "observado": obs,
         "base": proj,
@@ -198,7 +223,9 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial):
         "fontes": meta["fontes"],
         "parametros": M.PARAMETROS,
         "desvios_choques": M.CHOQUES,
+        "grupos_choques": M.GRUPOS_CHOQUES,
         "observaveis": M.OBSERVAVEIS,
+        **extras,
     }
 
 
@@ -339,8 +366,8 @@ def main(argv=None):
     while (VINTAGES / vintage).exists():
         vintage = f"{dt.date.today().isoformat()}-{n}"
         n += 1
-    m, sol, xs = estimar(base)
-    estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]))
+    m, sol, xs, P0 = estimar(base, cov_final=True)
+    estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]), P0=P0)
     velho = json.loads((ult / "estado.json").read_text()) if ult else None
     estado["mudancas"] = mudancas(estado, velho)
 

@@ -152,6 +152,44 @@ def anual_mercado(estado, series):
               {k: h[k] + series[k] for k in ["D4L_CPI", "RS", "S"]})
 
 
+def historia(estado, tunes):
+    """Leque de incerteza e decomposição por choques da projeção da casa.
+
+    Mesma conta de ``site/motor.js`` (``leque`` e ``decompor``).
+
+    Parameters
+    ----------
+    estado : dict
+        ``estado.json`` da vintage de base.
+    tunes : list of dict
+        Tunes com ``var``, ``trimestre`` e ``valor`` (unidade exibida).
+
+    Returns
+    -------
+    dict
+        ``leque`` (bandas trimestrais na unidade exibida e desvios-padrão das
+        contas anuais, `qpm.leque`) e ``decomposicao`` (condições iniciais,
+        contribuições por grupo de choques e a parte dos tunes, nas unidades do
+        modelo, `qpm.decomposicao`). Vazio para vintages anteriores à 1.3.0,
+        que não gravam a covariância do estado.
+    """
+    from . import decomposicao, leque
+    out = {}
+    m, sol, x0 = solucao_da_vintage(estado)
+    proj = estado["trimestres_proj"]
+    tt = [{"var": t["var"], "passo": proj.index(t["trimestre"]) + 1, "valor": t["valor"]} for t in tunes]
+    X, E = motor.projetar(sol, x0, len(proj), tt)
+    if "P0" in estado["solucao"]:
+        series = rodada.series_exibidas(m, X)
+        h = estado["hist"]
+        comb = {k: h[k] + series[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]}
+        out["leque"] = leque.leque(sol, np.array(estado["solucao"]["P0"]), X, estado["trimestres_hist"], proj,
+                                   comb, list(estado["rotulos"]), estado.get("desvios_choques"))
+    if "decomposicao" in estado:
+        out["decomposicao"] = decomposicao.projecao(sol, estado["decomposicao"], E)
+    return out
+
+
 def main(argv=None):
     """Congela uma rodada: grava ``rodadas/<nome>.resultado.json``.
 
@@ -193,6 +231,7 @@ def main(argv=None):
         "anual": anual,
         "anual_mercado": anual_mercado(estado, series),
         "choques_usados": choques,
+        **historia(estado, rod.get("tunes", [])),
     }
     saida = arq.with_name(arq.stem + ".resultado.json")
     saida.write_text(json.dumps(res, ensure_ascii=False, indent=1))

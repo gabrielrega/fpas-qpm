@@ -1,8 +1,8 @@
 // FPAS · QPM Brasil — interface v1
 // A conta da projeção fica em motor.js (paridade com qpm/motor.py); aqui só a interface.
-import { anualMercado, calcular, validar } from "./motor.js";
+import { NIVEIS, anualMercado, calcular, decompor, exibir, paraModelo, projetar, validar } from "./motor.js";
 
-const VERSAO = "1.2.0";
+const VERSAO = "1.3.0";
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
 const CHAVE_PREFS = "fpas-qpm-prefs";
 
@@ -94,7 +94,7 @@ let ultimo = null;       // resultado da sua versão
 let salvoEm = null;
 const charts = {};
 const cacheJson = {};
-const prefs = Object.assign({ horizonte: "2016Q1", tabela: "casa", comp: "base", casa: true, soTunadas: false, ano: null, def: "mercado", sat: null, satModo: "independente" }, lerLocal(CHAVE_PREFS) || {});
+const prefs = Object.assign({ horizonte: "2016Q1", tabela: "casa", comp: "base", casa: true, soTunadas: false, ano: null, def: "mercado", sat: null, satModo: "independente", leque: true, decVar: "D4L_CPI", decModo: "contrib" }, lerLocal(CHAVE_PREFS) || {});
 
 // --------------------------------------------------------------- utilidades
 const $ = (s, r = document) => r.querySelector(s);
@@ -305,6 +305,29 @@ const pluginProjecao = {
   },
 };
 
+// Faixas de incerteza (qpm/leque.py) de uma trajetória em qualquer vintage:
+// larguras da vintage atual (unidades do modelo), centradas na trajetória dada.
+function faixasDe(serie, trimestres) {
+  const dpBase = E.leque_base?.bandas;
+  if (!dpBase || !serie) return null;
+  const out = {};
+  for (const v of Object.keys(dpBase)) {
+    if (!serie[v]) continue;
+    const d = {};
+    for (const n of [70, 90]) {
+      const z = NIVEIS[n];
+      const lado = (sg) => trimestres.map((q, i) => {
+        const k = E.trimestres_proj.indexOf(q), x = serie[v][i];
+        if (k < 0 || !ok(x)) return null;
+        return exibir(E, v, paraModelo(E, v, x) + sg * z * dpBase[v].dp[k]);
+      });
+      d[n] = { inferior: lado(-1), superior: lado(1) };
+    }
+    out[v] = d;
+  }
+  return out;
+}
+
 function eixo() {
   const i0 = Math.max(0, E.trimestres_hist.indexOf(prefs.horizonte));
   const hist = E.trimestres_hist.slice(i0);
@@ -314,7 +337,8 @@ function eixo() {
 // Linha de projeção ligada ao último ponto do histórico
 const serieProj = (rotulos, nh, histUlt, mapa) => rotulos.map((q, i) => (i === nh - 1 ? histUlt : i < nh ? null : mapa[q] ?? null));
 
-function desenhar(alvo, extras) {
+// faixa: {bandas, trimestres, cor} ou null
+function desenhar(alvo, extras, faixa = null) {
   if (!window.Chart) { $(alvo).innerHTML = "<p class='vazio'>Biblioteca de gráficos indisponível.</p>"; return; }
   const C = cores();
   const { i0, rotulos, nh } = eixo();
@@ -330,6 +354,15 @@ function desenhar(alvo, extras) {
       ds.push({ label: rt, data: E.hist[rv].slice(i0).concat(E.base[rv]), borderColor: C[rc], borderWidth: rc === "ref" ? 1.1 : 1.2,
         borderDash: estilo === "pontilhado" ? [2, 3] : undefined, leg: estilo });
     }
+    const fx = prefs.leque && faixa?.bandas?.[g.v];
+    if (fx) {
+      for (const [n, alfa] of [[90, "1f"], [70, "3d"]]) {
+        const mp = (lado) => Object.fromEntries(faixa.trimestres.map((q, i) => [q, fx[n][lado][i]]));
+        ds.push({ label: `faixa ${n}%`, data: serieProj(rotulos, nh, hist[nh - 1], mp("inferior")), borderWidth: 0, pointRadius: 0, fill: false, faixa: true });
+        ds.push({ label: `faixa ${n}% `, data: serieProj(rotulos, nh, hist[nh - 1], mp("superior")), borderWidth: 0, pointRadius: 0,
+          fill: "-1", backgroundColor: C[faixa.cor] + alfa, faixa: true });
+      }
+    }
     const baseMap = Object.fromEntries(E.trimestres_proj.map((q, i) => [q, E.base[g.v][i]]));
     ds.push({ label: "base do modelo", data: serieProj(rotulos, nh, hist[nh - 1], baseMap), borderColor: C.base, borderWidth: 1.6, borderDash: [5, 4], leg: "tracejado" });
     for (const x of extras) {
@@ -343,7 +376,8 @@ function desenhar(alvo, extras) {
       }
       ds.push(d);
     }
-    const leg = ds.map((d) => `<span><i class="${d.leg}" style="border-color:${d.borderColor}"></i>${esc(d.label)}</span>`).join("");
+    const leg = ds.filter((d) => !d.faixa).map((d) => `<span><i class="${d.leg}" style="border-color:${d.borderColor}"></i>${esc(d.label)}</span>`).join("")
+      + (fx ? `<span><i class="faixa" style="background:${C[faixa.cor]}3d"></i>faixas de 70% e 90%</span>` : "");
     const plug = { inicio: nh - 1, fundo: C.fundo2, linha: C.linha, texto: C.sutil };
     if (charts[id]) {
       const c = charts[id];
@@ -371,7 +405,7 @@ function desenhar(alvo, extras) {
           legend: { display: false },
           projecao: plug,
           tooltip: {
-            filter: (c) => c.parsed.y != null && !(c.dataset.label !== "histórico" && c.dataIndex === nh - 1),
+            filter: (c) => c.parsed.y != null && !c.dataset.faixa && !(c.dataset.label !== "histórico" && c.dataIndex === nh - 1),
             callbacks: { title: (it) => qlab(it[0]?.label), label: (c) => `${c.dataset.label}: ${fmt(c.parsed.y, g.v === "S" ? 2 : 1)}` },
           },
         },
@@ -385,6 +419,13 @@ function desenhar(alvo, extras) {
 }
 function tickAno(rotulos, passo) {
   return (_v, i) => { const q = rotulos[i]; return q && q.endsWith("Q1") && anoDe(q) % passo === 0 ? String(anoDe(q)) : ""; };
+}
+
+function ligarLeque() {
+  $$("[data-leque]").forEach((el) => {
+    el.checked = prefs.leque;
+    el.onchange = () => { prefs.leque = el.checked; salvarPrefs(); $$("[data-leque]").forEach((o) => (o.checked = prefs.leque)); graficosVisao(); graficosMontar(); };
+  });
 }
 
 function ligarHorizonte() {
@@ -461,6 +502,7 @@ function visao() {
   mudou();
   parcial();
   ligarHorizonte();
+  ligarLeque();
   graficosVisao();
   const modos = CASA ? [["casa", "Casa"], ["base", "Base do modelo"], ["dif", "Base − casa"]] : [["base", "Base do modelo"]];
   if (!modos.some(([m]) => m === prefs.tabela)) prefs.tabela = modos[0][0];
@@ -473,6 +515,8 @@ function kpis() {
   const base = porAno(anualBase())[a] || {};
   const casa = CASA ? porAno(anualCasa())[a] || {} : null;
   const foc = porAno(focusLinhas(CASA_FOCUS))[a] || null;
+  const dps = porAno((CASA ? CASA.leque?.anual_dp : null) || E.leque_base?.anual_dp)[a] || {};
+  const z70 = NIVEIS[70];
   $("#kpis").innerHTML = (KPIS_DEF[prefs.def] || KPIS_DEF.mercado).map(({ k, t, u, d, nota }) => {
     const prin = casa ? casa[k] : base[k];
     const linhas = [];
@@ -481,6 +525,7 @@ function kpis() {
     if (foc && ok(foc[k])) linhas.push(["focus", "Focus", foc[k], casa ? foc[k] - casa[k] : null]);
     return `<div class="kpi"><div class="rot"><span><b>${t}</b> ${a}</span><span>${nota}</span></div>
       <div class="valor">${fmt(prin, d)}<small>${u === "%" ? "%" : " " + u}</small></div>
+      ${ok(dps[k]) && ok(prin) && dps[k] > 0 ? `<div class="faixa-kpi" title="Faixa de 70% do modelo: incerteza do estado atual e dos choques futuros">70%: ${fmt(prin - z70 * dps[k], d)} a ${fmt(prin + z70 * dps[k], d)}</div>` : ""}
       <div class="linhas">${linhas.map(([c, r, v, df]) => `<span><i class="pt ${c}"></i>${r}</span><span>${fmt(v, d)}</span><span>${ok(df) ? `<span class="delta">${sinal(df, d)}</span>` : ""}</span>`).join("")}</div></div>`;
   }).join("");
 }
@@ -547,8 +592,96 @@ function parcial() {
   box.innerHTML = `<p class="nota" style="margin-top:0">Meses de ${qlab(p.trimestre)} já divulgados, para apoiar os tunes do trimestre.</p><div class="rolagem"><table>${linhas}</table></div>`;
 }
 
+function faixaVisao() {
+  if (CASA) {
+    const b = CASA.leque?.bandas || faixasDe(CASA.projecao, CASA.trimestres_proj);
+    return b ? { bandas: b, trimestres: CASA.trimestres_proj, cor: "casa" } : null;
+  }
+  return E.leque_base ? { bandas: E.leque_base.bandas, trimestres: E.trimestres_proj, cor: "base" } : null;
+}
+
 function graficosVisao() {
-  desenhar("#graf-visao", CASA ? [{ rotulo: "casa", cor: "casa", serie: CASA.projecao, trimestres: CASA.trimestres_proj }] : []);
+  desenhar("#graf-visao", CASA ? [{ rotulo: "casa", cor: "casa", serie: CASA.projecao, trimestres: CASA.trimestres_proj }] : [], faixaVisao());
+  historia("#hist-visao", decVisao());
+}
+
+// ======================================================= história (choques)
+const DEC_VARS = { D4L_CPI: "IPCA 12 meses", D4L_CPIX: "Núcleo 12 meses", RS: "Selic", RR_GAP: "Hiato do juro real",
+  L_GDP_GAP: "Hiato do produto", L_Z_GAP: "Hiato do câmbio real", D4L_GDP: "PIB, 4 trimestres" };
+const COR_GRUPO = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948", "#b07aa1", "#ff9da7", "#9c755f"];
+
+function decVisao() {
+  if (!E.decomposicao) return null;
+  if (CASA) {
+    let proj = CASA.decomposicao;
+    if (!proj && CASA.trimestres_proj.join() === E.trimestres_proj.join()) {
+      try { proj = decompor(E, projetar(E, CASA.tunes || []).E); } catch { proj = null; }
+    }
+    if (proj) return { hist: E.decomposicao, proj, trimestres: CASA.trimestres_proj, rotulo: "casa" };
+  }
+  return { hist: E.decomposicao, proj: E.decomposicao_base, trimestres: E.trimestres_proj, rotulo: "base" };
+}
+
+function historia(alvo, d) {
+  const box = $(alvo);
+  if (!box) return;
+  box.hidden = !d;
+  if (!d || !window.Chart) return;
+  const id = `${alvo.slice(1)}-canvas`;
+  if (!box.dataset.ligado) {
+    box.dataset.ligado = "1";
+    const sel = $("[data-dec-var]", box);
+    sel.innerHTML = Object.entries(DEC_VARS).filter(([v]) => d.hist.variaveis.includes(v)).map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("");
+    sel.addEventListener("change", () => { prefs.decVar = sel.value; salvarPrefs(); graficosVisao(); graficosMontar(); });
+  }
+  const sel = $("[data-dec-var]", box);
+  if (!d.hist.variaveis.includes(prefs.decVar)) prefs.decVar = d.hist.variaveis[0];
+  sel.value = prefs.decVar;
+  seletor($("[data-dec-modo]", box), [["contrib", "Contribuições"], ["tunes", `${d.rotulo === "base" ? "Casa" : d.rotulo[0].toUpperCase() + d.rotulo.slice(1)} − base`]], prefs.decModo,
+    (m) => { prefs.decModo = m; salvarPrefs(); graficosVisao(); graficosMontar(); });
+  const v = prefs.decVar, grupos = d.hist.grupos, modo = d.rotulo === "base" ? "contrib" : prefs.decModo;
+  $$("[data-dec-modo] button", box).forEach((b) => { b.disabled = d.rotulo === "base" && b.dataset.v === "tunes"; });
+  let rotulos, valores, nh;
+  if (modo === "tunes") {
+    rotulos = d.trimestres; nh = 0;
+    valores = Object.fromEntries(grupos.map((g) => [g, d.proj.tunes[v][g]]));
+  } else {
+    const i0 = Math.max(0, d.hist.trimestres.indexOf(prefs.horizonte));
+    const th = d.hist.trimestres.slice(i0);
+    rotulos = th.concat(d.trimestres); nh = th.length;
+    valores = Object.fromEntries(grupos.map((g) => [g, d.hist.contrib[v][g].slice(i0).concat(d.proj.contrib[v][g])]));
+  }
+  const visiveis = grupos.filter((g) => valores[g].some((x) => Math.abs(x) >= 0.01));
+  const total = rotulos.map((_, i) => grupos.reduce((s_, g) => s_ + (valores[g][i] || 0), 0));
+  const C = cores();
+  const ds = visiveis.map((g) => ({ type: "bar", label: g, data: valores[g], backgroundColor: COR_GRUPO[grupos.indexOf(g) % COR_GRUPO.length], stack: "c", order: 2 }));
+  ds.push({ type: "line", label: modo === "tunes" ? `${d.rotulo} − base` : "desvio total", data: total, borderColor: C.hist, borderWidth: 1.8, pointRadius: 0, order: 1 });
+  $(".sub-hist", box).innerHTML = modo === "tunes"
+    ? `Quanto os tunes da ${esc(d.rotulo)} afastam ${esc(DEC_VARS[v])} da base do modelo, por grupo de choques. Unidades do modelo (≈ p.p.).`
+    : `${esc(DEC_VARS[v])}: desvio em relação ao equilíbrio do modelo (condições iniciais e constante), por grupo de choques; no histórico, os choques estimados pelo filtro; na projeção, ${d.rotulo === "base" ? "só a propagação deles" : `eles mais os tunes da ${esc(d.rotulo)}`}. Unidades do modelo (≈ p.p.).`;
+  $(".leg", box).innerHTML = ds.map((x) => `<span><i class="${x.type === "bar" ? "faixa" : ""}" style="${x.type === "bar" ? `background:${x.backgroundColor}` : `border-color:${x.borderColor}`}"></i>${esc(x.label)}</span>`).join("");
+  const anos = new Set(rotulos.map(anoDe)).size;
+  const passo = anos > 14 ? 4 : anos > 8 ? 2 : 1;
+  const plug = { inicio: nh - 1, fundo: C.fundo2, linha: C.linha, texto: C.sutil };
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), {
+    type: "bar", data: { labels: rotulos, datasets: ds },
+    options: {
+      animation: false, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { display: false }, projecao: nh > 0 ? plug : {},
+        tooltip: { itemSort: (a, b) => Math.abs(b.parsed.y) - Math.abs(a.parsed.y),
+          filter: (c) => c.dataset.type === "line" || Math.abs(c.parsed.y) >= 0.01,
+          callbacks: { title: (it) => qlab(it[0]?.label), label: (c) => `${c.dataset.label}: ${sinal(c.parsed.y, 2)}` } },
+      },
+      scales: {
+        x: { stacked: true, ticks: { autoSkip: false, maxRotation: 0, callback: modo === "tunes" ? undefined : tickAno(rotulos, passo) }, grid: { display: false } },
+        y: { stacked: true, ticks: { maxTicksLimit: 6 }, grid: { color: (c) => (c.tick.value === 0 ? C.linha : C.grade) }, border: { display: false } },
+      },
+    },
+  });
+  if (modo === "tunes") charts[id].options.scales.x.ticks.callback = (_v, i) => qlab(rotulos[i]);
+  charts[id].update("none");
 }
 
 function tabelaVisao() {
@@ -913,7 +1046,9 @@ function graficosMontar() {
   const extras = [];
   if (CASA && prefs.casa) extras.push({ rotulo: "casa vigente", cor: "casa", serie: CASA.projecao, trimestres: CASA.trimestres_proj, fino: true });
   extras.push({ rotulo: "sua versão", cor: "sua", serie: ultimo.serie, trimestres: E.trimestres_proj, marcas });
-  desenhar("#graf-montar", extras);
+  const fx = ultimo.leque ? { bandas: ultimo.leque.bandas, trimestres: E.trimestres_proj, cor: "sua" } : null;
+  desenhar("#graf-montar", extras, fx);
+  historia("#hist-montar", ultimo.decomposicao ? { hist: E.decomposicao, proj: ultimo.decomposicao, trimestres: E.trimestres_proj, rotulo: "sua versão" } : null);
 }
 
 function tabelaMontar() {
@@ -1134,7 +1269,11 @@ function avaliacaoHtml(a) {
     if (!d.linhas.length) continue;
     const dc = v === "S" ? 3 : 2;
     h += `<p class='nota'><b>${esc(d.rotulo)}</b></p><div class="rolagem"><table><thead><tr><th>Tri</th><th>Realizado</th><th>Casa</th><th>Erro</th><th>Julgamento</th><th>Dados</th><th>Modelo e choques</th></tr></thead><tbody>${
-      d.linhas.map((l) => `<tr><td>${qlab(l.trimestre)}</td><td>${fmt(l.realizado, dc)}</td><td>${fmt(l.casa, dc)}</td><td><b>${sinal(l.erro, dc)}</b></td><td>${sinal(l.julgamento, dc)}</td><td>${sinal(l.dados, dc)}</td><td>${sinal(l.modelo_choques, dc)}</td></tr>`).join("")}</tbody></table></div>`;
+      d.linhas.map((l) => `<tr><td>${qlab(l.trimestre)}${l.dentro_90 === false ? " <span class='selo ruim' title='fora da faixa de 90%'>fora</span>" : ""}</td><td>${fmt(l.realizado, dc)}</td><td>${fmt(l.casa, dc)}</td><td><b>${sinal(l.erro, dc)}</b></td><td>${sinal(l.julgamento, dc)}</td><td>${sinal(l.dados, dc)}</td><td>${sinal(l.modelo_choques, dc)}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  if (a.cobertura) {
+    const c = a.cobertura;
+    h += `<p class="nota">Calibração das faixas: ${c["70"].dentro} de ${c["70"].total} realizados dentro da faixa de 70% (${fmt(100 * c["70"].fracao, 0)}%) e ${c["90"].dentro} dentro da de 90% (${fmt(100 * c["90"].fracao, 0)}%).</p>`;
   }
   return h;
 }

@@ -17,13 +17,16 @@ Campos principais de `estado.json`:
 | `vintage`, `gerado_em`, `ultimo_trimestre` | identificação |
 | `trimestres_hist`, `trimestres_proj` | trimestres (`"2026Q3"`); projeção de 16 trimestres |
 | `variaveis`, `choques`, `taxas_log`, `tunaveis`, `rotulos` | definição do modelo |
-| `solucao` | `c`, `P`, `Q` e `x0` (estado inicial), unidades do modelo |
+| `solucao` | `c`, `P`, `Q`, `x0` (estado inicial) e, desde a 1.3.0, `P0` (covariância do estado inicial), unidades do modelo |
 | `hist`, `base` | séries exibidas do histórico filtrado e da base do modelo |
 | `observado` | observáveis do filtro, na unidade exibida |
 | `anual_base` | tabela anual (histórico e base) |
 | `parcial` | meses já divulgados do trimestre corrente |
 | `fontes` | fonte efetiva de cada série, com falhas |
-| `parametros`, `desvios_choques`, `observaveis` | calibração e filtro usados |
+| `parametros`, `desvios_choques`, `observaveis`, `grupos_choques` | calibração, filtro e grupos de choques usados |
+| `leque_base` | faixas de 50, 70 e 90% da base por variável (`bandas`) e desvio-padrão das contas anuais (`anual_dp`); desde a 1.3.0 |
+| `decomposicao` | decomposição por choques do histórico desde 2015 (`grupos`, `trimestres`, `variaveis`, `inicial`, `contrib`) e o estado final de cada parte (`x0_final`, `z_final`), nas unidades do modelo; desde a 1.3.0 |
+| `decomposicao_base` | a mesma decomposição continuada na base (`inicial`, `contrib`, `tunes`) |
 | `mudancas` | diferenças contra a vintage anterior |
 
 ## Arquivo da rodada
@@ -46,7 +49,7 @@ Campos principais de `estado.json`:
 
 ## Resultado congelado
 
-`rodadas/<nome>.resultado.json`, gravado por `qpm.congelar`: os campos do arquivo da rodada mais `ultimo_trimestre`, `congelado_em`, `trimestres_proj`, `projecao` (séries trimestrais na unidade exibida), `anual`, `anual_mercado` (definições do Focus, `blocos.mercado`; desde a 1.2.0) e `choques_usados` (por choque, os valores trimestrais na unidade do choque).
+`rodadas/<nome>.resultado.json`, gravado por `qpm.congelar`: os campos do arquivo da rodada mais `ultimo_trimestre`, `congelado_em`, `trimestres_proj`, `projecao` (séries trimestrais na unidade exibida), `anual`, `anual_mercado` (definições do Focus, `blocos.mercado`; desde a 1.2.0) `choques_usados` (por choque, os valores trimestrais na unidade do choque) e, desde a 1.3.0, `leque` (faixas e desvios anuais em torno da casa) e `decomposicao` (condições iniciais, contribuições por grupo e a parte dos tunes, `qpm.congelar.historia`).
 
 Ao lado: `<nome>.relatorio.md`, `<nome>.relatorio.html` (página imprimível) e `<nome>.focus.json` (`{"data", "valores": {ano: {ipca, pib, selic, cambio}}}`).
 

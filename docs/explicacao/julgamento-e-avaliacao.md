@@ -29,3 +29,9 @@ Quando sai o dado de um trimestre projetado, o erro da casa (realizado − casa)
 | Modelo e choques | realizado − base com dados revistos | O que o modelo, com os dados certos, não previu? |
 
 A base com dados revistos usa a solução e os choques da vintage da rodada, sobre o histórico mais recente cortado no último trimestre da rodada. Assim, só os dados mudam. A avaliação não é gravada: é recalculada a cada vintage, no deploy do painel, e aparece no detalhe de cada rodada.
+
+Desde a 1.3.0, as rodadas guardam o leque de incerteza ([ADR 0023](../adr/0023-leque-de-incerteza.md)), e a avaliação conta quantos realizados caíram dentro das faixas de 70% e 90%. Com faixas bem calibradas, as frações tendem a 70% e 90%; frações bem menores pedem variâncias de choque maiores, e bem maiores, menores.
+
+## A história da projeção
+
+A decomposição por choques ([ADR 0024](../adr/0024-decomposicao-por-choques.md)) mostra, no painel e no relatório, de onde vem cada trajetória: no histórico, os choques que o filtro estimou; na projeção, a propagação deles mais os choques dos tunes. O modo *casa − base* isola o julgamento: as barras mostram quanto cada grupo de tunes afastou a variável da base do modelo. É a pergunta "a Selic está alta por causa de quê?" respondida pelo próprio modelo.

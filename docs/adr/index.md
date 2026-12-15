@@ -28,6 +28,8 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0020](0020-documentacao-como-parte-do-programa.md) | Documentação como parte do programa | 2026-12-15 | Aceita |
 | [0021](0021-satelites-como-produtos-independentes.md) | Satélites como produtos independentes, com ponte para o QPM | 2026-12-15 | Aceita |
 | [0022](0022-blocos-a-jusante.md) | Blocos a jusante: contas sobre a projeção, sem retroalimentação | 2026-12-15 | Aceita |
+| [0023](0023-leque-de-incerteza.md) | Leque de incerteza analítico, com a mesma largura na base e na casa | 2026-12-15 | Aceita |
+| [0024](0024-decomposicao-por-choques.md) | Decomposição por choques em grupos, no histórico e na projeção | 2026-12-15 | Aceita |
 
 ## Como escrever um ADR novo
 

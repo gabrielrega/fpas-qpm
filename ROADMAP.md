@@ -18,7 +18,7 @@ Revisto em 15/12/2026 (energia movida para a Fase 6; Fase 0 feita na 1.2.0). As 
 | Nowcast do PIB (`satelites/pib`) | PIB do trimestre corrente por bridge equations | a cada indicador | pseudo-OOS por meses de informação, DM contra AR(1) | `nowcast-pib-trimestral` |
 | Premissas externas, EUA (`satelites/externo`) | fed funds, CPI e hiato dos EUA pelo FOMC e pelo CBO, 12 trimestres | a cada reunião com projeções | premissa oficial | — |
 
-Desde a 1.2.0, os três seguem o contrato comum (ficha, edição padrão, relatório próprio, página gerada no painel); o de IPCA tem também o modo condicionado ao câmbio da casa.
+Desde a 1.2.0, os três seguem o contrato comum (ficha, edição padrão, relatório próprio, página gerada no painel); o de IPCA tem também o modo condicionado ao câmbio da casa. Na 1.3.0, a projeção ganhou leque de incerteza e decomposição por choques (blocos centrais da Fase 1).
 
 ## Fase 0 — Fundação: o contrato de satélite
 
@@ -111,8 +111,8 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 
 | Bloco | O que muda no modelo | Por que | Depende de | Fase |
 |---|---|---|---|---|
-| Leque de incerteza | Simulação de choques sobre a forma reduzida; bandas por variável na base e na casa | A projeção da casa hoje é um ponto, sem a incerteza que o próprio modelo já estima | — | 1 |
-| Decomposição por choques | Contribuição de cada choque para o histórico e para o desvio da casa em relação à base | Contar a história da projeção ("a Selic está alta por causa de quê?") | — | 1 |
+| Leque de incerteza | Feito na 1.3.0: covariância analítica do erro de projeção (estado inicial do filtro + choques), faixas por variável na base e na casa, cobertura na avaliação ex post | A projeção da casa hoje é um ponto, sem a incerteza que o próprio modelo já estima | — | 1 |
+| Decomposição por choques | Feito na 1.3.0: contribuição de cada grupo de choques para o histórico e para o desvio da casa em relação à base | Contar a história da projeção ("a Selic está alta por causa de quê?") | — | 1 |
 | Choques antecipados | Tunes conhecidos pelos agentes (trajetória de Selic anunciada, preços administrados contratados) | Hoje toda imposição entra como surpresa, o que subestima o efeito pelas expectativas | — | 2 |
 | Energia | Brent → combustíveis domésticos → administrados; termos de troca no câmbio de equilíbrio | O choque de petróleo é o mais relevante para a casa e hoje só entra como tune | satélites de petróleo, combustíveis e commodities | 6 |
 | Fiscal | Impulso fiscal na IS, prêmio de risco ligado à dívida e ao primário em relação à meta | A política fiscal hoje só entra por julgamento | satélite fiscal | 3 |

@@ -204,3 +204,20 @@ PESOS_GRUPOS = {"alim": 0.155, "ind": 0.221, "serv": 0.365, "adm": 0.260}
 """Pesos fixos dos grupos do IPCA (alimentação no domicílio, industriais, serviços e administrados), origem ago/26."""
 NUCLEO = ["ind", "serv"]
 NAO_NUCLEO = ["alim", "adm"]
+
+# Grupos de choques para contar a história da projeção (decomposição por choques)
+GRUPOS_CHOQUES = {
+    "Demanda": ["SHK_L_GDP_GAP"],
+    "Núcleo": ["SHK_DLA_CPIX"],
+    "Alimentos e administrados": ["SHK_DLA_CPIN"],
+    "Política monetária": ["SHK_RS"],
+    "Câmbio e prêmio de risco": ["SHK_L_Z", "SHK_PREM", "SHK_L_Z_BAR", "SHK_DLA_Z_BAR"],
+    "Meta percebida": ["SHK_D4L_CPI_TAR"],
+    "EUA": ["SHK_L_GDP_RW_GAP", "SHK_DLA_CPI_RW", "SHK_RS_RW", "SHK_RR_RW_BAR"],
+    "Potencial": ["SHK_L_GDP_BAR", "SHK_DLA_GDP_BAR"],
+    "Trabalho e capacidade": ["SHK_UNR_GAP", "SHK_UNR_BAR", "SHK_NUCI", "SHK_NUCI_BAR"],
+}
+"""Grupos de choques da decomposição (`qpm.decomposicao`), na ordem dos gráficos. Todo choque do modelo está em exatamente um grupo."""
+
+DECOMPOR = ["D4L_CPI", "D4L_CPIX", "RS", "RR_GAP", "L_GDP_GAP", "L_Z_GAP", "D4L_GDP"]
+"""Variáveis com decomposição por choques no painel e no relatório."""
