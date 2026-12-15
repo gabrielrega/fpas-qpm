@@ -9,6 +9,8 @@ import json
 import shutil
 from pathlib import Path
 
+from fpas.satelite import ler_ficha
+
 from . import chave_vintage
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -51,21 +53,42 @@ def main():
                         "focus": foc.name if foc.exists() else None})
     rodadas.sort(key=lambda r: r["congelado_em"] or "")
 
-    # Satélites: última saída de cada um
-    (destino / "satelites").mkdir(parents=True)
+    # Satélites: ficha, última edição (e a condicionada), histórico e relatório
     satelites = []
-    for f in sorted((RAIZ / "satelites").glob("*/saida/ultima.json")):
-        nome = f.parent.parent.name
-        shutil.copy(f, destino / "satelites" / f"{nome}.json")
-        satelites.append(nome)
+    for ficha_f in sorted((RAIZ / "satelites").glob("*/ficha.toml")):
+        pasta = ficha_f.parent
+        try:
+            ficha = ler_ficha(pasta)
+        except Exception as e:  # noqa: BLE001  (um satélite com ficha ruim não derruba a publicação)
+            print(f"satélite {pasta.name}: ficha inválida ({e})")
+            continue
+        dest = destino / "satelites" / ficha["chave"]
+        dest.mkdir(parents=True)
+        (dest / "ficha.json").write_text(json.dumps(ficha, ensure_ascii=False))
+        info = {k: ficha.get(k) for k in ("chave", "nome", "tema", "pergunta", "modos", "frequencia", "horizonte", "skill")}
+        info["edicoes"] = {}
+        for modo in ("independente", "condicionado"):
+            sub = pasta / "saida" / ("condicionado" if modo == "condicionado" else "")
+            if not (sub / "ultima.json").exists():
+                continue
+            d = dest / modo
+            d.mkdir()
+            for nome in ("ultima.json", "edicoes.json", "relatorio.html", "relatorio.md"):
+                if (sub / nome).exists():
+                    shutil.copy(sub / nome, d / nome)
+            info["edicoes"][modo] = True
+        satelites.append(info)
 
     # Avaliação ex post das rodadas (recalculada a cada publicação)
     (destino / "avaliacoes").mkdir(parents=True)
     try:
-        from .avaliar import avaliar_todas
-        for a in avaliar_todas(RAIZ):
+        from .avaliar import avaliar_todas, resumo_satelites
+        todas = avaliar_todas(RAIZ)
+        for a in todas:
             (destino / "avaliacoes" / a["arquivo"].replace(".resultado.json", ".json")).write_text(
                 json.dumps(a, ensure_ascii=False))
+        uso = resumo_satelites([l for a in todas for l in a.get("satelites", [])])
+        (destino / "avaliacoes" / "satelites.json").write_text(json.dumps(uso, ensure_ascii=False))
     except Exception as e:  # noqa: BLE001  (a avaliação não pode derrubar a publicação)
         print(f"avaliação ex post falhou: {e}")
 

@@ -26,7 +26,9 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -m qpm.rodada --forcar
       - name: Satélite de IPCA
-        run: python -m satelites.ipca.rodar --forcar
+        run: |
+          python -m satelites.ipca.rodar --forcar --cache /tmp/ipca
+          python -m satelites.ipca.rodar --modo condicionado --forcar --cache /tmp/ipca
       - name: Satélite de PIB
         run: python -m satelites.pib.rodar --forcar
       - name: Satélite EUA

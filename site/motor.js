@@ -147,6 +147,36 @@ export function calcular(estado, tunes) {
   const h = estado.hist;
   const comb = {};
   for (const k of ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]) comb[k] = h[k].concat(serie[k]);
-  const anual = tabelaAnual(estado.trimestres_hist.concat(estado.trimestres_proj), comb);
-  return { serie, anual, E };
+  const tri = estado.trimestres_hist.concat(estado.trimestres_proj);
+  const anual = tabelaAnual(tri, comb);
+  const mercado = anualMercado(tri, comb);
+  return { serie, anual, mercado, E };
+}
+
+// Definições de mercado (blocos/mercado.py): IPCA dez/dez, Selic meta no fim
+// do ano, câmbio média de dezembro e médias anuais. Mesmos coeficientes.
+export const MERCADO = { alfaSelic: 0.5, spreadMeta: 0.11, alfaCambio: 1 / 3 };
+
+export function anualMercado(trimestres, s) {
+  const pos = Object.fromEntries(trimestres.map((q, i) => [q, i]));
+  const anos = [...new Set(trimestres.map((q) => Number(q.slice(0, 4))))].sort((a, b) => a - b);
+  const rr = (v, d) => (v == null || !Number.isFinite(v) ? null : r(v, d));
+  const linhas = [];
+  for (const a of anos) {
+    const qs = [1, 2, 3, 4].map((k) => `${a}Q${k}`);
+    if (!qs.every((q) => q in pos)) continue;
+    const v = (k, q) => { const x = s[k][pos[q]]; return x == null ? null : Number(x); };
+    const rs3 = v("RS", qs[2]), rs4 = v("RS", qs[3]), s3 = v("S", qs[2]), s4 = v("S", qs[3]);
+    const rs = qs.map((q) => v("RS", q)), ss = qs.map((q) => v("S", q));
+    const ok = (l) => l.every((x) => x != null);
+    linhas.push({
+      ano: a,
+      ipca: rr(v("D4L_CPI", qs[3]), 2),
+      selic_fim: ok([rs3, rs4]) ? rr(rs4 + MERCADO.alfaSelic * (rs4 - rs3) + MERCADO.spreadMeta, 2) : null,
+      cambio_dez: ok([s3, s4]) ? rr(s4 + MERCADO.alfaCambio * (s4 - s3), 3) : null,
+      selic_media: ok(rs) ? rr(rs.reduce((x, y) => x + y, 0) / 4, 2) : null,
+      cambio_media: ok(ss) ? rr(ss.reduce((x, y) => x + y, 0) / 4, 3) : null,
+    });
+  }
+  return linhas;
 }

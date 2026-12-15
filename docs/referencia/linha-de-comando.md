@@ -10,13 +10,15 @@ Todos os comandos rodam na raiz do repositório.
 | `python -m qpm.relatorio rodadas/<arquivo>.resultado.json [--sem-focus]` | Gera o relatório da rodada (Markdown, HTML e Focus) |
 | `python -m qpm.avaliar` | Imprime a avaliação ex post de todas as rodadas |
 | `python -m qpm.publicar` | Monta `site/data` para o painel |
-| `python -m satelites.ipca.rodar [--cache DIR] [--forcar]` | Satélite de IPCA |
-| `python -m satelites.pib.rodar [--forcar]` | Satélite de nowcast do PIB |
-| `python -m satelites.externo.rodar [--forcar]` | Satélite de premissas externas (precisa de `FRED_API_KEY`) |
+| `python -m satelites.ipca.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--cache DIR] [--forcar]` | Satélite de IPCA |
+| `python -m satelites.pib.rodar [--saida DIR] [--forcar]` | Satélite de nowcast do PIB |
+| `python -m satelites.externo.rodar [--saida DIR] [--forcar]` | Satélite de premissas externas (`FRED_API_KEY` recomendada) |
 | `python -m analises.teste_curva_is --focus12m <csv>` | Teste da curva IS |
 | `python -m analises.teste_inflacao --focus12m <csv>` | Teste fora da amostra do IPCA e da Selic |
 | `python -m analises.teste_filtro_multivariado [--base csv]` | Teste do filtro com desemprego e capacidade |
 | `mkdocs build --strict` / `mkdocs serve` | Constrói / serve esta documentação |
+
+Opções comuns dos satélites (`fpas.satelite.argumentos`): `--modo` (independente ou condicionado, conforme a ficha), `--casa` (resultado congelado a usar no modo condicionado; padrão, a rodada vigente), `--saida DIR` (edição avulsa, com relatório, sem tocar no histórico) e `--forcar`.
 
 O CSV do Focus 12 meses dos testes tem duas colunas: trimestre (`2012Q4`) e a mediana trimestral, %.
 

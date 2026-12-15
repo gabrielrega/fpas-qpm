@@ -6,7 +6,7 @@ on:
     - cron: "37 13 * * 1-5"
   push:
     branches: [main]
-    paths: ["satelites/pib/*.py", ".github/workflows/satelite-pib.yml"]
+    paths: ["satelites/pib/*.py", "satelites/pib/ficha.toml", "fpas/**", ".github/workflows/satelite-pib.yml"]
   workflow_dispatch:
 
 concurrency:

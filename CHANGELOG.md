@@ -1,8 +1,16 @@
 # Changelog
 
-## Não lançado
+## 1.2.0 — 2026-12-15
 
-- Roadmap refeito: contrato de satélite com três modos de uso (independente, ponte para o QPM e condicionado à casa), catálogo de satélites em sete temas, blocos centrais novos e blocos a jusante, em sete fases. ADRs 0021 (satélites como produtos independentes) e 0022 (blocos a jusante) como propostas.
+Fase 0 do roadmap: satélites como produtos independentes e primeiro bloco a jusante.
+
+- **Base comum `fpas/`**: coleta de dados públicos com cópia local (`fpas.dados`, que o `qpm.dados` passa a usar), contrato dos satélites (`fpas.satelite`: ficha, modos, edição padrão, gravação com histórico), avaliação fora da amostra no formato comum (`fpas.avaliacao`) e relatório padrão em Markdown, HTML, PNG e CSV (`fpas.relatorio`).
+- **Satélites no contrato**: IPCA, PIB e EUA ganham `ficha.toml`, `ponte.py` (sugestões de tune, com banda de 90% no IPCA e no PIB), relatório próprio e `--saida DIR` para edições avulsas. O IPCA ganha o **modo condicionado**: refeito com o câmbio da projeção da casa vigente, a cada congelamento.
+- **Painel**: aba *Satélites* gerada das fichas e edições (destaques, gráficos, tabelas, avaliação, uso na casa, método, fontes, histórico e relatório), com seletor de modo; sugestões com banda e origem.
+- **Registro de uso**: o tune aplicado de um satélite guarda `origem` (satélite, edição, modo); a avaliação ex post compara o erro das sugestões aplicadas com o da base do modelo (`qpm.avaliar.uso_satelites`).
+- **Bloco a jusante de definições de mercado** (`blocos.mercado`, também em `site/motor.js` com paridade): meta Selic no fim do ano, câmbio média de dezembro e médias anuais, para comparar com o Focus no mesmo conceito. Seletor *Definição do mercado / Do modelo* no painel; o relatório da rodada passa a usar as definições do Focus.
+- **Correção de rótulo**: o IPCA anual do modelo já é dezembro sobre dezembro (dessazonalizado), e não 4º tri sobre 4º tri; rótulos e documentação corrigidos.
+- ADRs 0021 e 0022 aceitos. Roadmap: energia movida para a Fase 6.
 
 ## 1.1.0 — 2026-12-15
 

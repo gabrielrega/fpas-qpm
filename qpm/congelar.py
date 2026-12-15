@@ -130,6 +130,28 @@ def calcular(estado, tunes):
     return series, anual, choques
 
 
+def anual_mercado(estado, series):
+    """Tabela anual da projeção nas definições do Focus (`blocos.mercado`).
+
+    Parameters
+    ----------
+    estado : dict
+        ``estado.json`` da vintage de base.
+    series : dict of list
+        Projeção trimestral na unidade exibida (saída de `calcular`).
+
+    Returns
+    -------
+    list of dict
+        IPCA dezembro sobre dezembro, Selic meta no fim do ano, câmbio média
+        de dezembro e médias anuais, por ano (histórico e projeção).
+    """
+    from blocos.mercado import anual_mercado as am
+    h = estado["hist"]
+    return am(estado["trimestres_hist"] + estado["trimestres_proj"],
+              {k: h[k] + series[k] for k in ["D4L_CPI", "RS", "S"]})
+
+
 def main(argv=None):
     """Congela uma rodada: grava ``rodadas/<nome>.resultado.json``.
 
@@ -169,6 +191,7 @@ def main(argv=None):
         "trimestres_proj": estado["trimestres_proj"],
         "projecao": series,
         "anual": anual,
+        "anual_mercado": anual_mercado(estado, series),
         "choques_usados": choques,
     }
     saida = arq.with_name(arq.stem + ".resultado.json")

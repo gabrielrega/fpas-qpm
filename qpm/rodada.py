@@ -77,7 +77,8 @@ def tabela_anual(trimestres, series):
     -------
     list of dict
         Uma linha por ano completo, com ``pib`` (crescimento da média anual,
-        %), ``ipca`` (4º tri sobre 4º tri, %), ``selic_4t`` (média do 4º tri,
+        %), ``ipca`` (dezembro sobre dezembro, dessazonalizado, %: a soma das
+    variações mensais do ano), ``selic_4t`` (média do 4º tri,
         % a.a.), ``cambio_4t`` (média do 4º tri, R$/US$) e ``hiato_medio`` (%).
         A mesma conta está em ``site/motor.js``.
     """
@@ -171,6 +172,8 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial):
 
     anual = tabela_anual(trim_hist + trim_proj,
                          {k: hist[k] + proj[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]})
+    from blocos.mercado import anual_mercado
+    mercado = anual_mercado(trim_hist + trim_proj, {k: hist[k] + proj[k] for k in ["D4L_CPI", "RS", "S"]})
 
     return {
         "vintage": vintage,
@@ -190,6 +193,7 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial):
         "observado": obs,
         "base": proj,
         "anual_base": anual,
+        "anual_mercado_base": mercado,
         "parcial": parcial,
         "fontes": meta["fontes"],
         "parametros": M.PARAMETROS,

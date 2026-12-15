@@ -14,13 +14,13 @@ públicas, como sugestões de tune (nada entra sozinho):
   FOMC e o crescimento potencial projetado pelo CBO.
 Depois do horizonte do FOMC (ano + 2), as medianas de longo prazo.
 
-Uso: ``python -m satelites.externo.rodar [--forcar]``
-Precisa de FRED_API_KEY. Grava satelites/externo/saida/ultima.json quando as
-trajetórias mudam (nova reunião com projeções ou novo dado), salvo --forcar.
+Uso: ``python -m satelites.externo.rodar [--saida DIR] [--forcar]``
+Precisa de FRED_API_KEY. Grava uma edição no contrato comum (`fpas.satelite`)
+quando as trajetórias mudam (nova reunião com projeções ou novo dado), salvo
+``--forcar``.
 """
 from __future__ import annotations
 
-import argparse
 import datetime as dt
 import json
 import os
@@ -30,9 +30,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from qpm import dados
+from fpas import avaliacao as fav
+from fpas import dados
+from fpas import satelite as fs
 
-PASTA = Path(__file__).resolve().parent / "saida"
+from . import ponte
+
+PASTA_SAT = Path(__file__).resolve().parent
 HORIZONTE = 12  # trimestres
 SEP = {"fed": "FEDTARMD", "fed_lp": "FEDTARMDLR", "pce": "PCECTPIMD", "pce_lp": "PCECTPIMDLR",
        "pib": "GDPC1MD", "pib_lp": "GDPC1MDLR"}
@@ -54,17 +58,7 @@ def serie(cod):
     fonte : str
         Descrição da fonte efetiva (API ou cópia local).
     """
-    f = dados.CACHE / f"fred_{cod}.csv"
-    try:
-        s = dados.fred(cod)
-        dados.CACHE.mkdir(parents=True, exist_ok=True)
-        s.rename("valor").to_csv(f, index_label="data")
-        return s, f"FRED {cod}"
-    except Exception as e:  # noqa: BLE001
-        if not f.exists():
-            raise
-        s = pd.read_csv(f, parse_dates=["data"]).set_index("data")["valor"]
-        return s, f"FRED {cod}, cópia local (download falhou: {e})"
+    return dados.serie_fred(cod)
 
 
 def atualizado_em(cod):
@@ -219,8 +213,51 @@ def trajetorias():
     return linhas, meta, fontes
 
 
+def editar(linhas, meta, fontes, sep_data):
+    """Monta a edição do satélite externo.
+
+    Parameters
+    ----------
+    linhas, meta, fontes
+        Saída de `trajetorias`.
+    sep_data : str or None
+        Data da última atualização das medianas do FOMC.
+
+    Returns
+    -------
+    dict
+        Edição no formato comum (`fpas.satelite.edicao`).
+    """
+    ficha = fs.ler_ficha(PASTA_SAT)
+    tri = [l for l in linhas if any(l[v] is not None for v in ponte.ROTULOS)]
+    tab = fs.tabela("Trajetórias trimestrais", ["Trimestre", "Fed funds (% a.a.)", "CPI tri anualizado (%)", "Hiato dos EUA (%)"],
+                    [[l["trimestre"].replace("Q", "T"), l["RS_RW"], l["DLA_CPI_RW"], l["L_GDP_RW_GAP"]] for l in tri],
+                    "Premissas a partir das medianas do FOMC e do potencial do CBO.", 2, "trajetorias")
+    anos = sorted(meta["fed_sep"])
+    tab2 = fs.tabela("Medianas do FOMC", ["Ano", "Fed funds", "PCE", "PIB"],
+                     [[a, meta["fed_sep"][a], meta["pce_sep"].get(a), meta["pib_sep"].get(a)] for a in anos]
+                     + [["Longo prazo", meta["fed_lp"], meta["pce_lp"], meta["pib_lp"]]],
+                     "Fed funds no fim do ano; PCE e PIB, 4º tri sobre 4º tri, %.", 2, "fomc")
+    x = [l["trimestre"].replace("Q", "T") for l in tri]
+    g = fs.grafico("Bloco externo", x, [
+        {"nome": "fed funds", "valores": [l["RS_RW"] for l in tri]},
+        {"nome": "CPI", "valores": [l["DLA_CPI_RW"] for l in tri], "cor": "#c2571a"},
+        {"nome": "hiato", "valores": [l["L_GDP_RW_GAP"] for l in tri], "estilo": "tracejado", "cor": "#2f6fa8"},
+    ], "%", chave="externo")
+    resumo = [f"Fed funds de {meta['ultimo_fed']['valor']:.2f}% ({meta['ultimo_fed']['trimestre']}) para {meta['fed_lp']:.2f}% no longo prazo".replace(".", ","),
+              f"Hiato dos EUA em {meta['ultimo_hiato']['valor']:.2f}% ({meta['ultimo_hiato']['trimestre']})".replace(".", ","),
+              "Diferença CPI − PCE usada: " + f"{meta['cunha_cpi_pce']:.2f}".replace(".", ",") + " p.p."]
+    avaliacao = fav.resumo(ficha["criterio"], "premissa", [], [], "")
+    avaliacao["tabela"] = None
+    sug = ponte.sugestoes(linhas, sep_data)
+    chave = {"sugestoes": [(x_["var"], x_["trimestre"], x_["valor"]) for x_ in sug]}
+    origem = f"FOMC (SEP){', atualizado em ' + sep_data if sep_data else ''}"
+    return fs.edicao(ficha, dt.date.today().isoformat(), "independente", chave, resumo, [tab, tab2], [g], avaliacao,
+                     sug, {}, fontes, [], {"trimestres": linhas, "metodo": meta}, origem=origem)
+
+
 def main(argv=None):
-    """Roda o satélite externo e grava ``satelites/externo/saida``.
+    """Roda o satélite externo e grava a edição.
 
     Grava só quando as sugestões mudam (nova reunião com projeções ou dado
     novo), salvo com ``--forcar``. É premissa oficial: não tem avaliação fora
@@ -229,49 +266,17 @@ def main(argv=None):
     Parameters
     ----------
     argv : list of str, optional
-        ``--forcar``.
+        Opções da linha de comando (`fpas.satelite.argumentos`).
 
     Returns
     -------
     int
         Código de saída.
     """
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--forcar", action="store_true")
-    a = ap.parse_args(argv)
-
+    ficha = fs.ler_ficha(PASTA_SAT)
+    a = fs.argumentos(ficha["nome"], ficha).parse_args(argv)
     linhas, meta, fontes = trajetorias()
-    sep_data = atualizado_em(SEP["fed"])
-    rot = {"RS_RW": "Fed funds", "DLA_CPI_RW": "CPI", "L_GDP_RW_GAP": "hiato"}
-    sugestoes = [{"var": v, "trimestre": l["trimestre"], "valor": l[v],
-                  "fonte": f"premissas EUA (FOMC{' ' + sep_data if sep_data else ''}, CBO)",
-                  "meses": rot[v]}
-                 for l in linhas for v in rot if l[v] is not None]
-
-    ultima = PASTA / "ultima.json"
-    if ultima.exists() and not a.forcar:
-        antes = json.loads(ultima.read_text())
-        if antes.get("sugestoes") == sugestoes:
-            print("premissas externas sem mudança; nada a gravar")
-            return 0
-
-    out = {
-        "modelo": "Premissas externas (EUA): medianas do FOMC e PIB potencial do CBO",
-        "nome": "EUA",
-        "origem": f"FOMC (SEP){', atualizado em ' + sep_data if sep_data else ''}",
-        "gerado_em": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "trimestres": linhas,
-        "metodo": meta,
-        "fontes": fontes,
-        "avaliacao": {"aprovado": True, "criterio": "premissa de fontes oficiais, sem avaliação fora da amostra"},
-        "sugestoes": sugestoes,
-    }
-    PASTA.mkdir(parents=True, exist_ok=True)
-    texto = json.dumps(out, ensure_ascii=False, indent=1, default=str)
-    ultima.write_text(texto)
-    (PASTA / f"{dt.date.today().isoformat()}.json").write_text(texto)
-    print(f"premissas externas: {len(sugestoes)} sugestões; Fed {meta['fed_sep']} (LP {meta['fed_lp']}), "
-          f"PCE {meta['pce_sep']}, PIB {meta['pib_sep']}, cunha CPI−PCE {meta['cunha_cpi_pce']}")
+    fs.gravar(PASTA_SAT, editar(linhas, meta, fontes, atualizado_em(SEP["fed"])), a.forcar, a.saida)
     return 0
 
 

@@ -227,8 +227,8 @@ Com vários tunes no mesmo trimestre, o motor resolve um sistema linear com um c
 A tabela anual da interface, do relatório e do congelamento usa as mesmas convenções em Python (`qpm.rodada.tabela_anual`) e no navegador (`site/motor.js`):
 
 - **PIB**: crescimento da média anual do nível, reconstruído das taxas trimestrais;
-- **IPCA**: variação do 4º trimestre sobre o 4º trimestre do ano anterior, dessazonalizada;
-- **Selic e câmbio**: média do 4º trimestre;
+- **IPCA**: dezembro sobre dezembro, dessazonalizado. Como o IPCA tri anualizado é a soma das variações mensais, a variação em 4 trimestres do 4º tri soma os 12 meses do ano;
+- **Selic e câmbio**: média do 4º trimestre. O bloco a jusante `blocos.mercado` converte para as definições do Focus (meta no fim do ano e média de dezembro);
 - **Hiato**: média do ano.
 
 ## Limites desta versão

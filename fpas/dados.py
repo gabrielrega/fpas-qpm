@@ -1,0 +1,329 @@
+"""Coleta de séries públicas com novas tentativas e cópia local.
+
+Fontes: BCB (SGS e Olinda), IBGE (SIDRA) e FRED. Toda série baixada vai para
+``dados/cache/`` e, se a fonte falhar, a última cópia é usada e a fonte
+efetiva fica registrada. Só dados públicos.
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import os
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+import pandas as pd
+
+CACHE = Path(__file__).resolve().parent.parent / "dados" / "cache"
+"""Pasta das cópias locais das séries (uma CSV por série)."""
+
+NAVEGADOR = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+             "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+OLINDA = "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/"
+"""Endereço da API de expectativas do BCB (Focus)."""
+
+
+def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
+    erro = None
+    for i in range(tentativas):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            erro = e
+            time.sleep(2 * (i + 1))
+    raise RuntimeError(f"falha ao baixar {url}: {erro}")
+
+
+def baixar(url, tentativas=4, timeout=60, navegador=False):
+    """Conteúdo de uma URL, com novas tentativas.
+
+    Parameters
+    ----------
+    url : str
+        Endereço.
+    tentativas : int, default 4
+        Número de tentativas, com espera crescente entre elas.
+    timeout : int, default 60
+        Tempo máximo de cada tentativa, em segundos.
+    navegador : bool, default False
+        Usar um User-Agent de navegador (alguns sites recusam outros).
+
+    Returns
+    -------
+    bytes
+        Corpo da resposta.
+
+    Raises
+    ------
+    RuntimeError
+        Se todas as tentativas falharem.
+    """
+    return _get(url, tentativas, timeout, NAVEGADOR if navegador else "fpas-qpm/0.1")
+
+
+def sgs(codigo, inicio="01/01/2000"):
+    """Série do SGS do Banco Central.
+
+    A API às vezes devolve uma página de erro com status 200; a função alterna
+    entre a consulta com e sem data inicial e tenta de novo.
+
+    Parameters
+    ----------
+    codigo : int
+        Código da série no SGS.
+    inicio : str, default "01/01/2000"
+        Data inicial no formato ``dd/mm/aaaa``.
+
+    Returns
+    -------
+    pandas.Series
+        Valores na unidade e frequência da série no SGS, indexados pela data.
+
+    Raises
+    ------
+    RuntimeError
+        Se todas as tentativas falharem.
+    """
+    base = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json"
+    urls = [f"{base}&dataInicial={inicio}", base]
+    for i in range(4):
+        try:
+            d = pd.DataFrame(json.loads(_get(urls[i % 2], tentativas=2)))
+            break
+        except (json.JSONDecodeError, RuntimeError):
+            time.sleep(5 * (i + 1))
+    else:
+        raise RuntimeError(f"SGS {codigo}: resposta inválida em todas as tentativas")
+    d["data"] = pd.to_datetime(d["data"], dayfirst=True)
+    return d.set_index("data")["valor"].astype(float)
+
+
+def sgs_janelas(codigo, inicio="2000-01-01", anos=5):
+    """Série diária longa do SGS, baixada em janelas.
+
+    O SGS limita as séries diárias a 10 anos por consulta.
+
+    Parameters
+    ----------
+    codigo : int
+        Código da série.
+    inicio : str, default "2000-01-01"
+        Data inicial (ISO).
+    anos : int, default 5
+        Tamanho de cada janela, em anos.
+
+    Returns
+    -------
+    pandas.Series
+        Série diária completa, na unidade do SGS.
+    """
+    ini = pd.Timestamp(inicio)
+    fim = pd.Timestamp.today().normalize()
+    partes = []
+    while ini <= fim:
+        f = min(ini + pd.DateOffset(years=anos) - pd.Timedelta(days=1), fim)
+        url = (f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json"
+               f"&dataInicial={ini:%d/%m/%Y}&dataFinal={f:%d/%m/%Y}")
+        try:
+            d = pd.DataFrame(json.loads(_get(url, tentativas=3)))
+            if len(d):
+                d["data"] = pd.to_datetime(d["data"], dayfirst=True)
+                partes.append(d.set_index("data")["valor"].astype(float))
+        except json.JSONDecodeError:
+            pass
+        ini = f + pd.Timedelta(days=1)
+    if not partes:
+        raise RuntimeError(f"SGS {codigo}: sem dados")
+    s = pd.concat(partes).sort_index()
+    return s[~s.index.duplicated(keep="last")]
+
+
+def fred(serie):
+    """Série do FRED (Federal Reserve Bank of St. Louis).
+
+    Usa a API oficial quando há ``FRED_API_KEY`` no ambiente; sem ela, o CSV
+    público do site, que às vezes não responde a servidores.
+
+    Parameters
+    ----------
+    serie : str
+        Código da série no FRED, por exemplo ``"GDPC1"``.
+
+    Returns
+    -------
+    pandas.Series
+        Valores na unidade e frequência da série no FRED, sem faltantes.
+    """
+    chave = os.environ.get("FRED_API_KEY")
+    if chave:
+        q = urllib.parse.urlencode({"series_id": serie, "api_key": chave, "file_type": "json"})
+        obs = json.loads(_get(f"https://api.stlouisfed.org/fred/series/observations?{q}", timeout=90))["observations"]
+        d = pd.DataFrame(obs)[["date", "value"]]
+    else:
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"
+        d = pd.read_csv(io.BytesIO(_get(url, tentativas=2, timeout=60, ua=NAVEGADOR)))
+    d.columns = ["data", "valor"]
+    d["data"] = pd.to_datetime(d["data"])
+    d["valor"] = pd.to_numeric(d["valor"], errors="coerce")
+    return d.dropna().set_index("data")["valor"]
+
+
+def olinda(recurso, filtro, campos, top=200000):
+    """Consulta à API Olinda de expectativas do BCB (Focus).
+
+    Parameters
+    ----------
+    recurso : str
+        Recurso OData, por exemplo ``"ExpectativasMercadoAnuais"``.
+    filtro : str
+        Filtro OData (``$filter``).
+    campos : str
+        Campos, separados por vírgula (``$select``).
+    top : int, default 200000
+        Número máximo de registros.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Registros devolvidos, um por linha.
+    """
+    q = urllib.parse.urlencode({"$filter": filtro, "$select": campos, "$format": "json",
+                                "$top": str(top)}, quote_via=urllib.parse.quote)
+    return pd.DataFrame(json.loads(_get(OLINDA + recurso + "?" + q, timeout=120))["value"])
+
+
+def salvar_cache(nome, s):
+    """Grava a cópia local de uma série.
+
+    Parameters
+    ----------
+    nome : str
+        Nome do arquivo, sem extensão (``dados/cache/<nome>.csv``).
+    s : pandas.Series
+        Série indexada por data.
+    """
+    CACHE.mkdir(parents=True, exist_ok=True)
+    s.rename("valor").to_csv(CACHE / f"{nome}.csv", index_label="data")
+
+
+def ler_cache(nome):
+    """Lê a cópia local de uma série.
+
+    Parameters
+    ----------
+    nome : str
+        Nome do arquivo, sem extensão.
+
+    Returns
+    -------
+    pandas.Series or None
+        Série indexada por data, ou ``None`` se não houver cópia.
+    """
+    f = CACHE / f"{nome}.csv"
+    if not f.exists():
+        return None
+    return pd.read_csv(f, parse_dates=["data"]).set_index("data")["valor"]
+
+
+def com_copia(nome, baixar_fn, descricao):
+    """Baixa uma série e guarda cópia; se falhar, usa a última cópia.
+
+    Parameters
+    ----------
+    nome : str
+        Nome da cópia local (``dados/cache/<nome>.csv``).
+    baixar_fn : callable
+        Função sem argumentos que devolve a série (``pandas.Series``).
+    descricao : str
+        Descrição da fonte, por exemplo ``"BCB SGS 433"``.
+
+    Returns
+    -------
+    serie : pandas.Series
+        Série baixada ou a cópia local.
+    fonte : str
+        Fonte efetiva: a descrição, ou a descrição com a data da cópia e o erro.
+
+    Raises
+    ------
+    Exception
+        Se o download falhar e não houver cópia local.
+    """
+    try:
+        s = baixar_fn()
+        salvar_cache(nome, s)
+        return s, descricao
+    except Exception as e:  # noqa: BLE001
+        c = ler_cache(nome)
+        if c is None:
+            raise
+        return c, f"{descricao}, cópia local até {c.index.max():%d/%m/%Y} (download falhou: {e})"
+
+
+def serie_sgs(codigo, inicio="01/01/2000"):
+    """Série do SGS com cópia local em ``dados/cache/sgs_<código>.csv``.
+
+    Parameters
+    ----------
+    codigo : int
+        Código da série.
+    inicio : str, default "01/01/2000"
+        Data inicial (``dd/mm/aaaa``).
+
+    Returns
+    -------
+    serie : pandas.Series
+        Série na unidade e frequência do SGS.
+    fonte : str
+        Fonte efetiva (ver `com_copia`).
+    """
+    return com_copia(f"sgs_{codigo}", lambda: sgs(codigo, inicio), f"BCB SGS {codigo}")
+
+
+def serie_fred(codigo):
+    """Série do FRED com cópia local em ``dados/cache/fred_<código>.csv``.
+
+    Parameters
+    ----------
+    codigo : str
+        Código no FRED.
+
+    Returns
+    -------
+    serie : pandas.Series
+        Série na unidade e frequência do FRED.
+    fonte : str
+        Fonte efetiva (ver `com_copia`).
+    """
+    sufixo = " (API)" if os.environ.get("FRED_API_KEY") else ""
+    return com_copia(f"fred_{codigo}", lambda: fred(codigo), f"FRED {codigo}{sufixo}")
+
+
+def informacao(series):
+    """Conjunto de informação de uma edição: último dado e assinatura de cada série.
+
+    Registra, para cada série usada, a última data disponível, o número de
+    observações e um hash curto dos valores. Permite saber, depois, com que
+    dados cada edição foi feita.
+
+    Parameters
+    ----------
+    series : dict of pandas.Series
+        Séries usadas, por nome.
+
+    Returns
+    -------
+    dict
+        ``{nome: {"ultimo": "AAAA-MM-DD", "n": int, "hash": str}}``.
+    """
+    out = {}
+    for nome, s in series.items():
+        s = s.dropna()
+        h = hashlib.sha256(pd.util.hash_pandas_object(s.round(8), index=True).values.tobytes()).hexdigest()[:12]
+        out[nome] = {"ultimo": f"{s.index.max():%Y-%m-%d}" if len(s) else None, "n": int(len(s)), "hash": h}
+    return out

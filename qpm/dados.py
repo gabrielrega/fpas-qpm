@@ -1,19 +1,21 @@
 """Coleta dos dados públicos e montagem da base trimestral do QPM.
 
 Fontes: BCB (SGS), IBGE (SIDRA) e FRED (St. Louis Fed). Só dados públicos.
+A coleta genérica (novas tentativas, cópia local) está em `fpas.dados`;
+aqui ficam as séries do QPM e a montagem da base.
 """
 from __future__ import annotations
 
-import io
 import json
 import os
-import time
-import urllib.parse
-import urllib.request
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from fpas.dados import CACHE, NAVEGADOR, OLINDA, _get, fred, sgs  # noqa: F401  (coleta comum do FPAS)
+from fpas.dados import ler_cache as _ler_cache
+from fpas.dados import olinda as _olinda
+from fpas.dados import salvar_cache as _salvar_cache
 
 from . import modelo as M
 
@@ -47,116 +49,7 @@ METAS = {2004: 5.5, 2005: 4.5, **{a: 4.5 for a in range(2006, 2019)},
 META_CONTINUA = 3.0
 
 
-CACHE = Path(__file__).resolve().parent.parent / "dados" / "cache"
-NAVEGADOR = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-             "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
-
-
-def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
-    erro = None
-    for i in range(tentativas):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
-        except Exception as e:  # noqa: BLE001
-            erro = e
-            time.sleep(2 * (i + 1))
-    raise RuntimeError(f"falha ao baixar {url}: {erro}")
-
-
-def sgs(codigo, inicio="01/01/2000"):
-    """Série do Sistema Gerenciador de Séries Temporais (SGS) do Banco Central.
-
-    A API às vezes devolve uma página de erro com status 200; a função alterna
-    entre a consulta com e sem data inicial e tenta de novo.
-
-    Parameters
-    ----------
-    codigo : int
-        Código da série no SGS.
-    inicio : str, default "01/01/2000"
-        Data inicial no formato ``dd/mm/aaaa``.
-
-    Returns
-    -------
-    pandas.Series
-        Valores na unidade e frequência da série no SGS (por exemplo, variação
-        mensal em % no IPCA, índice trimestral no PIB), indexados pela data.
-
-    Raises
-    ------
-    RuntimeError
-        Se todas as tentativas falharem.
-    """
-    base = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json"
-    urls = [f"{base}&dataInicial={inicio}", base]
-    # A API do SGS às vezes devolve uma página HTML de erro com status 200;
-    # alterna entre a consulta com e sem data inicial
-    for i in range(4):
-        try:
-            d = pd.DataFrame(json.loads(_get(urls[i % 2], tentativas=2)))
-            break
-        except (json.JSONDecodeError, RuntimeError):
-            time.sleep(5 * (i + 1))
-    else:
-        raise RuntimeError(f"SGS {codigo}: resposta inválida em todas as tentativas")
-    d["data"] = pd.to_datetime(d["data"], dayfirst=True)
-    return d.set_index("data")["valor"].astype(float)
-
-
-def fred(serie):
-    """Série do FRED (Federal Reserve Bank of St. Louis).
-
-    Usa a API oficial quando há ``FRED_API_KEY`` no ambiente; sem ela, o CSV
-    público do site, que às vezes não responde a servidores.
-
-    Parameters
-    ----------
-    serie : str
-        Código da série no FRED, por exemplo ``"GDPC1"``.
-
-    Returns
-    -------
-    pandas.Series
-        Valores na unidade e frequência da série no FRED, indexados pela data,
-        sem observações faltantes.
-    """
-    chave = os.environ.get("FRED_API_KEY")
-    if chave:
-        q = urllib.parse.urlencode({"series_id": serie, "api_key": chave, "file_type": "json"})
-        obs = json.loads(_get(f"https://api.stlouisfed.org/fred/series/observations?{q}", timeout=90))["observations"]
-        d = pd.DataFrame(obs)[["date", "value"]]
-    else:
-        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}"
-        d = pd.read_csv(io.BytesIO(_get(url, tentativas=2, timeout=60, ua=NAVEGADOR)))
-    d.columns = ["data", "valor"]
-    d["data"] = pd.to_datetime(d["data"])
-    d["valor"] = pd.to_numeric(d["valor"], errors="coerce")
-    return d.dropna().set_index("data")["valor"]
-
-
-def _salvar_cache(nome, s):
-    CACHE.mkdir(parents=True, exist_ok=True)
-    s.rename("valor").to_csv(CACHE / f"{nome}.csv", index_label="data")
-
-
-def _ler_cache(nome):
-    f = CACHE / f"{nome}.csv"
-    if not f.exists():
-        return None
-    d = pd.read_csv(f, parse_dates=["data"]).set_index("data")["valor"]
-    return d
-
-
-OLINDA = "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/"
 HORIZONTE_META = 3  # meta percebida: mediana do Focus para o IPCA de 3 anos-calendário à frente
-
-
-def _olinda(recurso, filtro, campos):
-    q = urllib.parse.urlencode({"$filter": filtro, "$select": campos, "$format": "json",
-                                "$top": "200000"}, quote_via=urllib.parse.quote)
-    return pd.DataFrame(json.loads(_get(OLINDA + recurso + "?" + q, timeout=120))["value"])
 
 
 def focus_anual():

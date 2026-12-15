@@ -1,22 +1,18 @@
-"""Satélite de IPCA do FPAS: roda a projeção mensal bottom-up (livres por grupo
-+ administrados) e publica sugestões de tune trimestrais para o QPM.
+"""Satélite de IPCA do FPAS: projeção mensal bottom-up (alimentação no
+domicílio, industriais, serviços e administrados) no contrato comum dos
+satélites (`fpas.satelite`).
 
-Uso: ``python -m satelites.ipca.rodar [--cache DIR] [--forcar]``
+Uso: ``python -m satelites.ipca.rodar [--modo independente|condicionado] [--casa ARQ] [--saida DIR] [--cache DIR] [--forcar]``
 
-Edição mensal: só grava saída nova quando sai um IPCA novo (muda a origem),
-salvo com --forcar. Nada entra sozinho no QPM: a interface mostra as
-sugestões e o analista decide se aplica.
+- Independente: só dados públicos; câmbio constante nos meses projetados.
+- Condicionado: câmbio dos meses projetados pela projeção da casa vigente.
 
-Saída (satelites/ipca/saida/ultima.json e <origem>.json):
-- trimestres: IPCA cheio e núcleo (industriais + serviços), tri anualizados e
-  dessazonalizados, nas mesmas definições das séries observadas pelo QPM; o
-  não-núcleo (alimentação no domicílio + administrados) sai por diferença.
-- mensal: projeção por grupo; anual: IPCA, livres e administrados no ano.
-- avaliacao: RMSE pseudo-OOS contra sazonal ingênuo, modelo direto e Focus.
+Edição nova quando sai um IPCA novo (ou muda a casa, no modo condicionado),
+salvo com ``--forcar``. A edição traz a projeção mensal e anual, a avaliação
+pseudo-OOS e as sugestões de tune trimestrais para o QPM (`satelites.ipca.ponte`).
 """
 from __future__ import annotations
 
-import argparse
 import datetime as dt
 import json
 import sys
@@ -26,12 +22,16 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from fpas import avaliacao as fav
+from fpas import dados as fdados
+from fpas import satelite as fs
 from qpm import dados
 from qpm import modelo as M
 
 from . import ipca_modelo as im
+from . import ponte
 
-PASTA = Path(__file__).resolve().parent / "saida"
+PASTA_SAT = Path(__file__).resolve().parent
 CACHE_SA = Path(__file__).resolve().parents[2] / "dados" / "cache" / "ipca_sa.csv"
 N_TRIMESTRES = 2  # trimestres à frente com algum mês projetado
 
@@ -146,86 +146,163 @@ def trimestralizar(df: pd.DataFrame, mensal: pd.DataFrame):
     return linhas, desc_sa
 
 
-def main(argv=None):
-    """Roda o satélite de IPCA e grava ``satelites/ipca/saida``.
+def ptax_da_casa(casa, ptax_hist, origem):
+    """Trajetória mensal do câmbio a partir da projeção da casa.
 
-    Só grava edição nova quando sai um IPCA novo (muda a origem), salvo com
-    ``--forcar``. A avaliação considera o satélite aprovado quando o bottom-up
-    bate o sazonal ingênuo em h = 1 e h = 3 (RMSE mensal, ex-COVID).
+    A média trimestral do R$/US$ da casa vale para o mês do meio de cada
+    trimestre; os demais meses saem da interpolação em log, partindo da
+    última PTAX mensal observada.
+
+    Parameters
+    ----------
+    casa : dict
+        Resultado congelado (``projecao["S"]`` em R$/US$, trimestral).
+    ptax_hist : pandas.Series
+        PTAX média mensal observada, R$/US$.
+    origem : pandas.Timestamp
+        Último mês com IPCA divulgado.
+
+    Returns
+    -------
+    pandas.Series
+        100·Δlog mensal da PTAX nos meses depois de `origem` (p.p. por mês).
+    """
+    pontos = {ptax_hist.dropna().index[-1]: float(ptax_hist.dropna().iloc[-1])}
+    for q, v in zip(casa["trimestres_proj"], casa["projecao"]["S"]):
+        if v is None:
+            continue
+        meio = pd.Period(q, freq="Q").start_time + pd.DateOffset(months=1)
+        if meio > max(pontos):
+            pontos[meio] = float(v)
+    idx = pd.date_range(min(pontos), max(pontos), freq="MS")
+    lv = pd.Series(np.log(list(pontos.values())), index=list(pontos.keys())).reindex(idx).interpolate()
+    d = (100 * lv.diff()).dropna()
+    return d[d.index > origem]
+
+
+def editar(R, df, mensal, modo, casa_nome=None):
+    """Monta a edição do satélite a partir da saída da pipeline.
+
+    Parameters
+    ----------
+    R : dict
+        ``resultados.json`` da pipeline (`satelites.ipca.ipca_modelo.main`).
+    df : pandas.DataFrame
+        Base mensal usada (variações em %).
+    mensal : pandas.DataFrame
+        Projeção mensal por grupo e do IPCA, %.
+    modo : str
+        Modo da edição.
+    casa_nome : str, optional
+        Resultado congelado usado no modo condicionado.
+
+    Returns
+    -------
+    dict
+        Edição no formato comum (`fpas.satelite.edicao`).
+    """
+    ficha = fs.ler_ficha(PASTA_SAT)
+    tri, desc_sa = trimestralizar(df, mensal)
+    rm = R["rmse_mensal"]
+    aval = {h: {m: rm[h][m]["ex_covid"] for m in ["bottom_up", "direto", "sazonal", "focus"]}
+            for h in ["1", "3", "6", "12"] if h in rm}
+    passa = all(aval[h]["bottom_up"] < aval[h]["sazonal"] for h in ["1", "3"] if h in aval)
+    avaliacao = fav.resumo(
+        ficha["criterio"], "passa" if passa else "nao_passa",
+        [[f"{h} {'mês' if h == '1' else 'meses'}", v["bottom_up"], v["direto"], v["sazonal"], v["focus"]] for h, v in aval.items()],
+        ["Horizonte", "Bottom-up", "Direto", "Sazonal ingênuo", "Focus"], "RMSE mensal, p.p.",
+        "Pseudo-OOS desde dez/2012, sem 2020–21. O Focus tem cerca de 15 dias a mais de informação.")
+    rmse_bu = {h: v["bottom_up"] for h, v in aval.items()}
+
+    meses = list(R["mensal"].items())
+    tab_mensal = fs.tabela(
+        "Projeção mensal", ["Mês", "IPCA", "Livres", "Alim. domicílio", "Industriais", "Serviços", "Administrados", "Focus"],
+        [[k, v.get("ipca"), v.get("livres"), v.get("alim"), v.get("ind"), v.get("serv"), v.get("adm"), v.get("focus")]
+         for k, v in meses], "Variação mensal, %, sem ajuste sazonal. Focus: mediana do último boletim.", 2, "mensal")
+    tab_anual = fs.tabela(
+        "Projeção anual", ["Ano", "IPCA", "Faixa de 80%", "Focus", "Livres", "Administrados"],
+        [[a, v["ipca"], f"{v['b80'][0]:.1f} a {v['b80'][1]:.1f}".replace(".", ","), v["focus"]["ipca"], v["livres"], v["adm"]]
+         for a, v in R["anual"].items()], "% no ano, dezembro sobre dezembro.", 1, "anual")
+    tab_tri = fs.tabela(
+        "Trimestres para o QPM", ["Trimestre", "IPCA", "Núcleo", "Alim. + adm.", "Meses"],
+        [[t["trimestre"].replace("Q", "T"), t["DLA_CPI"], t["DLA_CPIX"], t["DLA_CPIN"], t["meses"]] for t in tri],
+        "Tri anualizado e dessazonalizado, %. Núcleo = industriais + serviços; alim. + adm. por diferença.", 1, "trimestres")
+
+    # Gráfico: IPCA mensal observado (24 meses) e projetado, com Focus
+    obs = df["ipca"].dropna().iloc[-24:]
+    x = [f"{d:%m/%y}" for d in obs.index] + [f"{pd.Timestamp(k + '-01'):%m/%y}" for k, _ in meses]
+    n_obs = len(obs)
+    g1 = fs.grafico("IPCA mensal", x, [
+        {"nome": "observado", "valores": [round(float(v), 3) for v in obs] + [None] * len(meses)},
+        {"nome": "projeção", "valores": [None] * (n_obs - 1) + [round(float(obs.iloc[-1]), 3)] + [v.get("ipca") for _, v in meses], "cor": "#c2571a"},
+        {"nome": "Focus", "valores": [None] * n_obs + [v.get("focus") for _, v in meses], "estilo": "tracejado", "cor": "#9aa0a3"},
+    ], "% no mês", chave="ipca-mensal")
+    # IPCA 12 meses: observado e projetado
+    serie = pd.concat([df["ipca"].dropna(), pd.Series({pd.Timestamp(k + "-01"): v.get("ipca") for k, v in meses}, dtype=float)])
+    a12 = (100 * ((1 + serie / 100).rolling(12).apply(np.prod, raw=True) - 1)).iloc[-(24 + len(meses)):]
+    g2 = fs.grafico("IPCA 12 meses", x, [
+        {"nome": "observado", "valores": [round(float(v), 2) for v in a12.iloc[:n_obs]] + [None] * len(meses)},
+        {"nome": "projeção", "valores": [None] * (n_obs - 1) + [round(float(v), 2) for v in a12.iloc[n_obs - 1:]], "cor": "#c2571a"},
+    ], "%", chave="ipca-12m")
+
+    anos = list(R["anual"].items())
+    resumo = [f"IPCA de {v['ipca']:.1f}% em {a} (Focus: {v['focus']['ipca']:.1f}%)".replace(".", ",") for a, v in anos]
+    m0k, m0 = meses[0]
+    resumo.append(f"Próximo mês ({m0k}): {m0['ipca']:.2f}%".replace(".", ",") + (f"; Focus {m0['focus']:.2f}%".replace(".", ",") if m0.get("focus") is not None else ""))
+    if modo == "condicionado":
+        resumo.append(f"Condicionado ao câmbio da projeção da casa ({casa_nome}).")
+    informacao = fdados.informacao({c: df[c] for c in ["ipca", "alim", "ind", "serv", "adm", "ptax", "icbr", "exp12"] if c in df})
+    fontes = {f"SGS {k}": v for k, v in im.FONTES.items()}
+    fontes["Focus"] = f"BCB Olinda, boletim de {R['focus_data']}"
+    fontes["dessazonalização"] = desc_sa
+    chave = {"origem": R["origem"], "casa": casa_nome}
+    return fs.edicao(
+        ficha, R["origem"], modo, chave, resumo, [tab_anual, tab_mensal, tab_tri], [g1, g2], avaliacao,
+        ponte.sugestoes(tri, R["origem"], rmse_bu, modo), informacao, fontes, [],
+        {"mensal": R["mensal"], "anual": R["anual"], "trimestres": tri, "pesos": R["pesos_T1"],
+         "eventos": R["eventos"], "checagem": R["checagem"], "focus_data": R["focus_data"],
+         "delta_ancora_pp_mes": R["delta_ancora_pp_mes"], "rmse_mensal_ex_covid": aval},
+        casa=casa_nome, origem=f"IPCA até {R['origem']}; Focus de {R['focus_data']}")
+
+
+def main(argv=None):
+    """Roda o satélite de IPCA e grava a edição.
 
     Parameters
     ----------
     argv : list of str, optional
-        ``--cache DIR`` e ``--forcar``.
+        Opções da linha de comando (`fpas.satelite.argumentos` mais ``--cache``).
 
     Returns
     -------
     int
         Código de saída.
     """
-    ap = argparse.ArgumentParser()
+    ficha = fs.ler_ficha(PASTA_SAT)
+    ap = fs.argumentos(ficha["nome"], ficha)
     ap.add_argument("--cache", default="")
-    ap.add_argument("--forcar", action="store_true")
     a = ap.parse_args(argv)
+    if not a.cache:  # a coleta do modo condicionado e a pipeline usam os mesmos dados
+        a.cache = tempfile.mkdtemp()
+
+    casa_nome = None
+    im.PTAX_FUTURO = None
+    if a.modo == "condicionado":
+        casa, casa_nome = fs.casa_vigente(a.casa)
+        bruto = im.coleta(a.cache)
+        origem = im.tratamento(bruto["df"])["ipca"].dropna().index[-1]
+        im.PTAX_FUTURO = ptax_da_casa(casa, bruto["df"]["ptax"], origem)
 
     tmp = Path(tempfile.mkdtemp())
     sys.argv = ["ipca_modelo", "--saida", str(tmp)] + (["--cache", a.cache] if a.cache else [])
     im.main()
     R = json.loads((tmp / "resultados.json").read_text())
-
-    ultima = PASTA / "ultima.json"
-    if ultima.exists() and not a.forcar and json.loads(ultima.read_text())["origem"] == R["origem"]:
-        print(f"sem IPCA novo desde {R['origem']}; nada a gravar")
-        return 0
-
     df = pd.read_pickle(tmp / "base.pkl")
     mensal = pd.DataFrame(R["mensal"]).T
     mensal.index = pd.to_datetime(mensal.index + "-01")
     mensal = mensal.astype(float)
-    tri, desc_sa = trimestralizar(df, mensal)
-
-    rm = R["rmse_mensal"]
-    aval = {h: {m: rm[h][m]["ex_covid"] for m in ["bottom_up", "direto", "sazonal", "focus"]}
-            | {"focus_amostra_comum": rm[h]["focus"]["comum_focus"],
-               "bottom_up_amostra_comum": rm[h]["bottom_up"]["comum_focus"]}
-            for h in ["1", "3", "6"] if h in rm}
-    aprovado = all(aval[h]["bottom_up"] < aval[h]["sazonal"] for h in ["1", "3"])
-
-    sugestoes = []
-    for l in tri:
-        if l["meses_projetados"] == 0 and l["trimestre"] != tri[-1]["trimestre"]:
-            fonte = "IPCA divulgado"
-        else:
-            fonte = f"satélite IPCA bottom-up, origem {R['origem']}"
-        for v in ["DLA_CPI", "DLA_CPIX"]:
-            sugestoes.append({"var": v, "trimestre": l["trimestre"], "valor": l[v],
-                              "fonte": fonte, "meses": l["meses"]})
-
-    out = {
-        "modelo": "IPCA bottom-up (alimentação no domicílio, industriais, serviços e administrados)",
-        "nome": "IPCA",
-        "origem": R["origem"],
-        "gerado_em": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "trimestres": tri,
-        "sugestoes": sugestoes,
-        "mensal": {k: {c: v.get(c) for c in ["ipca", "livres", "adm", "alim", "ind", "serv", "focus"]}
-                   for k, v in R["mensal"].items()},
-        "anual": R["anual"],
-        "focus_data": R["focus_data"],
-        "avaliacao": {"rmse_mensal_ex_covid": aval, "aprovado": aprovado,
-                      "criterio": "bate o sazonal ingênuo em h = 1 e h = 3 (RMSE mensal, ex-COVID)",
-                      "dm": R["dm_mensal_ex_covid"]},
-        "pesos": R["pesos_T1"],
-        "delta_ancora_pp_mes": R["delta_ancora_pp_mes"],
-        "checagem": R["checagem"],
-        "eventos": R["eventos"],
-        "dessazonalizacao": {"ipca": desc_sa, "nucleo": "fatores do pipeline (qpm.dados.fatores_sazonais)"},
-    }
-    PASTA.mkdir(parents=True, exist_ok=True)
-    texto = json.dumps(out, ensure_ascii=False, indent=1, default=str)
-    ultima.write_text(texto)
-    (PASTA / f"{R['origem']}.json").write_text(texto)
-    print(f"satélite IPCA: origem {R['origem']}, {len(sugestoes)} sugestões, aprovado={aprovado}")
+    ed = editar(R, df, mensal, a.modo, casa_nome)
+    fs.gravar(PASTA_SAT, ed, a.forcar, a.saida)
     return 0
 
 

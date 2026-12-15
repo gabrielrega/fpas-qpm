@@ -48,11 +48,13 @@ BENCHMARK = "AR(1)"
 
 
 # ---------------------------------------------------------------- coleta
-from qpm import dados as _dados  # noqa: E402  (coleta do QPM: tenta de novo e usa cópia local)
+from fpas import dados as _dados  # noqa: E402  (coleta comum do FPAS: tenta de novo e usa cópia local)
+
+FONTES = {}  # fonte efetiva de cada série (FPAS)
 
 
 def sgs(codigo, ini=DATA_INICIO, fim=None, tentativas=4):
-    """Série do SGS pela coleta do QPM, com cópia local de reserva.
+    """Série do SGS pela coleta comum do FPAS, com cópia local de reserva.
 
     Parameters
     ----------
@@ -63,7 +65,7 @@ def sgs(codigo, ini=DATA_INICIO, fim=None, tentativas=4):
     fim : str, optional
         Não usado; mantido pela assinatura da skill.
     tentativas : int, default 4
-        Não usado; a coleta do QPM tem as próprias tentativas.
+        Não usado; a coleta comum tem as próprias tentativas.
 
     Returns
     -------
@@ -71,16 +73,7 @@ def sgs(codigo, ini=DATA_INICIO, fim=None, tentativas=4):
         Série na unidade e frequência do SGS (índices dessazonalizados, mensais
         ou trimestrais), a partir de `ini`.
     """
-    f = _dados.CACHE / f"sgs_{codigo}.csv"
-    try:
-        s = _dados.sgs(codigo, ini)
-        _dados.CACHE.mkdir(parents=True, exist_ok=True)
-        s.rename("valor").to_csv(f, index_label="data")
-    except Exception:
-        if not f.exists():
-            raise
-        print(f"SGS {codigo}: download falhou; usando cópia local", flush=True)
-        s = pd.read_csv(f, parse_dates=["data"]).set_index("data")["valor"]
+    s, FONTES[codigo] = _dados.serie_sgs(codigo, ini)
     s = pd.to_numeric(s, errors="coerce").sort_index()
     return s[s.index >= pd.to_datetime(ini, dayfirst=True)]
 

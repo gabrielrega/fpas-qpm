@@ -107,6 +107,8 @@ nav:
           - Rodada e congelamento: referencia/api/rodada-e-congelamento.md
           - Avaliação, relatório e publicação: referencia/api/avaliacao-e-relatorio.md
           - Satélites: referencia/api/satelites.md
+          - Base comum (fpas): referencia/api/base-comum.md
+          - Blocos a jusante: referencia/api/blocos.md
           - Análises: referencia/api/analises.md
   - Explicação:
       - explicacao/index.md

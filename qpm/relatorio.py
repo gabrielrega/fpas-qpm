@@ -134,8 +134,13 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
     T = res["ultimo_trimestre"]
     ano0 = int(T[:4]) + (1 if T.endswith("Q4") else 0)
     anos = [ano0, ano0 + 1, ano0 + 2]
-    casa = {l["ano"]: l for l in res["anual"]}
-    base = {l["ano"]: l for l in est["anual_base"]}
+    from blocos.mercado import anual_mercado
+    tri = est["trimestres_hist"] + est["trimestres_proj"]
+    merc_casa = res.get("anual_mercado") or anual_mercado(tri, {k: est["hist"][k] + res["projecao"][k] for k in ["D4L_CPI", "RS", "S"]})
+    merc_base = est.get("anual_mercado_base") or anual_mercado(tri, {k: est["hist"][k] + est["base"][k] for k in ["D4L_CPI", "RS", "S"]})
+    mc, mb = {l["ano"]: l for l in merc_casa}, {l["ano"]: l for l in merc_base}
+    casa = {l["ano"]: {**l, **mc.get(l["ano"], {}), "ipca": l["ipca"]} for l in res["anual"]}
+    base = {l["ano"]: {**l, **mb.get(l["ano"], {}), "ipca": l["ipca"]} for l in est["anual_base"]}
     fv = (focus or {}).get("valores", {})
     fdata = data_br(focus["data"]) if focus and focus.get("data") else None
     congel = data_br(res["congelado_em"])
@@ -145,7 +150,7 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
     L = []
     L.append(f"PROJEÇÃO DA CASA · RODADA {res['rodada']}")
     ip = [casa[a]["ipca"] for a in anos[:2]]
-    L.append(f"# IPCA de {n(ip[0])}% em {anos[0]} e {n(ip[1])}% em {anos[1]}; Selic de {n(casa[anos[1]]['selic_4t'])}% no fim de {anos[1]}")
+    L.append(f"# IPCA de {n(ip[0])}% em {anos[0]} e {n(ip[1])}% em {anos[1]}; Selic de {n(casa[anos[1]]['selic_fim'], 2)}% no fim de {anos[1]}")
     L.append(f"{res['autor']} · congelada em {congel} · vintage {res['base_vintage']} (dados até {T})"
              + (f" · Focus de {fdata}" if fdata else ""))
 
@@ -159,7 +164,7 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
                       + (f" contra {n(fv[str(a1)]['pib'])}% do mercado." if fv[str(a1)].get("pib") is not None else "."))
     dj = casa[a1]["ipca"] - base[a1]["ipca"]
     frases.append(f"Os {len(res['tunes'])} tunes mudaram o IPCA de {a1} em {s(dj)} p.p. e a Selic do fim de {a1} em "
-                  f"{s(casa[a1]['selic_4t'] - base[a1]['selic_4t'])} p.p. em relação à base do modelo.")
+                  f"{s(casa[a1]['selic_fim'] - base[a1]['selic_fim'])} p.p. em relação à base do modelo.")
     h = est["hist"]
     frases.append(f"No ponto de partida ({T}), o modelo estima hiato de {s(h['L_GDP_GAP'][-1])}% e juro real ex ante de "
                   f"{n(h['RR'][-1])}%, contra neutro de {n(h['RR_BAR'][-1])}%.")
@@ -168,7 +173,7 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
     # 1. Projeção anual
     L.append("## 1. Projeção anual")
     linhas = [("PIB (%)", "pib", "pib", 1), ("IPCA (%)", "ipca", "ipca", 1),
-              ("Selic (%)", "selic_4t", "selic", 1), ("Câmbio (R$/US$)", "cambio_4t", "cambio", 2),
+              ("Selic no fim do ano (%)", "selic_fim", "selic", 2), ("Câmbio, média de dezembro (R$/US$)", "cambio_dez", "cambio", 2),
               ("Hiato médio (%)", "hiato_medio", None, 1)]
     cab = "| | " + " | ".join(f"{a} casa | {a} base | {a} Focus" for a in anos) + " |"
     L.append(cab)
@@ -179,8 +184,9 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
             f = fv.get(str(a), {}).get(fk) if fk else None
             cel += [f"**{n(casa[a][k], d)}**", n(base[a][k], d), n(f, d)]
         L.append(f"| {rot} | " + " | ".join(cel) + " |")
-    L.append(f"*{fonte_tab} PIB: média anual. IPCA da casa e da base: 4º tri sobre 4º tri, dessazonalizado; Focus: dezembro sobre dezembro. "
-             "Selic e câmbio da casa e da base: média do 4º tri; Focus: fim do ano.*")
+    L.append(f"*{fonte_tab} Definições do Focus: PIB, crescimento da média anual; IPCA, dezembro sobre dezembro (casa e base "
+             "dessazonalizados); Selic, meta no fim do ano; câmbio, média de dezembro. Para a casa e a base, Selic e câmbio "
+             "são estimados das médias trimestrais do modelo (`blocos.mercado`).*")
 
     # 2. Nota
     L.append("## 2. Leitura do analista")

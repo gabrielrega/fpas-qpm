@@ -1,7 +1,7 @@
 # ADR 0022 — Blocos a jusante: contas sobre a projeção, sem retroalimentação
 
-- **Status:** Proposta
-- **Data da decisão:** 2026-12-15 (proposta)
+- **Status:** Aceita (implementada na 1.2.0)
+- **Data da decisão:** 2026-12-15
 - **Origem:** revisão do roadmap dos satélites
 
 ## Contexto

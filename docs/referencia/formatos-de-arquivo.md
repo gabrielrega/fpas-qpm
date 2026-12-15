@@ -42,18 +42,39 @@ Campos principais de `estado.json`:
 }
 ```
 
-`valor` está na unidade exibida (% a.a. comum, %, R$/US$).
+`valor` está na unidade exibida (% a.a. comum, %, R$/US$). Um tune que veio de um satélite leva também `origem`: `{"satelite": "ipca", "edicao": "2026-11", "modo": "independente"}`, usado na avaliação ex post das sugestões.
 
 ## Resultado congelado
 
-`rodadas/<nome>.resultado.json`, gravado por `qpm.congelar`: os campos do arquivo da rodada mais `ultimo_trimestre`, `congelado_em`, `trimestres_proj`, `projecao` (séries trimestrais na unidade exibida), `anual` e `choques_usados` (por choque, os valores trimestrais na unidade do choque).
+`rodadas/<nome>.resultado.json`, gravado por `qpm.congelar`: os campos do arquivo da rodada mais `ultimo_trimestre`, `congelado_em`, `trimestres_proj`, `projecao` (séries trimestrais na unidade exibida), `anual`, `anual_mercado` (definições do Focus, `blocos.mercado`; desde a 1.2.0) e `choques_usados` (por choque, os valores trimestrais na unidade do choque).
 
 Ao lado: `<nome>.relatorio.md`, `<nome>.relatorio.html` (página imprimível) e `<nome>.focus.json` (`{"data", "valores": {ano: {ipca, pib, selic, cambio}}}`).
 
-## Saída de satélite
+## Satélite
 
-`satelites/<nome>/saida/ultima.json` e uma cópia datada. Ver [Criar um satélite](../guias/criar-um-satelite.md#2-saida).
+`satelites/<chave>/ficha.toml` descreve o satélite ([guia](../guias/criar-um-satelite.md#2-ficha)). As edições ficam em `saida/` (modo independente) e `saida/condicionado/`:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `ultima.json` | última edição |
+| `<edição>.json` | cada edição, pelo identificador |
+| `edicoes.json` | histórico, a mais recente primeiro |
+| `relatorio.md`, `relatorio.html` | relatório da última edição (HTML imprimível, com gráficos) |
+| `grafico-<n>.png`, `tabela-<n>.csv` | gráficos e tabelas do relatório |
+
+Campos de uma edição (`fpas.satelite.edicao`):
+
+| Campo | Conteúdo |
+|---|---|
+| `satelite`, `nome`, `edicao`, `modo`, `casa`, `origem`, `gerado_em` | identificação; `casa` é o resultado usado no modo condicionado |
+| `chave` | o que define informação nova |
+| `resumo` | destaques, em frases |
+| `tabelas`, `graficos` | `{titulo, colunas, linhas, nota, decimais}` e `{titulo, x, series, unidade, nota}` |
+| `avaliacao` | `{status: passa \| nao_passa \| premissa, criterio, tabela}` |
+| `sugestoes` | `{var, trimestre, valor, fonte, detalhe, banda}` para o QPM |
+| `informacao`, `fontes`, `avisos` | conjunto de informação (último dado e hash por série), fonte efetiva e avisos |
+| `dados` | conteúdo próprio do satélite |
 
 ## Dados do painel
 
-`site/data/`, montado no deploy por `qpm.publicar` e fora do repositório: `indice.json` (vintages, rodadas, satélites e casa vigente), `vintages/`, `rodadas/`, `satelites/` e `avaliacoes/`.
+`site/data/`, montado no deploy por `qpm.publicar` e fora do repositório: `indice.json` (vintages, rodadas, satélites e casa vigente), `vintages/`, `rodadas/`, `satelites/<chave>/` (ficha e, por modo, última edição, histórico e relatório) e `avaliacoes/` (por rodada e `satelites.json`, o uso das sugestões).

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 RAIZ = Path(__file__).resolve().parent.parent
-PACOTES = ["qpm", "satelites", "analises"]
+PACOTES = ["qpm", "satelites", "analises", "fpas", "blocos"]
 
 
 def _publicas():

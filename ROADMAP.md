@@ -8,7 +8,7 @@ O FPAS cresce em três frentes:
 
 Valem as regras do `CLAUDE.md`: só dados públicos (preços e quantidades de energia só de fontes públicas, como ANP, ONS, Aneel e EIA, sem informação interna de empresa), nada de preencher a projeção com Focus ou dados realizados, mudanças de modelo testadas antes num branch `lab/*` e documentação no mesmo commit.
 
-Revisto em 15/12/2026. As decisões de arquitetura deste plano estão nos ADRs [0021](https://gabrielrega.github.io/fpas-qpm/docs/adr/0021-satelites-como-produtos-independentes/) (contrato de satélite) e [0022](https://gabrielrega.github.io/fpas-qpm/docs/adr/0022-blocos-a-jusante/) (blocos a jusante), ainda como propostas.
+Revisto em 15/12/2026 (energia movida para a Fase 6; Fase 0 feita na 1.2.0). As decisões de arquitetura deste plano estão nos ADRs [0021](https://gabrielrega.github.io/fpas-qpm/docs/adr/0021-satelites-como-produtos-independentes/) (contrato de satélite) e [0022](https://gabrielrega.github.io/fpas-qpm/docs/adr/0022-blocos-a-jusante/) (blocos a jusante), aceitas.
 
 ## Onde estamos
 
@@ -18,9 +18,11 @@ Revisto em 15/12/2026. As decisões de arquitetura deste plano estão nos ADRs [
 | Nowcast do PIB (`satelites/pib`) | PIB do trimestre corrente por bridge equations | a cada indicador | pseudo-OOS por meses de informação, DM contra AR(1) | `nowcast-pib-trimestral` |
 | Premissas externas, EUA (`satelites/externo`) | fed funds, CPI e hiato dos EUA pelo FOMC e pelo CBO, 12 trimestres | a cada reunião com projeções | premissa oficial | — |
 
-Hoje os satélites só existem em função do QPM: não têm relatório próprio, cada um tem um quadro feito à mão no painel e todos repetem a própria camada de coleta.
+Desde a 1.2.0, os três seguem o contrato comum (ficha, edição padrão, relatório próprio, página gerada no painel); o de IPCA tem também o modo condicionado ao câmbio da casa.
 
 ## Fase 0 — Fundação: o contrato de satélite
+
+**Feita na 1.2.0.** Falta só guardar as vintages completas dos dados brutos (hoje cada edição registra o último dado e um hash de cada série, mas não a série inteira).
 
 Pré-requisito de tudo o que vem depois. Transforma cada satélite num produto que se usa sozinho ([ADR 0021](https://gabrielrega.github.io/fpas-qpm/docs/adr/0021-satelites-como-produtos-independentes/)).
 
@@ -54,7 +56,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 | Administrados desagregados (módulo do IPCA) | Quanto sobem energia elétrica, combustíveis, saúde e transporte? | Regras de reajuste por item (Aneel, ANS, contratos) e repasse de preços de referência | Aneel (bandeiras, reajustes), ANP, ANS, IBGE | `DLA_CPIN` | 2 |
 | Alimentos (módulo do IPCA) | Para onde vai a alimentação no domicílio? | Repasse de commodities agrícolas em reais e do câmbio; clima | IC-Br agro (BCB), Banco Mundial, NOAA (ENSO) | `DLA_CPIN` | 2 |
 | Serviços e salários | Quanto da inflação de serviços vem do mercado de trabalho? | Curva de Phillips de salários e repasse para serviços subjacentes | PNAD (rendimento), Caged, IPCA serviços | `DLA_CPIX` | 2 |
-| IGPs e atacado | Para onde vão IGP-M e IPA, que indexam aluguéis e contratos? | Bridge com commodities, câmbio e IPA por estágio | BCB SGS (IGP-M, IPA), IC-Br, PTAX | — | 5 |
+| IGPs e atacado | Para onde vão IGP-M e IPA, que indexam aluguéis e contratos? | Bridge com commodities, câmbio e IPA por estágio | BCB SGS (IGP-M, IPA), IC-Br, PTAX | — | 4 |
 
 ### Atividade e mercado de trabalho
 
@@ -62,46 +64,46 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 |---|---|---|---|---|---|
 | Nowcast do PIB, 2ª variante (módulo do PIB) | O nowcast melhora com fatores e com o trimestre seguinte? | IMFNow (FMI, WP/26/240) e modelo de fatores; horizonte t+1 | os do nowcast atual mais os do IMFNow | `DLA_GDP` | 1 |
 | Mercado de trabalho | Para onde vão desemprego, ocupação e massa salarial? | Nowcast mensal da PNAD com Caged e seguro-desemprego | PNAD Contínua, Caged, MTE | — (insumo do bloco a jusante de trabalho) | 1 |
-| Safra e PIB agro | Quanto o agro soma ao PIB do ano? | Mapeamento do LSPA e da Conab para o valor adicionado do agro | IBGE LSPA, Conab | `DLA_GDP` (por trimestre) | 5 |
-| Atividade de alta frequência | O que os dados diários e semanais dizem antes do IBC-Br? | Índice de difusão e nowcast semanal | ONS (carga de energia), ANP (vendas de combustíveis) | — (insumo do nowcast) | 5 |
+| Safra e PIB agro | Quanto o agro soma ao PIB do ano? | Mapeamento do LSPA e da Conab para o valor adicionado do agro | IBGE LSPA, Conab | `DLA_GDP` (por trimestre) | 4 |
+| Atividade de alta frequência | O que os dados diários e semanais dizem antes do IBC-Br? | Índice de difusão e nowcast semanal | ONS (carga de energia), ANP (vendas de combustíveis) | — (insumo do nowcast) | 4 |
 
 ### Monetário e financeiro
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
 | Copom | O que o Copom faz nas próximas reuniões? | Probit ordenado das decisões com inflação, expectativas, hiato e câmbio; curva de DI só como referência | Atas e decisões (BCB), Focus, ETTJ (Anbima) | `RS` | 1 |
-| Curva de juros | Quanto da curva é expectativa de Selic e quanto é prêmio? | Nelson-Siegel dinâmico e decomposição em prêmio de prazo | ETTJ (Anbima), Tesouro Direto | `PREM` (referência) | 5 |
-| Crédito e condições financeiras | As condições financeiras estão apertando além da Selic? | Índice de condições financeiras com spreads, concessões, inadimplência e bolsa | BCB (crédito), B3 (Ibovespa) | `L_GDP_GAP` (choque de demanda) | 5 |
+| Curva de juros | Quanto da curva é expectativa de Selic e quanto é prêmio? | Nelson-Siegel dinâmico e decomposição em prêmio de prazo | ETTJ (Anbima), Tesouro Direto | `PREM` (referência) | 4 |
+| Crédito e condições financeiras | As condições financeiras estão apertando além da Selic? | Índice de condições financeiras com spreads, concessões, inadimplência e bolsa | BCB (crédito), B3 (Ibovespa) | `L_GDP_GAP` (choque de demanda) | 4 |
 
 ### Setor externo e câmbio
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
 | Câmbio | O real se moveu por risco doméstico ou pelo dólar global? | BVAR diário de decomposição (Evans e Gomez, FMI, 2026), já reproduzido | PTAX, juros e demais séries públicas do modelo | `S`, `PREM` | 1 |
-| Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Curvas do Banco Mundial e da EIA, índice de termos de troca | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 3 |
-| Contas externas | Para onde vão conta corrente e investimento direto? | Modelo de fluxos com hiato, câmbio real e termos de troca | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 5 |
-| Economia global além dos EUA | Como estão China e área do euro? | Premissas oficiais (FMI, BCE) e nowcast simples da China | FMI (WEO), BCE, FRED | futuro bloco global | 6 |
+| Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Curvas do Banco Mundial e da EIA, índice de termos de troca | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 4 |
+| Contas externas | Para onde vão conta corrente e investimento direto? | Modelo de fluxos com hiato, câmbio real e termos de troca | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 4 |
+| Economia global além dos EUA | Como estão China e área do euro? | Premissas oficiais (FMI, BCE) e nowcast simples da China | FMI (WEO), BCE, FRED | futuro bloco global | 5 |
 
 ### Fiscal
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Fiscal | Qual é o impulso fiscal e para onde vai a dívida? | Primário estrutural, impulso fiscal, regras do arcabouço e trajetória da dívida; cenários da IFI e metas da LDO como referência; Prisma Fiscal só para comparar | Tesouro (RTN), BCB (NFSP, DBGG), IFI, LDO | `L_GDP_GAP`, `PREM` | 4 |
+| Fiscal | Qual é o impulso fiscal e para onde vai a dívida? | Primário estrutural, impulso fiscal, regras do arcabouço e trajetória da dívida; cenários da IFI e metas da LDO como referência; Prisma Fiscal só para comparar | Tesouro (RTN), BCB (NFSP, DBGG), IFI, LDO | `L_GDP_GAP`, `PREM` | 3 |
 
 ### Energia
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Petróleo | Qual trajetória de Brent usar? | Premissa por fontes oficiais, com cenários | EIA (STEO), Banco Mundial | bloco de energia | 3 |
-| Combustíveis no Brasil | Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao GLP? | Paridade de importação calculada com dados públicos e repasse estimado aos preços da ANP | ANP (preços e importações), EIA, PTAX | `DLA_CPIN` | 3 |
-| Eletricidade e hidrologia | Que bandeira vem e quanto ela pesa no IPCA? | Modelo de bandeiras com reservatórios, energia natural afluente e carga | ONS, Aneel, NOAA | `DLA_CPIN` | 3 |
+| Petróleo | Qual trajetória de Brent usar? | Premissa por fontes oficiais, com cenários | EIA (STEO), Banco Mundial | bloco de energia | 6 |
+| Combustíveis no Brasil | Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao GLP? | Paridade de importação calculada com dados públicos e repasse estimado aos preços da ANP | ANP (preços e importações), EIA, PTAX | `DLA_CPIN` | 6 |
+| Eletricidade e hidrologia | Que bandeira vem e quanto ela pesa no IPCA? | Modelo de bandeiras com reservatórios, energia natural afluente e carga | ONS, Aneel, NOAA | `DLA_CPIN` | 6 |
 
 ### Hiato, oferta e riscos
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Conjunto de estimativas do hiato | O hiato do filtro está coerente com outras medidas? | Função de produção, filtro multivariado (já testado), NUCI e mercado de trabalho, mostrados como faixa | IBGE, BCB (NUCI) | conferência de `L_GDP_GAP` | 6 |
-| Risco de recessão | Qual a chance de recessão em 4 trimestres? | Probit com curva de juros, crédito e indicadores antecedentes; datação do Codace como referência | Anbima, BCB, Codace | — | 6 |
+| Conjunto de estimativas do hiato | O hiato do filtro está coerente com outras medidas? | Função de produção, filtro multivariado (já testado), NUCI e mercado de trabalho, mostrados como faixa | IBGE, BCB (NUCI) | conferência de `L_GDP_GAP` | 5 |
+| Risco de recessão | Qual a chance de recessão em 4 trimestres? | Probit com curva de juros, crédito e indicadores antecedentes; datação do Codace como referência | Anbima, BCB, Codace | — | 5 |
 
 ## Blocos centrais
 
@@ -112,12 +114,12 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 | Leque de incerteza | Simulação de choques sobre a forma reduzida; bandas por variável na base e na casa | A projeção da casa hoje é um ponto, sem a incerteza que o próprio modelo já estima | — | 1 |
 | Decomposição por choques | Contribuição de cada choque para o histórico e para o desvio da casa em relação à base | Contar a história da projeção ("a Selic está alta por causa de quê?") | — | 1 |
 | Choques antecipados | Tunes conhecidos pelos agentes (trajetória de Selic anunciada, preços administrados contratados) | Hoje toda imposição entra como surpresa, o que subestima o efeito pelas expectativas | — | 2 |
-| Energia | Brent → combustíveis domésticos → administrados; termos de troca no câmbio de equilíbrio | O choque de petróleo é o mais relevante para a casa e hoje só entra como tune | satélites de petróleo, combustíveis e commodities | 3 |
-| Fiscal | Impulso fiscal na IS, prêmio de risco ligado à dívida e ao primário em relação à meta | A política fiscal hoje só entra por julgamento | satélite fiscal | 4 |
-| Expectativas e credibilidade | Focus observado no filtro; credibilidade da meta endógena ao desempenho da inflação | A meta percebida hoje é exógena e quase não volta a 3% | — | 4 |
-| Condições financeiras | Spread de crédito nas condições monetárias da IS | A transmissão da Selic varia com o ciclo de crédito | satélite de crédito | 5 |
-| Mercado de trabalho no filtro | Volta do bloco de Okun e NUCI ao filtro, com dados melhores ou peso calibrado | Hiato mais estável na ponta ([ADR 0012](https://gabrielrega.github.io/fpas-qpm/docs/adr/0012-filtro-univariado/)) | conjunto de estimativas do hiato | 6 |
-| Estimação das variâncias | Máxima verossimilhança das variâncias dos choques, com a calibração como priori | A divisão entre tendência e hiato hoje é calibrada à mão | leque de incerteza | 6 |
+| Energia | Brent → combustíveis domésticos → administrados; termos de troca no câmbio de equilíbrio | O choque de petróleo é o mais relevante para a casa e hoje só entra como tune | satélites de petróleo, combustíveis e commodities | 6 |
+| Fiscal | Impulso fiscal na IS, prêmio de risco ligado à dívida e ao primário em relação à meta | A política fiscal hoje só entra por julgamento | satélite fiscal | 3 |
+| Expectativas e credibilidade | Focus observado no filtro; credibilidade da meta endógena ao desempenho da inflação | A meta percebida hoje é exógena e quase não volta a 3% | — | 3 |
+| Condições financeiras | Spread de crédito nas condições monetárias da IS | A transmissão da Selic varia com o ciclo de crédito | satélite de crédito | 4 |
+| Mercado de trabalho no filtro | Volta do bloco de Okun e NUCI ao filtro, com dados melhores ou peso calibrado | Hiato mais estável na ponta ([ADR 0012](https://gabrielrega.github.io/fpas-qpm/docs/adr/0012-filtro-univariado/)) | conjunto de estimativas do hiato | 5 |
+| Estimação das variâncias | Máxima verossimilhança das variâncias dos choques, com a calibração como priori | A divisão entre tendência e hiato hoje é calibrada à mão | leque de incerteza | 5 |
 
 ## Blocos a jusante
 
@@ -130,23 +132,25 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Trabalho e renda | Desemprego por Okun, massa salarial real, rendimento | hiato, IPCA e satélite de trabalho | 1 |
 | Inflação por grupo | IPCA por grupo e livres × administrados coerentes com núcleo e não-núcleo da casa | núcleo, não-núcleo e pesos do IPCA | 2 |
 | Demanda e oferta | Consumo, investimento, exportações e importações; agro, indústria e serviços | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
-| Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 3 |
-| Contas fiscais | Receita pela elasticidade ao PIB nominal, juros nominais pela Selic, primário e dívida bruta pela dinâmica de r − g | PIB nominal, Selic, IPCA e satélite fiscal | 4 |
-| Contas externas | Balança comercial, conta corrente e necessidade de financiamento em % do PIB | hiato, câmbio real, termos de troca e satélite externo | 5 |
-| Juros de mercado | Curva de DI coerente com a trajetória de Selic da casa e o prêmio de prazo do satélite | Selic e satélite de curva | 5 |
-| Cenários para clientes | Tabelas no formato de cada cliente (energia, varejo, crédito) a partir da projeção da casa | todos os anteriores | 6 |
+| Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 6 |
+| Contas fiscais | Receita pela elasticidade ao PIB nominal, juros nominais pela Selic, primário e dívida bruta pela dinâmica de r − g | PIB nominal, Selic, IPCA e satélite fiscal | 3 |
+| Contas externas | Balança comercial, conta corrente e necessidade de financiamento em % do PIB | hiato, câmbio real, termos de troca e satélite externo | 4 |
+| Juros de mercado | Curva de DI coerente com a trajetória de Selic da casa e o prêmio de prazo do satélite | Selic e satélite de curva | 4 |
+| Cenários para clientes | Tabelas no formato de cada cliente (energia, varejo, crédito) a partir da projeção da casa | todos os anteriores | 5 |
 
 ## Ordem de execução
 
-| Fase | Foco | Satélites | Blocos centrais | Blocos a jusante |
-|---|---|---|---|---|
-| 0 | Fundação | contrato, dados, avaliação e relatório comuns para os três atuais | — | definições de mercado |
-| 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda |
-| 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta |
-| 3 | Energia | petróleo, combustíveis, eletricidade, commodities e termos de troca | bloco de energia | energia |
-| 4 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais |
-| 5 | Financeiro e externo | curva de juros, crédito, contas externas, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado |
-| 6 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes |
+| Fase | Foco | Satélites | Blocos centrais | Blocos a jusante | Situação |
+|---|---|---|---|---|---|
+| 0 | Fundação | contrato, dados, avaliação e relatório comuns para os três atuais | — | definições de mercado | feita (1.2.0) |
+| 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | em andamento |
+| 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | |
+| 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | |
+| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | |
+| 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | |
+| 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | |
+
+A energia foi para o fim por decisão de 15/12/2026: depende do contrato e dos satélites de preço e de commodities, e o restante do sistema tem prioridade.
 
 Critérios da ordem: (1) dar fonte própria às variáveis que o analista mais ajusta e que ainda não têm satélite; (2) reaproveitar o que já existe (o BVAR de câmbio, o bloco de Okun, as pipelines das skills); (3) só construir um bloco central quando houver o satélite que o alimenta; (4) entregar cedo o que muda a leitura da projeção (definições de mercado, leque, decomposição).
 

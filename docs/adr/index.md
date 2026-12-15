@@ -26,8 +26,8 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0018](0018-cambio-real-bilateral-e-nominal-por-identidade.md) | Câmbio real bilateral com os EUA; câmbio nominal por identidade | 2026-12-13 | Aceita, a revisar |
 | [0019](0019-nucleo-com-pesos-fixos.md) | Núcleo com pesos fixos e dessazonalização própria | 2026-12-14 | Aceita, a revisar |
 | [0020](0020-documentacao-como-parte-do-programa.md) | Documentação como parte do programa | 2026-12-15 | Aceita |
-| [0021](0021-satelites-como-produtos-independentes.md) | Satélites como produtos independentes, com ponte para o QPM | 2026-12-15 | Proposta |
-| [0022](0022-blocos-a-jusante.md) | Blocos a jusante: contas sobre a projeção, sem retroalimentação | 2026-12-15 | Proposta |
+| [0021](0021-satelites-como-produtos-independentes.md) | Satélites como produtos independentes, com ponte para o QPM | 2026-12-15 | Aceita |
+| [0022](0022-blocos-a-jusante.md) | Blocos a jusante: contas sobre a projeção, sem retroalimentação | 2026-12-15 | Aceita |
 
 ## Como escrever um ADR novo
 
