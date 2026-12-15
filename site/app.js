@@ -699,13 +699,25 @@ function tabelaJusante() {
   const cel = (m, a, k, d, f) => (ok(m[a]?.[k]) ? fmt(m[a][k] * f, d) : "–");
   $("#tabela-jusante").innerHTML = `<table><thead><tr><th>Ano</th>${cols.map((c) => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${
     anos.map((a) => `<tr><td>${a}</td>${cols.map(([, m, mb, k, d, f]) => `<td>${cel(m, a, k, d, f)}${jc && jb ? `<span class="dif">base ${cel(mb, a, k, d, f)}</span>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const tabBloco = (alvo, chave, colsB) => {
+    const mc = porAno((jc || jb)?.[chave]?.anual), mb = porAno(jb?.[chave]?.anual);
+    const as = Object.keys(mc).map(Number).sort().slice(0, 4);
+    $(alvo).innerHTML = as.length ? `<table><thead><tr><th>Ano</th>${colsB.map((c) => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${
+      as.map((a) => `<tr><td>${a}</td>${colsB.map(([k]) => `<td>${cel(mc, a, k, 1, 1)}${jc && jb ? `<span class="dif">base ${cel(mb, a, k, 1, 1)}</span>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+      : "<p class='vazio'>Sem dados nesta vintage.</p>";
+  };
+  tabBloco("#tabela-grupos", "inflacao_grupos", [["alim", "Alimentação no domicílio"], ["ind", "Industriais"], ["serv", "Serviços"], ["adm", "Administrados"], ["livres", "Livres"]]);
+  tabBloco("#tabela-demanda", "demanda_oferta", [["consumo", "Consumo das famílias"], ["governo", "Consumo do governo"], ["fbcf", "Investimento"],
+    ["exportacoes", "Exportações"], ["importacoes", "Importações"], ["agro", "Agropecuária"], ["industria", "Indústria"], ["servicos", "Serviços"]]);
   const ins = E.jusante_insumos || {};
   const spread = ins.pib_nominal ? `deflator = IPCA médio do ano + ${fmt(ins.pib_nominal.spread, 2)} p.p. (mediana ${ins.pib_nominal.janela.join("–")} da diferença entre deflator e IPCA médio), a partir do PIB nominal de ${ins.pib_nominal.ultimo_ano} (IBGE, via SGS)` : "";
   const sat = ins.trabalho?.satelite && Object.keys(ins.trabalho.satelite).length
     ? `satélite de trabalho (edição ${ins.trabalho.satelite_edicao}) em ${Object.keys(ins.trabalho.satelite).map(qlab).join(" e ")}, depois `
     : "";
   const okun = ins.trabalho ? `desemprego pelo ${sat}lei de Okun do modelo sobre o hiato ${jc ? "da casa" : "da base"}, a partir do último dado (${qlab(ins.trabalho.ultimo)}: ${fmt(ins.trabalho.unr.at(-1), 1)}%)` : "";
-  $("#nota-jusante").textContent = `${jc ? "Projeção da casa, com a base do modelo abaixo." : "Base do modelo."} Blocos a jusante, que não voltam para o modelo: ${[spread, okun].filter(Boolean).join("; ")}.`;
+  const grupos = ins.inflacao_grupos ? "grupos do IPCA pela divisão do núcleo e do não-núcleo do modelo, com as diferenças entre grupos voltando à média histórica" : "";
+  const demanda = ins.demanda_oferta ? "componentes do PIB por elasticidades ao PIB, ao câmbio real e ao hiato dos EUA (não somam o PIB)" : "";
+  $("#nota-jusante").textContent = `${jc ? "Projeção da casa, com a base do modelo abaixo." : "Base do modelo."} Blocos a jusante, que não voltam para o modelo: ${[spread, okun, grupos, demanda].filter(Boolean).join("; ")}.`;
 }
 
 function tabelaVisao() {

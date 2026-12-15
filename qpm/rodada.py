@@ -26,7 +26,8 @@ SITE_DADOS = RAIZ / "site" / "data"
 HORIZONTE = 16
 DECOMPOR_DESDE = "2015Q1"
 ARQUIVOS_MODELO = ["qpm/modelo.py", "qpm/motor.py", "qpm/leque.py", "qpm/decomposicao.py",
-                   "blocos/mercado.py", "blocos/pib_nominal.py", "blocos/trabalho.py", "blocos/jusante.py"]
+                   "blocos/mercado.py", "blocos/pib_nominal.py", "blocos/trabalho.py", "blocos/jusante.py",
+                   "blocos/inflacao_grupos.py", "blocos/demanda_oferta.py"]
 """Arquivos cujo código (sem documentação) entra na assinatura da vintage."""
 
 MOSTRAR = list(M.ROTULOS)
@@ -382,7 +383,8 @@ def main(argv=None):
         n += 1
     m, sol, xs, P0 = estimar(base, cov_final=True)
     from blocos import jusante as J
-    jus = J.insumos(base, [str(q) for q in base.index], _r(xs[:, m.idx("L_GDP_GAP")]), J.ler_satelite_trabalho())
+    jus = J.insumos(base, [str(q) for q in base.index], _r(xs[:, m.idx("L_GDP_GAP")]), J.ler_satelite_trabalho(),
+                    hist=series_exibidas(m, xs))
     for a in jus["avisos"]:
         print("aviso:", a)
     estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]), P0=P0, jusante=jus)

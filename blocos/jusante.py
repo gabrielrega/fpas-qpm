@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import pib_nominal, trabalho
+from . import demanda_oferta, inflacao_grupos, pib_nominal, trabalho
 
 SATELITE_TRABALHO = Path(__file__).resolve().parent.parent / "satelites" / "trabalho" / "saida" / "ultima.json"
 """Última edição do satélite de mercado de trabalho, usada no começo da projeção do desemprego."""
@@ -37,7 +37,7 @@ def ler_satelite_trabalho(caminho=SATELITE_TRABALHO):
     return {"edicao": ed.get("edicao"), "trimestral": tri} if tri else None
 
 
-def insumos(base, trimestres_hist, hiato_hist, satelite=None):
+def insumos(base, trimestres_hist, hiato_hist, satelite=None, hist=None):
     """Insumos dos blocos a jusante para a vintage.
 
     Parameters
@@ -52,13 +52,17 @@ def insumos(base, trimestres_hist, hiato_hist, satelite=None):
     satelite : dict, optional
         Saída de `ler_satelite_trabalho`, para o começo da projeção do
         desemprego.
+    hist : dict of list, optional
+        Histórico do QPM na unidade exibida (``D4L_GDP``, ``L_Z_GAP``,
+        ``L_GDP_RW_GAP``), para estimar o bloco de demanda e oferta.
 
     Returns
     -------
     dict
-        ``pib_nominal`` (`pib_nominal.insumos`) e ``trabalho``
-        (`trabalho.insumos`), cada um só se os dados existirem; ``avisos``
-        com o que faltou.
+        ``pib_nominal`` (`pib_nominal.insumos`), ``trabalho``
+        (`trabalho.insumos`), ``inflacao_grupos`` (`inflacao_grupos.insumos`)
+        e ``demanda_oferta`` (`demanda_oferta.insumos`), cada um só se os
+        dados existirem; ``avisos`` com o que faltou.
     """
     out, avisos = {}, []
     try:
@@ -72,6 +76,15 @@ def insumos(base, trimestres_hist, hiato_hist, satelite=None):
             out["trabalho"]["satelite_edicao"] = satelite["edicao"]
     else:
         avisos.append("trabalho: sem série de desemprego")
+    try:
+        out["inflacao_grupos"] = inflacao_grupos.insumos(inflacao_grupos.baixar())
+    except Exception as e:  # noqa: BLE001
+        avisos.append(f"inflação por grupo: {e}")
+    if hist is not None:
+        try:
+            out["demanda_oferta"] = demanda_oferta.insumos(demanda_oferta.baixar(), trimestres_hist, hist)
+        except Exception as e:  # noqa: BLE001
+            avisos.append(f"demanda e oferta: {e}")
     out["avisos"] = avisos
     return out
 
@@ -86,16 +99,17 @@ def calcular(ins, trimestres_hist, trimestres_proj, hist, proj, anual):
     trimestres_hist, trimestres_proj : list of str
         Trimestres do histórico e da projeção.
     hist, proj : dict of list
-        Séries exibidas do histórico e da projeção (usa ``DLA_CPI`` e
-        ``L_GDP_GAP``).
+        Séries exibidas do histórico e da projeção (usa ``DLA_CPI``,
+        ``DLA_CPIX``, ``DLA_CPIN``, ``L_GDP_GAP``, ``D4L_GDP``, ``L_Z_GAP`` e
+        ``L_GDP_RW_GAP``).
     anual : list of dict
         Tabela anual da projeção (`rodada.tabela_anual`).
 
     Returns
     -------
     dict
-        ``pib_nominal`` (lista anual) e ``trabalho`` (trimestral e anual),
-        para os blocos com insumos.
+        ``pib_nominal`` (lista anual), ``trabalho``, ``inflacao_grupos`` e
+        ``demanda_oferta`` (trimestral e anual), para os blocos com insumos.
     """
     out = {}
     if ins.get("pib_nominal"):
@@ -103,4 +117,8 @@ def calcular(ins, trimestres_hist, trimestres_proj, hist, proj, anual):
                                                   {"DLA_CPI": hist["DLA_CPI"] + proj["DLA_CPI"]}, anual)
     if ins.get("trabalho"):
         out["trabalho"] = trabalho.projetar(ins["trabalho"], trimestres_proj, proj["L_GDP_GAP"])
+    if ins.get("inflacao_grupos"):
+        out["inflacao_grupos"] = inflacao_grupos.projetar(ins["inflacao_grupos"], trimestres_proj, proj)
+    if ins.get("demanda_oferta"):
+        out["demanda_oferta"] = demanda_oferta.projetar(ins["demanda_oferta"], trimestres_hist, trimestres_proj, hist, proj)
     return out

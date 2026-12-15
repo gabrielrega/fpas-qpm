@@ -8,4 +8,8 @@ Contas feitas a partir da projeção do QPM, sem voltar para ela ([ADR 0022](../
 
 ::: blocos.trabalho
 
+::: blocos.inflacao_grupos
+
+::: blocos.demanda_oferta
+
 ::: blocos.jusante
