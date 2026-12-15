@@ -287,7 +287,10 @@ def serie_sgs(codigo, inicio="01/01/2000"):
 
 
 def yahoo(ticker, inicio="2007-01-01", ate=None):
-    """Fechamento diário de um ativo no Yahoo Finance (API de gráficos).
+    """Fechamento diário de um ativo no Yahoo Finance.
+
+    Usa o pacote ``yfinance`` (que obtém os cookies exigidos pelo Yahoo) e,
+    se ele falhar, a API de gráficos diretamente.
 
     Só dias fechados: a barra do dia corrente é parcial e o Yahoo a revisa
     depois, então o último dia aceito é `ate` (padrão: ontem).
@@ -306,14 +309,23 @@ def yahoo(ticker, inicio="2007-01-01", ate=None):
     pandas.Series
         Fechamento diário, na moeda e unidade do ativo, indexado por data.
     """
-    p1 = int(pd.Timestamp(inicio).timestamp())
-    p2 = int(pd.Timestamp.today().normalize().timestamp()) + 86400
-    url = (f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}"
-           f"?period1={p1}&period2={p2}&interval=1d&events=history")
-    r = json.loads(_get(url, ua=NAVEGADOR))["chart"]["result"][0]
-    off = r["meta"].get("gmtoffset", 0)
-    datas = pd.to_datetime(np.asarray(r["timestamp"]) + off, unit="s").normalize()
-    s = pd.Series(r["indicators"]["quote"][0]["close"], index=datas, dtype=float, name="valor")
+    s = None
+    try:  # o pacote yfinance cuida dos cookies que o Yahoo exige de servidores (sem eles, HTTP 429)
+        import yfinance as yf
+        h = yf.Ticker(ticker).history(start=inicio, interval="1d", auto_adjust=False, timeout=60)
+        if len(h):
+            s = pd.Series(h["Close"].to_numpy(float), index=pd.DatetimeIndex(h.index.tz_localize(None)).normalize(), name="valor")
+    except Exception:  # noqa: BLE001 - tenta a API direta
+        s = None
+    if s is None:
+        p1 = int(pd.Timestamp(inicio).timestamp())
+        p2 = int(pd.Timestamp.today().normalize().timestamp()) + 86400
+        url = (f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}"
+               f"?period1={p1}&period2={p2}&interval=1d&events=history")
+        r = json.loads(_get(url, ua=NAVEGADOR))["chart"]["result"][0]
+        off = r["meta"].get("gmtoffset", 0)
+        datas = pd.to_datetime(np.asarray(r["timestamp"]) + off, unit="s").normalize()
+        s = pd.Series(r["indicators"]["quote"][0]["close"], index=datas, dtype=float, name="valor")
     s = s[~s.index.duplicated(keep="last")]
     fim = pd.Timestamp(ate) if ate else pd.Timestamp.today().normalize() - pd.Timedelta(days=1)
     s = s[(s > 0) & (s.index <= fim)].dropna()
