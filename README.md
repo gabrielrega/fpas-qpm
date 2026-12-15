@@ -122,3 +122,5 @@ python -m qpm.publicar && python -m http.server -d site
 - **Núcleo com pesos fixos.** Industriais e serviços são agregados com os pesos de ago/26 em toda a amostra, e o núcleo é dessazonalizado pelo pipeline, não pelo IBGE.
 - **Sem bloco de energia, sem leque de incerteza, sem cenários alternativos e sem decomposição por choques.** Estão no plano das próximas fases.
 
+O plano dos satélites (câmbio, Selic, inflação desagregada, energia, hiato e fiscal) está em [`ROADMAP.md`](ROADMAP.md).
+
