@@ -255,7 +255,9 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
                          f"entre deflator e IPCA médio), a partir do PIB nominal de {p_['ultimo_ano']} (IBGE, via BCB SGS 1207)")
         if ins.get("trabalho"):
             t_ = ins["trabalho"]
-            notas.append(f"desemprego pela lei de Okun do modelo sobre o hiato projetado, a partir do último dado "
+            sat = t_.get("satelite") or {}
+            via = (f"satélite de trabalho (edição {t_.get('satelite_edicao')}) em {' e '.join(sat)}, depois " if sat else "")
+            notas.append(f"desemprego pelo {via}lei de Okun do modelo sobre o hiato projetado, a partir do último dado "
                          f"({t_['ultimo']}: {n(t_['unr'][-1])}%)")
         L.append(f"*Blocos a jusante (`blocos/`), que não voltam para o modelo: {'; '.join(notas)}.*")
 

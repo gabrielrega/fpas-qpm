@@ -60,3 +60,21 @@ def test_trabalho_parte_do_dado_e_segue_okun():
 
 def test_jusante_calcular_sem_insumos():
     assert jusante.calcular({}, [], [], {}, {}, []) == {}
+
+
+def test_trabalho_usa_satelite_no_comeco():
+    tri = [f"{a}Q{k}" for a in range(2015, 2027) for k in range(1, 5)][:-1]   # até 2026Q3
+    unr = [6.0] * len(tri)
+    sat = {"2026Q3": 6.1, "2026Q4": 6.3, "2027Q1": 6.6, "2027Q2": 7.0}
+    ins = trabalho.insumos(tri, unr, [0.0] * len(tri), satelite=sat)
+    # emendado no nível da base e limitado a N_SATELITE trimestres
+    assert ins["satelite"] == {"2026Q4": pytest.approx(6.2), "2027Q1": pytest.approx(6.5)}
+    proj = ["2026Q4", "2027Q1", "2027Q2", "2027Q3"]
+    p = trabalho.projetar(ins, proj, [0.0] * 4)
+    u = p["trimestral"]["unr"]
+    assert u[:2] == [pytest.approx(6.2), pytest.approx(6.5)]
+    # depois do satélite, Okun a partir do hiato do desemprego implícito (6,5 − NAIRU 6,0): volta devagar
+    assert 6.0 < u[3] < u[2] < 6.5
+    assert u[2] == pytest.approx(6.0 + 0.68 * 0.5, abs=1e-3)
+    # sem satélite, igual ao bloco anterior
+    assert trabalho.insumos(tri, unr, [0.0] * len(tri))["satelite"] == {}
