@@ -1,6 +1,6 @@
 # Automação (GitHub Actions)
 
-Horários em Brasília (os crons estão em UTC). Os workflows que gravam no repositório compartilham o grupo de concorrência `commits`, para não colidirem.
+Horários em Brasília (os crons estão em UTC). Cada workflow que grava no repositório tem o próprio grupo de concorrência (`commits-<workflow>`), para que um não cancele a fila do outro; o commit é feito com `git pull --rebase --autostash` e até três tentativas de push, e as cópias locais dos dados (`dados/cache`) entram no commit.
 
 | Workflow | Arquivo | Quando roda | O que faz |
 |---|---|---|---|
