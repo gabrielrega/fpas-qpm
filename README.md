@@ -133,5 +133,5 @@ mkdocs serve
 - **Núcleo com pesos fixos.** Industriais e serviços são agregados com os pesos de ago/26 em toda a amostra, e o núcleo é dessazonalizado pelo pipeline, não pelo IBGE.
 - **Sem bloco de energia, sem leque de incerteza, sem cenários alternativos e sem decomposição por choques.** Estão no plano das próximas fases.
 
-O plano dos satélites (câmbio, Selic, inflação desagregada, energia, hiato e fiscal) está em [`ROADMAP.md`](ROADMAP.md).
+O plano está em [`ROADMAP.md`](ROADMAP.md): satélites usáveis de forma independente em sete temas (preços, atividade, monetário, externo, fiscal, energia, hiato e riscos), blocos centrais novos (leque de incerteza, decomposição por choques, choques antecipados, energia, fiscal, expectativas) e blocos a jusante (definições de mercado, PIB nominal, trabalho, fiscal, energia, contas externas).
 

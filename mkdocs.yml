@@ -135,5 +135,7 @@ nav:
       - adr/0018-cambio-real-bilateral-e-nominal-por-identidade.md
       - adr/0019-nucleo-com-pesos-fixos.md
       - adr/0020-documentacao-como-parte-do-programa.md
+      - adr/0021-satelites-como-produtos-independentes.md
+      - adr/0022-blocos-a-jusante.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

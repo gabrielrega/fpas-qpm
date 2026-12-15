@@ -1,75 +1,165 @@
-# Roadmap dos satélites
+# Roadmap: satélites e blocos do modelo
 
-Satélites são modelos de curto prazo e de premissas que rodam à parte do QPM e só **sugerem** tunes: nada entra sozinho na base, o analista aplica na aba *Montar a projeção*. Valem as regras do `CLAUDE.md`: só dados públicos, sem preencher a projeção com Focus ou dados realizados, e mudanças de modelo testadas antes num branch `lab/*`.
+O FPAS cresce em três frentes:
 
-A ordem dá uma fonte própria às variáveis que o analista mais ajusta e que ainda não têm satélite, começando pelo que reaproveita trabalho já feito.
+- **Satélites.** Modelos próprios que funcionam sozinhos, como produtos independentes, e podem alimentar o QPM. Sempre como sugestão, nunca entrando sozinhos na base.
+- **Blocos centrais.** Equações novas dentro do QPM. Mudam a solução, o filtro e a projeção.
+- **Blocos a jusante.** Contas feitas a partir da projeção do QPM, sem voltar para ela: PIB nominal, contas fiscais, desemprego, demanda de energia, conversões para as definições do mercado.
 
-Revisto em 15/12/2026 (versão 1.0.0 da interface).
+Valem as regras do `CLAUDE.md`: só dados públicos (preços e quantidades de energia só de fontes públicas, como ANP, ONS, Aneel e EIA, sem informação interna de empresa), nada de preencher a projeção com Focus ou dados realizados, mudanças de modelo testadas antes num branch `lab/*` e documentação no mesmo commit.
+
+Revisto em 15/12/2026. As decisões de arquitetura deste plano estão nos ADRs [0021](https://gabrielrega.github.io/fpas-qpm/docs/adr/0021-satelites-como-produtos-independentes/) (contrato de satélite) e [0022](https://gabrielrega.github.io/fpas-qpm/docs/adr/0022-blocos-a-jusante/) (blocos a jusante), ainda como propostas.
 
 ## Onde estamos
 
-| Satélite | Sugere | Horizonte | Avaliação | Skill |
+| Satélite | O que faz | Frequência | Avaliação | Skill |
 |---|---|---|---|---|
-| IPCA bottom-up (`satelites/ipca`) | IPCA cheio e núcleo, tri anualizados | 2 trimestres | pseudo-OOS contra sazonal ingênuo, modelo direto e Focus | `ipca-mensal` |
-| Nowcast do PIB (`satelites/pib`) | PIB tri anualizado | trimestre corrente | pseudo-OOS por meses de informação, DM contra AR(1) | `nowcast-pib-trimestral` |
-| Premissas externas, EUA (`satelites/externo`) | fed funds, CPI e hiato dos EUA | 12 trimestres | premissa oficial (FOMC, CBO), sem teste | — |
+| IPCA bottom-up (`satelites/ipca`) | IPCA mensal por grupo até dez do ano seguinte; sugere IPCA cheio e núcleo para 2 trimestres | mensal | pseudo-OOS contra sazonal ingênuo, modelo direto e Focus | `ipca-mensal` |
+| Nowcast do PIB (`satelites/pib`) | PIB do trimestre corrente por bridge equations | a cada indicador | pseudo-OOS por meses de informação, DM contra AR(1) | `nowcast-pib-trimestral` |
+| Premissas externas, EUA (`satelites/externo`) | fed funds, CPI e hiato dos EUA pelo FOMC e pelo CBO, 12 trimestres | a cada reunião com projeções | premissa oficial | — |
 
-Sem satélite hoje: Selic, câmbio, administrados e alimentos (o choque de oferta), petróleo, hiato e fiscal.
+Hoje os satélites só existem em função do QPM: não têm relatório próprio, cada um tem um quadro feito à mão no painel e todos repetem a própria camada de coleta.
 
-## Fase 0 — Base comum
+## Fase 0 — Fundação: o contrato de satélite
 
-Pequena, antes dos satélites novos.
+Pré-requisito de tudo o que vem depois. Transforma cada satélite num produto que se usa sozinho ([ADR 0021](https://gabrielrega.github.io/fpas-qpm/docs/adr/0021-satelites-como-produtos-independentes/)).
 
-- **Formato único de saída.** Cada satélite publica as sugestões com variável, trimestre, valor, banda, fonte e data da informação, mais a situação da avaliação (passa, não passa ou premissa). A interface passa a ler qualquer satélite novo sem código específico.
-- **Valor dos satélites na avaliação ex post.** O motivo do tune já registra a fonte; a avaliação ex post (`qpm/avaliar.py`) passa a separar o erro das sugestões aplicadas, para medir se cada satélite melhora a projeção da casa.
+**Três modos de uso, mesmo código:**
 
-## Fase 1 — Curto prazo de câmbio, Selic e PIB
+| Modo | Para quê | Entrada | Saída |
+|---|---|---|---|
+| Independente | O satélite como produto: relatório mensal de IPCA, nota de câmbio, boletim de energia | só dados públicos | relatório próprio (Markdown, CSV e gráfico, no Padrão Macro) e página própria no painel |
+| Ponte para o QPM | Insumo da projeção da casa | a edição do satélite | sugestões de tune, com banda e avaliação |
+| Condicionado à casa | Coerência: o satélite refeito com as premissas da casa (por exemplo, IPCA com o câmbio e a Selic da rodada vigente) | edição + `rodadas/<vigente>.resultado.json` | mesma saída, marcada como condicionada |
 
-1. **Câmbio.** O BVAR diário de decomposição do BRL/USD (Evans e Gomez, FMI, 2026), já reproduzido.
-   - Sugere o câmbio (`S`) do trimestre corrente e do seguinte.
-   - Diz se o movimento recente veio de prêmio de risco doméstico ou dos EUA, o que indica o choque do tune: prêmio (`SHK_PREM`) ou câmbio (`SHK_L_Z`).
-2. **Selic.** Função de reação do Copom: probit ordenado das decisões, com inflação, expectativas, hiato e câmbio.
-   - Dá a distribuição das próximas reuniões e sugere a Selic (`RS`) para 2 a 3 trimestres.
-   - A curva de DI (ETTJ da Anbima, pública) aparece só como referência no quadro, sem virar sugestão.
-3. **PIB.** Segunda variante do nowcast com o IMFNow (FMI, WP/26/240), com a seleção de indicadores própria e a do FMI, e extensão do nowcast para o trimestre seguinte.
+**O que cada satélite passa a ter:**
 
-## Fase 2 — Inflação mais fina
+- **Ficha** (`satelites/<nome>/ficha.toml`): nome, pergunta, variáveis com unidade e frequência, horizonte, fontes, agenda, critério de avaliação, skill espelhada e mapeamento para as variáveis do QPM. A interface e a documentação leem a ficha; nada fica escrito à mão no `app.js`.
+- **Separação em três arquivos:** `modelo.py` (contas puras, sem rede nem disco), `rodar.py` (linha de comando com `--modo`, `--casa`, `--saida`, `--forcar`) e `ponte.py` (tradução para tunes do QPM; opcional).
+- **Camada comum de dados** (`fpas/dados`): coleta de SGS, SIDRA, Olinda, FRED e das fontes novas, com novas tentativas, cópia local e registro da fonte efetiva. Sai de `qpm/dados.py` e das cópias de cada satélite. Guarda as vintages dos dados brutos, para que a avaliação possa ser feita em tempo real (com os dados como eram em cada data).
+- **Avaliação padrão** (`fpas/avaliacao`): pseudo-OOS com RMSE, viés e Diebold-Mariano contra referências simples (sazonal ingênuo, AR, passeio aleatório, Focus quando houver), por horizonte e com e sem a COVID. Resultado no mesmo formato para todos.
+- **Relatório padrão** (`fpas/relatorio`): página do satélite com última edição, histórico de edições, avaliação e fontes, gerada da ficha e da saída.
+- **Registro de uso:** o motivo do tune grava o satélite e a edição. A avaliação ex post passa a separar o erro das sugestões aplicadas e mostra, por satélite, se usá-lo melhorou a projeção da casa.
 
-Módulos do satélite de IPCA. A mesma mudança vale para a skill `ipca-mensal`.
+**Pronto quando:** os três satélites atuais rodam nos três modos, com ficha, página própria no painel gerada sem código específico, relatório independente e avaliação no formato padrão.
 
-4. **Administrados desagregados.** Energia elétrica (bandeiras e reajustes da Aneel), combustíveis (preços da ANP), planos de saúde (ANS) e transporte público. Hoje entram como um agregado, e é por eles que passa boa parte dos choques de oferta (`DLA_CPIN`).
-5. **Alimentos.** IC-Br agropecuário (BCB), câmbio e clima, para a alimentação no domicílio.
+## Catálogo de satélites
 
-## Fase 3 — Energia
+Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase** dá a ordem de execução; **QPM** diz a quais variáveis do modelo o satélite liga (— quando é só produto independente ou serve de insumo para outro satélite ou bloco).
 
-Junto com o bloco de energia no QPM, testado em `lab/*`.
+### Preços e salários
 
-6. **Premissas de petróleo.** Trajetória do Brent pela EIA (Short-Term Energy Outlook) e pelo Banco Mundial (Commodity Markets Outlook), só fontes públicas.
-7. **Bloco de energia no modelo.** O Brent passa a chegar aos combustíveis, aos administrados e ao câmbio real; o satélite sugere a trajetória e o modelo leva o repasse.
+| Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
+|---|---|---|---|---|---|
+| Administrados desagregados (módulo do IPCA) | Quanto sobem energia elétrica, combustíveis, saúde e transporte? | Regras de reajuste por item (Aneel, ANS, contratos) e repasse de preços de referência | Aneel (bandeiras, reajustes), ANP, ANS, IBGE | `DLA_CPIN` | 2 |
+| Alimentos (módulo do IPCA) | Para onde vai a alimentação no domicílio? | Repasse de commodities agrícolas em reais e do câmbio; clima | IC-Br agro (BCB), Banco Mundial, NOAA (ENSO) | `DLA_CPIN` | 2 |
+| Serviços e salários | Quanto da inflação de serviços vem do mercado de trabalho? | Curva de Phillips de salários e repasse para serviços subjacentes | PNAD (rendimento), Caged, IPCA serviços | `DLA_CPIX` | 2 |
+| IGPs e atacado | Para onde vão IGP-M e IPA, que indexam aluguéis e contratos? | Bridge com commodities, câmbio e IPA por estágio | BCB SGS (IGP-M, IPA), IC-Br, PTAX | — | 5 |
 
-## Fase 4 — Hiato
+### Atividade e mercado de trabalho
 
-Serve para conferência do ponto de partida, não para sugerir tunes.
+| Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
+|---|---|---|---|---|---|
+| Nowcast do PIB, 2ª variante (módulo do PIB) | O nowcast melhora com fatores e com o trimestre seguinte? | IMFNow (FMI, WP/26/240) e modelo de fatores; horizonte t+1 | os do nowcast atual mais os do IMFNow | `DLA_GDP` | 1 |
+| Mercado de trabalho | Para onde vão desemprego, ocupação e massa salarial? | Nowcast mensal da PNAD com Caged e seguro-desemprego | PNAD Contínua, Caged, MTE | — (insumo do bloco a jusante de trabalho) | 1 |
+| Safra e PIB agro | Quanto o agro soma ao PIB do ano? | Mapeamento do LSPA e da Conab para o valor adicionado do agro | IBGE LSPA, Conab | `DLA_GDP` (por trimestre) | 5 |
+| Atividade de alta frequência | O que os dados diários e semanais dizem antes do IBC-Br? | Índice de difusão e nowcast semanal | ONS (carga de energia), ANP (vendas de combustíveis) | — (insumo do nowcast) | 5 |
 
-8. **Conjunto de estimativas do hiato.** Função de produção, filtro multivariado (já testado em `analises/teste_filtro_multivariado.py`), utilização da capacidade e mercado de trabalho, mostrados como faixa no painel ao lado do hiato do filtro. É o caminho para o modelo mais robusto do hiato previsto no README.
+### Monetário e financeiro
 
-## Fase 5 — Bloco fiscal
+| Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
+|---|---|---|---|---|---|
+| Copom | O que o Copom faz nas próximas reuniões? | Probit ordenado das decisões com inflação, expectativas, hiato e câmbio; curva de DI só como referência | Atas e decisões (BCB), Focus, ETTJ (Anbima) | `RS` | 1 |
+| Curva de juros | Quanto da curva é expectativa de Selic e quanto é prêmio? | Nelson-Siegel dinâmico e decomposição em prêmio de prazo | ETTJ (Anbima), Tesouro Direto | `PREM` (referência) | 5 |
+| Crédito e condições financeiras | As condições financeiras estão apertando além da Selic? | Índice de condições financeiras com spreads, concessões, inadimplência e bolsa | BCB (crédito), B3 (Ibovespa) | `L_GDP_GAP` (choque de demanda) | 5 |
 
-Hoje o QPM não tem canal fiscal: a política fiscal só entra pelo julgamento, como choque de demanda ou de prêmio. O bloco tem uma parte no satélite e outra no modelo.
+### Setor externo e câmbio
 
-9. **Satélite fiscal.**
-   - **Dados públicos:** resultado primário do governo central (Tesouro, RTN), NFSP e dívida (BCB: DLSP e DBGG), receitas e despesas, e o resultado estrutural (Tesouro e IFI).
-   - **Impulso fiscal:** variação do primário estrutural, com e sem itens não recorrentes.
-   - **Trajetória:** projeções da IFI e metas da LDO como cenários de referência; o Prisma Fiscal (expectativa de mercado) só como comparação, sem virar sugestão.
-   - **Sugestões:** demanda (`SHK_L_GDP_GAP`) pelo impulso dos próximos trimestres e prêmio de risco (`SHK_PREM`) pela trajetória da dívida.
-10. **Canal fiscal no modelo** (em `lab/*`).
-    - Impulso fiscal na curva IS, com multiplicador calibrado e testado fora da amostra, como foi feito na IS.
-    - Prêmio de risco ligado à dívida e ao primário em relação à meta, afetando o juro neutro e o câmbio.
-    - Decisão em aberto: calibrar o elo dívida → prêmio pela literatura ou estimar com os dados brasileiros desde 2004.
+| Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
+|---|---|---|---|---|---|
+| Câmbio | O real se moveu por risco doméstico ou pelo dólar global? | BVAR diário de decomposição (Evans e Gomez, FMI, 2026), já reproduzido | PTAX, juros e demais séries públicas do modelo | `S`, `PREM` | 1 |
+| Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Curvas do Banco Mundial e da EIA, índice de termos de troca | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 3 |
+| Contas externas | Para onde vão conta corrente e investimento direto? | Modelo de fluxos com hiato, câmbio real e termos de troca | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 5 |
+| Economia global além dos EUA | Como estão China e área do euro? | Premissas oficiais (FMI, BCE) e nowcast simples da China | FMI (WEO), BCE, FRED | futuro bloco global | 6 |
+
+### Fiscal
+
+| Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
+|---|---|---|---|---|---|
+| Fiscal | Qual é o impulso fiscal e para onde vai a dívida? | Primário estrutural, impulso fiscal, regras do arcabouço e trajetória da dívida; cenários da IFI e metas da LDO como referência; Prisma Fiscal só para comparar | Tesouro (RTN), BCB (NFSP, DBGG), IFI, LDO | `L_GDP_GAP`, `PREM` | 4 |
+
+### Energia
+
+| Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
+|---|---|---|---|---|---|
+| Petróleo | Qual trajetória de Brent usar? | Premissa por fontes oficiais, com cenários | EIA (STEO), Banco Mundial | bloco de energia | 3 |
+| Combustíveis no Brasil | Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao GLP? | Paridade de importação calculada com dados públicos e repasse estimado aos preços da ANP | ANP (preços e importações), EIA, PTAX | `DLA_CPIN` | 3 |
+| Eletricidade e hidrologia | Que bandeira vem e quanto ela pesa no IPCA? | Modelo de bandeiras com reservatórios, energia natural afluente e carga | ONS, Aneel, NOAA | `DLA_CPIN` | 3 |
+
+### Hiato, oferta e riscos
+
+| Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
+|---|---|---|---|---|---|
+| Conjunto de estimativas do hiato | O hiato do filtro está coerente com outras medidas? | Função de produção, filtro multivariado (já testado), NUCI e mercado de trabalho, mostrados como faixa | IBGE, BCB (NUCI) | conferência de `L_GDP_GAP` | 6 |
+| Risco de recessão | Qual a chance de recessão em 4 trimestres? | Probit com curva de juros, crédito e indicadores antecedentes; datação do Codace como referência | Anbima, BCB, Codace | — | 6 |
+
+## Blocos centrais
+
+Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR.
+
+| Bloco | O que muda no modelo | Por que | Depende de | Fase |
+|---|---|---|---|---|
+| Leque de incerteza | Simulação de choques sobre a forma reduzida; bandas por variável na base e na casa | A projeção da casa hoje é um ponto, sem a incerteza que o próprio modelo já estima | — | 1 |
+| Decomposição por choques | Contribuição de cada choque para o histórico e para o desvio da casa em relação à base | Contar a história da projeção ("a Selic está alta por causa de quê?") | — | 1 |
+| Choques antecipados | Tunes conhecidos pelos agentes (trajetória de Selic anunciada, preços administrados contratados) | Hoje toda imposição entra como surpresa, o que subestima o efeito pelas expectativas | — | 2 |
+| Energia | Brent → combustíveis domésticos → administrados; termos de troca no câmbio de equilíbrio | O choque de petróleo é o mais relevante para a casa e hoje só entra como tune | satélites de petróleo, combustíveis e commodities | 3 |
+| Fiscal | Impulso fiscal na IS, prêmio de risco ligado à dívida e ao primário em relação à meta | A política fiscal hoje só entra por julgamento | satélite fiscal | 4 |
+| Expectativas e credibilidade | Focus observado no filtro; credibilidade da meta endógena ao desempenho da inflação | A meta percebida hoje é exógena e quase não volta a 3% | — | 4 |
+| Condições financeiras | Spread de crédito nas condições monetárias da IS | A transmissão da Selic varia com o ciclo de crédito | satélite de crédito | 5 |
+| Mercado de trabalho no filtro | Volta do bloco de Okun e NUCI ao filtro, com dados melhores ou peso calibrado | Hiato mais estável na ponta ([ADR 0012](https://gabrielrega.github.io/fpas-qpm/docs/adr/0012-filtro-univariado/)) | conjunto de estimativas do hiato | 6 |
+| Estimação das variâncias | Máxima verossimilhança das variâncias dos choques, com a calibração como priori | A divisão entre tendência e hiato hoje é calibrada à mão | leque de incerteza | 6 |
+
+## Blocos a jusante
+
+Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar para ela ([ADR 0022](https://gabrielrega.github.io/fpas-qpm/docs/adr/0022-blocos-a-jusante/)). Rodam em Python no congelamento e na rodada automática, entram no relatório da rodada e na aba de cada rodada no painel. Se uma conta a jusante passar a importar para o próprio modelo (a dívida para o prêmio, por exemplo), ela vira bloco central.
+
+| Bloco | O que calcula | A partir de | Fase |
+|---|---|---|---|
+| Definições de mercado | IPCA dezembro sobre dezembro, Selic e câmbio de fim de período, médias anuais, para comparar com o Focus na mesma definição | IPCA, Selic e câmbio trimestrais, mais o perfil mensal do satélite de IPCA e o calendário do Copom | 0 |
+| PIB nominal e deflator | PIB nominal trimestral e anual, deflator implícito | PIB real, IPCA e termos de troca | 1 |
+| Trabalho e renda | Desemprego por Okun, massa salarial real, rendimento | hiato, IPCA e satélite de trabalho | 1 |
+| Inflação por grupo | IPCA por grupo e livres × administrados coerentes com núcleo e não-núcleo da casa | núcleo, não-núcleo e pesos do IPCA | 2 |
+| Demanda e oferta | Consumo, investimento, exportações e importações; agro, indústria e serviços | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
+| Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 3 |
+| Contas fiscais | Receita pela elasticidade ao PIB nominal, juros nominais pela Selic, primário e dívida bruta pela dinâmica de r − g | PIB nominal, Selic, IPCA e satélite fiscal | 4 |
+| Contas externas | Balança comercial, conta corrente e necessidade de financiamento em % do PIB | hiato, câmbio real, termos de troca e satélite externo | 5 |
+| Juros de mercado | Curva de DI coerente com a trajetória de Selic da casa e o prêmio de prazo do satélite | Selic e satélite de curva | 5 |
+| Cenários para clientes | Tabelas no formato de cada cliente (energia, varejo, crédito) a partir da projeção da casa | todos os anteriores | 6 |
+
+## Ordem de execução
+
+| Fase | Foco | Satélites | Blocos centrais | Blocos a jusante |
+|---|---|---|---|---|
+| 0 | Fundação | contrato, dados, avaliação e relatório comuns para os três atuais | — | definições de mercado |
+| 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda |
+| 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta |
+| 3 | Energia | petróleo, combustíveis, eletricidade, commodities e termos de troca | bloco de energia | energia |
+| 4 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais |
+| 5 | Financeiro e externo | curva de juros, crédito, contas externas, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado |
+| 6 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes |
+
+Critérios da ordem: (1) dar fonte própria às variáveis que o analista mais ajusta e que ainda não têm satélite; (2) reaproveitar o que já existe (o BVAR de câmbio, o bloco de Okun, as pipelines das skills); (3) só construir um bloco central quando houver o satélite que o alimenta; (4) entregar cedo o que muda a leitura da projeção (definições de mercado, leque, decomposição).
 
 ## Como cada item fica pronto
 
-- Roda sozinho no Actions, com edição nova só quando a informação muda.
-- Tem avaliação fora da amostra contra referências simples (ou é marcado como premissa).
-- Aparece na aba *Satélites* e sugere tunes na aba *Montar a projeção*.
-- README, CHANGELOG e, quando houver, a skill correspondente atualizados.
+**Satélite:**
+
+- ficha, `modelo.py`, `rodar.py` (com os três modos) e, se ligar ao QPM, `ponte.py`;
+- roda sozinho no Actions, com edição nova só quando a informação muda;
+- avaliação padrão fora da amostra contra referências simples, ou marcado como premissa;
+- relatório independente e página própria no painel, geradas da ficha;
+- docstrings, página na referência, ADR da especificação, CHANGELOG; skill espelhada, se houver.
+
+**Bloco central:** teste fora da amostra em `lab/*` contra a versão atual, ADR com os números, equações na nota técnica, paridade Python × JS, descrição dos parâmetros e choques novos.
+
+**Bloco a jusante:** função pura sobre a projeção, teste com projeção sintética, saída no resultado congelado e no relatório, página na referência; sem efeito sobre a base nem sobre a casa.

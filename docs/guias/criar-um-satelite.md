@@ -23,7 +23,7 @@ satelites/<nome>/
 | `sugestoes` | lista de `{var, trimestre, valor, fonte, meses}`; `var` precisa estar em `TUNAVEIS` e `valor` na unidade exibida |
 | `avaliacao` | `{aprovado: bool, criterio: str}`; para premissas sem teste, `criterio` começa com "premissa" |
 
-O quadro detalhado na aba *Satélites* hoje é específico de cada satélite (`site/app.js`). A Fase 0 do [roadmap](../roadmap.md) prevê um formato único.
+O quadro detalhado na aba *Satélites* hoje é específico de cada satélite (`site/app.js`). A Fase 0 do [roadmap](../roadmap.md) troca isso pelo contrato de satélite ([ADR 0021](../adr/0021-satelites-como-produtos-independentes.md), proposto): ficha, três modos de uso (independente, ponte para o QPM e condicionado à casa) e camada comum de dados, avaliação e relatório. Este guia será refeito quando a Fase 0 for implementada.
 
 ## 3. Avaliação
 

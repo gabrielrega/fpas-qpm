@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado
+
+- Roadmap refeito: contrato de satélite com três modos de uso (independente, ponte para o QPM e condicionado à casa), catálogo de satélites em sete temas, blocos centrais novos e blocos a jusante, em sete fases. ADRs 0021 (satélites como produtos independentes) e 0022 (blocos a jusante) como propostas.
+
 ## 1.1.0 — 2026-12-15
 
 Documentação completa. Nada muda nas contas do modelo nem nos números das vintages.
