@@ -19,6 +19,7 @@ Todos os comandos rodam na raiz do repositório.
 | `python -m analises.teste_curva_is --focus12m <csv>` | Teste da curva IS |
 | `python -m analises.teste_inflacao --focus12m <csv>` | Teste fora da amostra do IPCA e da Selic |
 | `python -m analises.teste_filtro_multivariado [--base csv]` | Teste do filtro com desemprego e capacidade |
+| `python -m analises.estimar_variancias [--base csv] [--priori 0.25]` | Estimação dos desvios dos choques e cobertura do leque |
 | `mkdocs build --strict` / `mkdocs serve` | Constrói / serve esta documentação |
 
 Opções comuns dos satélites (`fpas.satelite.argumentos`): `--modo` (independente ou condicionado, conforme a ficha), `--casa` (resultado congelado a usar no modo condicionado; padrão, a rodada vigente), `--saida DIR` (edição avulsa, com relatório, sem tocar no histórico) e `--forcar`.

@@ -149,5 +149,6 @@ nav:
       - adr/0030-desemprego-com-o-satelite-de-trabalho.md
       - adr/0031-tunes-antecipados.md
       - adr/0032-inflacao-por-grupo-e-demanda-e-oferta.md
+      - adr/0033-desvios-dos-choques-estimados.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

@@ -16,6 +16,7 @@ Edite `qpm/modelo.py` (ou `motor.py`, `dados.py`). Para comparar com a versão a
 python -m analises.teste_curva_is --focus12m focus12m.csv
 python -m analises.teste_inflacao --focus12m focus12m.csv
 python -m analises.teste_filtro_multivariado
+python -m analises.estimar_variancias      # desvios dos choques e cobertura do leque
 ```
 
 O critério é o erro fora da amostra (RMSE e viés por horizonte) contra a versão atual e contra benchmarks simples. Registre os números.

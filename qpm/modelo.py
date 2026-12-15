@@ -55,28 +55,28 @@ PARAMETROS = {
 # Desvios-padrão dos choques (mesmas unidades das variáveis). Definem a divisão
 # entre tendência e hiato no filtro de Kalman.
 CHOQUES = {
-    "SHK_L_GDP_GAP": 0.70,
-    "SHK_L_GDP_BAR": 0.30,   # 0,20 até a 0.6.0; mais flexível para o potencial absorver recessões
-    "SHK_DLA_GDP_BAR": 0.30, # 0,15 até a 0.6.0
-    "SHK_DLA_CPIX": 0.80,   # choque no núcleo
-    "SHK_DLA_CPIN": 4.00,   # choque de oferta (alimentação no domicílio e administrados)
-    "SHK_D4L_CPI_TAR": 0.10,
-    "SHK_RS": 0.50,
-    "SHK_PREM": 0.30,
-    "SHK_DLA_Z_BAR": 0.50,
-    "SHK_L_Z_BAR": 2.00,
-    "SHK_L_Z": 4.00,
-    "SHK_UNR_GAP": 0.34,
+    "SHK_L_GDP_GAP": 1.37,   # estimado na 1.9.0 (calibrado: 0.70)
+    "SHK_L_GDP_BAR": 0.33,   # estimado na 1.9.0 (calibrado: 0.30)
+    "SHK_DLA_GDP_BAR": 0.49,   # estimado na 1.9.0 (calibrado: 0.30)
+    "SHK_DLA_CPIX": 1.58,   # estimado na 1.9.0 (calibrado: 0.80)
+    "SHK_DLA_CPIN": 5.74,   # estimado na 1.9.0 (calibrado: 4.00)
+    "SHK_D4L_CPI_TAR": 0.15,   # estimado na 1.9.0 (calibrado: 0.10)
+    "SHK_RS": 0.50,   # estimado na 1.9.0 (calibrado: 0.50)
+    "SHK_PREM": 0.49,   # estimado na 1.9.0 (calibrado: 0.30)
+    "SHK_DLA_Z_BAR": 0.66,   # estimado na 1.9.0 (calibrado: 0.50)
+    "SHK_L_Z_BAR": 6.78,   # estimado na 1.9.0 (calibrado: 2.00)
+    "SHK_L_Z": 3.89,   # estimado na 1.9.0 (calibrado: 4.00)
+    "SHK_UNR_GAP": 0.34,   # calibrado: não move as observáveis do filtro
     "SHK_UNR_BAR": 0.40,    # NAIRU: passeio aleatório
-    "SHK_NUCI": 0.97,
-    "SHK_NUCI_BAR": 0.30,
-    "SHK_L_GDP_RW_GAP": 0.50,
-    "SHK_DLA_CPI_RW": 1.50,
-    "SHK_RS_RW": 0.30,
-    "SHK_RR_RW_BAR": 0.15,
+    "SHK_NUCI": 0.97,   # calibrado: não move as observáveis do filtro
+    "SHK_NUCI_BAR": 0.30,   # calibrado: não move as observáveis do filtro
+    "SHK_L_GDP_RW_GAP": 1.20,   # estimado na 1.9.0 (calibrado: 0.50)
+    "SHK_DLA_CPI_RW": 2.36,   # estimado na 1.9.0 (calibrado: 1.50)
+    "SHK_RS_RW": 0.74,   # estimado na 1.9.0 (calibrado: 0.30)
+    "SHK_RR_RW_BAR": 0.26,   # estimado na 1.9.0 (calibrado: 0.15)
 }
 
-"""Desvios-padrão dos choques, nas unidades da equação de cada um (p.p. de hiato, p.p. a.a. de inflação ou de juros, % do câmbio real). Dividem tendência e hiato no filtro e medem o tamanho dos tunes."""
+"""Desvios-padrão dos choques, nas unidades da equação de cada um (p.p. de hiato, p.p. a.a. de inflação ou de juros, % do câmbio real). Dividem tendência e hiato no filtro, medem o tamanho dos tunes e dão a largura do leque. Desde a 1.9.0, os que movem as observáveis são estimados por máxima verossimilhança a posteriori, com priori log-normal em torno da calibração anterior (`analises/estimar_variancias.py`, ADR 0033)."""
 EQUACOES = [
     # --- Demanda agregada
     "L_GDP_GAP = b1*L_GDP_GAP{-1} - b2*MCI + b3*L_GDP_RW_GAP + SHK_L_GDP_GAP",

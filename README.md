@@ -139,11 +139,11 @@ mkdocs serve
 
 ## Limites desta versão
 
-- **Calibração, não estimação.** Os parâmetros e as variâncias dos choques (que dividem tendência e hiato) são um ponto de partida e precisam ser revistos. O teste da IS mostrou viés de ~1,5 p.p. para cima no PIB a 4 trimestres: o modelo fechava o hiato rápido demais depois de recessões (2017–19). Na 0.7.0, o potencial ficou mais flexível (ver Filtro), o que reduziu o viés; um modelo mais robusto do hiato é o próximo passo.
+- **Parâmetros calibrados, desvios dos choques estimados.** Os parâmetros estruturais são um ponto de partida e precisam ser revistos; os desvios dos choques (que dividem tendência e hiato e dão a largura do leque) são estimados desde a 1.9.0, com a calibração anterior como priori (ADR 0033). O teste da IS mostrou viés de ~1,5 p.p. para cima no PIB a 4 trimestres: o modelo fechava o hiato rápido demais depois de recessões (2017–19). Na 0.7.0, o potencial ficou mais flexível (ver Filtro), o que reduziu o viés; um modelo mais robusto do hiato é o próximo passo.
 - **Antecipação total ou nenhuma.** Um tune é surpresa ou conhecido desde o início da projeção (1.7.0); ainda não há antecipação parcial.
 - **Petróleo fora do modelo.** O satélite externo cobre só os EUA; Brent e o bloco de energia ficam para a próxima fase.
 - **Núcleo com pesos fixos.** Industriais e serviços são agregados com os pesos de ago/26 em toda a amostra, e o núcleo é dessazonalizado pelo pipeline, não pelo IBGE.
-- **Sem bloco de energia e sem cenários alternativos.** Estão no plano das próximas fases. O leque de incerteza (1.3.0) usa as variâncias calibradas dos choques, ainda não estimadas.
+- **Sem bloco de energia e sem cenários alternativos.** Estão no plano das próximas fases. O leque de incerteza (1.3.0) usa os desvios estimados dos choques desde a 1.9.0, mas não inclui a incerteza dos parâmetros.
 
 O plano está em [`ROADMAP.md`](ROADMAP.md): satélites usáveis de forma independente em sete temas (preços, atividade, monetário, externo, fiscal, energia, hiato e riscos), blocos centrais novos (leque de incerteza, decomposição por choques, choques antecipados, energia, fiscal, expectativas) e blocos a jusante (definições de mercado, PIB nominal, trabalho, fiscal, energia, contas externas).
 
