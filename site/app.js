@@ -508,6 +508,7 @@ function visao() {
   if (!modos.some(([m]) => m === prefs.tabela)) prefs.tabela = modos[0][0];
   seletor($("#sel-tabela"), modos, prefs.tabela, (v) => { prefs.tabela = v; salvarPrefs(); tabelaVisao(); });
   tabelaVisao();
+  tabelaJusante();
 }
 
 function kpis() {
@@ -682,6 +683,26 @@ function historia(alvo, d) {
   });
   if (modo === "tunes") charts[id].options.scales.x.ticks.callback = (_v, i) => qlab(rotulos[i]);
   charts[id].update("none");
+}
+
+// Blocos a jusante (blocos/): PIB nominal e desemprego, casa e base
+function tabelaJusante() {
+  const box = $("#jusante");
+  const jb = E.jusante_base, jc = CASA?.jusante;
+  box.hidden = !jb && !jc;
+  if (box.hidden) return;
+  const pn = porAno((jc || jb).pib_nominal), pnb = porAno(jb?.pib_nominal);
+  const tr = porAno((jc || jb).trabalho?.anual), trb = porAno(jb?.trabalho?.anual);
+  const anos = [...new Set([...Object.keys(pn), ...Object.keys(tr)].map(Number))].sort().slice(0, 4);
+  const cols = [["PIB nominal (R$ tri)", pn, pnb, "pib_nominal", 2, 1e-3], ["PIB nominal (%)", pn, pnb, "nominal", 1, 1], ["Deflator (%)", pn, pnb, "deflator", 1, 1],
+    ["Desemprego médio (%)", tr, trb, "media", 1, 1], ["Desemprego 4º tri (%)", tr, trb, "t4", 1, 1]];
+  const cel = (m, a, k, d, f) => (ok(m[a]?.[k]) ? fmt(m[a][k] * f, d) : "–");
+  $("#tabela-jusante").innerHTML = `<table><thead><tr><th>Ano</th>${cols.map((c) => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${
+    anos.map((a) => `<tr><td>${a}</td>${cols.map(([, m, mb, k, d, f]) => `<td>${cel(m, a, k, d, f)}${jc && jb ? `<span class="dif">base ${cel(mb, a, k, d, f)}</span>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const ins = E.jusante_insumos || {};
+  const spread = ins.pib_nominal ? `deflator = IPCA médio do ano + ${fmt(ins.pib_nominal.spread, 2)} p.p. (mediana ${ins.pib_nominal.janela.join("–")} da diferença entre deflator e IPCA médio), a partir do PIB nominal de ${ins.pib_nominal.ultimo_ano} (IBGE, via SGS)` : "";
+  const okun = ins.trabalho ? `desemprego pela lei de Okun do modelo sobre o hiato ${jc ? "da casa" : "da base"}, a partir do último dado (${qlab(ins.trabalho.ultimo)}: ${fmt(ins.trabalho.unr.at(-1), 1)}%)` : "";
+  $("#nota-jusante").textContent = `${jc ? "Projeção da casa, com a base do modelo abaixo." : "Base do modelo."} Blocos a jusante, que não voltam para o modelo: ${[spread, okun].filter(Boolean).join("; ")}.`;
 }
 
 function tabelaVisao() {

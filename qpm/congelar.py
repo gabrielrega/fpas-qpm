@@ -190,6 +190,31 @@ def historia(estado, tunes):
     return out
 
 
+def jusante(estado, series, anual):
+    """Blocos a jusante sobre a projeção da casa (`blocos.jusante`).
+
+    Parameters
+    ----------
+    estado : dict
+        ``estado.json`` da vintage de base.
+    series : dict of list
+        Projeção trimestral da casa na unidade exibida (saída de `calcular`).
+    anual : list of dict
+        Tabela anual da casa (saída de `calcular`).
+
+    Returns
+    -------
+    dict
+        ``{"jusante": {...}}`` com PIB nominal e desemprego da casa, ou vazio
+        para vintages sem os insumos (anteriores à 1.4.0).
+    """
+    ins = estado.get("jusante_insumos")
+    if not ins:
+        return {}
+    from blocos import jusante as J
+    return {"jusante": J.calcular(ins, estado["trimestres_hist"], estado["trimestres_proj"], estado["hist"], series, anual)}
+
+
 def main(argv=None):
     """Congela uma rodada: grava ``rodadas/<nome>.resultado.json``.
 
@@ -232,6 +257,7 @@ def main(argv=None):
         "anual_mercado": anual_mercado(estado, series),
         "choques_usados": choques,
         **historia(estado, rod.get("tunes", [])),
+        **jusante(estado, series, anual),
     }
     saida = arq.with_name(arq.stem + ".resultado.json")
     saida.write_text(json.dumps(res, ensure_ascii=False, indent=1))

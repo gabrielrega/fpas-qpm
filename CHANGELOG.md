@@ -10,6 +10,8 @@ Fase 1 do roadmap, blocos centrais: a projeção ganha incerteza e história.
 - **Painel**: faixas de 70% e 90% nos gráficos (visão geral e montagem, com chave para esconder), faixa de 70% nos números de destaque e cartão *História da projeção* (contribuições ou casa − base, por variável).
 - **Relatório da rodada**: seções *Incerteza do modelo* (faixas de 70% das contas anuais) e *Por que a casa difere da base* (contribuição de cada grupo de tunes para o IPCA e a Selic do 4º trimestre).
 - **Avaliação ex post**: cobertura das faixas (quantos realizados caíram dentro das de 70% e 90%).
+- **Blocos a jusante** (ADR 0025): PIB nominal e deflator (`blocos.pib_nominal`: deflator = IPCA médio + mediana de 10 anos da diferença deflator − IPCA médio, encadeado a partir do PIB nominal publicado) e desemprego pela lei de Okun do modelo, ancorado no último dado (`blocos.trabalho`). Rodam na rodada (base) e no congelamento (casa) a partir de insumos gravados na vintage (`blocos.jusante`); cartão *Contas derivadas* na visão geral e seção no relatório.
+- Correção: o satélite de IPCA cria a pasta do cache antes de gravar (o workflow falhava com `--cache /tmp/ipca`).
 - Mudança no código do modelo: a primeira rodada automática depois do merge grava uma vintage nova com os campos novos.
 
 ## 1.2.0 — 2026-12-15

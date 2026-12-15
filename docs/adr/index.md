@@ -30,6 +30,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0022](0022-blocos-a-jusante.md) | Blocos a jusante: contas sobre a projeção, sem retroalimentação | 2026-12-15 | Aceita |
 | [0023](0023-leque-de-incerteza.md) | Leque de incerteza analítico, com a mesma largura na base e na casa | 2026-12-15 | Aceita |
 | [0024](0024-decomposicao-por-choques.md) | Decomposição por choques em grupos, no histórico e na projeção | 2026-12-15 | Aceita |
+| [0025](0025-pib-nominal-e-desemprego-a-jusante.md) | PIB nominal pelo deflator ancorado no IPCA e desemprego por Okun ancorado no último dado | 2026-12-15 | Aceita |
 
 ## Como escrever um ADR novo
 

@@ -27,6 +27,8 @@ Campos principais de `estado.json`:
 | `leque_base` | faixas de 50, 70 e 90% da base por variável (`bandas`) e desvio-padrão das contas anuais (`anual_dp`); desde a 1.3.0 |
 | `decomposicao` | decomposição por choques do histórico desde 2015 (`grupos`, `trimestres`, `variaveis`, `inicial`, `contrib`) e o estado final de cada parte (`x0_final`, `z_final`), nas unidades do modelo; desde a 1.3.0 |
 | `decomposicao_base` | a mesma decomposição continuada na base (`inicial`, `contrib`, `tunes`) |
+| `jusante_insumos` | insumos dos blocos a jusante baixados na rodada: `pib_nominal` (histórico anual, `spread`, `janela`, `ultimo_ano`) e `trabalho` (desemprego observado recente, `nairu`, `gap_final`, `tau1`, `tau2`); desde a 1.3.0 |
+| `jusante_base` | blocos a jusante sobre a base: `pib_nominal` (anual: `real`, `ipca_medio`, `deflator`, `nominal`, `pib_nominal` em R$ bilhões) e `trabalho` (`trimestral` e `anual` com `media` e `t4`, %) |
 | `mudancas` | diferenças contra a vintage anterior |
 
 ## Arquivo da rodada
@@ -49,7 +51,7 @@ Campos principais de `estado.json`:
 
 ## Resultado congelado
 
-`rodadas/<nome>.resultado.json`, gravado por `qpm.congelar`: os campos do arquivo da rodada mais `ultimo_trimestre`, `congelado_em`, `trimestres_proj`, `projecao` (séries trimestrais na unidade exibida), `anual`, `anual_mercado` (definições do Focus, `blocos.mercado`; desde a 1.2.0) `choques_usados` (por choque, os valores trimestrais na unidade do choque) e, desde a 1.3.0, `leque` (faixas e desvios anuais em torno da casa) e `decomposicao` (condições iniciais, contribuições por grupo e a parte dos tunes, `qpm.congelar.historia`).
+`rodadas/<nome>.resultado.json`, gravado por `qpm.congelar`: os campos do arquivo da rodada mais `ultimo_trimestre`, `congelado_em`, `trimestres_proj`, `projecao` (séries trimestrais na unidade exibida), `anual`, `anual_mercado` (definições do Focus, `blocos.mercado`; desde a 1.2.0) `choques_usados` (por choque, os valores trimestrais na unidade do choque) e, desde a 1.3.0, `leque` (faixas e desvios anuais em torno da casa) `decomposicao` (condições iniciais, contribuições por grupo e a parte dos tunes, `qpm.congelar.historia`) e `jusante` (os blocos a jusante sobre a casa, `qpm.congelar.jusante`).
 
 Ao lado: `<nome>.relatorio.md`, `<nome>.relatorio.html` (página imprimível) e `<nome>.focus.json` (`{"data", "valores": {ano: {ipca, pib, selic, cambio}}}`).
 

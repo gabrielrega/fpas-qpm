@@ -128,8 +128,8 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Bloco | O que calcula | A partir de | Fase |
 |---|---|---|---|
 | Definições de mercado | IPCA dezembro sobre dezembro, Selic e câmbio de fim de período, médias anuais, para comparar com o Focus na mesma definição | IPCA, Selic e câmbio trimestrais, mais o perfil mensal do satélite de IPCA e o calendário do Copom | 0 |
-| PIB nominal e deflator | PIB nominal trimestral e anual, deflator implícito | PIB real, IPCA e termos de troca | 1 |
-| Trabalho e renda | Desemprego por Okun, massa salarial real, rendimento | hiato, IPCA e satélite de trabalho | 1 |
+| PIB nominal e deflator | Feito na 1.3.0 (anual): PIB nominal, deflator implícito ancorado no IPCA médio | PIB real, IPCA e termos de troca | 1 |
+| Trabalho e renda | Desemprego por Okun feito na 1.3.0; massa salarial real e rendimento ficam com o satélite de trabalho | hiato, IPCA e satélite de trabalho | 1 |
 | Inflação por grupo | IPCA por grupo e livres × administrados coerentes com núcleo e não-núcleo da casa | núcleo, não-núcleo e pesos do IPCA | 2 |
 | Demanda e oferta | Consumo, investimento, exportações e importações; agro, indústria e serviços | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
 | Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 6 |

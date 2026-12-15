@@ -229,6 +229,36 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
         L.append("*Contribuição dos choques dos tunes, propagados pelo modelo, para a diferença entre a casa e a base, nas "
                  "unidades do modelo (taxas em % a.a. contínua, próximas de p.p.; `qpm.decomposicao`).*")
 
+    # Blocos a jusante
+    jc, jb = res.get("jusante") or {}, est.get("jusante_base") or {}
+    if jc.get("pib_nominal") or jc.get("trabalho"):
+        sec("Contas derivadas")
+        pn = {l["ano"]: l for l in jc.get("pib_nominal", [])}
+        pnb = {l["ano"]: l for l in jb.get("pib_nominal", [])}
+        tr = {l["ano"]: l for l in (jc.get("trabalho") or {}).get("anual", [])}
+        trb = {l["ano"]: l for l in (jb.get("trabalho") or {}).get("anual", [])}
+        L.append("| | " + " | ".join(f"{a} casa | {a} base" for a in anos) + " |")
+        L.append("|---" * (1 + 2 * len(anos)) + "|")
+        for rot, m, mb, k, d, f in [("PIB nominal (R$ tri)", pn, pnb, "pib_nominal", 2, 1e-3), ("PIB nominal (%)", pn, pnb, "nominal", 1, 1),
+                                    ("Deflator (%)", pn, pnb, "deflator", 1, 1), ("Desemprego médio (%)", tr, trb, "media", 1, 1),
+                                    ("Desemprego no 4º tri (%)", tr, trb, "t4", 1, 1)]:
+            cel = []
+            for a in anos:
+                v, vb = m.get(a, {}).get(k), mb.get(a, {}).get(k)
+                cel += [f"**{n(v * f, d)}**" if v is not None else "–", n(vb * f, d) if vb is not None else "–"]
+            L.append(f"| {rot} | " + " | ".join(cel) + " |")
+        ins = est.get("jusante_insumos") or {}
+        notas = []
+        if ins.get("pib_nominal"):
+            p_ = ins["pib_nominal"]
+            notas.append(f"deflator = IPCA médio + {n(p_['spread'], 2)} p.p. (mediana {p_['janela'][0]}–{p_['janela'][1]} da diferença "
+                         f"entre deflator e IPCA médio), a partir do PIB nominal de {p_['ultimo_ano']} (IBGE, via BCB SGS 1207)")
+        if ins.get("trabalho"):
+            t_ = ins["trabalho"]
+            notas.append(f"desemprego pela lei de Okun do modelo sobre o hiato projetado, a partir do último dado "
+                         f"({t_['ultimo']}: {n(t_['unr'][-1])}%)")
+        L.append(f"*Blocos a jusante (`blocos/`), que não voltam para o modelo: {'; '.join(notas)}.*")
+
     # 2. Nota
     sec("Leitura do analista")
     L.append(res.get("nota") or "Sem nota registrada nesta rodada.")

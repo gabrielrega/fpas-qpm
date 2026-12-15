@@ -141,5 +141,6 @@ nav:
       - adr/0022-blocos-a-jusante.md
       - adr/0023-leque-de-incerteza.md
       - adr/0024-decomposicao-por-choques.md
+      - adr/0025-pib-nominal-e-desemprego-a-jusante.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

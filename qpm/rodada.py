@@ -143,7 +143,7 @@ def series_exibidas(m, X, extra_s=None):
     return out
 
 
-def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None):
+def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=None):
     """Monta o ``estado.json`` da vintage.
 
     Parameters
@@ -165,6 +165,10 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None):
     P0 : numpy.ndarray, optional
         Covariância do estado no último trimestre (`estimar` com
         ``cov_final=True``). Sem ela, a vintage sai sem leque de incerteza.
+    jusante : dict, optional
+        Insumos dos blocos a jusante (`blocos.jusante.insumos`). Com eles, a
+        vintage grava ``jusante_insumos`` e ``jusante_base`` (PIB nominal e
+        desemprego da base).
 
     Returns
     -------
@@ -200,6 +204,10 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None):
     dec = decomposicao.para_estado(sol, xs, DECOMPOR_DESDE, trim_hist)
     extras["decomposicao"] = dec
     extras["decomposicao_base"] = decomposicao.projecao(sol, dec, np.zeros((HORIZONTE, len(m.choques))))
+    if jusante:
+        from blocos import jusante as J
+        extras["jusante_insumos"] = jusante
+        extras["jusante_base"] = J.calcular(jusante, trim_hist, trim_proj, hist, proj, anual)
 
     return {
         "vintage": vintage,
@@ -367,7 +375,11 @@ def main(argv=None):
         vintage = f"{dt.date.today().isoformat()}-{n}"
         n += 1
     m, sol, xs, P0 = estimar(base, cov_final=True)
-    estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]), P0=P0)
+    from blocos import jusante as J
+    jus = J.insumos(base, [str(q) for q in base.index], _r(xs[:, m.idx("L_GDP_GAP")]))
+    for a in jus["avisos"]:
+        print("aviso:", a)
+    estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]), P0=P0, jusante=jus)
     velho = json.loads((ult / "estado.json").read_text()) if ult else None
     estado["mudancas"] = mudancas(estado, velho)
 
