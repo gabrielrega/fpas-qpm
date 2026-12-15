@@ -330,6 +330,17 @@ $$
 
 com \(\Delta_4 z\) a variação do hiato do câmbio real em 4 trimestres e \(y^*\) o hiato dos EUA (só nas exportações).
 
+## Contas fiscais a jusante
+
+Desde a 1.10.0 ([ADR 0036](../adr/0036-contas-fiscais-a-jusante.md)), os juros nominais em 12 meses saem da dívida e da Selic da projeção, com a razão \(k\) média dos últimos 8 trimestres:
+
+$$
+j_t = k\;\bar d_{t-4,t-1}\;\bar i_{t-3,t}\,/\,100, \qquad
+nom_t = p^{obs}_t - j_t,
+$$
+
+com \(\bar d\) e \(\bar i\) médias de quatro trimestres da dívida bruta e da Selic. O primário em reais usa o PIB nominal do bloco de PIB nominal.
+
 ## Tabela anual
 
 A tabela anual da interface, do relatório e do congelamento usa as mesmas convenções em Python (`qpm.rodada.tabela_anual`) e no navegador (`site/motor.js`):

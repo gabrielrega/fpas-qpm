@@ -21,7 +21,7 @@ Todas as séries do modelo são **trimestrais**. Dentro do modelo, níveis estã
 | `S` | Câmbio nominal | R$/US$, média do trimestre | trimestral |
 | `PREM` | Prêmio de risco (ligado à dívida e ao primário desde a 1.10.0) | p.p. | trimestral |
 | `E12` | Focus: IPCA dos próximos 12 meses (mediana suavizada, média do trimestre) | % | trimestral |
-| `PRIM_T`, `PRIM` | Primário do governo geral em 12 meses (observado, + = superávit) e estrutural | % do PIB | trimestral, fim do trimestre |
+| `PRIM_T`, `PRIM` | Primário do setor público consolidado em 12 meses (observado, + = superávit) e estrutural | % do PIB | trimestral, fim do trimestre |
 | `IMP` | Impulso fiscal: queda do primário estrutural em 4 trimestres | p.p. do PIB | trimestral |
 | `DIV` | Dívida bruta do governo geral (DBGG) | % do PIB | trimestral, fim do trimestre |
 | `MCI` | Condições monetárias reais | índice (p.p.) | trimestral |

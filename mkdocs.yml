@@ -151,5 +151,7 @@ nav:
       - adr/0032-inflacao-por-grupo-e-demanda-e-oferta.md
       - adr/0033-desvios-dos-choques-estimados.md
       - adr/0034-bloco-fiscal-e-credibilidade.md
+      - adr/0035-satelite-fiscal.md
+      - adr/0036-contas-fiscais-a-jusante.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

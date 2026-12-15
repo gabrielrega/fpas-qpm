@@ -19,6 +19,7 @@ Revisto em 15/12/2026 (energia movida para a Fase 6; Fase 0 feita na 1.2.0). As 
 | Mercado de trabalho (`satelites/trabalho`) | desocupação, ocupação e massa salarial em 12 meses, com o Novo Caged | mensal | pseudo-OOS contra passeio aleatório e modelo sem Caged | — |
 | Câmbio (`satelites/cambio`) | decomposição diária do real em choques globais e domésticos (BVAR com sinais) | diária | validação externa com VIX e VXEWZ | — |
 | Copom (`satelites/copom`) | probabilidades das próximas decisões e Selic média de 4 trimestres, por probit ordenado do ritmo | semanal e a cada reunião | pseudo-OOS contra repetir a última decisão, manutenção e Focus | — |
+| Fiscal (`satelites/fiscal`) | primário estrutural, impulso e trajetória do primário com convergência parcial às metas da LDO; dívida bruta por r − g | mensal | premissa (LDO), com a inércia com ciclo avaliada fora da amostra | — |
 | Premissas externas, EUA (`satelites/externo`) | fed funds, CPI e hiato dos EUA pelo FOMC e pelo CBO, 12 trimestres | a cada reunião com projeções | premissa oficial | — |
 
 Desde a 1.2.0, os três seguem o contrato comum (ficha, edição padrão, relatório próprio, página gerada no painel); o de IPCA tem também o modo condicionado ao câmbio da casa. Na 1.3.0, a projeção ganhou leque de incerteza e decomposição por choques (blocos centrais da Fase 1).
@@ -136,7 +137,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Inflação por grupo | Feito na 1.8.0: IPCA por grupo e livres coerentes com núcleo e não-núcleo da casa | núcleo, não-núcleo e pesos do IPCA | 2 |
 | Demanda e oferta | Feito na 1.8.0: consumo, governo, investimento, exportações e importações; agro, indústria e serviços (sem fechar a identidade) | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
 | Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 6 |
-| Contas fiscais | Receita pela elasticidade ao PIB nominal, juros nominais pela Selic, primário e dívida bruta pela dinâmica de r − g | PIB nominal, Selic, IPCA e satélite fiscal | 3 |
+| Contas fiscais | Feito na 1.10.0: juros nominais pela taxa implícita histórica em relação à Selic, resultado nominal, primário em reais e meta (primário e dívida vêm do modelo central); receita pela elasticidade ao PIB nominal fica para depois, com o RTN | PIB nominal, Selic, primário e dívida do modelo | 3 |
 | Contas externas | Balança comercial, conta corrente e necessidade de financiamento em % do PIB | hiato, câmbio real, termos de troca e satélite externo | 4 |
 | Juros de mercado | Curva de DI coerente com a trajetória de Selic da casa e o prêmio de prazo do satélite | Selic e satélite de curva | 4 |
 | Cenários para clientes | Tabelas no formato de cada cliente (energia, varejo, crédito) a partir da projeção da casa | todos os anteriores | 5 |
@@ -148,7 +149,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 0 | Fundação | contrato, dados, avaliação e relatório comuns para os três atuais | — | definições de mercado | feita (1.2.0) |
 | 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | feita (1.3.0 a 1.5.0) |
 | 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | blocos feitos (1.7.0 e 1.8.0); satélites adiados |
-| 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | blocos centrais feitos (1.10.0) |
+| 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | feita (1.10.0) |
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias feita (1.9.0) |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | |

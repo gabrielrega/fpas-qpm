@@ -2,13 +2,15 @@
 
 ## 1.10.0 — 2026-12-15
 
-Fase 3 do roadmap, blocos centrais.
+Fase 3 do roadmap (Fiscal e expectativas) concluída: blocos centrais, satélite e bloco a jusante.
 
-- **Bloco fiscal** (ADR 0034): primário estrutural persistente que reage devagar à dívida, primário observado (NFSP primária do governo geral em 12 meses, SGS 5793), impulso fiscal na curva IS (`b5`), dívida bruta (DBGG, SGS 13762) pela dinâmica de r − g e prêmio de risco ligado à dívida e ao primário abaixo do que estabiliza a dívida (3,6% do PIB). Primário e dívida no filtro e tunáveis.
+- **Bloco fiscal** (ADR 0034): primário estrutural persistente que reage devagar à dívida, primário observado (NFSP primária do setor público consolidado em 12 meses, SGS 5793), impulso fiscal na curva IS (`b5`), dívida bruta (DBGG, SGS 13762) pela dinâmica de r − g e prêmio de risco ligado à dívida e ao primário abaixo do que estabiliza a dívida (3,6% do PIB). Primário e dívida no filtro e tunáveis.
 - **Credibilidade endógena:** a meta percebida sobe quando a inflação de 12 meses fica acima dela (`c_cred`), e passa a ser tunável.
 - **Focus 12 meses no filtro** (`E12`, Olinda), com uma cunha em relação à expectativa do modelo.
 - Desvios dos choques reestimados com as observáveis novas (método do ADR 0033). Precisão fora da amostra praticamente igual (IPCA, Selic e PIB a 4 trimestres: 2,34, 2,06 e 3,16 p.p., contra 2,30, 2,02 e 3,26); na vintage de 15/12, o prêmio filtrado sobe para 6,5 p.p., a Selic de longo prazo fica perto de 1 p.p. acima e a dívida bruta vai a cerca de 98% do PIB em quatro anos.
 - Decomposição por choques com os grupos Fiscal e Expectativas de mercado; painel com primário, dívida e meta percebida na grade de tunes e o bloco fiscal na calibração.
+- **Satélite fiscal** (`satelites/fiscal`, ADR 0035): primário estrutural (elasticidade ao hiato do IBC-Br de 0,42), impulso fiscal, trajetória do primário com convergência parcial (15% por trimestre) ao resultado efetivo projetado na LDO, cenários de inércia e de metas, dívida bruta por r − g com o ajuste histórico, comparação com a LDO e o Focus. Sugere `PRIM_T` para 8 trimestres; modos independente e condicionado à casa. Metas em `satelites/fiscal/premissas.toml`. Workflow `satelite-fiscal.yml`, também no laboratório.
+- **Contas fiscais a jusante** (`blocos.contas_fiscais`, ADR 0036): juros nominais pela razão histórica em relação a dívida × Selic, resultado nominal, primário em reais e meta do governo central, no cartão Contas derivadas e no relatório.
 
 ## 1.9.0 — 2026-12-15
 

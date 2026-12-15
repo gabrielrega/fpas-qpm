@@ -13,7 +13,7 @@ A política fiscal só entrava na projeção por julgamento, como tune no prêmi
 Bloco fiscal central, em % do PIB:
 
 - **Primário estrutural** `PRIM` com persistência alta (0,97) e reação fraca à dívida acima da de longo prazo (`f_div` = 0,03), em torno do primário que estabiliza a dívida, `prim_ss = div_ss·(r̄ − g)/100` (3,6% do PIB com DBGG de 80% e juro real neutro de 6,5%).
-- **Primário observado** `PRIM_T` = estrutural + componente cíclico (`f_cic`·hiato). A série é a NFSP primária do governo geral em 12 meses (SGS 5793, com o sinal trocado: + = superávit).
+- **Primário observado** `PRIM_T` = estrutural + componente cíclico (`f_cic`·hiato). A série é a NFSP primária do setor público consolidado em 12 meses (SGS 5793, com o sinal trocado: + = superávit), o conceito das metas fiscais e do Focus.
 - **Impulso fiscal** `IMP` = queda do primário estrutural em 4 trimestres, com peso `b5` = 0,10 na curva IS.
 - **Dívida bruta** `DIV` (DBGG, SGS 13762) pela dinâmica de r − g: `DIV = DIV₋₁ + div_ss/400·(i − π − g) − PRIM_T/4 + ajuste patrimonial`.
 - **Prêmio de risco** ligado à dívida acima de `div_ss` (`f_prem` = 0,03 p.p. por p.p.) e ao primário abaixo do que estabiliza a dívida (`f_prim` = 0,25 p.p. por p.p.).
@@ -51,6 +51,7 @@ O componente cíclico do primário foi zerado (`f_cic` = 0): com 0,20, o filtro 
 ## Consequências
 
 - Novo autovalor lento (≈ 0,996): a dívida volta devagar ao longo prazo. O teste do estado estacionário passa a iterar mais.
-- A dívida é a do governo geral, sem as operações compromissadas separadas; ajustes patrimoniais (câmbio, devoluções de bancos públicos) entram no choque `SHK_DIV`.
+- A dívida paga a Selic no modelo; a taxa implícita, mais baixa (títulos prefixados e indexados, reservas), fica no choque da dívida, e por isso a dívida projetada sobe mais rápido que na LDO e perto do Focus. O satélite fiscal mostra a conta com o ajuste histórico.
+- O primário é o do setor público consolidado e a dívida, a bruta do governo geral: a diferença (estatais, cerca de 0,1% do PIB) entra no choque da dívida. A dívida não separa as operações compromissadas; ajustes patrimoniais (câmbio, devoluções de bancos públicos) entram no choque `SHK_DIV`.
 - A decomposição por choques ganha os grupos Fiscal e Expectativas de mercado.
 - A vintage muda (o código do modelo entra na assinatura); a primeira rodada depois do merge grava uma vintage nova, com os desvios reestimados.
