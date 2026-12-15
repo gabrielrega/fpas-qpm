@@ -19,6 +19,11 @@ PARAMETROS = {
     "b4": 1.00,   # peso do juro real nas condições monetárias (resto: câmbio real).
                   # 1,0: câmbio fora da IS; o sinal estimado é contrário (depreciação contracionista)
     "b5": 0.10,   # impulso fiscal na IS: 1 p.p. do PIB de impulso em 12 meses → 0,1 p.p. de hiato por trimestre
+    "b6": 0.10,   # peso do hiato do spread de crédito nas condições monetárias (p.p. de MCI por p.p. de spread);
+                  # teste de 15/12/26: 0 e 0,10 projetam igual, 0,30 piora o PIB
+    # Spread de crédito (p.p.): tendência + hiato, que anda com o juro real
+    "rho_spr": 0.85,  # persistência do hiato do spread
+    "c_spr": 0.30,    # resposta do hiato do spread ao hiato do juro real (0 piora a Selic projetada; 0,5 também)
     # Curva de Phillips
     "a1": 0.75,   # peso da inflação passada de 12 meses (resto: expectativa)
     "a2": 0.10,   # sensibilidade aos custos marginais reais
@@ -90,6 +95,8 @@ CHOQUES = {
     "SHK_RR_RW_BAR": 0.23,   # estimado na 1.10.0 (calibrado: 0.15)
     "SHK_PRIM": 0.95,   # primário estrutural, p.p. do PIB (estimado na 1.10.0; calibrado: 0.40)
     "SHK_DIV": 1.82,    # ajustes patrimoniais da dívida (câmbio, reservas, bancos públicos), p.p. do PIB  # estimado na 1.10.0 (calibrado: 1.50)
+    "SHK_SPR_GAP": 0.85,  # hiato do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.80)
+    "SHK_SPR_BAR": 0.31,  # tendência do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.30)
     "SHK_E12": 1.52,    # cunha entre o Focus 12 meses e a expectativa do modelo, p.p.  # estimado na 1.10.0 (calibrado: 0.50)
 }
 
@@ -97,7 +104,11 @@ CHOQUES = {
 EQUACOES = [
     # --- Demanda agregada
     "L_GDP_GAP = b1*L_GDP_GAP{-1} - b2*MCI + b3*L_GDP_RW_GAP + b5*IMP + SHK_L_GDP_GAP",
-    "MCI = b4*RR_GAP + (1-b4)*(-L_Z_GAP)",
+    "MCI = b4*RR_GAP + (1-b4)*(-L_Z_GAP) + b6*SPR_GAP",
+    # Spread de crédito: tendência (passeio aleatório) + hiato, que sobe com o juro real
+    "SPR = SPR_BAR + SPR_GAP",
+    "SPR_BAR = SPR_BAR{-1} + SHK_SPR_BAR",
+    "SPR_GAP = rho_spr*SPR_GAP{-1} + c_spr*RR_GAP + SHK_SPR_GAP",
     "L_GDP = L_GDP_BAR + L_GDP_GAP",
     "L_GDP_BAR = L_GDP_BAR{-1} + DLA_GDP_BAR/4 + SHK_L_GDP_BAR",
     "DLA_GDP_BAR = rho_g*DLA_GDP_BAR{-1} + (1-rho_g)*g_ss + SHK_DLA_GDP_BAR",
@@ -165,7 +176,7 @@ EQUACOES = [
 # multivariado: analises/teste_filtro_multivariado.py (usa OBSERVAVEIS_MV).
 OBSERVAVEIS = [
     "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "RS", "L_Z",
-    "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW", "PRIM_T", "DIV", "E12",
+    "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW", "PRIM_T", "DIV", "E12", "SPR",
 ]
 """Variáveis observadas no filtro de Kalman (filtro univariado do hiato)."""
 OBSERVAVEIS_MV = OBSERVAVEIS[:4] + ["UNR", "NUCI"] + OBSERVAVEIS[4:]
@@ -188,6 +199,7 @@ TUNAVEIS = {
     "DLA_CPI_RW":   {"choque": "SHK_DLA_CPI_RW",   "rotulo": "CPI EUA tri anualizado (%)"},
     "RS_RW":        {"choque": "SHK_RS_RW",        "rotulo": "Fed funds (% a.a.)"},
     "PRIM_T":       {"choque": "SHK_PRIM",         "rotulo": "Resultado primário, 12 meses (% do PIB)"},
+    "SPR":          {"choque": "SHK_SPR_GAP",      "rotulo": "Spread médio do crédito (p.p.)"},
     "DIV":          {"choque": "SHK_DIV",          "rotulo": "Dívida bruta (% do PIB)"},
     "D4L_CPI_TAR":  {"choque": "SHK_D4L_CPI_TAR",  "rotulo": "Meta percebida (Focus 3 anos, %)"},
 }
@@ -220,6 +232,8 @@ ROTULOS = {
     "IMP": "Impulso fiscal em 12 meses (p.p. do PIB)",
     "DIV": "Dívida bruta (% do PIB)",
     "E12": "Focus: IPCA 12 meses à frente (%)",
+    "SPR": "Spread médio do crédito (p.p.)",
+    "SPR_GAP": "Hiato do spread de crédito (p.p.)",
 }
 """Séries mostradas no painel e seus rótulos, com a unidade exibida."""
 
@@ -251,6 +265,7 @@ GRUPOS_CHOQUES = {
     "Trabalho e capacidade": ["SHK_UNR_GAP", "SHK_UNR_BAR", "SHK_NUCI", "SHK_NUCI_BAR"],
     "Fiscal": ["SHK_PRIM", "SHK_DIV"],
     "Expectativas de mercado": ["SHK_E12"],
+    "Crédito": ["SHK_SPR_GAP", "SHK_SPR_BAR"],
 }
 """Grupos de choques da decomposição (`qpm.decomposicao`), na ordem dos gráficos. Todo choque do modelo está em exatamente um grupo."""
 

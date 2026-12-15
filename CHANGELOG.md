@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11.0 — 2026-12-15
+
+Fase 4 do roadmap, primeira entrega: crédito e condições financeiras.
+
+- **Spread de crédito no modelo central** (ADR 0037): spread médio (SGS 20783) observado no filtro, com tendência e hiato; o hiato anda com o juro real (`c_spr`) e entra nas condições monetárias da IS (`b6` = 0,10). Projeção da Selic melhor fora da amostra (4 e 8 trimestres: 1,97 e 3,39 p.p., contra 2,06 e 3,62); IPCA e PIB iguais. Spread tunável; grupo Crédito na decomposição.
+- **Satélite de crédito** (`satelites/credito`, ADR 0038): índice de condições financeiras (spread, inadimplência, concessões reais e crédito/PIB) e a parte além da Selic; spread projetado pelo repasse da Selic (Focus ou casa), que bate o passeio aleatório fora da amostra em todos os horizontes. Sugere `SPR` para 8 trimestres. Workflow `satelite-credito.yml`, também no laboratório.
+
 ## 1.10.0 — 2026-12-15
 
 Fase 3 do roadmap (Fiscal e expectativas) concluída: blocos centrais, satélite e bloco a jusante.

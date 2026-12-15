@@ -2,7 +2,7 @@
 // A conta da projeção fica em motor.js (paridade com qpm/motor.py); aqui só a interface.
 import { NIVEIS, anualMercado, calcular, decompor, exibir, paraModelo, projetar, validar } from "./motor.js";
 
-const VERSAO = "1.10.0";
+const VERSAO = "1.11.0";
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
 const CHAVE_PREFS = "fpas-qpm-prefs";
 
@@ -49,6 +49,7 @@ const GRUPOS = [
   ["Atividade", ["DLA_GDP", "L_GDP_GAP", "DLA_GDP_BAR"]],
   ["Câmbio", ["S"]],
   ["Fiscal e expectativas", ["PRIM_T", "DIV", "D4L_CPI_TAR"]],
+  ["Crédito", ["SPR"]],
   ["EUA", ["RS_RW", "DLA_CPI_RW", "L_GDP_RW_GAP"]],
 ];
 const CURTO = {
@@ -58,7 +59,7 @@ const CURTO = {
   DLA_GDP: ["PIB", "tri anualizado, dessaz."], L_GDP_GAP: ["Hiato do produto", "%"],
   DLA_GDP_BAR: ["Crescimento potencial", "% a.a."], S: ["Câmbio", "R$/US$, média do tri"],
   RS_RW: ["Fed funds", "% a.a."], DLA_CPI_RW: ["CPI EUA", "tri anualizado"], L_GDP_RW_GAP: ["Hiato dos EUA", "%"],
-  PRIM_T: ["Primário", "% do PIB, 12 meses"], DIV: ["Dívida bruta", "% do PIB, fim do tri"], D4L_CPI_TAR: ["Meta percebida", "%"],
+  SPR: ["Spread do crédito", "p.p., média do tri"], PRIM_T: ["Primário", "% do PIB, 12 meses"], DIV: ["Dívida bruta", "% do PIB, fim do tri"], D4L_CPI_TAR: ["Meta percebida", "%"],
 };
 const NOME_CHOQUE = {
   SHK_RS: "política monetária", SHK_DLA_CPIX: "núcleo", SHK_DLA_CPIN: "oferta (alim. + adm.)",
@@ -67,14 +68,14 @@ const NOME_CHOQUE = {
   SHK_L_GDP_BAR: "nível do potencial", SHK_D4L_CPI_TAR: "meta percebida", SHK_DLA_Z_BAR: "tendência do câmbio real",
   SHK_L_Z_BAR: "câmbio real de equilíbrio", SHK_UNR_GAP: "hiato do desemprego", SHK_UNR_BAR: "NAIRU",
   SHK_NUCI: "utilização da capacidade", SHK_NUCI_BAR: "NUCI de equilíbrio", SHK_RR_RW_BAR: "neutro dos EUA",
-  SHK_PRIM: "primário estrutural", SHK_DIV: "ajuste patrimonial da dívida", SHK_E12: "Focus 12 meses",
+  SHK_SPR_GAP: "spread de crédito", SHK_SPR_BAR: "tendência do spread", SHK_PRIM: "primário estrutural", SHK_DIV: "ajuste patrimonial da dívida", SHK_E12: "Focus 12 meses",
 };
 // Situação da avaliação de um satélite: true, false ou null (premissa, sem teste fora da amostra)
 // Situação da avaliação de uma edição: "passa", "nao_passa" ou "premissa"
 const statusSat = (ed) => ed?.avaliacao?.status || (!ed?.avaliacao || /^premissa/i.test(ed.avaliacao.criterio || "") ? "premissa" : ed.avaliacao.aprovado ? "passa" : "nao_passa");
 const SELO_SAT = { passa: "<span class='selo ok'>passa na avaliação</span>", nao_passa: "<span class='selo ruim'>não passa na avaliação</span>", premissa: "<span class='selo neutro'>premissa oficial</span>" };
 const PARAM_GRUPOS = [
-  ["Curva IS", { b1: "persistência do hiato", b2: "sensibilidade ao juro real", b3: "efeito do hiato dos EUA", b4: "peso do juro real nas condições monetárias (1 = câmbio fora da IS)", b5: "peso do impulso fiscal" }],
+  ["Curva IS", { b1: "persistência do hiato", b2: "sensibilidade ao juro real", b3: "efeito do hiato dos EUA", b4: "peso do juro real nas condições monetárias (1 = câmbio fora da IS)", b5: "peso do impulso fiscal", b6: "peso do hiato do spread de crédito" }],
   ["Curva de Phillips do núcleo", { a1: "peso da inflação passada de 12 meses", a2: "sensibilidade aos custos marginais reais", a3: "peso do hiato nos custos marginais (resto: câmbio real)", a4: "repasse do choque de oferta ao núcleo" }],
   ["Inflação cheia", { w_x: "peso do núcleo no IPCA", rho_n: "persistência do choque de oferta" }],
   ["Regra de Taylor", { g1: "suavização", g2: "resposta à inflação esperada contra a meta", g3: "resposta ao hiato" }],
@@ -82,6 +83,7 @@ const PARAM_GRUPOS = [
   ["Tendências", { rho_g: "persistência do crescimento potencial", g_ss: "crescimento potencial de longo prazo (% a.a.)", rho_tar: "persistência da meta percebida", pi_ss: "inflação de longo prazo (contínua)", rho_prem: "persistência do prêmio de risco", prem_ss: "prêmio de risco de longo prazo (p.p.)", rho_dz: "persistência da tendência do câmbio real", dz_ss: "tendência do câmbio real de longo prazo (% a.a.)" }],
   ["Fiscal", { rho_prim: "persistência do primário estrutural", f_div: "reação do primário à dívida", f_cic: "componente cíclico do primário (zerado)", div_ss: "DBGG de longo prazo (% do PIB)", prim_ss: "primário que estabiliza a dívida (% do PIB)", f_prem: "prêmio por p.p. de dívida acima da de longo prazo", f_prim: "prêmio por p.p. de primário abaixo do que estabiliza a dívida" }],
   ["Expectativas", { c_cred: "deslocamento da meta percebida pela inflação acima dela" }],
+  ["Crédito", { rho_spr: "persistência do hiato do spread", c_spr: "resposta do spread ao juro real" }],
   ["Desemprego e capacidade (fora do filtro)", { tau1: "persistência do hiato do desemprego", tau2: "Okun: hiato do desemprego por 1% de hiato", kappa: "utilização da capacidade por 1% de hiato", rho_nuci: "persistência da NUCI de equilíbrio", nuci_ss: "NUCI de longo prazo (%)" }],
   ["EUA", { rho_yrw: "persistência do hiato", rho_pirw: "persistência do CPI", pirw_ss: "CPI de longo prazo (%)", rho_rsrw: "suavização do Fed", rho_rrrw: "persistência do neutro", rrrw_ss: "juro neutro de longo prazo (%)" }],
 ];
@@ -236,7 +238,7 @@ async function carregarSatelites() {
     if (!ed.independente) ed.independente = await json(`data/satelites/${info.chave}.json`).catch(() => null); // formato antigo
     if (ed.independente || ed.condicionado) SATS.push({ chave: info.chave, info, ficha, ed });
   }));
-  const ordem = ["ipca", "pib", "trabalho", "copom", "cambio", "fiscal", "externo"];
+  const ordem = ["ipca", "pib", "trabalho", "copom", "cambio", "credito", "fiscal", "externo"];
   SATS.sort((a, b) => ((ordem.indexOf(a.chave) + 1) || 99) - ((ordem.indexOf(b.chave) + 1) || 99) || a.chave.localeCompare(b.chave));
   USO_SAT = await json("data/avaliacoes/satelites.json").catch(() => ({}));
 }

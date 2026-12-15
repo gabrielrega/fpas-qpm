@@ -77,7 +77,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 |---|---|---|---|---|---|
 | Copom | O que o Copom faz nas próximas reuniões? | Feito na 1.4.0: probit ordenado da mudança de ritmo das decisões, com expectativas, juro real e atividade; Focus só como referência | Atas e decisões (BCB), Focus, ETTJ (Anbima) | `RS` | 1 |
 | Curva de juros | Quanto da curva é expectativa de Selic e quanto é prêmio? | Nelson-Siegel dinâmico e decomposição em prêmio de prazo | ETTJ (Anbima), Tesouro Direto | `PREM` (referência) | 4 |
-| Crédito e condições financeiras | As condições financeiras estão apertando além da Selic? | Índice de condições financeiras com spreads, concessões, inadimplência e bolsa | BCB (crédito), B3 (Ibovespa) | `L_GDP_GAP` (choque de demanda) | 4 |
+| Crédito e condições financeiras | As condições financeiras estão apertando além da Selic? | Feito na 1.11.0: ICF com spread, inadimplência, concessões e crédito/PIB (sem bolsa: Ibovespa fora do SGS); spread pelo repasse da Selic | BCB (crédito) | `SPR` | 4 |
 
 ### Setor externo e câmbio
 
@@ -121,7 +121,7 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 | Energia | Brent → combustíveis domésticos → administrados; termos de troca no câmbio de equilíbrio | O choque de petróleo é o mais relevante para a casa e hoje só entra como tune | satélites de petróleo, combustíveis e commodities | 6 |
 | Fiscal | Feito na 1.10.0: primário estrutural, impulso fiscal na IS, dívida bruta por r − g e prêmio ligado à dívida e ao primário | A política fiscal só entrava por julgamento | satélite fiscal (para os tunes do primário) | 3 |
 | Expectativas e credibilidade | Feito na 1.10.0: Focus 12 meses observado no filtro; meta percebida empurrada pela inflação acima dela | A meta percebida era exógena e quase não voltava a 3% | — | 3 |
-| Condições financeiras | Spread de crédito nas condições monetárias da IS | A transmissão da Selic varia com o ciclo de crédito | satélite de crédito | 4 |
+| Condições financeiras | Feito na 1.11.0: spread de crédito observado, ligado ao juro real e nas condições monetárias da IS | A transmissão da Selic varia com o ciclo de crédito | satélite de crédito | 4 |
 | Mercado de trabalho no filtro | Volta do bloco de Okun e NUCI ao filtro, com dados melhores ou peso calibrado | Hiato mais estável na ponta ([ADR 0012](https://gabrielrega.github.io/fpas-qpm/docs/adr/0012-filtro-univariado/)) | conjunto de estimativas do hiato | 5 |
 | Estimação das variâncias | Feito na 1.9.0 (antecipado da Fase 5): máxima verossimilhança a posteriori dos desvios dos choques, com a calibração como priori; cobertura do leque perto do nominal | A divisão entre tendência e hiato era calibrada à mão | leque de incerteza | 5 |
 
@@ -150,7 +150,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | feita (1.3.0 a 1.5.0) |
 | 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | blocos feitos (1.7.0 e 1.8.0); satélites adiados |
 | 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | feita (1.10.0) |
-| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | |
+| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras feitos (1.11.0) |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias feita (1.9.0) |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | |
 
