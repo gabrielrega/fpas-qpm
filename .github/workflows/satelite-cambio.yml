@@ -1,0 +1,49 @@
+name: Satélite câmbio
+
+on:
+  schedule:
+    # Dias úteis, 19h37 de Brasília: depois do fechamento dos mercados; edição nova a cada dia com dado
+    - cron: "37 22 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["satelites/cambio/*.py", "satelites/cambio/ficha.toml", "fpas/**", ".github/workflows/satelite-cambio.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: commits
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  satelite:
+    runs-on: ubuntu-latest
+    outputs:
+      mudou: ${{ steps.commit.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: BVAR e decomposição
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -m satelites.cambio.rodar ${{ github.event_name == 'push' && '--forcar' || '' }}
+      - name: Gravar edição
+        id: commit
+        run: |
+          git config user.name "fpas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add satelites/cambio/saida dados/cache
+          if git diff --cached --quiet; then
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "satélite câmbio: nova edição"
+            git pull --rebase
+            git push
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          fi
+

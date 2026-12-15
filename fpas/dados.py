@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 CACHE = Path(__file__).resolve().parent.parent / "dados" / "cache"
@@ -283,6 +284,62 @@ def serie_sgs(codigo, inicio="01/01/2000"):
         Fonte efetiva (ver `com_copia`).
     """
     return com_copia(f"sgs_{codigo}", lambda: sgs(codigo, inicio), f"BCB SGS {codigo}")
+
+
+def yahoo(ticker, inicio="2007-01-01", ate=None):
+    """Fechamento diário de um ativo no Yahoo Finance (API de gráficos).
+
+    Só dias fechados: a barra do dia corrente é parcial e o Yahoo a revisa
+    depois, então o último dia aceito é `ate` (padrão: ontem).
+
+    Parameters
+    ----------
+    ticker : str
+        Código no Yahoo (``"^GSPC"``, ``"BZ=F"``).
+    inicio : str, default "2007-01-01"
+        Data inicial (ISO).
+    ate : str, optional
+        Último dia aceito (ISO). Padrão: ontem.
+
+    Returns
+    -------
+    pandas.Series
+        Fechamento diário, na moeda e unidade do ativo, indexado por data.
+    """
+    p1 = int(pd.Timestamp(inicio).timestamp())
+    p2 = int(pd.Timestamp.today().normalize().timestamp()) + 86400
+    url = (f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}"
+           f"?period1={p1}&period2={p2}&interval=1d&events=history")
+    r = json.loads(_get(url, ua=NAVEGADOR))["chart"]["result"][0]
+    off = r["meta"].get("gmtoffset", 0)
+    datas = pd.to_datetime(np.asarray(r["timestamp"]) + off, unit="s").normalize()
+    s = pd.Series(r["indicators"]["quote"][0]["close"], index=datas, dtype=float, name="valor")
+    s = s[~s.index.duplicated(keep="last")]
+    fim = pd.Timestamp(ate) if ate else pd.Timestamp.today().normalize() - pd.Timedelta(days=1)
+    s = s[(s > 0) & (s.index <= fim)].dropna()
+    s.index.name = "data"
+    return s
+
+
+def serie_yahoo(ticker, inicio="2007-01-01"):
+    """Série do Yahoo Finance com cópia local em ``dados/cache/yh_<ticker>.csv``.
+
+    Parameters
+    ----------
+    ticker : str
+        Código no Yahoo.
+    inicio : str, default "2007-01-01"
+        Data inicial (ISO).
+
+    Returns
+    -------
+    serie : pandas.Series
+        Fechamento diário.
+    fonte : str
+        Fonte efetiva (ver `com_copia`).
+    """
+    nome = "yh_" + "".join(c if c.isalnum() else "_" for c in ticker)
+    return com_copia(nome, lambda: yahoo(ticker, inicio), f"Yahoo Finance {ticker}")
 
 
 def serie_fred(codigo):
