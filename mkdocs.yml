@@ -155,5 +155,7 @@ nav:
       - adr/0036-contas-fiscais-a-jusante.md
       - adr/0037-spread-de-credito-no-modelo.md
       - adr/0038-satelite-de-credito.md
+      - adr/0039-satelite-de-curva.md
+      - adr/0040-juros-de-mercado-a-jusante.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

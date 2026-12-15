@@ -267,7 +267,9 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
                                          ("importacoes", "Importações"), ("agro", "Agro"), ("industria", "Indústria"), ("servicos", "Serviços")]),
                                        ("contas_fiscais", "Contas fiscais (4º trimestre, 12 meses, % do PIB; + = superávit)",
                                         [("primario", "Primário"), ("meta_gc", "Meta do gov. central"), ("juros", "Juros nominais"),
-                                         ("nominal", "Resultado nominal"), ("divida", "Dívida bruta"), ("primario_rs", "Primário (R$ bi)")])]:
+                                         ("nominal", "Resultado nominal"), ("divida", "Dívida bruta"), ("primario_rs", "Primário (R$ bi)")]),
+                                       ("juros_mercado", "Juros de mercado (fim do ano, % a.a.)",
+                                        [("pre_1a", "Prefixado 1 ano"), ("pre_2a", "Prefixado 2 anos"), ("pre_5a", "Prefixado 5 anos")])]:
             mc = {l["ano"]: l for l in (jc.get(chave) or {}).get("anual", [])}
             if not mc:
                 continue
@@ -279,7 +281,8 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
                     L.append(f"| {a} | " + " | ".join(n(mc[a].get(k), 2 if k == "meta_gc" else 1) for k, _ in colunas) + " |")
         L.append("*Grupos do IPCA: divisão do núcleo e do não-núcleo da casa, com as diferenças entre grupos voltando à média "
                  "histórica. Demanda e oferta: elasticidades ao PIB, ao câmbio real e ao hiato dos EUA; os componentes não somam o PIB. "
-                 "Contas fiscais: primário e dívida do modelo; juros pela taxa implícita histórica em relação à Selic.*")
+                 "Contas fiscais: primário e dívida do modelo; juros pela taxa implícita histórica em relação à Selic. "
+                 "Juros de mercado: Selic média projetada no prazo mais o prêmio de prazo do satélite de curva, voltando à média.*")
 
     # 2. Nota
     sec("Leitura do analista")

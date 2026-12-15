@@ -91,6 +91,8 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 - **Mercado de trabalho** (`satelites/trabalho`): desocupação, ocupação, rendimento e massa salarial da PNAD Contínua para 12 meses, com o emprego formal do Novo Caged como indicador antecedente; avaliação contra o passeio aleatório e o modelo sem o Caged. Não sugere tunes (`.github/workflows/satelite-trabalho.yml`).
 
+- **Curva de juros** (`satelites/curva`): curvas prefixada e real do Tesouro Direto pelo Nelson-Siegel, prêmio de prazo em relação à Selic esperada no Focus e inflação implícita. Mede, não sugere tunes; o prêmio alimenta os juros de mercado a jusante (`.github/workflows/satelite-curva.yml`).
+
 - **Crédito e condições financeiras** (`satelites/credito`): índice de condições financeiras (spread, inadimplência, concessões reais, crédito/PIB) e a parte dele além da Selic; spread médio projetado pelo repasse da Selic (Focus ou casa). Sugere o spread (`SPR`) dos oito próximos trimestres (`.github/workflows/satelite-credito.yml`).
 
 - **Fiscal** (`satelites/fiscal`): primário estrutural (elasticidade ao hiato do IBC-Br), impulso fiscal e trajetória do primário do setor público consolidado com convergência parcial ao resultado efetivo projetado na LDO (`satelites/fiscal/premissas.toml`), entre os cenários de inércia e de metas; dívida bruta por r − g. Sugere o primário (`PRIM_T`) dos oito próximos trimestres; modo condicionado ao hiato, à Selic, ao IPCA e ao PIB da casa. Compara com a LDO e o Focus (`.github/workflows/satelite-fiscal.yml`).
@@ -112,6 +114,7 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 | Meta percebida | BCB Focus, IPCA 3 anos à frente (Olinda) |
 | Focus 12 meses | BCB Focus, IPCA 12 meses à frente, suavizada (Olinda) |
 | Spread médio do crédito | BCB SGS 20783 (total, média do trimestre) |
+| Curva de juros (satélite e juros de mercado) | Tesouro Direto, preços e taxas (Tesouro Transparente, dados abertos) |
 | Primário do setor público consolidado | BCB SGS 5793 (NFSP primária em 12 meses, % do PIB, sinal trocado) |
 | Dívida bruta do governo geral | BCB SGS 13762 (DBGG, % do PIB) |
 | Meta do CMN (referência e reserva) | em `qpm/dados.py` |

@@ -2,7 +2,7 @@
 // A conta da projeção fica em motor.js (paridade com qpm/motor.py); aqui só a interface.
 import { NIVEIS, anualMercado, calcular, decompor, exibir, paraModelo, projetar, validar } from "./motor.js";
 
-const VERSAO = "1.11.0";
+const VERSAO = "1.12.0";
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
 const CHAVE_PREFS = "fpas-qpm-prefs";
 
@@ -238,7 +238,7 @@ async function carregarSatelites() {
     if (!ed.independente) ed.independente = await json(`data/satelites/${info.chave}.json`).catch(() => null); // formato antigo
     if (ed.independente || ed.condicionado) SATS.push({ chave: info.chave, info, ficha, ed });
   }));
-  const ordem = ["ipca", "pib", "trabalho", "copom", "cambio", "credito", "fiscal", "externo"];
+  const ordem = ["ipca", "pib", "trabalho", "copom", "cambio", "credito", "curva", "fiscal", "externo"];
   SATS.sort((a, b) => ((ordem.indexOf(a.chave) + 1) || 99) - ((ordem.indexOf(b.chave) + 1) || 99) || a.chave.localeCompare(b.chave));
   USO_SAT = await json("data/avaliacoes/satelites.json").catch(() => ({}));
 }
@@ -718,6 +718,7 @@ function tabelaJusante() {
     ["exportacoes", "Exportações"], ["importacoes", "Importações"], ["agro", "Agropecuária"], ["industria", "Indústria"], ["servicos", "Serviços"]]);
   tabBloco("#tabela-fiscal", "contas_fiscais", [["primario", "Primário"], ["meta_gc", "Meta do governo central"], ["juros", "Juros nominais"],
     ["nominal", "Resultado nominal"], ["divida", "Dívida bruta"], ["primario_rs", "Primário (R$ bi)"]]);
+  tabBloco("#tabela-juros", "juros_mercado", [["pre_1a", "Prefixado 1 ano"], ["pre_2a", "Prefixado 2 anos"], ["pre_5a", "Prefixado 5 anos"]]);
   const ins = E.jusante_insumos || {};
   const spread = ins.pib_nominal ? `deflator = IPCA médio do ano + ${fmt(ins.pib_nominal.spread, 2)} p.p. (mediana ${ins.pib_nominal.janela.join("–")} da diferença entre deflator e IPCA médio), a partir do PIB nominal de ${ins.pib_nominal.ultimo_ano} (IBGE, via SGS)` : "";
   const sat = ins.trabalho?.satelite && Object.keys(ins.trabalho.satelite).length
@@ -726,8 +727,9 @@ function tabelaJusante() {
   const okun = ins.trabalho ? `desemprego pelo ${sat}lei de Okun do modelo sobre o hiato ${jc ? "da casa" : "da base"}, a partir do último dado (${qlab(ins.trabalho.ultimo)}: ${fmt(ins.trabalho.unr.at(-1), 1)}%)` : "";
   const grupos = ins.inflacao_grupos ? "grupos do IPCA pela divisão do núcleo e do não-núcleo do modelo, com as diferenças entre grupos voltando à média histórica" : "";
   const demanda = ins.demanda_oferta ? "componentes do PIB por elasticidades ao PIB, ao câmbio real e ao hiato dos EUA (não somam o PIB)" : "";
+  const juros = ins.juros_mercado ? `prefixados = Selic média projetada no prazo + prêmio de prazo do satélite de curva (${ins.juros_mercado.mes}), voltando à média histórica` : "";
   const fiscal = ins.contas_fiscais ? `primário e dívida do modelo; juros nominais = ${fmt(ins.contas_fiscais.k, 2)} × dívida média × Selic média (razão média ${ins.contas_fiscais.janela.map(qlab).join("–")})` : "";
-  $("#nota-jusante").textContent = `${jc ? "Projeção da casa, com a base do modelo abaixo." : "Base do modelo."} Blocos a jusante, que não voltam para o modelo: ${[spread, okun, grupos, demanda, fiscal].filter(Boolean).join("; ")}.`;
+  $("#nota-jusante").textContent = `${jc ? "Projeção da casa, com a base do modelo abaixo." : "Base do modelo."} Blocos a jusante, que não voltam para o modelo: ${[spread, okun, grupos, demanda, fiscal, juros].filter(Boolean).join("; ")}.`;
 }
 
 function tabelaVisao() {

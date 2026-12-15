@@ -350,6 +350,16 @@ $$
 
 com \(\bar d\) e \(\bar i\) médias de quatro trimestres da dívida bruta e da Selic. O primário em reais usa o PIB nominal do bloco de PIB nominal.
 
+## Juros de mercado a jusante
+
+Desde a 1.12.0 ([ADR 0040](../adr/0040-juros-de-mercado-a-jusante.md)), a taxa prefixada de prazo \(h\) anos no fim de cada ano da projeção é a Selic média projetada no prazo mais o prêmio de prazo do satélite de curva, que volta à média histórica:
+
+$$
+i_t(h) = \frac{1}{4h}\sum_{k=1}^{4h} i_{t+k} + \bar\pi(h) + \rho^{\,t}\,\big(\pi_0(h) - \bar\pi(h)\big),
+$$
+
+com \(\pi_0(h)\) o último prêmio medido, \(\bar\pi(h)\) a média desde 2010, \(\rho = 0{,}8\) e \(t\) em trimestres desde o início da projeção.
+
 ## Tabela anual
 
 A tabela anual da interface, do relatório e do congelamento usa as mesmas convenções em Python (`qpm.rodada.tabela_anual`) e no navegador (`site/motor.js`):
