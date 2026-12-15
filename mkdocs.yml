@@ -143,5 +143,8 @@ nav:
       - adr/0024-decomposicao-por-choques.md
       - adr/0025-pib-nominal-e-desemprego-a-jusante.md
       - adr/0026-satelite-copom.md
+      - adr/0027-satelite-cambio.md
+      - adr/0028-pib-segunda-variante-sem-skill.md
+      - adr/0029-satelite-trabalho.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

@@ -3,9 +3,8 @@ nome = "Nowcast do PIB"
 tema = "Atividade e mercado de trabalho"
 pergunta = "Quanto o PIB cresce no trimestre ainda não divulgado, com os indicadores mensais já disponíveis?"
 frequencia = "a cada indicador: edição nova quando sai um mês de IBC-Br, PIM ou PMC do trimestre-alvo, ou um PIB novo"
-horizonte = "primeiro trimestre sem PIB divulgado"
+horizonte = "primeiro trimestre sem PIB divulgado (alvo) e o seguinte (t+1)"
 agenda = "dias úteis, 10h37 de Brasília"
-skill = "nowcast-pib-trimestral"
 modos = ["independente"]
 criterio = "o modelo preferido tem RMSE ex-COVID menor ou igual ao do AR(1) no conjunto de informação atual"
 metodo = """
@@ -17,6 +16,13 @@ modelos: AR(1), IBC-Br, bridge v1 (três indicadores) e bridge v2 (com o PIB def
 COVID). Avaliação pseudo-fora da amostra por meses de informação (1, 2 ou 3 meses do trimestre) e
 teste de Diebold-Mariano contra o AR(1). O preferido é o de menor RMSE ex-COVID no conjunto de
 informação atual. Não depende da projeção da casa; não tem modo condicionado.
+
+Segunda variante: o IMFNow (FMI, WP/26/240), um conjunto de modelos de aprendizado de máquina e
+fatores calibrado com os mesmos indicadores no repositório público gabrielrega/imfnow-teste, entra
+como comparação no nowcast e na avaliação (nos trimestres em comum, contra o AR(1)); como os
+hiperparâmetros dele são calibrados na amostra completa, não é escolhido sozinho como preferido. O
+trimestre seguinte ao alvo (t+1) sai de um AR(1) do PIB alimentado pelo nowcast, avaliado contra o
+AR(1) em dois passos.
 """
 
 [[variaveis]]
@@ -26,8 +32,9 @@ frequencia = "trimestral"
 
 [ponte]
 variaveis = ["DLA_GDP"]
-descricao = "PIB tri anualizado e dessazonalizado do trimestre-alvo, pelo modelo preferido"
+descricao = "PIB tri anualizado e dessazonalizado do trimestre-alvo (modelo preferido) e do seguinte (AR(1) sobre o nowcast)"
 
 [fontes]
 "BCB SGS" = "PIB dessazonalizado (22109), IBC-Br (24364), PIM (28503), PMC (28473)"
 "BCB Focus" = "PIB trimestral a/a (Olinda)"
+"IMFNow" = "rodadas publicadas em github.com/gabrielrega/imfnow-teste (ramo resultados)"

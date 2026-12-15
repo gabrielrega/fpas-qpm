@@ -1,6 +1,6 @@
 # Nowcast do PIB
 
-<span class='sub'>Edição 2026T4-m1 · independente · 2026T4, 1/3 meses · gerada em 2026-12-15 04:53 UTC</span>
+<span class='sub'>Edição 2026T4-m1 · independente · 2026T4, 1/3 meses · gerada em 2026-12-15 10:18 UTC</span>
 
 > Quanto o PIB cresce no trimestre ainda não divulgado, com os indicadores mensais já disponíveis?
 
@@ -9,6 +9,8 @@
 - PIB do 2026T4: +0,17% contra o trimestre anterior (bridge v2), banda de 90% de -0,96 a 1,30
 - Equivale a 1,15% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 1,00% (sem ajuste)
 - Informação: 1 de 3 meses do trimestre
+- Trimestre seguinte (2027T1): +0,31% (AR(1) a partir do nowcast)
+- IMFNow: +0,57% no 2026T4
 
 ![PIB QoQ: realizado e previsto (bridge v2, m = 1)](grafico-1.png)
 
@@ -22,8 +24,17 @@
 | IBC-Br | 0,27 | -0,90 a 1,43 | 0,71 |
 | bridge v1 | 0,20 | -0,95 a 1,34 | 0,70 |
 | bridge v2 ★ | 0,17 | -0,96 a 1,30 | 0,69 |
+| IMFNow (normalized_Cubist) | 0,57 | -0,21 a 1,35 | 0,67 |
 
 *Trimestre-alvo 2026T4; 1/3 meses de informação.*
+
+**Trimestre seguinte (t+1)**
+
+| Trimestre | QoQ (%) | Banda de 90% | RMSE | RMSE do AR(1) em 2 passos |
+|---|---|---|---|---|
+| 2027T1 | 0,31 | -1,14 a 1,75 | 0,88 | 0,87 |
+
+*AR(1) do PIB alimentado pelo nowcast (bridge v2); pseudo-OOS desde 2012, ex-COVID, 48 trimestres. Ainda não bate o AR(1) em dois passos: use com cautela.*
 
 **Indicadores no trimestre-alvo**
 
@@ -40,6 +51,7 @@
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
 | DLA_GDP | 2026Q4 | 0,68 | -3,79 a 5,30 | QoQ +0.17%; IBC 1/3, PIM 1/3, PMC 1/3 |
+| DLA_GDP | 2027Q1 | 1,25 | -4,48 a 7,19 | QoQ +0.31%; RMSE 0.88 |
 
 ## Avaliação
 
@@ -53,8 +65,9 @@
 | IBC-Br | 0,71 | 0,47 | -1,51 | 0,14 |
 | bridge v1 | 0,70 | 0,48 | -1,88 | 0,06 |
 | bridge v2 (preferido) | 0,69 | 0,47 | -1,99 | 0,05 |
+| IMFNow (normalized_Cubist) | 0,67 | 0,45 | -2,10 | 0,04 |
 
-*Pseudo-OOS por meses de informação, ex-COVID. DM negativo: melhor que o AR(1).*
+*Pseudo-OOS por meses de informação, ex-COVID. DM negativo: melhor que o AR(1). IMFNow nos 61 trimestres em comum, com hiperparâmetros calibrados na amostra completa (favorece o IMFNow).*
 
 ## Método
 
@@ -67,11 +80,19 @@ COVID). Avaliação pseudo-fora da amostra por meses de informação (1, 2 ou 3 
 teste de Diebold-Mariano contra o AR(1). O preferido é o de menor RMSE ex-COVID no conjunto de
 informação atual. Não depende da projeção da casa; não tem modo condicionado.
 
+Segunda variante: o IMFNow (FMI, WP/26/240), um conjunto de modelos de aprendizado de máquina e
+fatores calibrado com os mesmos indicadores no repositório público gabrielrega/imfnow-teste, entra
+como comparação no nowcast e na avaliação (nos trimestres em comum, contra o AR(1)); como os
+hiperparâmetros dele são calibrados na amostra completa, não é escolhido sozinho como preferido. O
+trimestre seguinte ao alvo (t+1) sai de um AR(1) do PIB alimentado pelo nowcast, avaliado contra o
+AR(1) em dois passos.
+
 ## Fontes
 
 - **SGS 22109**: BCB SGS 22109
 - **SGS 24364**: BCB SGS 24364
 - **SGS 28503**: BCB SGS 28503
 - **SGS 28473**: BCB SGS 28473
+- **IMFNow**: cópia local de gabrielrega/imfnow-teste/rodada-bridge-48972683108 (download falhou: falha ao baixar https://api.github.com/repos/gabrielrega/imfnow-teste/git/trees/resultados?recursive=1: HTTP Error 403: Forbidden)
 
 *FPAS · satélite pib · só dados públicos.*

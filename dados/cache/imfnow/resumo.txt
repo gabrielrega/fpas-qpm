@@ -1,0 +1,3 @@
+melhor_modelo: normalized_Cubist
+tempo_min: 38.3
+nucleos: 4

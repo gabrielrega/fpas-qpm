@@ -1,4 +1,2 @@
-Indicador;QoQ (%);Meses divulgados
-IBC;0,12;1,00
-PIM;-1,06;1,00
-PMC;0,61;1,00
+Trimestre;QoQ (%);Banda de 90%;RMSE;RMSE do AR(1) em 2 passos
+2027T1;0,31;-1,14 a 1,75;0,88;0,87

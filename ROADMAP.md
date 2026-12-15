@@ -16,6 +16,8 @@ Revisto em 15/12/2026 (energia movida para a Fase 6; Fase 0 feita na 1.2.0). As 
 |---|---|---|---|---|
 | IPCA bottom-up (`satelites/ipca`) | IPCA mensal por grupo até dez do ano seguinte; sugere IPCA cheio e núcleo para 2 trimestres | mensal | pseudo-OOS contra sazonal ingênuo, modelo direto e Focus | `ipca-mensal` |
 | Nowcast do PIB (`satelites/pib`) | PIB do trimestre corrente por bridge equations | a cada indicador | pseudo-OOS por meses de informação, DM contra AR(1) | `nowcast-pib-trimestral` |
+| Mercado de trabalho (`satelites/trabalho`) | desocupação, ocupação e massa salarial em 12 meses, com o Novo Caged | mensal | pseudo-OOS contra passeio aleatório e modelo sem Caged | — |
+| Câmbio (`satelites/cambio`) | decomposição diária do real em choques globais e domésticos (BVAR com sinais) | diária | validação externa com VIX e VXEWZ | — |
 | Copom (`satelites/copom`) | probabilidades das próximas decisões e Selic média de 4 trimestres, por probit ordenado do ritmo | semanal e a cada reunião | pseudo-OOS contra repetir a última decisão, manutenção e Focus | — |
 | Premissas externas, EUA (`satelites/externo`) | fed funds, CPI e hiato dos EUA pelo FOMC e pelo CBO, 12 trimestres | a cada reunião com projeções | premissa oficial | — |
 
@@ -63,8 +65,8 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Nowcast do PIB, 2ª variante (módulo do PIB) | O nowcast melhora com fatores e com o trimestre seguinte? | IMFNow (FMI, WP/26/240) e modelo de fatores; horizonte t+1 | os do nowcast atual mais os do IMFNow | `DLA_GDP` | 1 |
-| Mercado de trabalho | Para onde vão desemprego, ocupação e massa salarial? | Nowcast mensal da PNAD com Caged e seguro-desemprego | PNAD Contínua, Caged, MTE | — (insumo do bloco a jusante de trabalho) | 1 |
+| Nowcast do PIB, 2ª variante (módulo do PIB) | O nowcast melhora com fatores e com o trimestre seguinte? | Feito na 1.5.0: IMFNow como comparação e horizonte t+1; modelo de fatores próprio fica para depois | os do nowcast atual mais os do IMFNow | `DLA_GDP` | 1 |
+| Mercado de trabalho | Para onde vão desemprego, ocupação e massa salarial? | Feito na 1.5.0: projeção mensal da PNAD com o Novo Caged (seguro-desemprego fica para outra coleta) | PNAD Contínua, Caged, MTE | — (insumo do bloco a jusante de trabalho) | 1 |
 | Safra e PIB agro | Quanto o agro soma ao PIB do ano? | Mapeamento do LSPA e da Conab para o valor adicionado do agro | IBGE LSPA, Conab | `DLA_GDP` (por trimestre) | 4 |
 | Atividade de alta frequência | O que os dados diários e semanais dizem antes do IBC-Br? | Índice de difusão e nowcast semanal | ONS (carga de energia), ANP (vendas de combustíveis) | — (insumo do nowcast) | 4 |
 
@@ -80,7 +82,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Câmbio | O real se moveu por risco doméstico ou pelo dólar global? | BVAR diário de decomposição (Evans e Gomez, FMI, 2026), já reproduzido | PTAX, juros e demais séries públicas do modelo | `S`, `PREM` | 1 |
+| Câmbio | O real se moveu por risco doméstico ou pelo dólar global? | Feito na 1.5.0: BVAR diário de decomposição (Evans e Gomez, FMI, 2026) em Python | PTAX, juros e demais séries públicas do modelo | `S`, `PREM` | 1 |
 | Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Curvas do Banco Mundial e da EIA, índice de termos de troca | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 4 |
 | Contas externas | Para onde vão conta corrente e investimento direto? | Modelo de fluxos com hiato, câmbio real e termos de troca | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 4 |
 | Economia global além dos EUA | Como estão China e área do euro? | Premissas oficiais (FMI, BCE) e nowcast simples da China | FMI (WEO), BCE, FRED | futuro bloco global | 5 |
@@ -144,7 +146,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Fase | Foco | Satélites | Blocos centrais | Blocos a jusante | Situação |
 |---|---|---|---|---|---|
 | 0 | Fundação | contrato, dados, avaliação e relatório comuns para os três atuais | — | definições de mercado | feita (1.2.0) |
-| 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | em andamento |
+| 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | feita (1.3.0 a 1.5.0) |
 | 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | |
 | 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | |
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | |

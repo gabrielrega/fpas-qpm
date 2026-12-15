@@ -119,3 +119,31 @@ def test_uso_satelites():
     assert len(ls) == 1 and ls[0]["erro_satelite"] == pytest.approx(0.1) and ls[0]["erro_base"] == pytest.approx(-0.5)
     r = resumo_satelites(ls)["ipca"]
     assert r["ganho"] == pytest.approx(0.4)
+
+
+def test_pib_variante_t1_e_imfnow():
+    """t+1 por AR(1) sobre o nowcast e avaliação do IMFNow nos trimestres comuns."""
+    import numpy as np
+    import pandas as pd
+    from satelites.pib import variante
+    rng = np.random.default_rng(0)
+    tri = pd.period_range("2005Q1", "2026Q3", freq="Q")
+    y = np.zeros(len(tri))
+    for i in range(1, len(tri)):
+        y[i] = 0.3 + 0.4 * y[i - 1] + rng.normal(0, 0.6)
+    lin = []
+    for t, v in zip(tri, y):
+        for mod, pred in [("AR(1)", 0.5), ("bridge v2", v + rng.normal(0, 0.2))]:
+            lin.append({"trimestre": f"{t.year}T{t.quarter}", "tipo": "pseudo_oos", "modelo": mod, "meses_info": 3,
+                        "pib_qoq_obs": v, "pib_qoq_pred": pred})
+    oos = pd.DataFrame(lin)
+    t1 = variante.t_mais_1(oos, "bridge v2", 3, 0.8, "2026T4")
+    assert t1["trimestre"] == "2027T1" and t1["n"] > 30
+    assert t1["rmse"] < t1["rmse_ar2"]           # nowcast bom ajuda o t+1
+    imf = {"oos": {m: pd.DataFrame({"origem": [str(t.start_time.date()) for t in tri], "modelo": "x", "melhor_modelo": "x",
+                                    "pred": y + 0.1}) for m in (1, 2, 3)},
+           "nowcast": pd.DataFrame({"date": ["2026-10-01"], ".pred": [0.4], ".pred_lower": [0.0], ".pred_upper": [0.8]})}
+    av = variante.avaliar_imfnow(imf, oos)
+    assert av[3]["RMSE"] == pytest.approx(0.1, abs=1e-6) and av[3]["RMSE"] < av[3]["RMSE_AR1"]
+    assert variante.nowcast_imfnow(imf, "2026T4")["pib_qoq"] == 0.4
+    assert variante.nowcast_imfnow(imf, "2027T1") is None

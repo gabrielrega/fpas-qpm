@@ -1,6 +1,6 @@
 # Satélites
 
-Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../adr/0015-satelites-so-sugerem.md), [ADR 0021](../../adr/0021-satelites-como-produtos-independentes.md)). Cada um segue o contrato de `fpas.satelite`. Os de IPCA e PIB são cópias das pipelines das skills `ipca-mensal` e `nowcast-pib-trimestral`: mudança de especificação vale para os dois lados.
+Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../adr/0015-satelites-so-sugerem.md), [ADR 0021](../../adr/0021-satelites-como-produtos-independentes.md)). Cada um segue o contrato de `fpas.satelite`. O de IPCA é cópia da pipeline da skill `ipca-mensal`: mudança de especificação vale para os dois lados. O de PIB nasceu da skill `nowcast-pib-trimestral`, mas evolui só no FPAS desde a 1.5.0 ([ADR 0028](../../adr/0028-pib-segunda-variante-sem-skill.md)).
 
 ## IPCA bottom-up
 
@@ -18,6 +18,14 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 
 ::: satelites.pib.pib_modelo
 
+::: satelites.pib.variante
+
+## Mercado de trabalho
+
+::: satelites.trabalho.rodar
+
+::: satelites.trabalho.trabalho_modelo
+
 ## Copom
 
 ::: satelites.copom.rodar
@@ -25,6 +33,14 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 ::: satelites.copom.ponte
 
 ::: satelites.copom.copom_modelo
+
+## Câmbio: global × doméstico
+
+::: satelites.cambio.rodar
+
+::: satelites.cambio.ponte
+
+::: satelites.cambio.cambio_modelo
 
 ## Premissas externas (EUA)
 
