@@ -18,6 +18,14 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 
 ::: satelites.pib.pib_modelo
 
+## Copom
+
+::: satelites.copom.rodar
+
+::: satelites.copom.ponte
+
+::: satelites.copom.copom_modelo
+
 ## Premissas externas (EUA)
 
 ::: satelites.externo.rodar

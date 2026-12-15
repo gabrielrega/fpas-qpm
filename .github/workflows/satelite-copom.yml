@@ -1,0 +1,54 @@
+name: Satélite Copom
+
+on:
+  schedule:
+    # Dias úteis, 10h47 de Brasília: edição nova a cada semana de Focus ou reunião do Copom
+    - cron: "47 13 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["satelites/copom/*.py", "satelites/copom/ficha.toml", "fpas/**", ".github/workflows/satelite-copom.yml"]
+  # Casa nova: refaz a edição condicionada à projeção da casa
+  workflow_run:
+    workflows: ["Congelar projeção da casa"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: commits
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  satelite:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      mudou: ${{ steps.commit.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Probit, avaliação e simulação (independente)
+        run: python -m satelites.copom.rodar --cache /tmp/copom/dados.pkl ${{ github.event_name == 'push' && '--forcar' || '' }}
+      - name: Condicionada à projeção da casa
+        run: python -m satelites.copom.rodar --modo condicionado --cache /tmp/copom/dados.pkl ${{ github.event_name == 'push' && '--forcar' || '' }}
+      - name: Gravar edição
+        id: commit
+        run: |
+          git config user.name "fpas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add satelites/copom/saida
+          if git diff --cached --quiet; then
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "satélite Copom: nova edição"
+            git pull --rebase
+            git push
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          fi
+

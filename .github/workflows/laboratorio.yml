@@ -31,6 +31,10 @@ jobs:
           python -m satelites.ipca.rodar --modo condicionado --forcar --cache /tmp/ipca
       - name: Satélite de PIB
         run: python -m satelites.pib.rodar --forcar
+      - name: Satélite Copom
+        run: |
+          python -m satelites.copom.rodar --forcar --cache /tmp/copom/dados.pkl
+          python -m satelites.copom.rodar --modo condicionado --forcar --cache /tmp/copom/dados.pkl
       - name: Satélite EUA
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}

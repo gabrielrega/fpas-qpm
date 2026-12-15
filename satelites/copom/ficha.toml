@@ -1,0 +1,46 @@
+chave = "copom"
+nome = "Copom"
+tema = "Política monetária e juros"
+pergunta = "O que o Copom faz nas próximas reuniões, e o que isso dá de Selic média por trimestre?"
+frequencia = "a cada reunião do Copom e a cada boletim Focus: edição nova quando muda a meta ou o conjunto de informação"
+horizonte = "as próximas 8 reuniões (cerca de um ano)"
+agenda = "dias úteis, 10h47 de Brasília"
+modos = ["independente", "condicionado"]
+criterio = "o probit erra menos que repetir a última decisão (RMSE da meta, pseudo-fora da amostra desde 2014) uma e quatro reuniões à frente"
+metodo = """
+Probit ordenado da mudança de ritmo das decisões do Copom (decisão menos a decisão anterior, em
+cinco categorias), com as reuniões desde 2006. Regressores, só com o que estava divulgado antes de
+cada reunião: expectativa Focus de IPCA 12 meses menos a meta, juro real ex ante (meta Selic menos
+a expectativa), crescimento do IBC-Br em 12 meses e a decisão anterior. O calendário sai do Focus
+(a última coleta da expectativa de cada reunião é o dia da reunião); as reuniões futuras são
+espaçadas de 45,5 dias. A projeção simula 4.000 cadeias de decisões, em que cada decisão muda o
+juro real e a decisão anterior da reunião seguinte. A Selic média do trimestre combina a meta
+observada, a simulada e a diferença média de 0,11 p.p. entre meta e efetiva.
+
+No modo condicionado, a expectativa de inflação (IPCA 12 meses quatro trimestres à frente) e o
+crescimento do PIB em 4 trimestres vêm da projeção da casa vigente: o satélite diz que Selic o
+Copom de sempre escolheria no cenário da casa. A mediana do Focus para cada reunião aparece só como
+referência.
+"""
+
+[[variaveis]]
+nome = "Decisão do Copom"
+unidade = "p.p. de variação da meta Selic"
+frequencia = "por reunião"
+
+[[variaveis]]
+nome = "Selic efetiva média"
+unidade = "% a.a."
+frequencia = "trimestral"
+
+[ponte]
+variaveis = ["RS"]
+descricao = "Selic efetiva média dos próximos quatro trimestres, pela média das trajetórias simuladas, com banda de 90%"
+
+[condicionado]
+usa = ["D4L_CPI", "D4L_GDP"]
+descricao = "IPCA 12 meses quatro trimestres à frente (como expectativa de inflação) e PIB em 4 trimestres da projeção da casa"
+
+[fontes]
+"BCB SGS" = "meta Selic (432), IPCA 12 meses (13522), meta de inflação (13521), IBC-Br dessazonalizado (24364), PTAX média mensal (3698)"
+"BCB Focus" = "Selic por reunião e IPCA 12 meses (Olinda)"
