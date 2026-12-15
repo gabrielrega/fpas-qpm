@@ -379,3 +379,19 @@ def test_credibilidade_endogena(sol):
     x1 = sol.c + sol.P @ x0 + sol.Q @ e
     x2 = sol.c + sol.P @ x1
     assert x2[m.idx("D4L_CPI_TAR")] > x0[m.idx("D4L_CPI_TAR")] + 1e-4
+
+
+def test_spread_de_credito(sol):
+    """Spread volta à tendência; juro real acima do neutro abre o hiato do spread e aperta a IS."""
+    m = sol.modelo
+    x0 = estado_ss(sol)
+    assert x0[m.idx("SPR_GAP")] == pytest.approx(0, abs=1e-6)
+    e = np.zeros(len(m.choques))
+    e[m.choques.index("SHK_RS")] = 1.0
+    x1 = sol.c + sol.P @ x0 + sol.Q @ e
+    assert x1[m.idx("SPR_GAP")] > 0
+    e = np.zeros(len(m.choques))
+    e[m.choques.index("SHK_SPR_GAP")] = 1.0
+    x1 = sol.c + sol.P @ x0 + sol.Q @ e
+    assert x1[m.idx("MCI")] == pytest.approx(M.PARAMETROS["b6"], abs=0.02)   # o juro real reage um pouco no mesmo trimestre
+    assert x1[m.idx("L_GDP_GAP")] < 0
