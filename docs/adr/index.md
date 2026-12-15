@@ -32,6 +32,9 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0024](0024-decomposicao-por-choques.md) | Decomposição por choques em grupos, no histórico e na projeção | 2026-12-15 | Aceita |
 | [0025](0025-pib-nominal-e-desemprego-a-jusante.md) | PIB nominal pelo deflator ancorado no IPCA e desemprego por Okun ancorado no último dado | 2026-12-15 | Aceita |
 | [0026](0026-satelite-copom.md) | Satélite Copom: probit ordenado do ritmo das decisões, calendário pelo Focus | 2026-12-15 | Aceita |
+| [0027](0027-satelite-cambio.md) | Satélite de câmbio: BVAR diário com restrições de sinal, com dados do Yahoo | 2026-12-15 | Aceita |
+| [0028](0028-pib-segunda-variante-sem-skill.md) | Nowcast do PIB: IMFNow como comparação, horizonte t+1 e fim do espelhamento com a skill | 2026-12-15 | Aceita |
+| [0029](0029-satelite-trabalho.md) | Satélite de mercado de trabalho: PNAD dessazonalizada e Novo Caged, sem tunes | 2026-12-15 | Aceita |
 
 ## Como escrever um ADR novo
 

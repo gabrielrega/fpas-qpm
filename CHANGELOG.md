@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.0 — 2026-12-15
+
+Fase 1 do roadmap concluída: os três satélites que faltavam.
+
+- **Satélite de câmbio** (`satelites/cambio`, ADR 0027): reprodução em Python do `brl-decomp` (BVAR diário com restrições de sinal, Evans e Gomez, 2026). Decomposição da variação do real e do juro de 10 anos em seis choques, em janelas do trimestre, 90 e 365 dias e do ano, com faixas de 90% e validação externa com VIX e VXEWZ. Sugere o câmbio médio do trimestre corrente e o juro neutro ajustado pelo risco doméstico. Workflow diário `satelite-cambio.yml`.
+- **Yahoo Finance na coleta comum** (`fpas.dados.yahoo` e `serie_yahoo`, pelo pacote `yfinance`), liberado para o satélite de câmbio.
+- **Nowcast do PIB, 2ª variante** (ADR 0028): IMFNow lido do repositório `imfnow-teste` como comparação no nowcast e na avaliação, e horizonte t+1 por AR(1) sobre o nowcast, com sugestão ao QPM. O satélite deixa de espelhar a skill `nowcast-pib-trimestral`.
+- **Satélite de mercado de trabalho** (`satelites/trabalho`, ADR 0029): desocupação, ocupação, rendimento e massa salarial em 12 meses com o Novo Caged; sem tunes. Workflow `satelite-trabalho.yml`.
+- Os workflows do Copom e do câmbio gravam também a cópia local dos dados (`dados/cache`).
+
 ## 1.4.0 — 2026-12-15
 
 Fase 1 do roadmap, primeiro satélite novo.

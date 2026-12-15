@@ -13,6 +13,8 @@ Todos os comandos rodam na raiz do repositório.
 | `python -m satelites.ipca.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--cache DIR] [--forcar]` | Satélite de IPCA |
 | `python -m satelites.pib.rodar [--saida DIR] [--forcar]` | Satélite de nowcast do PIB |
 | `python -m satelites.copom.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--cache ARQ] [--forcar]` | Satélite Copom (`--cache` guarda ou reaproveita a coleta) |
+| `python -m satelites.trabalho.rodar [--saida DIR] [--forcar]` | Satélite de mercado de trabalho |
+| `python -m satelites.cambio.rodar [--saida DIR] [--cache ARQ] [--draws N] [--forcar]` | Satélite de câmbio (BVAR; `--draws` para testes rápidos) |
 | `python -m satelites.externo.rodar [--saida DIR] [--forcar]` | Satélite de premissas externas (`FRED_API_KEY` recomendada) |
 | `python -m analises.teste_curva_is --focus12m <csv>` | Teste da curva IS |
 | `python -m analises.teste_inflacao --focus12m <csv>` | Teste fora da amostra do IPCA e da Selic |

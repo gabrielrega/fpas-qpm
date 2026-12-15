@@ -8,6 +8,8 @@ Horários em Brasília (os crons estão em UTC). Os workflows que gravam no repo
 | Satélite IPCA | `satelite-ipca.yml` | dias úteis, 10h07; push em `satelites/ipca/` ou `fpas/`; depois de cada congelamento | edição nova quando sai um IPCA (independente) ou muda a casa (condicionada) |
 | Satélite PIB | `satelite-pib.yml` | dias úteis, 10h37; push em `satelites/pib/` | edição nova quando muda a informação |
 | Satélite Copom | `satelite-copom.yml` | dias úteis, 10h47; push em `satelites/copom/` ou `fpas/`; depois de cada congelamento | edição nova a cada semana de Focus ou reunião (independente) e a cada casa nova (condicionada) |
+| Satélite trabalho | `satelite-trabalho.yml` | dias úteis, 10h57; push em `satelites/trabalho/` ou `fpas/` | edição nova a cada PNAD ou Novo Caged |
+| Satélite câmbio | `satelite-cambio.yml` | dias úteis, 19h37; push em `satelites/cambio/` ou `fpas/` | edição nova a cada dia com dado |
 | Satélite EUA | `satelite-externo.yml` | dias úteis, 11h17; push em `satelites/externo/` | edição nova quando as trajetórias mudam |
 | Congelar projeção da casa | `congelar.yml` | push de arquivo novo em `rodadas/`; manual | `qpm.congelar` e `qpm.relatorio` |
 | Publicar interface | `pages.yml` | push no painel, na documentação ou no código; ao fim dos workflows acima | `qpm.publicar`, `mkdocs build --strict` e deploy no Pages |
