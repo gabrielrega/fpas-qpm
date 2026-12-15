@@ -83,7 +83,8 @@ def validacao(r, dados):
     for nome, a, b in testes:
         d = pd.concat([a, b], axis=1).dropna()
         c = float(d.corr().iloc[0, 1]); n = len(d)
-        out.append([nome, round(c, 3), round(c * np.sqrt((n - 2) / max(1e-12, 1 - c**2)), 1), n])
+        t = c * np.sqrt((n - 2) / max(1e-12, 1 - c**2))
+        out.append([nome, round(c, 3), f"{t:.1f}".replace(".", ","), str(n)])
     return out
 
 
@@ -148,7 +149,7 @@ def editar(r, dados, estado=None):
         {"nome": "drift", "valores": cum(r["drift"][i, iv]), "estilo": "tracejado", "cor": "#9aa0a3"},
     ], "% (log), + = apreciação", chave="acumulado")
 
-    passa = len(val) == 2 and all(v[1] > 0 and v[2] > 2 for v in val)
+    passa = len(val) == 2 and all(v[1] > 0 and float(v[2].replace(",", ".")) > 2 for v in val)
     status = "passa" if passa else ("nao_passa" if val else "premissa")
     avaliacao = fav.resumo(ficha["criterio"], status, val, ["Teste", "Correlação", "t", "Dias"], "correlação",
                            f"Taxa de aceitação das rotações: {100 * r['aceitacao']:.2f}%.".replace(".", ","))
