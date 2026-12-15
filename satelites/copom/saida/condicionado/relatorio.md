@@ -1,14 +1,14 @@
 # Copom
 
-<span class='sub'>Edição 2026-12-11 · condicionado (casa: 2026-12-gabriel-rega-202612151248.resultado.json) · meta até R8/2026; Focus de 11/12/2026 · gerada em 2026-12-15 12:50 UTC</span>
+<span class='sub'>Edição 2026-12-11 · condicionado (casa: 2026-12-gabriel-rega-202612151248.resultado.json) · meta até R8/2026; Focus de 11/12/2026 · gerada em 2026-12-15 19:03 UTC</span>
 
 > O que o Copom faz nas próximas reuniões, e o que isso dá de Selic média por trimestre?
 
 ## Destaques
 
-- Próxima reunião (R1/2027): manutenção com 68% de probabilidade
-- Meta mediana de 12,25% depois da R8/2027 (média simulada 12,36%, faixa de 90% de 9,75 a 14,75)
-- Selic efetiva média de 13,57% em 2027T1
+- Próxima reunião (R1/2027): manutenção com 84% de probabilidade
+- Meta mediana de 13,50% depois da R8/2027 (média simulada 13,10%, faixa de 90% de 10,50 a 15,25)
+- Selic efetiva média de 13,61% em 2027T1
 - Focus para a R8/2027: 13,00%
 - Condicionado à expectativa de inflação e à atividade da projeção da casa (2026-12-gabriel-rega-202612151248.resultado.json).
 
@@ -22,11 +22,11 @@
 
 | Decisão | Probabilidade (%) |
 |---|---|
-| −0,50 p.p. | 11,5 |
-| −0,25 p.p. | 11,3 |
-| manutenção | 68,1 |
-| +0,25 p.p. | 7,6 |
-| +0,50 p.p. | 1,6 |
+| −0,50 p.p. | 4,2 |
+| −0,25 p.p. | 6,7 |
+| manutenção | 84,1 |
+| +0,25 p.p. | 4,6 |
+| +0,50 p.p. | 0,5 |
 
 *Decisão anterior: manutenção. Focus: manutenção.*
 
@@ -34,14 +34,14 @@
 
 | Reunião | Data aproximada | Decisão (mediana) | Meta mediana | Meta média | Faixa de 90% | Focus |
 |---|---|---|---|---|---|---|
-| R1/2027 | 23/01/2027 | manutenção | 13,75 | 13,69 | 13,25 a 14,00 | 13,75 |
-| R2/2027 | 10/03/2027 | manutenção | 13,75 | 13,58 | 12,75 a 14,25 | 13,75 |
-| R3/2027 | 24/04/2027 | −0,25 p.p. | 13,50 | 13,43 | 12,25 a 14,50 | 13,75 |
-| R4/2027 | 09/06/2027 | −0,25 p.p. | 13,25 | 13,24 | 11,75 a 14,50 | 13,75 |
-| R5/2027 | 24/07/2027 | manutenção | 13,25 | 13,04 | 11,25 a 14,75 | 13,50 |
-| R6/2027 | 08/09/2027 | −0,50 p.p. | 12,75 | 12,82 | 10,75 a 14,75 | 13,25 |
-| R7/2027 | 23/10/2027 | manutenção | 12,75 | 12,59 | 10,25 a 14,75 | 13,00 |
-| R8/2027 | 08/12/2027 | −0,50 p.p. | 12,25 | 12,36 | 9,75 a 14,75 | 13,00 |
+| R1/2027 | 23/01/2027 | manutenção | 13,75 | 13,73 | 13,50 a 13,75 | 13,75 |
+| R2/2027 | 10/03/2027 | manutenção | 13,75 | 13,68 | 13,25 a 14,25 | 13,75 |
+| R3/2027 | 24/04/2027 | manutenção | 13,75 | 13,62 | 12,75 a 14,25 | 13,75 |
+| R4/2027 | 09/06/2027 | manutenção | 13,75 | 13,53 | 12,25 a 14,50 | 13,75 |
+| R5/2027 | 24/07/2027 | manutenção | 13,75 | 13,44 | 11,75 a 14,75 | 13,50 |
+| R6/2027 | 08/09/2027 | manutenção | 13,75 | 13,33 | 11,25 a 15,00 | 13,25 |
+| R7/2027 | 23/10/2027 | manutenção | 13,75 | 13,22 | 11,00 a 15,00 | 13,00 |
+| R8/2027 | 08/12/2027 | −0,25 p.p. | 13,50 | 13,10 | 10,50 a 15,25 | 13,00 |
 
 *% a.a. Datas futuras espaçadas de 45,5 dias. Mediana, média e faixa de 4.000 cadeias de decisões simuladas (mediana arredondada a 0,25 p.p.). Focus: mediana mais recente.*
 
@@ -50,9 +50,9 @@
 | Trimestre | Média (% a.a.) | Faixa de 90% |
 |---|---|---|
 | 2026T4 | 13,64 | 13,64 a 13,64 |
-| 2027T1 | 13,57 | 13,15 a 13,88 |
-| 2027T2 | 13,31 | 12,16 a 14,27 |
-| 2027T3 | 12,93 | 11,15 a 14,63 |
+| 2027T1 | 13,61 | 13,40 a 13,76 |
+| 2027T2 | 13,50 | 12,66 a 14,13 |
+| 2027T3 | 13,33 | 11,65 a 14,63 |
 
 *Meta observada até hoje e simulada depois, menos 0,11 p.p. (diferença média entre meta e efetiva).*
 
@@ -60,10 +60,10 @@
 
 | Regressor | Coeficiente (padronizado) | z | Valor hoje |
 |---|---|---|---|
-| exp_gap | 0,237 | 2,000 | 2,530 |
-| juro_real | -0,489 | -4,740 | 8,220 |
-| ativ | 0,193 | 1,950 | 1,340 |
-| dprev | -0,563 | -4,420 | 0,000 |
+| exp_gap | 0,076 | 0,650 | 2,530 |
+| juro_real | -0,290 | -2,680 | 8,220 |
+| ativ | 0,204 | 1,900 | 1,340 |
+| dprev | -0,379 | -3,320 | 0,000 |
 
 *168 reuniões, R1/2006 a R8/2026. Coeficiente positivo: acelera as altas (ou desacelera os cortes).*
 
@@ -72,24 +72,24 @@
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
 | RS | 2026Q4 | 13,64 | 13,64 a 13,64 | decidida |
-| RS | 2027Q1 | 13,57 | 13,15 a 13,88 | média de 4000 trajetórias |
-| RS | 2027Q2 | 13,31 | 12,16 a 14,27 | média de 4000 trajetórias |
-| RS | 2027Q3 | 12,93 | 11,15 a 14,63 | média de 4000 trajetórias |
+| RS | 2027Q1 | 13,61 | 13,40 a 13,76 | média de 4000 trajetórias |
+| RS | 2027Q2 | 13,50 | 12,66 a 14,13 | média de 4000 trajetórias |
+| RS | 2027Q3 | 13,33 | 11,65 a 14,63 | média de 4000 trajetórias |
 
 ## Avaliação
 
-<span class='selo passa'>passa na avaliação</span> Critério: o probit erra menos que repetir a última decisão (RMSE da meta, pseudo-fora da amostra desde 2014) uma e quatro reuniões à frente
+<span class='selo nao_passa'>não passa na avaliação</span> Critério: o probit erra menos que repetir a última decisão (RMSE da meta, pseudo-fora da amostra desde 2014) uma e quatro reuniões à frente
 
 **Avaliação fora da amostra**
 
 | Horizonte | Probit | Repete a última decisão | Manutenção | Focus |
 |---|---|---|---|---|
-| 1 reunião | 0,21 | 0,22 | 0,54 | 0,26 |
-| 2 reuniões | 0,49 | 0,51 | 1,05 | 0,52 |
-| 3 reuniões | 0,85 | 0,92 | 1,54 | 0,87 |
-| 4 reuniões | 1,26 | 1,39 | 2,01 | 1,24 |
+| 1 reunião | 0,50 | 0,50 | 0,59 | 2,96 |
+| 2 reuniões | 0,73 | 0,73 | 0,93 | 2,93 |
+| 3 reuniões | 1,00 | 1,00 | 1,24 | 2,90 |
+| 4 reuniões | 1,29 | 1,32 | 1,54 | 2,86 |
 
-*Pseudo-fora da amostra desde 2014, janela expansiva, 104 reuniões. Focus na data da reunião de origem. Uma reunião à frente, a decisão mais provável acerta 66% das vezes (repetir a última: 66%; Focus na véspera: 86%).*
+*Pseudo-fora da amostra desde 2014, janela expansiva, 104 reuniões. Focus na data da reunião de origem. Uma reunião à frente, a decisão mais provável acerta 77% das vezes (repetir a última: 77%; Focus na véspera: 57%).*
 
 ## Método
 
@@ -120,7 +120,7 @@ referência.
 
 | Série | Último dado | Observações |
 |---|---|---|
-| meta | 2026-12-15 | 8385 |
+| meta | 2026-12-15 | 4733 |
 | ipca12 | 2026-11-01 | 287 |
 | ibc | 2026-10-01 | 286 |
 | focus12 | 2026-12-11 | 6274 |
