@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import demanda_oferta, inflacao_grupos, pib_nominal, trabalho
+from . import contas_fiscais, demanda_oferta, inflacao_grupos, pib_nominal, trabalho
 
 SATELITE_TRABALHO = Path(__file__).resolve().parent.parent / "satelites" / "trabalho" / "saida" / "ultima.json"
 """Última edição do satélite de mercado de trabalho, usada no começo da projeção do desemprego."""
@@ -61,8 +61,9 @@ def insumos(base, trimestres_hist, hiato_hist, satelite=None, hist=None):
     dict
         ``pib_nominal`` (`pib_nominal.insumos`), ``trabalho``
         (`trabalho.insumos`), ``inflacao_grupos`` (`inflacao_grupos.insumos`)
-        e ``demanda_oferta`` (`demanda_oferta.insumos`), cada um só se os
-        dados existirem; ``avisos`` com o que faltou.
+        ``demanda_oferta`` (`demanda_oferta.insumos`) e ``contas_fiscais``
+        (`contas_fiscais.insumos`), cada um só se os dados existirem;
+        ``avisos`` com o que faltou.
     """
     out, avisos = {}, []
     try:
@@ -85,6 +86,10 @@ def insumos(base, trimestres_hist, hiato_hist, satelite=None, hist=None):
             out["demanda_oferta"] = demanda_oferta.insumos(demanda_oferta.baixar(), trimestres_hist, hist)
         except Exception as e:  # noqa: BLE001
             avisos.append(f"demanda e oferta: {e}")
+    try:
+        out["contas_fiscais"] = contas_fiscais.insumos()
+    except Exception as e:  # noqa: BLE001
+        avisos.append(f"contas fiscais: {e}")
     out["avisos"] = avisos
     return out
 
@@ -101,7 +106,8 @@ def calcular(ins, trimestres_hist, trimestres_proj, hist, proj, anual):
     hist, proj : dict of list
         Séries exibidas do histórico e da projeção (usa ``DLA_CPI``,
         ``DLA_CPIX``, ``DLA_CPIN``, ``L_GDP_GAP``, ``D4L_GDP``, ``L_Z_GAP`` e
-        ``L_GDP_RW_GAP``).
+        ``L_GDP_RW_GAP``; ``PRIM_T``, ``DIV`` e ``RS`` para as contas
+        fiscais).
     anual : list of dict
         Tabela anual da projeção (`rodada.tabela_anual`).
 
@@ -109,7 +115,8 @@ def calcular(ins, trimestres_hist, trimestres_proj, hist, proj, anual):
     -------
     dict
         ``pib_nominal`` (lista anual), ``trabalho``, ``inflacao_grupos`` e
-        ``demanda_oferta`` (trimestral e anual), para os blocos com insumos.
+        ``demanda_oferta`` e ``contas_fiscais`` (trimestral e anual), para os
+        blocos com insumos.
     """
     out = {}
     if ins.get("pib_nominal"):
@@ -121,4 +128,8 @@ def calcular(ins, trimestres_hist, trimestres_proj, hist, proj, anual):
         out["inflacao_grupos"] = inflacao_grupos.projetar(ins["inflacao_grupos"], trimestres_proj, proj)
     if ins.get("demanda_oferta"):
         out["demanda_oferta"] = demanda_oferta.projetar(ins["demanda_oferta"], trimestres_hist, trimestres_proj, hist, proj)
+    if ins.get("contas_fiscais"):
+        cf = contas_fiscais.projetar(ins["contas_fiscais"], trimestres_hist, trimestres_proj, hist, proj, out.get("pib_nominal"))
+        if cf:
+            out["contas_fiscais"] = cf
     return out

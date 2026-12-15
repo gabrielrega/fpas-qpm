@@ -26,6 +26,14 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 
 ::: satelites.trabalho.trabalho_modelo
 
+## Fiscal
+
+::: satelites.fiscal.rodar
+
+::: satelites.fiscal.ponte
+
+::: satelites.fiscal.fiscal_modelo
+
 ## Copom
 
 ::: satelites.copom.rodar

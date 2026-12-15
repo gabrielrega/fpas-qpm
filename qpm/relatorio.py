@@ -264,7 +264,10 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
                                         [("alim", "Alim. domicílio"), ("ind", "Industriais"), ("serv", "Serviços"), ("adm", "Administrados"), ("livres", "Livres")]),
                                        ("demanda_oferta", "Demanda e oferta (crescimento da média anual, %)",
                                         [("consumo", "Consumo"), ("governo", "Governo"), ("fbcf", "Investimento"), ("exportacoes", "Exportações"),
-                                         ("importacoes", "Importações"), ("agro", "Agro"), ("industria", "Indústria"), ("servicos", "Serviços")])]:
+                                         ("importacoes", "Importações"), ("agro", "Agro"), ("industria", "Indústria"), ("servicos", "Serviços")]),
+                                       ("contas_fiscais", "Contas fiscais (4º trimestre, 12 meses, % do PIB; + = superávit)",
+                                        [("primario", "Primário"), ("meta_gc", "Meta do gov. central"), ("juros", "Juros nominais"),
+                                         ("nominal", "Resultado nominal"), ("divida", "Dívida bruta"), ("primario_rs", "Primário (R$ bi)")])]:
             mc = {l["ano"]: l for l in (jc.get(chave) or {}).get("anual", [])}
             if not mc:
                 continue
@@ -273,9 +276,10 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
             L.append("|---" * (1 + len(colunas)) + "|")
             for a in anos:
                 if a in mc:
-                    L.append(f"| {a} | " + " | ".join(n(mc[a].get(k)) for k, _ in colunas) + " |")
+                    L.append(f"| {a} | " + " | ".join(n(mc[a].get(k), 2 if k == "meta_gc" else 1) for k, _ in colunas) + " |")
         L.append("*Grupos do IPCA: divisão do núcleo e do não-núcleo da casa, com as diferenças entre grupos voltando à média "
-                 "histórica. Demanda e oferta: elasticidades ao PIB, ao câmbio real e ao hiato dos EUA; os componentes não somam o PIB.*")
+                 "histórica. Demanda e oferta: elasticidades ao PIB, ao câmbio real e ao hiato dos EUA; os componentes não somam o PIB. "
+                 "Contas fiscais: primário e dívida do modelo; juros pela taxa implícita histórica em relação à Selic.*")
 
     # 2. Nota
     sec("Leitura do analista")

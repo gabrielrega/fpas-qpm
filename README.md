@@ -91,6 +91,8 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 - **Mercado de trabalho** (`satelites/trabalho`): desocupação, ocupação, rendimento e massa salarial da PNAD Contínua para 12 meses, com o emprego formal do Novo Caged como indicador antecedente; avaliação contra o passeio aleatório e o modelo sem o Caged. Não sugere tunes (`.github/workflows/satelite-trabalho.yml`).
 
+- **Fiscal** (`satelites/fiscal`): primário estrutural (elasticidade ao hiato do IBC-Br), impulso fiscal e trajetória do primário do setor público consolidado com convergência parcial ao resultado efetivo projetado na LDO (`satelites/fiscal/premissas.toml`), entre os cenários de inércia e de metas; dívida bruta por r − g. Sugere o primário (`PRIM_T`) dos oito próximos trimestres; modo condicionado ao hiato, à Selic, ao IPCA e ao PIB da casa. Compara com a LDO e o Focus (`.github/workflows/satelite-fiscal.yml`).
+
 - **Premissas externas — EUA** (`satelites/externo`): trajetórias para fed funds, CPI e hiato dos EUA a partir das medianas do FOMC (Summary of Economic Projections) e do PIB potencial do CBO, via FRED. Fed funds interpolado até as medianas de fim de ano e de longo prazo; CPI = inflação PCE do FOMC + diferença média CPI − PCE dos últimos 10 anos; hiato acumulado pela diferença entre o crescimento do FOMC e o potencial do CBO; no ano corrente, o trimestre que falta fecha o ano dado o realizado. Sem avaliação fora da amostra: são premissas de fontes oficiais. Edição nova quando as trajetórias mudam (`.github/workflows/satelite-externo.yml`).
 
 **Tunes.** Cada tune é exato e usa o choque da própria equação (Selic → choque de política, IPCA → choque de Phillips etc.). O choque é escolhido trimestre a trimestre e não é antecipado pelos agentes. Dois tunes no mesmo trimestre não podem usar o mesmo choque (ex.: IPCA 12 meses e IPCA trimestral).
@@ -107,7 +109,7 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 | Câmbio R$/US$ | BCB SGS 3698 (PTAX venda, média mensal) |
 | Meta percebida | BCB Focus, IPCA 3 anos à frente (Olinda) |
 | Focus 12 meses | BCB Focus, IPCA 12 meses à frente, suavizada (Olinda) |
-| Primário do governo geral | BCB SGS 5793 (NFSP primária em 12 meses, % do PIB, sinal trocado) |
+| Primário do setor público consolidado | BCB SGS 5793 (NFSP primária em 12 meses, % do PIB, sinal trocado) |
 | Dívida bruta do governo geral | BCB SGS 13762 (DBGG, % do PIB) |
 | Meta do CMN (referência e reserva) | em `qpm/dados.py` |
 | PIB e PIB potencial dos EUA | FRED GDPC1, GDPPOT (CBO) |

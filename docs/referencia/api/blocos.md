@@ -12,4 +12,6 @@ Contas feitas a partir da projeção do QPM, sem voltar para ela ([ADR 0022](../
 
 ::: blocos.demanda_oferta
 
+::: blocos.contas_fiscais
+
 ::: blocos.jusante

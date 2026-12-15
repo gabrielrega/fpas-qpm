@@ -1,0 +1,14 @@
+# Metas e projeções oficiais usadas como âncora do satélite fiscal (% do PIB).
+# Atualizar a cada LDO (abril) e a cada mudança de meta. Dados públicos.
+
+[ldo]
+fonte = "PLDO 2027, Anexo IV (metas fiscais e trajetória da dívida); meta de 2026 da LDO 2026"
+data = "2026-04-15"
+tolerancia = 0.25
+# Meta de resultado primário do governo central, centro da banda
+meta_gc = { 2026 = 0.25, 2027 = 0.5, 2028 = 1.0, 2029 = 1.25, 2030 = 1.5 }
+# Resultado primário efetivo projetado na LDO (com as despesas fora da meta)
+efetivo_gc = { 2026 = -0.44, 2027 = 0.05, 2028 = 0.62, 2029 = 0.93, 2030 = 1.26 }
+efetivo_regionais = { 2026 = 0.24, 2027 = 0.04, 2028 = 0.03, 2029 = 0.04, 2030 = 0.05 }
+# Dívida bruta do governo geral projetada na LDO
+dbgg = { 2026 = 83.6, 2027 = 86.0, 2028 = 87.3, 2029 = 87.8, 2030 = 87.5 }
