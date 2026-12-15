@@ -44,6 +44,8 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0036](0036-contas-fiscais-a-jusante.md) | Contas fiscais a jusante: juros e resultado nominal pela taxa implícita histórica | 2026-12-15 | Aceita |
 | [0037](0037-spread-de-credito-no-modelo.md) | Spread de crédito no modelo central | 2026-12-15 | Aceita |
 | [0038](0038-satelite-de-credito.md) | Satélite de crédito: repasse da Selic ao spread e índice de condições financeiras | 2026-12-15 | Aceita |
+| [0039](0039-satelite-de-curva.md) | Satélite de curva: Nelson-Siegel no Tesouro Direto e prêmio de prazo pelo Focus | 2026-12-15 | Aceita |
+| [0040](0040-juros-de-mercado-a-jusante.md) | Juros de mercado a jusante: Selic da projeção mais prêmio de prazo que volta à média | 2026-12-15 | Aceita |
 
 ## Como escrever um ADR novo
 

@@ -1,0 +1,43 @@
+chave = "curva"
+nome = "Curva de juros"
+tema = "Financeiro"
+pergunta = "Quanto da curva de juros é expectativa de Selic e quanto é prêmio?"
+frequencia = "diária: edição nova a cada dia útil com taxas novas do Tesouro Direto"
+horizonte = "curva até 10 anos"
+agenda = "dias úteis, 18h23 de Brasília"
+modos = ["independente"]
+criterio = "passa se o ajuste de Nelson-Siegel da curva prefixada erra menos de 0,15 p.p. em média nos últimos 12 meses (o satélite mede, não projeta)"
+metodo = """
+Curvas prefixada (LTN e NTN-F) e real (NTN-B e NTN-B Principal) do último dia útil de cada mês,
+ajustadas pelo modelo de Nelson-Siegel com decaimento fixo (Diebold e Li). O prêmio de prazo é a
+taxa prefixada menos a Selic média esperada no horizonte, montada com a meta da Selic e as medianas
+de fim de ano do Focus. A inflação implícita compara as curvas prefixada e real.
+
+Projeção testada e descartada: o Nelson-Siegel dinâmico (AR(1) dos fatores) e o prêmio como
+previsor das taxas perdem para o passeio aleatório fora da amostra. Os títulos com cupom entram pela
+taxa interna de retorno, aproximação que achata um pouco a ponta longa.
+"""
+
+[[variaveis]]
+nome = "Taxas prefixadas de 1 a 5 anos"
+unidade = "% a.a."
+frequencia = "mensal (último dia útil)"
+
+[[variaveis]]
+nome = "Prêmio de prazo"
+unidade = "p.p."
+frequencia = "mensal"
+
+[[variaveis]]
+nome = "Juro real e inflação implícita"
+unidade = "% a.a."
+frequencia = "mensal"
+
+[ponte]
+variaveis = []
+descricao = "Sem tunes: o prêmio de prazo vai para o bloco a jusante de juros de mercado"
+
+[fontes]
+"Tesouro Direto" = "preços e taxas dos títulos (Tesouro Transparente, dados abertos)"
+"BCB SGS" = "meta da Selic (432)"
+"BCB Focus" = "medianas anuais da Selic de fim de ano e do IPCA (Olinda)"
