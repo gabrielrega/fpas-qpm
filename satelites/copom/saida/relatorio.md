@@ -1,6 +1,6 @@
 # Copom
 
-<span class='sub'>Edição 2026-12-11 · independente · meta até R8/2026; Focus de 11/12/2026 · gerada em 2026-12-15 10:35 UTC</span>
+<span class='sub'>Edição 2026-12-11 · independente · meta até R8/2026; Focus de 11/12/2026 · gerada em 2026-12-15 21:24 UTC</span>
 
 > O que o Copom faz nas próximas reuniões, e o que isso dá de Selic média por trimestre?
 
