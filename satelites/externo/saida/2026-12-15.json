@@ -1,0 +1,437 @@
+{
+ "modelo": "Premissas externas (EUA): medianas do FOMC e PIB potencial do CBO",
+ "nome": "EUA",
+ "origem": "FOMC (SEP), atualizado em 2026-12-09",
+ "gerado_em": "2026-12-15T04:09:58+00:00",
+ "trimestres": [
+  {
+   "trimestre": "2026Q4",
+   "RS_RW": 4.1,
+   "DLA_CPI_RW": 3.942,
+   "L_GDP_RW_GAP": 2.016
+  },
+  {
+   "trimestre": "2027Q1",
+   "RS_RW": 4.225,
+   "DLA_CPI_RW": 2.839,
+   "L_GDP_RW_GAP": 2.101
+  },
+  {
+   "trimestre": "2027Q2",
+   "RS_RW": 4.35,
+   "DLA_CPI_RW": 2.839,
+   "L_GDP_RW_GAP": 2.19
+  },
+  {
+   "trimestre": "2027Q3",
+   "RS_RW": 4.475,
+   "DLA_CPI_RW": 2.839,
+   "L_GDP_RW_GAP": 2.282
+  },
+  {
+   "trimestre": "2027Q4",
+   "RS_RW": 4.6,
+   "DLA_CPI_RW": 2.839,
+   "L_GDP_RW_GAP": 2.379
+  },
+  {
+   "trimestre": "2028Q1",
+   "RS_RW": 4.475,
+   "DLA_CPI_RW": 2.639,
+   "L_GDP_RW_GAP": 2.405
+  },
+  {
+   "trimestre": "2028Q2",
+   "RS_RW": 4.35,
+   "DLA_CPI_RW": 2.639,
+   "L_GDP_RW_GAP": 2.432
+  },
+  {
+   "trimestre": "2028Q3",
+   "RS_RW": 4.225,
+   "DLA_CPI_RW": 2.639,
+   "L_GDP_RW_GAP": 2.462
+  },
+  {
+   "trimestre": "2028Q4",
+   "RS_RW": 4.1,
+   "DLA_CPI_RW": 2.639,
+   "L_GDP_RW_GAP": 2.497
+  },
+  {
+   "trimestre": "2029Q1",
+   "RS_RW": 3.975,
+   "DLA_CPI_RW": 2.439,
+   "L_GDP_RW_GAP": 2.564
+  },
+  {
+   "trimestre": "2029Q2",
+   "RS_RW": 3.85,
+   "DLA_CPI_RW": 2.439,
+   "L_GDP_RW_GAP": 2.638
+  },
+  {
+   "trimestre": "2029Q3",
+   "RS_RW": 3.725,
+   "DLA_CPI_RW": 2.439,
+   "L_GDP_RW_GAP": 2.709
+  },
+  {
+   "trimestre": "2029Q4",
+   "RS_RW": 3.6,
+   "DLA_CPI_RW": 2.439,
+   "L_GDP_RW_GAP": 2.774
+  },
+  {
+   "trimestre": "2030Q1",
+   "RS_RW": 3.55,
+   "DLA_CPI_RW": 2.439,
+   "L_GDP_RW_GAP": 2.815
+  }
+ ],
+ "metodo": {
+  "cunha_cpi_pce": 0.44,
+  "fed_sep": {
+   "2026": 4.1,
+   "2027": 4.6,
+   "2028": 4.1,
+   "2029": 3.6
+  },
+  "fed_lp": 3.4,
+  "pce_sep": {
+   "2026": 3.7,
+   "2027": 2.4,
+   "2028": 2.2,
+   "2029": 2.0
+  },
+  "pce_lp": 2.0,
+  "pib_sep": {
+   "2026": 2.9,
+   "2027": 2.5,
+   "2028": 2.2,
+   "2029": 2.3
+  },
+  "pib_lp": 2.2,
+  "ultimo_hiato": {
+   "trimestre": "2026Q3",
+   "valor": 1.9
+  },
+  "ultimo_fed": {
+   "trimestre": "2026Q3",
+   "valor": 3.67
+  }
+ },
+ "fontes": {
+  "GDPC1": "FRED GDPC1",
+  "GDPPOT": "FRED GDPPOT",
+  "CPIAUCSL": "FRED CPIAUCSL",
+  "PCEPI": "FRED PCEPI",
+  "FEDFUNDS": "FRED FEDFUNDS",
+  "FEDTARMD": "FRED FEDTARMD",
+  "FEDTARMDLR": "FRED FEDTARMDLR",
+  "PCECTPIMD": "FRED PCECTPIMD",
+  "PCECTPIMDLR": "FRED PCECTPIMDLR",
+  "GDPC1MD": "FRED GDPC1MD",
+  "GDPC1MDLR": "FRED GDPC1MDLR"
+ },
+ "avaliacao": {
+  "aprovado": true,
+  "criterio": "premissa de fontes oficiais, sem avaliação fora da amostra"
+ },
+ "sugestoes": [
+  {
+   "var": "RS_RW",
+   "trimestre": "2026Q4",
+   "valor": 4.1,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2026Q4",
+   "valor": 3.942,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2026Q4",
+   "valor": 2.016,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2027Q1",
+   "valor": 4.225,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2027Q1",
+   "valor": 2.839,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2027Q1",
+   "valor": 2.101,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2027Q2",
+   "valor": 4.35,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2027Q2",
+   "valor": 2.839,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2027Q2",
+   "valor": 2.19,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2027Q3",
+   "valor": 4.475,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2027Q3",
+   "valor": 2.839,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2027Q3",
+   "valor": 2.282,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2027Q4",
+   "valor": 4.6,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2027Q4",
+   "valor": 2.839,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2027Q4",
+   "valor": 2.379,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2028Q1",
+   "valor": 4.475,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2028Q1",
+   "valor": 2.639,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2028Q1",
+   "valor": 2.405,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2028Q2",
+   "valor": 4.35,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2028Q2",
+   "valor": 2.639,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2028Q2",
+   "valor": 2.432,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2028Q3",
+   "valor": 4.225,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2028Q3",
+   "valor": 2.639,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2028Q3",
+   "valor": 2.462,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2028Q4",
+   "valor": 4.1,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2028Q4",
+   "valor": 2.639,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2028Q4",
+   "valor": 2.497,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2029Q1",
+   "valor": 3.975,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2029Q1",
+   "valor": 2.439,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2029Q1",
+   "valor": 2.564,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2029Q2",
+   "valor": 3.85,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2029Q2",
+   "valor": 2.439,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2029Q2",
+   "valor": 2.638,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2029Q3",
+   "valor": 3.725,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2029Q3",
+   "valor": 2.439,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2029Q3",
+   "valor": 2.709,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2029Q4",
+   "valor": 3.6,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2029Q4",
+   "valor": 2.439,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2029Q4",
+   "valor": 2.774,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  },
+  {
+   "var": "RS_RW",
+   "trimestre": "2030Q1",
+   "valor": 3.55,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "Fed funds"
+  },
+  {
+   "var": "DLA_CPI_RW",
+   "trimestre": "2030Q1",
+   "valor": 2.439,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "CPI"
+  },
+  {
+   "var": "L_GDP_RW_GAP",
+   "trimestre": "2030Q1",
+   "valor": 2.815,
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
+   "meses": "hiato"
+  }
+ ]
+}
