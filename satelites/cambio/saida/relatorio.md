@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-14 · independente · dados até 14/12/2026 · gerada em 2026-12-15 10:35 UTC</span>
+<span class='sub'>Edição 2026-12-14 · independente · dados até 14/12/2026 · gerada em 2026-12-15 11:50 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global?
 
