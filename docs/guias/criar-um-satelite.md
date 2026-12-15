@@ -1,42 +1,88 @@
 # Criar um satélite
 
-Um satélite é um modelo que roda à parte e só sugere tunes ([ADR 0015](../adr/0015-satelites-so-sugerem.md)). O roteiro abaixo segue os três satélites existentes.
+Um satélite é um modelo próprio que funciona sozinho, com relatório próprio, e pode alimentar o QPM com sugestões de tune ([ADR 0021](../adr/0021-satelites-como-produtos-independentes.md)). Nada entra sozinho na base ([ADR 0015](../adr/0015-satelites-so-sugerem.md)). O roteiro abaixo segue os satélites de IPCA, PIB e EUA.
 
 ## 1. Estrutura
 
 ```text
-satelites/<nome>/
-  __init__.py        # docstring do pacote
-  rodar.py           # roda o modelo e grava saida/
-  <nome>_modelo.py   # o modelo (se for grande)
-  saida/ultima.json  # última edição (o painel lê esta)
+satelites/<chave>/
+  __init__.py      # docstring do pacote
+  ficha.toml       # o que o satélite é (lida pelo painel e pela documentação)
+  modelo.py        # as contas (ou a pipeline espelhada da skill)
+  rodar.py         # linha de comando padrão: monta e grava a edição
+  ponte.py         # opcional: edição -> sugestões de tune do QPM
+  saida/           # edições gravadas (e saida/condicionado/, se houver)
 ```
 
-## 2. Saída
+## 2. Ficha
 
-`rodar.py` grava `saida/ultima.json` e uma cópia datada, só quando a informação muda (use `--forcar` para gravar mesmo assim). Campos que a interface usa:
+```toml
+chave = "copom"                       # igual ao nome da pasta
+nome = "Copom"
+tema = "Monetário e financeiro"       # agrupa os satélites no painel
+pergunta = "O que o Copom faz nas próximas reuniões?"
+frequencia = "a cada reunião e a cada Focus"
+horizonte = "próximas 4 reuniões"
+agenda = "dias úteis, 10h47"
+skill = ""                            # skill espelhada, se houver
+modos = ["independente", "condicionado"]
+criterio = "Brier score menor que o da regra ingênua (repetir a última decisão)"
+metodo = """Texto do método, em prosa."""
 
-| Campo | Conteúdo |
-|---|---|
-| `nome` | rótulo curto, usado nos motivos e nos grupos de sugestão |
-| `gerado_em` | data e hora ISO |
-| `sugestoes` | lista de `{var, trimestre, valor, fonte, meses}`; `var` precisa estar em `TUNAVEIS` e `valor` na unidade exibida |
-| `avaliacao` | `{aprovado: bool, criterio: str}`; para premissas sem teste, `criterio` começa com "premissa" |
+[ponte]                               # opcional
+variaveis = ["RS"]                    # variáveis tunáveis do QPM
+descricao = "Selic média do trimestre"
 
-O quadro detalhado na aba *Satélites* hoje é específico de cada satélite (`site/app.js`). A Fase 0 do [roadmap](../roadmap.md) troca isso pelo contrato de satélite ([ADR 0021](../adr/0021-satelites-como-produtos-independentes.md), proposto): ficha, três modos de uso (independente, ponte para o QPM e condicionado à casa) e camada comum de dados, avaliação e relatório. Este guia será refeito quando a Fase 0 for implementada.
+[condicionado]                        # obrigatório se houver o modo
+usa = ["D4L_CPI", "L_GDP_GAP"]        # variáveis da casa usadas
+descricao = "inflação e hiato da projeção da casa"
 
-## 3. Avaliação
+[fontes]
+"BCB SGS" = "meta Selic (432)"
+```
 
-Todo satélite de previsão precisa de avaliação pseudo-fora da amostra contra referências simples (sazonal ingênuo, AR(1), Focus). O critério de aprovação fica explícito em `avaliacao.criterio`.
+Os testes conferem os campos obrigatórios, que as variáveis da ponte são tunáveis e que, no modo condicionado, o satélite não sugere tune numa variável que recebeu da casa.
 
-## 4. Workflow
+## 3. Modos
 
-Copie um dos `satelite-*.yml`: agenda nos dias úteis, `concurrency: commits`, commit só quando `saida/` mudar. Inclua o nome do workflow no `workflow_run` de `pages.yml`, para o painel republicar.
+- **Independente:** só dados públicos. É o produto do satélite: relatório e página próprios.
+- **Condicionado:** refeito com premissas da projeção da casa vigente (`fpas.satelite.casa_vigente`). Grava em `saida/condicionado/`. A chave da edição inclui o nome da rodada, para que uma casa nova gere edição nova.
 
-## 5. Coleta
+A ponte para o QPM vale nos dois modos.
 
-Use a coleta do QPM (`qpm.dados.sgs`, `qpm.dados.fred`), que tenta de novo e guarda cópia local. Só dados públicos.
+## 4. Linha de comando e edição
 
-## 6. Documente
+```python
+from fpas import avaliacao as fav, dados as fdados, satelite as fs
 
-Docstrings NumPy (com unidades e frequência), uma seção em `docs/referencia/api/satelites.md`, a tabela "Onde estamos" do `ROADMAP.md`, o README e o CHANGELOG. Se o satélite replica uma skill, registre no `CLAUDE.md`.
+ficha = fs.ler_ficha(PASTA_SAT)
+a = fs.argumentos(ficha["nome"], ficha).parse_args(argv)   # --modo --casa --saida --forcar
+...
+ed = fs.edicao(ficha, identificador, a.modo, chave,
+               resumo=[...], tabelas=[fs.tabela(...)], graficos=[fs.grafico(...)],
+               avaliacao=fav.resumo(...), sugestoes=ponte.sugestoes(...),
+               informacao=fdados.informacao({...}), fontes={...})
+fs.gravar(PASTA_SAT, ed, a.forcar, a.saida)
+```
+
+`gravar` só grava se a `chave` mudou (salvo `--forcar`), mantém o histórico em `edicoes.json` e gera o relatório (Markdown, HTML imprimível, PNG dos gráficos e um CSV por tabela). Com `--saida DIR`, grava uma edição avulsa numa pasta, sem tocar no histórico: é o uso independente fora do FPAS.
+
+O painel monta a página do satélite a partir da ficha e da edição, sem código específico.
+
+## 5. Dados
+
+Use a coleta comum (`fpas.dados`): `serie_sgs`, `serie_fred`, `olinda`, `sgs_janelas` (séries diárias longas). Ela tenta de novo, guarda cópia local e devolve a fonte efetiva. Registre o conjunto de informação com `fdados.informacao`. Só dados públicos.
+
+## 6. Avaliação
+
+Todo satélite de previsão tem avaliação pseudo-fora da amostra contra referências simples (sazonal ingênuo, AR, passeio aleatório, regra ingênua, Focus quando houver), com `fav.metricas` e `fav.diebold_mariano`, e publica o resultado com `fav.resumo`. Premissas de fontes oficiais usam o status `"premissa"`.
+
+Depois que a casa usa uma sugestão e sai o dado, a avaliação ex post compara o erro da sugestão com o da base do modelo nos mesmos trimestres (`qpm.avaliar.uso_satelites`) e mostra o resultado na página do satélite.
+
+## 7. Workflow
+
+Copie um dos `satelite-*.yml`: agenda nos dias úteis, `concurrency: commits`, commit só quando `saida/` mudar. Se houver modo condicionado, rode os dois modos e acrescente o gatilho `workflow_run` do *Congelar projeção da casa*. Inclua o nome do workflow no `workflow_run` de `pages.yml`.
+
+## 8. Documente
+
+Docstrings NumPy (com unidades e frequência), uma seção em `docs/referencia/api/satelites.md`, ADR da especificação, `ROADMAP.md`, README e CHANGELOG. Se o satélite replica uma skill, registre no `CLAUDE.md`.

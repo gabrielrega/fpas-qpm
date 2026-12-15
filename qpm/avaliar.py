@@ -141,6 +141,105 @@ def avaliar(rodada: dict, estado_r: dict, estado_agora: dict, base_agora: pd.Dat
     return out
 
 
+# Fonte do tune -> satélite, para rodadas anteriores ao registro de origem
+_PREFIXOS = {"satélite IPCA": "ipca", "IPCA divulgado": "ipca", "satélite PIB": "pib", "premissas EUA": "externo"}
+
+
+def origem_do_tune(t):
+    """Satélite e edição de onde veio um tune.
+
+    Usa o campo ``origem`` gravado pelo painel (desde a 1.2.0); nas rodadas
+    anteriores, reconhece o satélite pelo início do motivo.
+
+    Parameters
+    ----------
+    t : dict
+        Tune da rodada (``var``, ``trimestre``, ``valor``, ``motivo`` e,
+        opcionalmente, ``origem``).
+
+    Returns
+    -------
+    dict or None
+        ``{"satelite", "edicao", "modo"}``, ou ``None`` se o tune é julgamento
+        do analista.
+    """
+    o = t.get("origem")
+    if isinstance(o, dict) and o.get("satelite"):
+        return {"satelite": o["satelite"], "edicao": o.get("edicao"), "modo": o.get("modo", "independente")}
+    m = t.get("motivo") or ""
+    for p, chave in _PREFIXOS.items():
+        if m.startswith(p):
+            return {"satelite": chave, "edicao": None, "modo": "independente"}
+    return None
+
+
+def uso_satelites(rodada: dict, estado_r: dict, estado_agora: dict) -> list:
+    """Desempenho das sugestões de satélite aplicadas numa rodada.
+
+    Para cada tune que veio de um satélite e cujo trimestre já tem dado,
+    compara o valor sugerido com o realizado e com a base do modelo da rodada.
+
+    Parameters
+    ----------
+    rodada : dict
+        Resultado congelado.
+    estado_r : dict
+        Estado da vintage de base da rodada.
+    estado_agora : dict
+        Estado da vintage mais recente.
+
+    Returns
+    -------
+    list of dict
+        Uma linha por tune avaliável: satélite, edição, variável, trimestre,
+        sugerido, base, realizado e os erros (realizado − sugerido e
+        realizado − base), na unidade exibida.
+    """
+    proj, hist = estado_r["trimestres_proj"], estado_agora["trimestres_hist"]
+    linhas = []
+    for t in rodada.get("tunes", []):
+        o = origem_do_tune(t)
+        v, q = t.get("var"), t.get("trimestre")
+        if not o or q not in hist or q not in proj or v not in estado_agora["hist"] or v not in estado_r["base"]:
+            continue
+        real = estado_agora["hist"][v][hist.index(q)]
+        base = estado_r["base"][v][proj.index(q)]
+        if real is None or base is None:
+            continue
+        sug = float(t["valor"])
+        linhas.append({"rodada": rodada.get("rodada"), "arquivo": rodada.get("arquivo"), **o, "var": v, "trimestre": q,
+                       "sugerido": sug, "base": base, "realizado": real,
+                       "erro_satelite": round(real - sug, 4), "erro_base": round(real - base, 4)})
+    return linhas
+
+
+def resumo_satelites(linhas: list) -> dict:
+    """Agrega o uso dos satélites em todas as rodadas.
+
+    Parameters
+    ----------
+    linhas : list of dict
+        Saídas de `uso_satelites` de todas as rodadas.
+
+    Returns
+    -------
+    dict
+        Por satélite: ``n``, ``rmse_satelite``, ``rmse_base`` (mesmos
+        trimestres e variáveis), ``ganho`` (``rmse_base − rmse_satelite``;
+        positivo quando usar o satélite melhorou a projeção) e as linhas.
+    """
+    out = {}
+    for l in linhas:
+        out.setdefault(l["satelite"], []).append(l)
+    res = {}
+    for sat, ls in out.items():
+        es = np.array([l["erro_satelite"] for l in ls]); eb = np.array([l["erro_base"] for l in ls])
+        rs, rb = float(np.sqrt(np.mean(es ** 2))), float(np.sqrt(np.mean(eb ** 2)))
+        res[sat] = {"n": len(ls), "rmse_satelite": round(rs, 4), "rmse_base": round(rb, 4),
+                    "ganho": round(rb - rs, 4), "linhas": ls}
+    return res
+
+
 def avaliar_todas(raiz: Path = RAIZ):
     """Avalia todas as rodadas congeladas contra a vintage mais recente.
 
@@ -168,7 +267,10 @@ def avaliar_todas(raiz: Path = RAIZ):
         ev = raiz / "vintages" / r["base_vintage"] / "estado.json"
         if not ev.exists():
             continue
-        res.append(avaliar(r, json.loads(ev.read_text()), agora, base))
+        est_r = json.loads(ev.read_text())
+        a = avaliar(r, est_r, agora, base)
+        a["satelites"] = uso_satelites(r, est_r, agora)
+        res.append(a)
     return res
 
 

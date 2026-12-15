@@ -41,12 +41,15 @@ O câmbio real é bilateral: PTAX × CPI dos EUA / IPCA ([ADR 0018](../adr/0018-
 
 ## Convenções da tabela anual
 
-| Coluna | Conta |
-|---|---|
-| PIB (%) | crescimento da média anual do nível |
-| IPCA (%) | 4º trimestre sobre o 4º trimestre do ano anterior, dessazonalizado |
-| Selic 4º tri (%) | média do 4º trimestre |
-| R$/US$ 4º tri | média do 4º trimestre |
-| Hiato médio (%) | média do ano |
+O painel mostra a tabela anual em duas definições (seletor *Definição do mercado* / *Do modelo*):
 
-No Focus, o IPCA é dezembro sobre dezembro e Selic e câmbio são de fim de ano; as comparações com a casa carregam essa diferença de definição.
+| Coluna | Definição do modelo | Definição do mercado (padrão) |
+|---|---|---|
+| PIB (%) | crescimento da média anual do nível | igual |
+| IPCA (%) | dezembro sobre dezembro, dessazonalizado | igual |
+| Selic (%) | média do 4º tri (Selic efetiva) | meta no fim do ano |
+| Câmbio (R$/US$) | média do 4º tri | média da PTAX de dezembro |
+| Médias anuais | — | Selic e câmbio, média do ano |
+| Hiato médio (%) | média do ano | — |
+
+O IPCA anual do modelo já é dezembro sobre dezembro: o IPCA tri anualizado é a soma das variações mensais dessazonalizadas, e a variação em 4 trimestres do 4º tri soma os 12 meses do ano (em 2006–2025, 0,02 p.p. de diferença para o IPCA oficial). Na definição do mercado, Selic e câmbio são estimados das médias trimestrais pelo bloco a jusante `blocos.mercado`, com erros históricos de 0,21 p.p. (Selic) e R$ 0,09 (câmbio). As comparações com o Focus só aparecem nessa definição, porque o Focus pergunta a meta no fim do ano e a média de dezembro.

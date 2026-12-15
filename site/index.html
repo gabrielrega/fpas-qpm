@@ -38,7 +38,10 @@
         <h2 id="titulo-visao">Projeção da casa</h2>
         <p class="sub" id="sub-visao"></p>
       </div>
-      <div class="seletor" id="sel-ano" role="radiogroup" aria-label="Ano"></div>
+      <div class="controles-graf">
+        <div class="seletor pequeno" data-def role="radiogroup" aria-label="Definição"></div>
+        <div class="seletor" id="sel-ano" role="radiogroup" aria-label="Ano"></div>
+      </div>
     </div>
     <div class="kpis" id="kpis"></div>
     <div id="alerta-revisao"></div>
@@ -57,7 +60,10 @@
     <article class="cartao">
       <div class="cabeca-cartao">
         <h3>Tabela anual</h3>
-        <div class="seletor pequeno" id="sel-tabela" role="radiogroup" aria-label="Conteúdo da tabela"></div>
+        <div class="controles-graf">
+          <div class="seletor pequeno" data-def role="radiogroup" aria-label="Definição"></div>
+          <div class="seletor pequeno" id="sel-tabela" role="radiogroup" aria-label="Conteúdo da tabela"></div>
+        </div>
       </div>
       <div class="rolagem" id="tabela-visao"></div>
       <p class="nota" id="nota-tabela-visao"></p>
@@ -110,7 +116,10 @@
     <article class="cartao">
       <div class="cabeca-cartao">
         <h3>Tabela anual: sua versão</h3>
-        <div class="seletor pequeno" id="sel-comp" role="radiogroup" aria-label="Comparar com"></div>
+        <div class="controles-graf">
+          <div class="seletor pequeno" data-def role="radiogroup" aria-label="Definição"></div>
+          <div class="seletor pequeno" id="sel-comp" role="radiogroup" aria-label="Comparar com"></div>
+        </div>
       </div>
       <div class="rolagem" id="tabela-montar"></div>
     </article>
@@ -140,10 +149,13 @@
     <div class="cabeca-secao">
       <div>
         <h2>Satélites</h2>
-        <p class="sub">Modelos de curto prazo que rodam à parte e só sugerem tunes. Nada entra sozinho na base: aplique na aba <a href="#montar">Montar a projeção</a>.</p>
+        <p class="sub">Modelos próprios que funcionam sozinhos, com relatório próprio, e alimentam o QPM com sugestões de tune. Nada entra sozinho na base: aplique na aba <a href="#montar">Montar a projeção</a>. Alguns têm também uma edição condicionada à projeção da casa.</p>
       </div>
     </div>
-    <div id="lista-satelites"></div>
+    <div class="rodadas-layout">
+      <div id="lista-satelites" class="lista-rodadas"></div>
+      <div id="detalhe-satelite" class="detalhe-rodada"></div>
+    </div>
   </section>
 
   <!-- ===================== RODADAS ===================== -->

@@ -1,0 +1,955 @@
+{
+ "satelite": "ipca",
+ "nome": "IPCA bottom-up",
+ "edicao": "2026-11",
+ "modo": "condicionado",
+ "casa": "2026-12-gabriel-rega-202612142154.resultado.json",
+ "origem": "IPCA até 2026-11; Focus de 2026-12-11",
+ "chave": {
+  "origem": "2026-11",
+  "casa": "2026-12-gabriel-rega-202612142154.resultado.json"
+ },
+ "gerado_em": "2026-12-15T04:53:21+00:00",
+ "resumo": [
+  "IPCA de 5,0% em 2026 (Focus: 5,2%)",
+  "IPCA de 4,9% em 2027 (Focus: 5,3%)",
+  "Próximo mês (2026-12): 0,49%; Focus 0,70%",
+  "Condicionado ao câmbio da projeção da casa (2026-12-gabriel-rega-202612142154.resultado.json)."
+ ],
+ "tabelas": [
+  {
+   "chave": "anual",
+   "titulo": "Projeção anual",
+   "colunas": [
+    "Ano",
+    "IPCA",
+    "Faixa de 80%",
+    "Focus",
+    "Livres",
+    "Administrados"
+   ],
+   "linhas": [
+    [
+     "2026",
+     4.99,
+     "4,7 a 5,3",
+     5.2,
+     5.39,
+     3.81
+    ],
+    [
+     "2027",
+     4.94,
+     "2,9 a 7,0",
+     5.3188,
+     4.89,
+     5.07
+    ]
+   ],
+   "nota": "% no ano, dezembro sobre dezembro.",
+   "decimais": 1
+  },
+  {
+   "chave": "mensal",
+   "titulo": "Projeção mensal",
+   "colunas": [
+    "Mês",
+    "IPCA",
+    "Livres",
+    "Alim. domicílio",
+    "Industriais",
+    "Serviços",
+    "Administrados",
+    "Focus"
+   ],
+   "linhas": [
+    [
+     "2026-12",
+     0.495,
+     0.706,
+     1.48,
+     0.255,
+     0.643,
+     -0.106,
+     0.697
+    ],
+    [
+     "2027-01",
+     0.421,
+     0.485,
+     1.156,
+     -0.075,
+     0.53,
+     0.237,
+     0.67
+    ],
+    [
+     "2027-02",
+     0.664,
+     0.68,
+     0.37,
+     0.092,
+     1.171,
+     0.617,
+     0.865
+    ],
+    [
+     "2027-03",
+     0.438,
+     0.395,
+     0.777,
+     0.115,
+     0.395,
+     0.56,
+     0.55
+    ],
+    [
+     "2027-04",
+     0.437,
+     0.421,
+     0.71,
+     0.291,
+     0.372,
+     0.48,
+     0.5
+    ],
+    [
+     "2027-05",
+     0.381,
+     0.315,
+     0.422,
+     0.286,
+     0.284,
+     0.573,
+     0.37
+    ],
+    [
+     "2027-06",
+     0.28,
+     0.263,
+     0.209,
+     0.017,
+     0.432,
+     0.33,
+     0.265
+    ],
+    [
+     "2027-07",
+     0.266,
+     0.227,
+     0.002,
+     0.001,
+     0.459,
+     0.379,
+     0.27
+    ],
+    [
+     "2027-08",
+     0.175,
+     0.184,
+     -0.17,
+     0.229,
+     0.313,
+     0.15,
+     0.149
+    ],
+    [
+     "2027-09",
+     0.338,
+     0.291,
+     0.091,
+     0.223,
+     0.417,
+     0.475,
+     0.308
+    ],
+    [
+     "2027-10",
+     0.425,
+     0.45,
+     0.608,
+     0.38,
+     0.423,
+     0.355,
+     0.349
+    ],
+    [
+     "2027-11",
+     0.425,
+     0.424,
+     0.73,
+     0.168,
+     0.441,
+     0.428,
+     0.3
+    ],
+    [
+     "2027-12",
+     0.58,
+     0.653,
+     0.895,
+     0.451,
+     0.665,
+     0.372,
+     0.52
+    ]
+   ],
+   "nota": "Variação mensal, %, sem ajuste sazonal. Focus: mediana do último boletim.",
+   "decimais": 2
+  },
+  {
+   "chave": "trimestres",
+   "titulo": "Trimestres para o QPM",
+   "colunas": [
+    "Trimestre",
+    "IPCA",
+    "Núcleo",
+    "Alim. + adm.",
+    "Meses"
+   ],
+   "linhas": [
+    [
+     "2026T3",
+     3.275,
+     4.765,
+     1.203,
+     "07/26 obs, 08/26 obs, 09/26 obs"
+    ],
+    [
+     "2026T4",
+     3.391,
+     1.371,
+     6.318,
+     "10/26 obs, 11/26 obs, 12/26 proj"
+    ],
+    [
+     "2027T1",
+     5.639,
+     4.497,
+     7.278,
+     "01/27 proj, 02/27 proj, 03/27 proj"
+    ]
+   ],
+   "nota": "Tri anualizado e dessazonalizado, %. Núcleo = industriais + serviços; alim. + adm. por diferença.",
+   "decimais": 1
+  }
+ ],
+ "graficos": [
+  {
+   "chave": "ipca-mensal",
+   "titulo": "IPCA mensal",
+   "x": [
+    "12/24",
+    "01/25",
+    "02/25",
+    "03/25",
+    "04/25",
+    "05/25",
+    "06/25",
+    "07/25",
+    "08/25",
+    "09/25",
+    "10/25",
+    "11/25",
+    "12/25",
+    "01/26",
+    "02/26",
+    "03/26",
+    "04/26",
+    "05/26",
+    "06/26",
+    "07/26",
+    "08/26",
+    "09/26",
+    "10/26",
+    "11/26",
+    "12/26",
+    "01/27",
+    "02/27",
+    "03/27",
+    "04/27",
+    "05/27",
+    "06/27",
+    "07/27",
+    "08/27",
+    "09/27",
+    "10/27",
+    "11/27",
+    "12/27"
+   ],
+   "series": [
+    {
+     "nome": "observado",
+     "valores": [
+      0.52,
+      0.16,
+      1.31,
+      0.56,
+      0.43,
+      0.26,
+      0.24,
+      0.26,
+      -0.11,
+      0.48,
+      0.09,
+      0.18,
+      0.33,
+      0.33,
+      0.7,
+      0.88,
+      0.67,
+      0.58,
+      0.16,
+      0.07,
+      -0.32,
+      0.82,
+      0.14,
+      0.36,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nome": "projeção",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.36,
+      0.495,
+      0.421,
+      0.664,
+      0.438,
+      0.437,
+      0.381,
+      0.28,
+      0.266,
+      0.175,
+      0.338,
+      0.425,
+      0.425,
+      0.58
+     ],
+     "cor": "#c2571a"
+    },
+    {
+     "nome": "Focus",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.697,
+      0.67,
+      0.865,
+      0.55,
+      0.5,
+      0.37,
+      0.265,
+      0.27,
+      0.149,
+      0.308,
+      0.349,
+      0.3,
+      0.52
+     ],
+     "estilo": "tracejado",
+     "cor": "#9aa0a3"
+    }
+   ],
+   "unidade": "% no mês",
+   "nota": ""
+  },
+  {
+   "chave": "ipca-12m",
+   "titulo": "IPCA 12 meses",
+   "x": [
+    "12/24",
+    "01/25",
+    "02/25",
+    "03/25",
+    "04/25",
+    "05/25",
+    "06/25",
+    "07/25",
+    "08/25",
+    "09/25",
+    "10/25",
+    "11/25",
+    "12/25",
+    "01/26",
+    "02/26",
+    "03/26",
+    "04/26",
+    "05/26",
+    "06/26",
+    "07/26",
+    "08/26",
+    "09/26",
+    "10/26",
+    "11/26",
+    "12/26",
+    "01/27",
+    "02/27",
+    "03/27",
+    "04/27",
+    "05/27",
+    "06/27",
+    "07/27",
+    "08/27",
+    "09/27",
+    "10/27",
+    "11/27",
+    "12/27"
+   ],
+   "series": [
+    {
+     "nome": "observado",
+     "valores": [
+      4.83,
+      4.56,
+      5.06,
+      5.48,
+      5.53,
+      5.32,
+      5.35,
+      5.23,
+      5.13,
+      5.17,
+      4.68,
+      4.46,
+      4.26,
+      4.44,
+      3.81,
+      4.14,
+      4.39,
+      4.72,
+      4.64,
+      4.44,
+      4.22,
+      4.58,
+      4.63,
+      4.82,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nome": "projeção",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      4.82,
+      4.99,
+      5.08,
+      5.05,
+      4.59,
+      4.34,
+      4.14,
+      4.26,
+      4.47,
+      4.99,
+      4.48,
+      4.78,
+      4.85,
+      4.94
+     ],
+     "cor": "#c2571a"
+    }
+   ],
+   "unidade": "%",
+   "nota": ""
+  }
+ ],
+ "avaliacao": {
+  "status": "passa",
+  "aprovado": true,
+  "criterio": "o bottom-up bate o sazonal ingênuo em h = 1 e h = 3 (RMSE mensal, ex-COVID)",
+  "tabela": {
+   "titulo": "Avaliação fora da amostra",
+   "colunas": [
+    "Horizonte",
+    "Bottom-up",
+    "Direto",
+    "Sazonal ingênuo",
+    "Focus"
+   ],
+   "linhas": [
+    [
+     "1 mês",
+     0.28,
+     0.296,
+     0.359,
+     0.169
+    ],
+    [
+     "3 meses",
+     0.305,
+     0.316,
+     0.361,
+     0.311
+    ],
+    [
+     "6 meses",
+     0.326,
+     0.325,
+     0.365,
+     0.332
+    ],
+    [
+     "12 meses",
+     0.336,
+     0.337,
+     0.373,
+     0.339
+    ]
+   ],
+   "nota": "Pseudo-OOS desde dez/2012, sem 2020–21. O Focus tem cerca de 15 dias a mais de informação.",
+   "unidade": "RMSE mensal, p.p."
+  }
+ },
+ "sugestoes": [
+  {
+   "var": "DLA_CPI",
+   "trimestre": "2026Q3",
+   "valor": 3.275,
+   "fonte": "IPCA divulgado",
+   "meses": "07/26 obs, 08/26 obs, 09/26 obs",
+   "detalhe": "07/26 obs, 08/26 obs, 09/26 obs",
+   "banda": null
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2026Q3",
+   "valor": 4.765,
+   "fonte": "IPCA divulgado",
+   "meses": "07/26 obs, 08/26 obs, 09/26 obs",
+   "detalhe": "07/26 obs, 08/26 obs, 09/26 obs",
+   "banda": null
+  },
+  {
+   "var": "DLA_CPI",
+   "trimestre": "2026Q4",
+   "valor": 3.391,
+   "fonte": "satélite IPCA bottom-up, origem 2026-11 (condicionado à casa)",
+   "meses": "10/26 obs, 11/26 obs, 12/26 proj",
+   "detalhe": "10/26 obs, 11/26 obs, 12/26 proj",
+   "banda": [
+    1.5486,
+    5.2334
+   ]
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2026Q4",
+   "valor": 1.371,
+   "fonte": "satélite IPCA bottom-up, origem 2026-11 (condicionado à casa)",
+   "meses": "10/26 obs, 11/26 obs, 12/26 proj",
+   "detalhe": "10/26 obs, 11/26 obs, 12/26 proj",
+   "banda": null
+  },
+  {
+   "var": "DLA_CPI",
+   "trimestre": "2027Q1",
+   "valor": 5.639,
+   "fonte": "satélite IPCA bottom-up, origem 2026-11 (condicionado à casa)",
+   "meses": "01/27 proj, 02/27 proj, 03/27 proj",
+   "detalhe": "01/27 proj, 02/27 proj, 03/27 proj",
+   "banda": [
+    2.1826,
+    9.0954
+   ]
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2027Q1",
+   "valor": 4.497,
+   "fonte": "satélite IPCA bottom-up, origem 2026-11 (condicionado à casa)",
+   "meses": "01/27 proj, 02/27 proj, 03/27 proj",
+   "detalhe": "01/27 proj, 02/27 proj, 03/27 proj",
+   "banda": null
+  }
+ ],
+ "informacao": {
+  "ipca": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "1c5c8013eafb"
+  },
+  "alim": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "abb69b08bd5f"
+  },
+  "ind": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "aa99f1842766"
+  },
+  "serv": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "5e50a587da6f"
+  },
+  "adm": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "30a37814598c"
+  },
+  "ptax": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "1f7f17733dcd"
+  },
+  "icbr": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "cdab86d23a1c"
+  },
+  "exp12": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "191550474ff8"
+  }
+ },
+ "fontes": {
+  "Focus": "BCB Olinda, boletim de 2026-12-11",
+  "dessazonalização": "fatores implícitos do IBGE (SIDRA 118)"
+ },
+ "avisos": [],
+ "dados": {
+  "mensal": {
+   "2026-12": {
+    "alim": 1.48,
+    "ind": 0.255,
+    "serv": 0.643,
+    "adm": -0.106,
+    "ipca": 0.495,
+    "livres": 0.706,
+    "rmse_h": 0.28,
+    "focus": 0.697
+   },
+   "2027-01": {
+    "alim": 1.156,
+    "ind": -0.075,
+    "serv": 0.53,
+    "adm": 0.237,
+    "ipca": 0.421,
+    "livres": 0.485,
+    "rmse_h": 0.302,
+    "focus": 0.67
+   },
+   "2027-02": {
+    "alim": 0.37,
+    "ind": 0.092,
+    "serv": 1.171,
+    "adm": 0.617,
+    "ipca": 0.664,
+    "livres": 0.68,
+    "rmse_h": 0.305,
+    "focus": 0.865
+   },
+   "2027-03": {
+    "alim": 0.777,
+    "ind": 0.115,
+    "serv": 0.395,
+    "adm": 0.56,
+    "ipca": 0.438,
+    "livres": 0.395,
+    "rmse_h": 0.314,
+    "focus": 0.55
+   },
+   "2027-04": {
+    "alim": 0.71,
+    "ind": 0.291,
+    "serv": 0.372,
+    "adm": 0.48,
+    "ipca": 0.437,
+    "livres": 0.421,
+    "rmse_h": 0.323,
+    "focus": 0.5
+   },
+   "2027-05": {
+    "alim": 0.422,
+    "ind": 0.286,
+    "serv": 0.284,
+    "adm": 0.573,
+    "ipca": 0.381,
+    "livres": 0.315,
+    "rmse_h": 0.326,
+    "focus": 0.37
+   },
+   "2027-06": {
+    "alim": 0.209,
+    "ind": 0.017,
+    "serv": 0.432,
+    "adm": 0.33,
+    "ipca": 0.28,
+    "livres": 0.263,
+    "rmse_h": 0.327,
+    "focus": 0.265
+   },
+   "2027-07": {
+    "alim": 0.002,
+    "ind": 0.001,
+    "serv": 0.459,
+    "adm": 0.379,
+    "ipca": 0.266,
+    "livres": 0.227,
+    "rmse_h": 0.329,
+    "focus": 0.27
+   },
+   "2027-08": {
+    "alim": -0.17,
+    "ind": 0.229,
+    "serv": 0.313,
+    "adm": 0.15,
+    "ipca": 0.175,
+    "livres": 0.184,
+    "rmse_h": 0.329,
+    "focus": 0.149
+   },
+   "2027-09": {
+    "alim": 0.091,
+    "ind": 0.223,
+    "serv": 0.417,
+    "adm": 0.475,
+    "ipca": 0.338,
+    "livres": 0.291,
+    "rmse_h": 0.329,
+    "focus": 0.308
+   },
+   "2027-10": {
+    "alim": 0.608,
+    "ind": 0.38,
+    "serv": 0.423,
+    "adm": 0.355,
+    "ipca": 0.425,
+    "livres": 0.45,
+    "rmse_h": 0.333,
+    "focus": 0.349
+   },
+   "2027-11": {
+    "alim": 0.73,
+    "ind": 0.168,
+    "serv": 0.441,
+    "adm": 0.428,
+    "ipca": 0.425,
+    "livres": 0.424,
+    "rmse_h": 0.336,
+    "focus": 0.3
+   },
+   "2027-12": {
+    "alim": 0.895,
+    "ind": 0.451,
+    "serv": 0.665,
+    "adm": 0.372,
+    "ipca": 0.58,
+    "livres": 0.653,
+    "rmse_h": 0.337,
+    "focus": 0.52
+   }
+  },
+  "anual": {
+   "2026": {
+    "k": 1,
+    "ipca": 4.99,
+    "livres": 5.39,
+    "adm": 3.81,
+    "rmse": 0.23,
+    "b80": [
+     4.69,
+     5.28
+    ],
+    "b95": [
+     4.54,
+     5.44
+    ],
+    "focus": {
+     "ipca": 5.2,
+     "livres": 5.4987,
+     "adm": 4.2711
+    }
+   },
+   "2027": {
+    "k": 13,
+    "ipca": 4.94,
+    "livres": 4.89,
+    "adm": 5.07,
+    "rmse": 1.588,
+    "b80": [
+     2.9,
+     6.97
+    ],
+    "b95": [
+     1.83,
+     8.05
+    ],
+    "focus": {
+     "ipca": 5.3188,
+     "livres": 5.3022,
+     "adm": 5.012
+    }
+   }
+  },
+  "trimestres": [
+   {
+    "trimestre": "2026Q3",
+    "DLA_CPI": 3.275,
+    "DLA_CPIX": 4.765,
+    "DLA_CPIN": 1.203,
+    "meses": "07/26 obs, 08/26 obs, 09/26 obs",
+    "meses_projetados": 0
+   },
+   {
+    "trimestre": "2026Q4",
+    "DLA_CPI": 3.391,
+    "DLA_CPIX": 1.371,
+    "DLA_CPIN": 6.318,
+    "meses": "10/26 obs, 11/26 obs, 12/26 proj",
+    "meses_projetados": 1
+   },
+   {
+    "trimestre": "2027Q1",
+    "DLA_CPI": 5.639,
+    "DLA_CPIX": 4.497,
+    "DLA_CPIN": 7.278,
+    "meses": "01/27 proj, 02/27 proj, 03/27 proj",
+    "meses_projetados": 3
+   }
+  ],
+  "pesos": {
+   "alim": 0.1574,
+   "ind": 0.2204,
+   "serv": 0.3626,
+   "adm": 0.2596
+  },
+  "eventos": [
+   {
+    "date": "2026-08",
+    "impacto_ipca_pp": -0.33,
+    "desc": "Bonus de Itaipu nas faturas de agosto"
+   },
+   {
+    "date": "2026-09",
+    "impacto_ipca_pp": 0.33,
+    "desc": "Fim do bonus de Itaipu (reversao)"
+   }
+  ],
+  "checagem": {
+   "erro_identidade_livres_pp": 0.0035,
+   "erro_identidade_ipca_pp": 0.0045
+  },
+  "focus_data": "2026-12-11",
+  "delta_ancora_pp_mes": 0.0361,
+  "rmse_mensal_ex_covid": {
+   "1": {
+    "bottom_up": 0.28,
+    "direto": 0.296,
+    "sazonal": 0.359,
+    "focus": 0.169
+   },
+   "3": {
+    "bottom_up": 0.305,
+    "direto": 0.316,
+    "sazonal": 0.361,
+    "focus": 0.311
+   },
+   "6": {
+    "bottom_up": 0.326,
+    "direto": 0.325,
+    "sazonal": 0.365,
+    "focus": 0.332
+   },
+   "12": {
+    "bottom_up": 0.336,
+    "direto": 0.337,
+    "sazonal": 0.373,
+    "focus": 0.339
+   }
+  }
+ }
+}

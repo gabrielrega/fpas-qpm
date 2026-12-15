@@ -1,7 +1,7 @@
 # ADR 0021 — Satélites como produtos independentes, com ponte para o QPM
 
-- **Status:** Proposta
-- **Data da decisão:** 2026-12-15 (proposta)
+- **Status:** Aceita (implementada na 1.2.0)
+- **Data da decisão:** 2026-12-15
 - **Origem:** revisão do roadmap dos satélites
 
 ## Contexto

@@ -232,8 +232,18 @@ button.x:hover { color: var(--alerta); }
 tr.preferido td { font-weight: 650; }
 tr.preferido td:first-child::before { content: "★ "; color: var(--casa); }
 
+/* ---------- satélites ---------- */
+.destaques { margin: 6px 0 10px; padding-left: 18px; font-size: 14px; }
+.destaques li { margin: 2px 0; }
+.sat-graficos { grid-template-columns: 1fr 1fr; margin: 8px 0 4px; }
+.sat-graficos .graf { box-shadow: none; }
+.sat-graficos .area { height: 230px; }
+@media (max-width: 1080px) { .sat-graficos { grid-template-columns: 1fr; } }
+
 /* ---------- rodadas ---------- */
-.rodadas-layout { display: grid; grid-template-columns: 320px 1fr; gap: 14px; align-items: start; }
+.rodadas-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 14px; align-items: start; }
+.detalhe-rodada, .lista-rodadas { min-width: 0; }
+.sat-cab .acoes { max-width: 100%; }
 .lista-rodadas { display: grid; gap: 8px; position: sticky; top: calc(var(--topo, 92px) + 16px); }
 .rodada-card { display: block; width: 100%; text-align: left; background: var(--cartao); color: var(--texto); border: 1px solid var(--linha);
   border-radius: var(--raio); padding: 10px 12px; cursor: pointer; font: inherit; box-shadow: var(--sombra); }
@@ -262,7 +272,7 @@ dl.conv dd { margin: 0; }
   .grade2, .grade2.larga-esq { grid-template-columns: 1fr; }
   .grade2 > .cartao { margin-bottom: 0; }
   .grade2 { margin-bottom: 14px; }
-  .rodadas-layout { grid-template-columns: 1fr; }
+  .rodadas-layout { grid-template-columns: minmax(0, 1fr); }
   .lista-rodadas { position: static; }
 }
 @media (max-width: 640px) {

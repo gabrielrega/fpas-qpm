@@ -1,0 +1,41 @@
+chave = "externo"
+nome = "Premissas externas (EUA)"
+tema = "Setor externo e câmbio"
+pergunta = "Que trajetórias de juros, inflação e hiato dos EUA usar no bloco externo?"
+frequencia = "a cada reunião do FOMC com projeções ou dado novo"
+horizonte = "12 trimestres"
+agenda = "dias úteis, 11h17 de Brasília"
+skill = ""
+modos = ["independente"]
+criterio = "premissa de fontes oficiais, sem avaliação fora da amostra"
+metodo = """
+Fed funds: interpolação linear entre a última média trimestral do fed funds efetivo, as medianas do
+FOMC (Summary of Economic Projections) para o fim de cada ano e a mediana de longo prazo, um ano
+depois do último ano. Inflação: mediana do FOMC para o PCE (4º tri sobre 4º tri) de cada ano, mais
+a diferença média CPI − PCE dos últimos 10 anos, porque o QPM usa o CPI; no ano corrente, o
+trimestre que falta fecha o ano dado o realizado. Hiato: parte do último hiato (PIB real sobre o
+potencial do CBO) e acumula a diferença entre o crescimento da mediana do FOMC e o crescimento
+potencial do CBO. Depois do horizonte do FOMC, as medianas de longo prazo.
+"""
+
+[[variaveis]]
+nome = "Fed funds"
+unidade = "% a.a., média do trimestre"
+frequencia = "trimestral"
+
+[[variaveis]]
+nome = "CPI dos EUA"
+unidade = "% a.a., tri anualizado"
+frequencia = "trimestral"
+
+[[variaveis]]
+nome = "Hiato dos EUA"
+unidade = "% do potencial (CBO)"
+frequencia = "trimestral"
+
+[ponte]
+variaveis = ["RS_RW", "DLA_CPI_RW", "L_GDP_RW_GAP"]
+descricao = "trajetórias do bloco externo para 12 trimestres"
+
+[fontes]
+"FRED" = "medianas do FOMC (FEDTARMD, PCECTPIMD, GDPC1MD e as de longo prazo), PIB real (GDPC1), potencial do CBO (GDPPOT), CPI (CPIAUCSL), PCE (PCEPI), fed funds (FEDFUNDS)"

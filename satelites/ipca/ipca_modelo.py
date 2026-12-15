@@ -42,6 +42,7 @@ EVENTOS["date"] = pd.to_datetime(EVENTOS["date"])
 OOS_INICIO = "2012-12-01"
 H_AVAL = [1, 2, 3, 6, 12]
 Z80, Z95 = 1.2816, 1.96
+PTAX_FUTURO = None                # FPAS: 100·Δlog mensal da PTAX nos meses projetados (modo condicionado)
 CORTE_COVID = ("2020-01-01", "2021-12-31")
 ANCORA_AGREGADA = True            # media de longo prazo do IPCA = expectativa 12m (componentes mantem gaps relativos)
 
@@ -64,13 +65,15 @@ def periodo(d):
     return "pos-COVID"
 
 # ---------------- 01_coleta ----------------
-# No FPAS, a coleta usa as funções do pipeline do QPM (qpm/dados.py), que
-# tentam de novo quando a API do SGS devolve erro ou página HTML.
-from qpm import dados as _dados
+# No FPAS, a coleta usa a base comum (fpas/dados.py), que tenta de novo quando
+# a API do SGS devolve erro ou página HTML e guarda cópia local.
+from fpas import dados as _dados
+
+FONTES = {}  # fonte efetiva de cada série (FPAS)
 
 
 def sgs(c):
-    """Série do SGS pela coleta do QPM, com cópia local de reserva.
+    """Série do SGS pela coleta comum do FPAS, com cópia local de reserva.
 
     Parameters
     ----------
@@ -82,17 +85,8 @@ def sgs(c):
     pandas.Series
         Série na unidade e frequência do SGS (mensal no satélite).
     """
-    f = _dados.CACHE / f"sgs_{c}.csv"
-    try:
-        s = _dados.sgs(c, "01/01/2000")
-        _dados.CACHE.mkdir(parents=True, exist_ok=True)
-        s.rename("valor").to_csv(f, index_label="data")
-        return s
-    except Exception:
-        if not f.exists():
-            raise
-        print(f"SGS {c}: download falhou; usando cópia local", flush=True)
-        return pd.read_csv(f, parse_dates=["data"]).set_index("data")["valor"]
+    s, FONTES[c] = _dados.serie_sgs(c, "01/01/2000")
+    return s
 
 
 def olinda(ent, flt, sel):
@@ -112,7 +106,8 @@ def olinda(ent, flt, sel):
     pandas.DataFrame
         Registros devolvidos pela API.
     """
-    return _dados._olinda(ent, flt, sel)
+    return _dados.olinda(ent, flt, sel)
+
 
 def coleta(cache):
     """Coleta as séries mensais do satélite e o Focus.
@@ -407,6 +402,11 @@ def projeta(df, T, H, eventos_futuros=True, eventos_ate=None, ancora=None):
     dfx = df.loc[:T].copy().reindex(df.loc[:T].index.append(datas))
     for s in ["d_ptax", "d_icbr_usd", "d_icbr_agro_usd", "d_icbr_energia_usd"]:
         dfx.loc[datas, s] = 0.0
+    # FPAS, modo condicionado: trajetória de câmbio da casa (só meses futuros;
+    # as origens da avaliação pseudo-OOS ficam como na skill)
+    if PTAX_FUTURO is not None:
+        dp = PTAX_FUTURO.reindex(datas)
+        dfx.loc[datas, "d_ptax"] = dp.fillna(0.0).values
     exp_T = dfx.loc[T, "exp12"]                                  # expectativa mantida constante
     e_fut = 100 * ((1 + exp_T / 100) ** (1 / 12) - 1)
     dfx.loc[datas, "e_mensal"] = e_fut

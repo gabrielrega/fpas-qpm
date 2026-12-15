@@ -1,8 +1,8 @@
 // FPAS · QPM Brasil — interface v1
 // A conta da projeção fica em motor.js (paridade com qpm/motor.py); aqui só a interface.
-import { calcular, validar } from "./motor.js";
+import { anualMercado, calcular, validar } from "./motor.js";
 
-const VERSAO = "1.1.0";
+const VERSAO = "1.2.0";
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
 const CHAVE_PREFS = "fpas-qpm-prefs";
 
@@ -17,19 +17,31 @@ const GRAFS = [
 ];
 const HORIZONTES = [["2010Q1", "2010"], ["2016Q1", "2016"], ["2021Q1", "2021"]];
 
-// Colunas das tabelas anuais: chave, rótulo, decimais (Padrão Macro: uma casa; câmbio, duas)
-const COLS = [
-  ["pib", "PIB (%)", 1], ["ipca", "IPCA (%)", 1], ["selic_4t", "Selic 4º tri (%)", 1],
-  ["cambio_4t", "R$/US$ 4º tri", 2], ["hiato_medio", "Hiato médio (%)", 1],
-];
-const KPIS = [
-  { k: "ipca", t: "IPCA", u: "%", d: 1, nota: "4º tri sobre 4º tri" },
-  { k: "pib", t: "PIB", u: "%", d: 1, nota: "média anual" },
-  { k: "selic_4t", t: "Selic", u: "%", d: 1, nota: "média do 4º tri" },
-  { k: "cambio_4t", t: "Câmbio", u: "R$/US$", d: 2, nota: "média do 4º tri" },
-];
+// Colunas das tabelas anuais por definição: chave, rótulo, decimais (Padrão
+// Macro: uma casa; câmbio, duas). "mercado" = definições do Focus (blocos/mercado.py).
+const COLS_DEF = {
+  mercado: [["pib", "PIB (%)", 1], ["ipca", "IPCA dez/dez (%)", 1], ["selic_fim", "Selic fim do ano (%)", 2],
+    ["cambio_dez", "R$/US$ dezembro", 2], ["selic_media", "Selic média do ano (%)", 1], ["cambio_media", "R$/US$ média do ano", 2]],
+  modelo: [["pib", "PIB (%)", 1], ["ipca", "IPCA dez/dez (%)", 1], ["selic_4t", "Selic 4º tri (%)", 1],
+    ["cambio_4t", "R$/US$ 4º tri", 2], ["hiato_medio", "Hiato médio (%)", 1]],
+};
+const cols = () => COLS_DEF[prefs.def] || COLS_DEF.mercado;
+const KPIS_DEF = {
+  mercado: [
+    { k: "ipca", t: "IPCA", u: "%", d: 1, nota: "dez/dez" },
+    { k: "pib", t: "PIB", u: "%", d: 1, nota: "média anual" },
+    { k: "selic_fim", t: "Selic", u: "%", d: 2, nota: "meta no fim do ano" },
+    { k: "cambio_dez", t: "Câmbio", u: "R$/US$", d: 2, nota: "média de dezembro" },
+  ],
+  modelo: [
+    { k: "ipca", t: "IPCA", u: "%", d: 1, nota: "dez/dez" },
+    { k: "pib", t: "PIB", u: "%", d: 1, nota: "média anual" },
+    { k: "selic_4t", t: "Selic", u: "%", d: 1, nota: "média do 4º tri" },
+    { k: "cambio_4t", t: "Câmbio", u: "R$/US$", d: 2, nota: "média do 4º tri" },
+  ],
+};
 // Distância base × casa que sugere revisar a projeção
-const LIMITE_REVISAO = { ipca: 0.3, pib: 0.3, selic_4t: 0.5, cambio_4t: 0.15 };
+const LIMITE_REVISAO = { ipca: 0.3, pib: 0.3, selic_4t: 0.5, cambio_4t: 0.15, selic_fim: 0.5, cambio_dez: 0.15 };
 
 const GRUPOS = [
   ["Política monetária", ["RS", "RR_BAR"]],
@@ -55,7 +67,9 @@ const NOME_CHOQUE = {
   SHK_NUCI: "utilização da capacidade", SHK_NUCI_BAR: "NUCI de equilíbrio", SHK_RR_RW_BAR: "neutro dos EUA",
 };
 // Situação da avaliação de um satélite: true, false ou null (premissa, sem teste fora da amostra)
-const avaliacaoSat = (S) => (!S?.avaliacao || /^premissa/i.test(S.avaliacao.criterio || "") ? null : !!S.avaliacao.aprovado);
+// Situação da avaliação de uma edição: "passa", "nao_passa" ou "premissa"
+const statusSat = (ed) => ed?.avaliacao?.status || (!ed?.avaliacao || /^premissa/i.test(ed.avaliacao.criterio || "") ? "premissa" : ed.avaliacao.aprovado ? "passa" : "nao_passa");
+const SELO_SAT = { passa: "<span class='selo ok'>passa na avaliação</span>", nao_passa: "<span class='selo ruim'>não passa na avaliação</span>", premissa: "<span class='selo neutro'>premissa oficial</span>" };
 const PARAM_GRUPOS = [
   ["Curva IS", { b1: "persistência do hiato", b2: "sensibilidade ao juro real", b3: "efeito do hiato dos EUA", b4: "peso do juro real nas condições monetárias (1 = câmbio fora da IS)" }],
   ["Curva de Phillips do núcleo", { a1: "peso da inflação passada de 12 meses", a2: "sensibilidade aos custos marginais reais", a3: "peso do hiato nos custos marginais (resto: câmbio real)", a4: "repasse do choque de oferta ao núcleo" }],
@@ -72,14 +86,15 @@ let E = null;            // última vintage
 let INDICE = null;
 let CASA = null;         // rodada vigente
 let CASA_FOCUS = null;   // Focus guardado no congelamento da vintage vigente
-const SAT = {};
+const SATS = [];          // satélites: {chave, info, ficha, ed: {independente, condicionado}, hist}
+let USO_SAT = {};          // avaliação ex post das sugestões aplicadas, por satélite
 let tunes = [];
 let historico = [];
 let ultimo = null;       // resultado da sua versão
 let salvoEm = null;
 const charts = {};
 const cacheJson = {};
-const prefs = Object.assign({ horizonte: "2016Q1", tabela: "casa", comp: "base", casa: true, soTunadas: false, ano: null }, lerLocal(CHAVE_PREFS) || {});
+const prefs = Object.assign({ horizonte: "2016Q1", tabela: "casa", comp: "base", casa: true, soTunadas: false, ano: null, def: "mercado", sat: null, satModo: "independente" }, lerLocal(CHAVE_PREFS) || {});
 
 // --------------------------------------------------------------- utilidades
 const $ = (s, r = document) => r.querySelector(s);
@@ -144,9 +159,23 @@ function cores() {
 // Anos: último ano com os 4 trimestres realizados
 const ultHist = () => anoDe(E.ultimo_trimestre) - (E.ultimo_trimestre.endsWith("Q4") ? 0 : 1);
 const porAno = (linhas) => Object.fromEntries((linhas || []).map((l) => [l.ano, l]));
+// Focus no formato das tabelas: IPCA dez/dez, PIB, Selic meta no fim do ano e
+// câmbio média de dezembro (definições de mercado; não se comparam às médias do 4º tri)
 function focusLinhas(f) {
   if (!f?.valores) return null;
-  return Object.entries(f.valores).map(([a, v]) => ({ ano: Number(a), pib: v.pib, ipca: v.ipca, selic_4t: v.selic, cambio_4t: v.cambio, hiato_medio: null }));
+  return Object.entries(f.valores).map(([a, v]) => ({ ano: Number(a), pib: v.pib, ipca: v.ipca, selic_fim: v.selic, cambio_dez: v.cambio }));
+}
+
+// Tabela anual completa: definições do modelo e de mercado, por ano
+function completo(anual, mercado) {
+  const m = porAno(mercado);
+  return (anual || []).map((l) => ({ ...l, ...(m[l.ano] || {}), ipca: l.ipca }));
+}
+const comb = (proj, trimestresProj) => Object.fromEntries(["D4L_CPI", "RS", "S"].map((k) => [k, E.hist[k].concat(proj[k])]));
+const anualBase = () => completo(E.anual_base, E.anual_mercado_base || anualMercado(E.trimestres_hist.concat(E.trimestres_proj), comb(E.base)));
+function anualCasa(r = CASA) {
+  if (!r) return null;
+  return completo(r.anual, r.anual_mercado || anualMercado(E.trimestres_hist.concat(r.trimestres_proj), comb(r.projecao)));
 }
 
 // ===================================================================== carga
@@ -161,7 +190,7 @@ async function iniciar() {
       const info = INDICE.rodadas.find((r) => r.arquivo === INDICE.casa);
       if (info?.focus) CASA_FOCUS = await json(`data/rodadas/${info.focus}`).catch(() => null);
     }
-    await Promise.all((INDICE.satelites || []).map(async (n) => { SAT[n] = await json(`data/satelites/${n}.json`).catch(() => null); if (!SAT[n]) delete SAT[n]; }));
+    await carregarSatelites();
   } catch (e) {
     $("#meta").innerHTML = `<span class="pilula">Erro ao carregar os dados: ${esc(e.message)}</span>`;
     return;
@@ -188,6 +217,23 @@ async function iniciar() {
     $$(".graficos").forEach((g) => (g.innerHTML = ""));
     graficosVisao(); graficosMontar();
   });
+}
+
+async function carregarSatelites() {
+  const lista = (INDICE.satelites || []).map((x) => (typeof x === "string" ? { chave: x, nome: x, edicoes: {} } : x));
+  await Promise.all(lista.map(async (info) => {
+    const base = `data/satelites/${info.chave}`;
+    const ficha = await json(`${base}/ficha.json`).catch(() => null);
+    const ed = {};
+    for (const modo of ["independente", "condicionado"]) {
+      if (info.edicoes?.[modo]) ed[modo] = await json(`${base}/${modo}/ultima.json`).catch(() => null);
+    }
+    if (!ed.independente) ed.independente = await json(`data/satelites/${info.chave}.json`).catch(() => null); // formato antigo
+    if (ed.independente || ed.condicionado) SATS.push({ chave: info.chave, info, ficha, ed });
+  }));
+  const ordem = ["ipca", "pib", "externo"];
+  SATS.sort((a, b) => ((ordem.indexOf(a.chave) + 1) || 99) - ((ordem.indexOf(b.chave) + 1) || 99) || a.chave.localeCompare(b.chave));
+  USO_SAT = await json("data/avaliacoes/satelites.json").catch(() => ({}));
 }
 
 function cabecalho() {
@@ -351,9 +397,10 @@ function ligarHorizonte() {
 
 // ============================================================ tabela anual
 // comps: [{rotulo, linhas, tipo: "valor" | "dif"}]: linhas menores abaixo do valor principal
-function tabelaAnual(linhas, { anoMin, comps = [], modoDif = false, anoMax = Infinity }) {
+function tabelaAnual(linhas, { anoMin, comps = [], modoDif = false, anoMax = Infinity, colunas = cols() }) {
   const uh = ultHist();
   const cm = comps.map((c) => ({ ...c, m: porAno(c.linhas) }));
+  const COLS = colunas;
   let h = `<table><thead><tr><th>Ano</th>${COLS.map((c) => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>`;
   for (const l of linhas.filter((l) => l.ano >= anoMin && l.ano <= anoMax)) {
     const proj = l.ano > uh;
@@ -385,8 +432,16 @@ function tabelaAnual(linhas, { anoMin, comps = [], modoDif = false, anoMax = Inf
 // Ano a ano da casa: realizado da vintage atual, projeção da rodada
 function linhasCasa() {
   const uh = ultHist();
-  const c = porAno(CASA.anual);
-  return E.anual_base.map((l) => (l.ano > uh && c[l.ano] ? c[l.ano] : l));
+  const c = porAno(anualCasa());
+  return anualBase().map((l) => (l.ano > uh && c[l.ano] ? c[l.ano] : l));
+}
+
+function seletorDef(el, depois) {
+  seletor(el, [["mercado", "Definição do mercado"], ["modelo", "Do modelo"]], prefs.def, (v) => {
+    prefs.def = v; salvarPrefs();
+    $$("[data-def]").forEach((o) => $$("button", o).forEach((b) => b.setAttribute("aria-checked", b.dataset.v === v)));
+    kpis(); alertaRevisao(); tabelaVisao(); if (ultimo) tabelaMontar();
+  });
 }
 
 // ================================================================== visão
@@ -400,6 +455,7 @@ function visao() {
   $("#sub-visao").innerHTML = CASA
     ? `Rodada <b>${esc(CASA.rodada)}</b>, de ${esc(CASA.autor)}, congelada em ${dataBr(CASA.congelado_em, false)} sobre a vintage ${esc(CASA.base_vintage)}. Ao lado, a base do modelo com os dados de hoje${CASA_FOCUS ? ` e o Focus de ${dataBr(CASA_FOCUS.data, false)}` : ""}.`
     : "Ainda não há projeção da casa congelada: os números abaixo são o cenário base do modelo, sem julgamento.";
+  $$("[data-def]").forEach((el) => seletorDef(el));
   kpis();
   alertaRevisao();
   mudou();
@@ -414,10 +470,10 @@ function visao() {
 
 function kpis() {
   const a = Number(prefs.ano);
-  const base = porAno(E.anual_base)[a] || {};
-  const casa = CASA ? porAno(CASA.anual)[a] || {} : null;
+  const base = porAno(anualBase())[a] || {};
+  const casa = CASA ? porAno(anualCasa())[a] || {} : null;
   const foc = porAno(focusLinhas(CASA_FOCUS))[a] || null;
-  $("#kpis").innerHTML = KPIS.map(({ k, t, u, d, nota }) => {
+  $("#kpis").innerHTML = (KPIS_DEF[prefs.def] || KPIS_DEF.mercado).map(({ k, t, u, d, nota }) => {
     const prin = casa ? casa[k] : base[k];
     const linhas = [];
     if (casa) linhas.push(["casa", "Casa", casa[k], null]);
@@ -437,12 +493,14 @@ function alertaRevisao() {
     return;
   }
   const uh = ultHist();
-  const b = porAno(E.anual_base), c = porAno(CASA.anual);
-  const nomes = { ipca: "IPCA", pib: "PIB", selic_4t: "Selic 4º tri", cambio_4t: "câmbio 4º tri" };
+  const b = porAno(anualBase()), c = porAno(anualCasa());
+  const nomes = { ipca: "IPCA", pib: "PIB", selic_4t: "Selic 4º tri", cambio_4t: "câmbio 4º tri", selic_fim: "Selic fim do ano", cambio_dez: "câmbio de dezembro" };
+  const chaves = prefs.def === "modelo" ? ["ipca", "pib", "selic_4t", "cambio_4t"] : ["ipca", "pib", "selic_fim", "cambio_dez"];
   const desvios = [];
-  for (let a = uh + 1; a <= uh + 3; a++) for (const [k, lim] of Object.entries(LIMITE_REVISAO)) {
+  for (let a = uh + 1; a <= uh + 3; a++) for (const k of chaves) {
+    const lim = LIMITE_REVISAO[k], dc = k.startsWith("cambio") ? 2 : 1;
     const df = b[a]?.[k] - c[a]?.[k];
-    if (ok(df) && Math.abs(df) >= lim) desvios.push(`${nomes[k]} ${a}: base ${fmt(b[a][k], k === "cambio_4t" ? 2 : 1)} contra casa ${fmt(c[a][k], k === "cambio_4t" ? 2 : 1)} (${sinal(df, k === "cambio_4t" ? 2 : 1)})`);
+    if (ok(df) && Math.abs(df) >= lim) desvios.push(`${nomes[k]} ${a}: base ${fmt(b[a][k], dc)} contra casa ${fmt(c[a][k], dc)} (${sinal(df, dc)})`);
   }
   const vs = INDICE.vintages || [];
   const novas = Math.max(0, vs.length - 1 - vs.indexOf(CASA.base_vintage));
@@ -495,22 +553,27 @@ function graficosVisao() {
 
 function tabelaVisao() {
   const anoMin = ultHist() - 1;
+  const mercado = prefs.def !== "modelo";
   let h, nota;
   if (prefs.tabela === "casa" && CASA) {
-    h = tabelaAnual(linhasCasa(), { anoMin, comps: [{ rotulo: "base", linhas: E.anual_base, tipo: "valor" }, ...(CASA_FOCUS ? [{ rotulo: "Focus", linhas: focusLinhas(CASA_FOCUS), tipo: "valor" }] : [])] });
-    nota = `Projeção da casa (rodada ${esc(CASA.rodada)}); abaixo, a base do modelo de hoje${CASA_FOCUS ? " e o Focus do congelamento" : ""}.`;
+    const comps = [{ rotulo: "base", linhas: anualBase(), tipo: "valor" }];
+    if (CASA_FOCUS && mercado) comps.push({ rotulo: "Focus", linhas: focusLinhas(CASA_FOCUS), tipo: "valor" });
+    h = tabelaAnual(linhasCasa(), { anoMin, comps });
+    nota = `Projeção da casa (rodada ${esc(CASA.rodada)}); abaixo, a base do modelo de hoje${CASA_FOCUS && mercado ? " e o Focus do congelamento" : ""}.`;
   } else if (prefs.tabela === "dif" && CASA) {
-    const c = porAno(CASA.anual);
+    const c = porAno(anualCasa());
     const uh = ultHist();
-    const dif = E.anual_base.filter((l) => l.ano > uh && c[l.ano]).map((l) => Object.fromEntries([["ano", l.ano], ...COLS.map(([k]) => [k, ok(l[k]) && ok(c[l.ano][k]) ? l[k] - c[l.ano][k] : null])]));
+    const dif = anualBase().filter((l) => l.ano > uh && c[l.ano]).map((l) => Object.fromEntries([["ano", l.ano], ...cols().map(([k]) => [k, ok(l[k]) && ok(c[l.ano][k]) ? l[k] - c[l.ano][k] : null])]));
     h = tabelaAnual(dif, { anoMin, modoDif: true });
     nota = "Base do modelo de hoje menos a projeção da casa: positivo = a base está acima da casa.";
   } else {
-    h = tabelaAnual(E.anual_base, { anoMin, comps: CASA ? [{ rotulo: "vs casa", linhas: CASA.anual, tipo: "dif" }] : [] });
+    h = tabelaAnual(anualBase(), { anoMin, comps: CASA ? [{ rotulo: "vs casa", linhas: anualCasa(), tipo: "dif" }] : [] });
     nota = "Cenário base do modelo, sem julgamento" + (CASA ? "; abaixo, a diferença para a casa." : ".");
   }
   $("#tabela-visao").innerHTML = h;
-  $("#nota-tabela-visao").innerHTML = nota + " IPCA: 4º tri sobre 4º tri do ano anterior, dessazonalizado. PIB: média anual. Selic e câmbio: média do 4º tri" + (CASA_FOCUS && prefs.tabela === "casa" ? "; no Focus, IPCA dez/dez e Selic e câmbio de fim de ano." : ".");
+  $("#nota-tabela-visao").innerHTML = nota + " IPCA: dezembro sobre dezembro (dessazonalizado). PIB: crescimento da média anual. " + (mercado
+    ? "Selic: meta no fim do ano; câmbio: média de dezembro (conceitos do Focus), estimados das médias trimestrais do modelo. Médias anuais para referência."
+    : "Selic e câmbio: média do 4º tri, como o modelo projeta. O Focus só aparece na definição do mercado.");
 }
 
 // ================================================================= montar
@@ -546,7 +609,7 @@ const acharTune = (v, q) => tunes.find((t) => t.var === v && t.trimestre === q);
 
 // Fixa (ou remove, com valor null) um tune. Tunes no mesmo trimestre e com o
 // mesmo choque são substituídos, em vez de travar a conta.
-function definirTune(v, q, valor, motivo) {
+function definirTune(v, q, valor, motivo, origem) {
   const existente = acharTune(v, q);
   if (valor == null) {
     if (!existente) return null;
@@ -556,8 +619,11 @@ function definirTune(v, q, valor, motivo) {
   const ch = E.tunaveis[v].choque;
   const rivais = tunes.filter((t) => t.trimestre === q && t.var !== v && E.tunaveis[t.var]?.choque === ch);
   tunes = tunes.filter((t) => !rivais.includes(t));
-  if (existente) { existente.valor = valor; if (motivo != null) existente.motivo = motivo; }
-  else tunes.push({ var: v, trimestre: q, valor, motivo: motivo || "" });
+  if (existente) {
+    existente.valor = valor;
+    if (motivo != null) existente.motivo = motivo;
+    if (origem) existente.origem = origem; else if (motivo == null) delete existente.origem; // editado à mão: julgamento
+  } else tunes.push({ var: v, trimestre: q, valor, motivo: motivo || "", ...(origem ? { origem } : {}) });
   return rivais.length ? `${rivais.map((t) => rotulo(t.var)).join(", ")} em ${qlab(q)} saiu: usa o mesmo choque (${NOME_CHOQUE[ch] || ch}).` : null;
 }
 
@@ -565,7 +631,7 @@ function carregarTunesDe(rodada, nome) {
   const ok_ = rodada.tunes.filter((t) => E.trimestres_proj.includes(t.trimestre) && E.tunaveis[t.var]);
   const fora = rodada.tunes.length - ok_.length;
   guardar();
-  tunes = ok_.map((t) => ({ var: t.var, trimestre: t.trimestre, valor: Number(t.valor), motivo: t.motivo || "" }));
+  tunes = ok_.map((t) => ({ var: t.var, trimestre: t.trimestre, valor: Number(t.valor), motivo: t.motivo || "", ...(t.origem ? { origem: t.origem } : {}) }));
   recalcular();
   toast(`${ok_.length} tune(s) da ${nome} carregados${fora ? `; ${fora} ficaram fora do horizonte` : ""}.`, { rotulo: "Desfazer", fn: desfazer });
 }
@@ -797,40 +863,46 @@ function listaTunes() {
 }
 
 function sugestoes() {
-  const todas = Object.entries(SAT).flatMap(([chave, S]) => (S.sugestoes || []).map((t) => ({ ...t, sat: S.nome || chave, aprovado: avaliacaoSat(S) })));
+  const todas = [];
+  for (const S of SATS) for (const [modo, ed] of Object.entries(S.ed)) {
+    if (!ed?.sugestoes?.length) continue;
+    const grupo = (S.ficha?.nome || ed.nome || S.chave) + (modo === "condicionado" ? " · condicionado à casa" : "");
+    for (const t of ed.sugestoes) todas.push({ ...t, grupo, status: statusSat(ed), origem: { satelite: S.chave, edicao: ed.edicao ?? ed.origem ?? null, modo } });
+  }
   const lista = todas.filter((t) => E.trimestres_proj.includes(t.trimestre) && E.tunaveis[t.var]);
   const box = $("#sug");
   if (!lista.length) { box.innerHTML = "<p class='vazio'>Sem sugestões dos satélites para os trimestres desta projeção.</p>"; return; }
   const usado = (t) => { const x = acharTune(t.var, t.trimestre); return x && Math.abs(Number(x.valor) - t.valor) < 1e-6; };
-  const grupos = [...new Set(lista.map((t) => t.sat))];
+  const grupos = [...new Set(lista.map((t) => t.grupo))];
   const abertos = new Set($$("details.grupo-sug[open]", box).map((d) => d.dataset.g));
   const primeiraVez = !box.dataset.pronto;
-  let h = "<p class='nota' style='margin-top:0'>Nada entra sozinho: aplique o que fizer sentido. O motivo do tune registra a fonte.</p>";
+  let h = "<p class='nota' style='margin-top:0'>Nada entra sozinho: aplique o que fizer sentido. O tune guarda o satélite e a edição, para a avaliação ex post.</p>";
   for (const g of grupos) {
-    const ls = lista.map((t, i) => [t, i]).filter(([t]) => t.sat === g);
+    const ls = lista.map((t, i) => [t, i]).filter(([t]) => t.grupo === g);
     const ap = ls.filter(([t]) => usado(t)).length;
-    const selo = ls[0][0].aprovado === false ? "<span class='selo ruim'>não passou na avaliação</span>" : ls[0][0].aprovado ? "<span class='selo ok'>passa</span>" : "<span class='selo neutro'>premissa</span>";
     const aberto = primeiraVez ? ls.length <= 6 : abertos.has(g);
-    h += `<details class="grupo-sug" data-g="${esc(g)}" ${aberto ? "open" : ""}><summary><b>${esc(g)}</b> ${selo} <span class="sutil">${ls.length} sugest${ls.length === 1 ? "ão" : "ões"}${ap ? `, ${ap} aplicada${ap === 1 ? "" : "s"}` : ""}</span>
+    h += `<details class="grupo-sug" data-g="${esc(g)}" ${aberto ? "open" : ""}><summary><b>${esc(g)}</b> ${SELO_SAT[ls[0][0].status].replace("na avaliação", "")} <span class="sutil">${ls.length} sugest${ls.length === 1 ? "ão" : "ões"}${ap ? `, ${ap} aplicada${ap === 1 ? "" : "s"}` : ""}</span>
       <span class="acoes"><button class="sec mini" data-g="${esc(g)}" ${ap === ls.length ? "disabled" : ""}>Aplicar todas</button></span></summary>
-      <div class="rolagem"><table><thead><tr><th>Tri</th><th>Variável</th><th>Sugerido</th><th>Sua versão</th><th></th></tr></thead><tbody>${ls.map(([t, i]) => {
+      <div class="rolagem"><table><thead><tr><th>Tri</th><th>Variável</th><th>Sugerido</th><th>Banda 90%</th><th>Sua versão</th><th></th></tr></thead><tbody>${ls.map(([t, i]) => {
         const q = E.trimestres_proj.indexOf(t.trimestre);
         const atual = ultimo?.serie?.[t.var]?.[q];
-        return `<tr><td>${qlab(t.trimestre)}</td><td title="${esc(t.meses || "")}">${esc(rotulo(t.var))}</td><td><b>${fmt(t.valor, 2)}</b></td>
+        const b = t.banda;
+        return `<tr><td>${qlab(t.trimestre)}</td><td title="${esc(t.detalhe || t.meses || "")}">${esc(rotulo(t.var))}</td><td><b>${fmt(t.valor, 2)}</b></td>
+          <td class="sutil">${b ? `${fmt(b[0], 1)} a ${fmt(b[1], 1)}` : "–"}</td>
           <td class="sutil">${fmt(atual, 2)}<span class="dif">${ok(atual) ? sinal(t.valor - atual, 2) : ""}</span></td>
           <td>${usado(t) ? "<span class='selo ok'>aplicado</span>" : `<button class="sec mini" data-i="${i}">Aplicar</button>`}</td></tr>`;
       }).join("")}</tbody></table></div></details>`;
   }
   box.innerHTML = h;
   box.dataset.pronto = "1";
-  const aplicar = (t) => definirTune(t.var, t.trimestre, t.valor, `${t.fonte}${t.meses ? ` (${t.meses})` : ""}`);
+  const aplicar = (t) => definirTune(t.var, t.trimestre, t.valor, `${t.fonte}${t.detalhe || t.meses ? ` (${t.detalhe || t.meses})` : ""}`, t.origem);
   $$("button[data-i]", box).forEach((b) => b.addEventListener("click", () => {
     guardar(); const m = aplicar(lista[Number(b.dataset.i)]); recalcular(); toast(m || "Sugestão aplicada.", { rotulo: "Desfazer", fn: desfazer });
   }));
   $$("button[data-g]", box).forEach((b) => b.addEventListener("click", (ev) => {
     ev.preventDefault(); ev.stopPropagation();
-    guardar(); const ls = lista.filter((t) => t.sat === b.dataset.g); ls.forEach(aplicar); recalcular();
-    toast(`${ls.length} sugestões de ${b.dataset.g} aplicadas.`, { rotulo: "Desfazer", fn: desfazer });
+    guardar(); const ls = lista.filter((t) => t.grupo === b.dataset.g); ls.forEach(aplicar); recalcular();
+    toast(`${ls.length} sugestões aplicadas.`, { rotulo: "Desfazer", fn: desfazer });
   }));
 }
 
@@ -847,10 +919,10 @@ function graficosMontar() {
 function tabelaMontar() {
   if (!ultimo) return;
   const anoMin = ultHist() - 1;
-  const comps = { base: [{ rotulo: "vs base", linhas: E.anual_base, tipo: "dif" }],
-    casa: CASA ? [{ rotulo: "vs casa", linhas: CASA.anual, tipo: "dif" }] : [],
+  const comps = { base: [{ rotulo: "vs base", linhas: anualBase(), tipo: "dif" }],
+    casa: CASA ? [{ rotulo: "vs casa", linhas: anualCasa(), tipo: "dif" }] : [],
     focus: CASA_FOCUS ? [{ rotulo: "Focus", linhas: focusLinhas(CASA_FOCUS), tipo: "valor" }] : [] }[prefs.comp] || [];
-  $("#tabela-montar").innerHTML = tabelaAnual(ultimo.anual, { anoMin, comps });
+  $("#tabela-montar").innerHTML = tabelaAnual(completo(ultimo.anual, ultimo.mercado), { anoMin, comps: prefs.comp === "focus" && prefs.def === "modelo" ? [] : comps });
 }
 
 // ---------------------------------------------------------------- fechar
@@ -877,7 +949,7 @@ function arquivoRodada() {
   const nome = `${rodada}-${slug}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}`;
   const conteudo = {
     rodada, base_vintage: E.vintage, autor, nota: $("#f-nota").value.trim(),
-    tunes: tunes.map(({ var: v, trimestre, valor, motivo }) => ({ var: v, trimestre, valor: Number(valor), motivo: motivo || "" })),
+    tunes: tunes.map(({ var: v, trimestre, valor, motivo, origem }) => ({ var: v, trimestre, valor: Number(valor), motivo: motivo || "", ...(origem ? { origem } : {}) })),
   };
   return { nome: `${nome}.json`, texto: JSON.stringify(conteudo, null, 1) + "\n" };
 }
@@ -892,63 +964,110 @@ function podeFechar() {
 
 // ============================================================== satélites
 function satelites() {
-  const box = $("#lista-satelites");
-  const ordem = ["ipca", "pib", "externo"].filter((n) => SAT[n]).concat(Object.keys(SAT).filter((n) => !["ipca", "pib", "externo"].includes(n)));
-  if (!ordem.length) { box.innerHTML = "<div class='cartao'><p class='vazio'>Nenhum satélite publicou saída ainda.</p></div>"; return; }
-  const fn = { ipca: satIpca, pib: satPib, externo: satExterno };
-  box.innerHTML = ordem.map((n) => {
-    const S = SAT[n];
-    const nsug = (S.sugestoes || []).filter((t) => E.trimestres_proj.includes(t.trimestre)).length;
-    const av = avaliacaoSat(S);
-    const selo = av === true ? "<span class='selo ok'>passa na avaliação</span>" : av === false ? "<span class='selo ruim'>não passa na avaliação</span>" : "<span class='selo neutro'>premissa oficial</span>";
-    const titulo = { ipca: "IPCA bottom-up", pib: "Nowcast do PIB", externo: "Premissas externas (EUA)" }[n] || S.nome || n;
-    return `<article class="cartao" id="sat-${n}"><div class="sat-cab"><h3>${esc(titulo)}</h3>${selo}
-      <span class="acoes">${nsug ? `<a class="botao sec" href="#montar" data-ir-sug>${nsug} sugest${nsug === 1 ? "ão" : "ões"} →</a>` : ""}</span></div>
-      ${fn[n] ? fn[n](S) : `<p class="nota">Gerado em ${dataBr(S.gerado_em)}.</p>`}</article>`;
-  }).join("");
+  const lista = $("#lista-satelites");
+  if (!SATS.length) { lista.innerHTML = "<div class='cartao'><p class='vazio'>Nenhum satélite publicou edição ainda.</p></div>"; return; }
+  if (!SATS.some((S) => S.chave === prefs.sat)) prefs.sat = SATS[0].chave;
+  const temas = [...new Set(SATS.map((S) => S.ficha?.tema || "Outros"))];
+  lista.innerHTML = temas.map((t) => `<div class="sat-sub" style="margin:4px 2px 2px">${esc(t)}</div>` + SATS.filter((S) => (S.ficha?.tema || "Outros") === t).map((S) => {
+    const ed = S.ed.independente || S.ed.condicionado;
+    return `<button type="button" class="rodada-card" data-s="${esc(S.chave)}"><div class="t">${esc(S.ficha?.nome || S.chave)}</div>
+      <div class="d">${SELO_SAT[statusSat(ed)]}${S.ed.condicionado ? " <span class='selo casa'>condicionado</span>" : ""}</div>
+      <div class="d">edição ${esc(ed?.edicao ?? ed?.origem ?? "–")} · ${dataBr(ed?.gerado_em, false)}</div></button>`;
+  }).join("")).join("");
+  $$(".rodada-card", lista).forEach((b) => b.addEventListener("click", () => {
+    prefs.sat = b.dataset.s; salvarPrefs(); abrirSatelite(true);
+  }));
+  abrirSatelite(false);
+}
+
+function celSat(t, v, j) {
+  if (typeof v !== "number") return esc(v ?? "–");
+  const d = Array.isArray(t.decimais) ? t.decimais[j] ?? 2 : t.decimais ?? 2;
+  return fmt(v, d);
+}
+
+function tabelaSat(t) {
+  if (!t) return "";
+  return `<div class="sat-sub">${esc(t.titulo)}</div><div class="rolagem"><table><thead><tr>${t.colunas.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+    t.linhas.map((l) => `<tr>${l.map((v, j) => `<td${j && typeof v !== "number" ? " class='sutil' style='text-align:left'" : ""}>${celSat(t, v, j)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${t.nota ? `<p class="nota">${esc(t.nota)}</p>` : ""}`;
+}
+
+function graficoSat(g, id) {
+  if (!window.Chart) return;
+  const C = cores();
+  const paleta = [C.hist, C.casa, C.base, C.sua, C.nucleo, C.ref];
+  const ds = [];
+  g.series.forEach((s_, i) => {
+    const cor = s_.cor || paleta[i % paleta.length];
+    if (s_.inferior && s_.superior) {
+      ds.push({ label: `${s_.nome} (banda)`, data: s_.inferior, borderWidth: 0, pointRadius: 0, fill: false, leg: false });
+      ds.push({ label: `${s_.nome} (banda) `, data: s_.superior, borderWidth: 0, pointRadius: 0, fill: "-1", backgroundColor: cor + "26", leg: false });
+    }
+    const st = s_.estilo || "linha";
+    ds.push({ label: s_.nome, data: s_.valores, borderColor: cor, backgroundColor: cor, type: st === "barras" ? "bar" : "line",
+      borderWidth: 1.8, borderDash: st === "tracejado" ? [5, 4] : undefined, pointRadius: st === "pontos" ? 4 : 0,
+      showLine: st !== "pontos", spanGaps: false, leg: true });
+  });
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), {
+    type: "line", data: { labels: g.x, datasets: ds },
+    options: { animation: false, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      plugins: { legend: { display: true, position: "bottom", labels: { boxWidth: 12, filter: (it, d) => d.datasets[it.datasetIndex].leg !== false } },
+        tooltip: { filter: (c) => c.parsed.y != null && c.dataset.leg !== false, callbacks: { label: (c) => `${c.dataset.label}: ${fmt(c.parsed.y, 2)}` } } },
+      scales: { x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 }, grid: { display: false } },
+        y: { ticks: { maxTicksLimit: 6 }, grid: { color: (c) => (c.tick.value === 0 ? C.linha : C.grade) }, border: { display: false } } } },
+  });
+}
+
+async function abrirSatelite(rolar) {
+  const S = SATS.find((x) => x.chave === prefs.sat);
+  const box = $("#detalhe-satelite");
+  $$("#lista-satelites .rodada-card").forEach((b) => b.setAttribute("aria-current", b.dataset.s === prefs.sat));
+  if (!S) { box.innerHTML = ""; return; }
+  const modos = Object.keys(S.ed).filter((m) => S.ed[m]);
+  const modo = modos.includes(prefs.satModo) ? prefs.satModo : modos[0];
+  const ed = S.ed[modo];
+  const f = S.ficha || {};
+  Object.keys(charts).filter((k) => k.startsWith("sat-")).forEach((k) => { charts[k].destroy(); delete charts[k]; });
+  if (!ed.tabelas) {
+    box.innerHTML = `<article class="cartao"><h3>${esc(f.nome || S.chave)}</h3><p class="vazio">Edição no formato antigo; a próxima edição do satélite traz o quadro completo.</p></article>`;
+    return;
+  }
+  const hist = await json(`data/satelites/${S.chave}/${modo}/edicoes.json`).catch(() => []);
+  const uso = USO_SAT[S.chave];
+  const nsug = (ed.sugestoes || []).filter((t) => E.trimestres_proj.includes(t.trimestre)).length;
+  const av = ed.avaliacao || {};
+  box.innerHTML = `<article class="cartao">
+    <div class="sat-cab"><h3>${esc(f.nome || ed.nome)}</h3>${SELO_SAT[statusSat(ed)]}
+      <span class="acoes">${modos.length > 1 ? `<span class="seletor pequeno" id="sel-modo-sat" role="radiogroup" aria-label="Modo"></span>` : ""}</span></div>
+    ${f.pergunta ? `<p class="sub" style="margin:0 0 8px">${esc(f.pergunta)}</p>` : ""}
+    <div class="sat-meta"><span>edição <b>${esc(ed.edicao)}</b></span><span>${esc(ed.origem || "")}</span><span>gerada em ${dataBr(ed.gerado_em)}</span>
+      ${ed.casa ? `<span>casa: ${esc(ed.casa)}</span>` : ""}${f.frequencia ? `<span>${esc(f.frequencia)}</span>` : ""}${f.skill ? `<span>skill <code>${esc(f.skill)}</code></span>` : ""}</div>
+    <div class="botoes" style="margin:0 0 6px">
+      <a class="botao sec" href="data/satelites/${esc(S.chave)}/${modo}/relatorio.html" target="_blank" rel="noopener">Relatório da edição</a>
+      ${nsug ? `<a class="botao sec" href="#montar" data-ir-sug>${nsug} sugest${nsug === 1 ? "ão" : "ões"} para o QPM →</a>` : ""}
+    </div>
+    ${ed.resumo?.length ? `<ul class="destaques">${ed.resumo.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+    ${ed.avisos?.length ? `<div class="alerta aviso" style="margin:8px 0"><p>${ed.avisos.map(esc).join(" ")}</p></div>` : ""}
+    <div class="graficos sat-graficos">${(ed.graficos || []).map((g, i) => `<figure class="graf" style="margin:0"><h4>${esc(g.titulo)}${g.unidade ? ` <span class="sutil">· ${esc(g.unidade)}</span>` : ""}</h4><div class="area"><canvas id="sat-${esc(S.chave)}-${i}" role="img" aria-label="${esc(g.titulo)}"></canvas></div>${g.nota ? `<p class="nota">${esc(g.nota)}</p>` : ""}</figure>`).join("")}</div>
+    ${(ed.tabelas || []).map(tabelaSat).join("")}
+    <div class="sat-sub">Avaliação</div><p class="nota" style="margin-top:0">Critério: ${esc(av.criterio || f.criterio || "")}</p>
+    ${av.tabela ? tabelaSat(av.tabela) : ""}
+    <div class="sat-sub">Uso na projeção da casa</div>
+    ${uso ? `<p class="nota" style="margin-top:0">${uso.n} sugest${uso.n === 1 ? "ão aplicada já tem" : "ões aplicadas já têm"} dado. RMSE das sugestões ${fmt(uso.rmse_satelite)} contra ${fmt(uso.rmse_base)} da base do modelo nos mesmos trimestres: ${uso.ganho > 0 ? "<b>o satélite melhorou</b>" : "<b class='alto'>o satélite piorou</b>"} a projeção (${sinal(uso.ganho)}).</p>`
+      : "<p class='vazio'>Nenhuma sugestão aplicada tem dado realizado ainda. A comparação com a base do modelo aparece aqui quando tiver.</p>"}
+    ${f.metodo ? `<details style="margin-top:12px"><summary class="sat-sub" style="cursor:pointer;display:inline">Método</summary><p style="white-space:pre-line;font-size:13px">${esc(f.metodo.trim())}</p></details>` : ""}
+    ${Object.keys(ed.fontes || {}).length ? `<details style="margin-top:6px"><summary class="sat-sub" style="cursor:pointer;display:inline">Fontes e conjunto de informação</summary><ul class="nota">${Object.entries(ed.fontes).map(([k, v]) => `<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join("")}</ul>
+      ${Object.keys(ed.informacao || {}).length ? `<div class="rolagem"><table><thead><tr><th>Série</th><th>Último dado</th><th>Observações</th></tr></thead><tbody>${Object.entries(ed.informacao).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v.ultimo)}</td><td>${v.n}</td></tr>`).join("")}</tbody></table></div>` : ""}</details>` : ""}
+    ${hist.length ? `<details style="margin-top:6px"><summary class="sat-sub" style="cursor:pointer;display:inline">Edições anteriores (${hist.length})</summary><div class="rolagem"><table><thead><tr><th>Edição</th><th>Gerada em</th><th style="text-align:left">Destaque</th></tr></thead><tbody>${hist.map((h_) => `<tr><td>${esc(h_.edicao)}</td><td>${dataBr(h_.gerado_em)}</td><td class="quebra" style="text-align:left">${esc(h_.resumo)}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
+  </article>`;
+  (ed.graficos || []).forEach((g, i) => graficoSat(g, `sat-${S.chave}-${i}`));
+  if (modos.length > 1) seletor($("#sel-modo-sat"), modos.map((m) => [m, m === "independente" ? "Independente" : "Condicionado à casa"]), modo, (v) => { prefs.satModo = v; salvarPrefs(); abrirSatelite(false); });
   $$("[data-ir-sug]", box).forEach((a) => a.addEventListener("click", (ev) => {
     ev.preventDefault(); history.replaceState(null, "", "#montar"); irPara("montar", false);
     setTimeout(() => $("#sug").closest(".cartao").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   }));
-}
-
-function satIpca(S) {
-  const av = S.avaliacao, r = av.rmse_mensal_ex_covid;
-  let h = `<div class="sat-meta"><span>IPCA até <b>${esc(S.origem)}</b></span><span>Focus de <b>${dataBr(S.focus_data, false)}</b></span><span>Critério: ${esc(av.criterio)}</span></div>`;
-  h += `<div class="sat-cols"><div><div class="sat-sub">Trimestres (tri anualizado, dessaz., %)</div><div class="rolagem"><table><thead><tr><th>Tri</th><th>IPCA</th><th>Núcleo</th><th>Alim. + adm.</th><th style="text-align:left">Meses</th></tr></thead><tbody>${
-    S.trimestres.map((t) => `<tr><td>${qlab(t.trimestre)}</td><td>${fmt(t.DLA_CPI, 1)}</td><td>${fmt(t.DLA_CPIX, 1)}</td><td>${fmt(t.DLA_CPIN, 1)}</td><td style="text-align:left" class="sutil">${esc(t.meses)}</td></tr>`).join("")}</tbody></table></div></div>`;
-  h += `<div><div class="sat-sub">Ano (%)</div><div class="rolagem"><table><thead><tr><th>Ano</th><th>IPCA</th><th>Faixa 80%</th><th>Focus</th><th>Livres</th><th>Adm.</th></tr></thead><tbody>${
-    Object.entries(S.anual).map(([a, v]) => `<tr><td>${a}</td><td><b>${fmt(v.ipca, 1)}</b></td><td class="sutil">${fmt(v.b80[0], 1)} a ${fmt(v.b80[1], 1)}</td><td>${fmt(v.focus?.ipca, 1)}</td><td>${fmt(v.livres, 1)}</td><td>${fmt(v.adm, 1)}</td></tr>`).join("")}</tbody></table></div></div></div>`;
-  const melhor = (o) => Math.min(...Object.values(o).filter(ok));
-  h += `<div class="sat-sub">Avaliação pseudo-OOS: RMSE mensal (p.p.)</div><div class="rolagem"><table><thead><tr><th>Horizonte</th><th>Bottom-up</th><th>Direto</th><th>Sazonal ingênuo</th><th>Focus</th></tr></thead><tbody>${
-    Object.entries(r).map(([k, v]) => { const m = melhor(v); const c = (x) => (x === m ? `<b>${fmt(x, 2)}</b>` : fmt(x, 2)); return `<tr><td>${k} ${k === "1" ? "mês" : "meses"}</td><td>${c(v.bottom_up)}</td><td>${c(v.direto)}</td><td>${c(v.sazonal)}</td><td>${c(v.focus)}</td></tr>`; }).join("")}</tbody></table></div>`;
-  return h + "<p class='nota'>Desde dez/2012, sem 2020–21; em negrito, o menor erro do horizonte. O Focus tem cerca de 15 dias a mais de informação no teste. Núcleo = industriais + serviços; alim. + adm. por diferença.</p>";
-}
-
-function satPib(S) {
-  const av = S.avaliacao.por_modelo;
-  const dm = (d) => (d ? `${fmt(d.estat, 2)} <span class="sutil">(p ${fmt(d.p, 2)})</span>` : "–");
-  let h = `<div class="sat-meta"><span>Alvo <b>${qlab(S.alvo)}</b></span><span>Informação <b>${S.m_atual}/3</b> meses (${Object.entries(S.meses_disp).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(", ")})</span>
-    <span>Último PIB: ${qlab(S.ultimo_pib.trimestre)}, ${sinal(S.ultimo_pib.pib_qoq)}% QoQ</span><span>Critério: ${esc(S.avaliacao.criterio)}</span></div>`;
-  h += `<div class="rolagem"><table><thead><tr><th>Modelo</th><th>QoQ (%)</th><th>Banda 90%</th><th>RMSE m atual</th><th>RMSE m = 3</th><th>DM vs AR(1)</th></tr></thead><tbody>${
-    Object.entries(S.nowcast).map(([k, v]) => `<tr class="${k === S.modelo_preferido ? "preferido" : ""}"><td>${esc(k)}</td><td>${sinal(v.pib_qoq)}</td><td class="sutil">${fmt(v.ic90_lo)} a ${fmt(v.ic90_hi)}</td><td>${fmt(av[k].rmse_m_atual, 3)}</td><td>${fmt(av[k].rmse_m3, 3)}</td><td>${k === "AR(1)" ? "–" : dm(av[k].dm_m_atual)}</td></tr>`).join("")}</tbody></table></div>`;
-  const f = S.focus?.mediana_yoy != null ? `Focus a/a: ${fmt(S.focus.mediana_yoy)}% (boletim de ${dataBr(S.focus.data_boletim, false)}), sem ajuste sazonal, então a base difere` : "Focus trimestral indisponível";
-  h += `<p class="nota">★ Modelo preferido: a/a sobre o índice dessazonalizado ${fmt(S.nowcast_yoy_sa)}%. ${f}. RMSE pseudo-OOS ex-COVID (p.p. de QoQ); DM negativo = melhor que o AR(1).</p>`;
-  if (S.avisos?.length) h += `<div class="alerta aviso" style="margin:10px 0 0"><p>${S.avisos.map(esc).join(" ")}</p></div>`;
-  return h;
-}
-
-function satExterno(S) {
-  const m = S.metodo;
-  const linhas = S.trimestres.filter((t) => t.RS_RW != null || t.DLA_CPI_RW != null || t.L_GDP_RW_GAP != null);
-  const tab = (ls) => `<div class="rolagem"><table><thead><tr><th>Tri</th><th>Fed funds (%)</th><th>CPI tri anualizado (%)</th><th>Hiato dos EUA (%)</th></tr></thead><tbody>${
-    ls.map((t) => `<tr><td>${qlab(t.trimestre)}</td><td>${fmt(t.RS_RW)}</td><td>${fmt(t.DLA_CPI_RW)}</td><td>${fmt(t.L_GDP_RW_GAP)}</td></tr>`).join("")}</tbody></table></div>`;
-  let h = `<div class="sat-meta"><span>${esc(S.origem)}</span><span>Hiato dos EUA <b>${fmt(m.ultimo_hiato.valor)}%</b> (${qlab(m.ultimo_hiato.trimestre)})</span>
-    <span>Fed funds <b>${fmt(m.ultimo_fed.valor)}%</b> (${qlab(m.ultimo_fed.trimestre)})</span><span>CPI − PCE: ${fmt(m.cunha_cpi_pce)} p.p.</span></div>`;
-  h += `<div class="sat-cols"><div>${tab(linhas.slice(0, 6))}</div><div><div class="sat-sub" style="margin-top:0">Medianas do FOMC</div><div class="rolagem"><table><thead><tr><th>Ano</th><th>Fed funds</th><th>PCE</th><th>PIB</th></tr></thead><tbody>${
-    Object.keys(m.fed_sep).map((a) => `<tr><td>${a}</td><td>${fmt(m.fed_sep[a])}</td><td>${fmt(m.pce_sep?.[a])}</td><td>${fmt(m.pib_sep?.[a])}</td></tr>`).join("")}<tr><td>Longo prazo</td><td>${fmt(m.fed_lp)}</td><td></td><td></td></tr></tbody></table></div></div></div>`;
-  if (linhas.length > 6) h += `<details style="margin-top:8px"><summary class="nota" style="cursor:pointer">Ver os ${linhas.length} trimestres</summary>${tab(linhas)}</details>`;
-  return h + "<p class='nota'>Potencial pelo CBO. Premissas de fontes oficiais, sem avaliação fora da amostra.</p>";
+  if (rolar && matchMedia("(max-width: 1080px)").matches) box.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // ================================================================ rodadas
@@ -977,7 +1096,7 @@ async function abrirRodada(arquivo, rolar) {
     json(`data/avaliacoes/${arquivo.replace(".resultado.json", ".json")}`).catch(() => null),
   ]);
   const anoMin = anoDe(d.ultimo_trimestre);
-  const comps = [...(foc ? [{ rotulo: "Focus", linhas: focusLinhas(foc), tipo: "valor" }] : []), { rotulo: "base hoje", linhas: E.anual_base, tipo: "valor" }];
+  const comps = [...(foc && prefs.def !== "modelo" ? [{ rotulo: "Focus", linhas: focusLinhas(foc), tipo: "valor" }] : []), { rotulo: "base hoje", linhas: anualBase(), tipo: "valor" }];
   const tunesH = d.tunes.map((t) => {
     const i = d.trimestres_proj.indexOf(t.trimestre);
     const b = baseV?.base?.[t.var]?.[i];
@@ -996,7 +1115,7 @@ async function abrirRodada(arquivo, rolar) {
     </div>
     ${d.nota ? `<blockquote style="margin:14px 0 4px;padding:8px 12px;border-left:3px solid var(--casa);background:var(--cartao2);border-radius:0 6px 6px 0">${esc(d.nota).replace(/\n/g, "<br>")}</blockquote>` : ""}
     <div class="sat-sub">Projeção anual</div>
-    <div class="rolagem">${tabelaAnual(d.anual, { anoMin, comps })}</div>
+    <div class="rolagem">${tabelaAnual(anualCasa(d), { anoMin, comps })}</div>
     <p class="nota">Abaixo de cada valor da casa: ${foc ? "o Focus do dia do congelamento e " : ""}a base do modelo com os dados de hoje.</p>
     <div class="sat-sub">Tunes</div>
     <div class="rolagem">${d.tunes.length ? `<table><thead><tr><th>Tri</th><th>Variável</th><th>Tune</th><th>Base</th><th>Choque</th><th style="text-align:left">Motivo</th></tr></thead><tbody>${tunesH}</tbody></table>` : "<p class='vazio'>Sem tunes: a casa adotou a base do modelo.</p>"}</div>
@@ -1044,7 +1163,7 @@ function metodo() {
   $("#convencoes").innerHTML = `<dl class="conv">
     <dt>Taxas</dt><dd>Calculadas em capitalização contínua; a interface mostra % a.a. comum.</dd>
     <dt>Trimestres</dt><dd>Variações trimestrais anualizadas e dessazonalizadas; "12 meses" é a variação em 4 trimestres.</dd>
-    <dt>Tabela anual</dt><dd>IPCA: 4º tri sobre 4º tri. PIB: média anual. Selic e câmbio: média do 4º tri.</dd>
+    <dt>Tabela anual</dt><dd>IPCA: dezembro sobre dezembro (soma das variações mensais dessazonalizadas). PIB: crescimento da média anual. Na definição do modelo, Selic e câmbio são a média do 4º tri; na do mercado (padrão), Selic é a meta no fim do ano e câmbio a média de dezembro, como no Focus (<code>blocos/mercado.py</code>).</dd>
     <dt>Tunes</dt><dd>Exatos, um choque por equação, escolhidos trimestre a trimestre e não antecipados pelos agentes.</dd>
     <dt>Choque em dp</dt><dd>Tamanho do choque que o tune exige, em desvios-padrão. Acima de 2: pouco provável para o modelo.</dd>
     <dt>Câmbio nominal</dt><dd>Identidade a partir do câmbio real e do diferencial de inflação.</dd></dl>`;

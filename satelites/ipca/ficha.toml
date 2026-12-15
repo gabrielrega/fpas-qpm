@@ -1,0 +1,47 @@
+chave = "ipca"
+nome = "IPCA bottom-up"
+tema = "Preços e salários"
+pergunta = "Quanto vai ser o IPCA mês a mês até dezembro do ano seguinte, por grupo?"
+frequencia = "mensal: edição nova a cada IPCA divulgado"
+horizonte = "até dezembro do ano seguinte (mensal)"
+agenda = "dias úteis, 10h07 de Brasília"
+skill = "ipca-mensal"
+modos = ["independente", "condicionado"]
+criterio = "o bottom-up bate o sazonal ingênuo em h = 1 e h = 3 (RMSE mensal, ex-COVID)"
+metodo = """
+Projeção mensal bottom-up de quatro grupos do IPCA: alimentação no domicílio, bens industriais,
+serviços (livres) e administrados (agregado). Cada grupo é um modelo de regressão para o desvio
+em relação à âncora (expectativa Focus 12 meses em taxa mensal), com sazonais, dois
+autorregressivos e defasagens de commodities em dólar (IC-Br) e do câmbio; serviços têm também a
+inércia do IPCA 12 meses. Estimação robusta a outliers, sem 2020. Os pesos dos grupos saem da
+identidade de agregação e evoluem com os preços relativos. Eventos conhecidos (como o bônus de
+Itaipu) entram no administrados. Avaliação pseudo-fora da amostra desde dez/2012 contra o
+sazonal ingênuo, um modelo direto e o Focus.
+
+No modo condicionado, a trajetória de câmbio dos meses projetados vem da projeção da casa
+vigente (média trimestral do R$/US$ interpolada mês a mês); no independente, o câmbio fica
+constante.
+"""
+
+[[variaveis]]
+nome = "IPCA e grupos"
+unidade = "variação mensal, %"
+frequencia = "mensal"
+
+[[variaveis]]
+nome = "IPCA anual"
+unidade = "% no ano, dezembro sobre dezembro"
+frequencia = "anual"
+
+[ponte]
+variaveis = ["DLA_CPI", "DLA_CPIX"]
+descricao = "IPCA cheio e núcleo (industriais + serviços), tri anualizados e dessazonalizados, nos trimestres com algum mês projetado"
+
+[condicionado]
+usa = ["S"]
+descricao = "câmbio R$/US$ da projeção da casa"
+
+[fontes]
+"BCB SGS" = "IPCA (433) e grupos (27864, 27863, 10844, 4449), livres (11428), PTAX (3698), IC-Br (27574 a 27577)"
+"BCB Focus" = "IPCA mensal, anual e 12 meses (Olinda)"
+"IBGE" = "IPCA dessazonalizado (SIDRA 118), para os fatores sazonais do IPCA cheio"

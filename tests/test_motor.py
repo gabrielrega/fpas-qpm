@@ -144,13 +144,18 @@ import fs from "fs";
 const e = JSON.parse(fs.readFileSync("{tmp_path / 'estado.json'}"));
 const t = JSON.parse(fs.readFileSync("{tmp_path / 'tunes.json'}"));
 const r = calcular(e, t);
-console.log(JSON.stringify({{serie: r.serie, anual: r.anual}}));
+console.log(JSON.stringify({{serie: r.serie, anual: r.anual, mercado: r.mercado}}));
 """
     (tmp_path / "t.mjs").write_text(script)
     out = json.loads(subprocess.check_output(["node", str(tmp_path / "t.mjs")]))
     for k, v in serie_py.items():
         a = np.array(v, float); b = np.array(out["serie"][k], float)
         assert np.allclose(a, b, atol=2e-4), k
+    merc_py = congelar.anual_mercado(estado, serie_py)
+    assert len(merc_py) == len(out["mercado"])
+    for a, b in zip(merc_py, out["mercado"]):
+        for k in a:
+            assert (a[k] is None and b[k] is None) or a[k] == pytest.approx(b[k], abs=0.011), (a["ano"], k)
     assert len(anual_py) == len(out["anual"])
     for a, b in zip(anual_py, out["anual"]):
         for k in a:
