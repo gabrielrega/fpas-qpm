@@ -42,8 +42,17 @@ $$
 $$
 
 $$
-mci_t = b_4\,\hat r_t + (1 - b_4)\,(-\hat z_t)
+mci_t = b_4\,\hat r_t + (1 - b_4)\,(-\hat z_t) + b_6\,\hat s_t
 $$
+
+Desde a 1.11.0, o hiato do spread de crédito \(\hat s_t\) entra nas condições monetárias ([ADR 0037](../adr/0037-spread-de-credito-no-modelo.md)). O spread médio observado é tendência mais hiato, e o hiato anda com o juro real:
+
+$$
+s_t = \bar s_t + \hat s_t, \qquad \bar s_t = \bar s_{t-1} + \varepsilon^{\bar s}_t, \qquad
+\hat s_t = \rho_{spr}\,\hat s_{t-1} + c_{spr}\,\hat r_t + \varepsilon^{\hat s}_t
+$$
+
+O peso \(b_6\) é pequeno (0,10): o ganho medido vem da informação do spread sobre o hiato do juro real, que melhora a projeção da Selic.
 
 O impulso fiscal \(imp_t\) vem do bloco fiscal (abaixo). Com \(b_4 = 1\), o câmbio real sai da IS: no teste de 14/12/2026, o sinal estimado do câmbio foi o contrário do canal expansionista, e a projeção do PIB melhorou sem ele ([ADR 0010](../adr/0010-cambio-real-fora-da-is.md)). O câmbio continua afetando a inflação pela curva de Phillips.
 

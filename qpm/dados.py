@@ -38,6 +38,7 @@ SGS = {
     # Fiscal (bloco fiscal, desde a 1.10.0)
     "nfsp_primario": 5793, # NFSP primária do setor público consolidado, 12 meses, % do PIB (+ = déficit)
     "dbgg": 13762,         # dívida bruta do governo geral, % do PIB (fim do mês)
+    "spread": 20783,       # spread médio das operações de crédito, total, p.p. (mensal, desde 2011)
 }
 FRED = {
     "us_pib": "GDPC1",      # PIB real dos EUA (tri)
@@ -270,7 +271,7 @@ def baixar():
         Se uma série obrigatória falhar e não houver cópia local.
     """
     bruto, meta = {}, {"fontes": {}}
-    OPCIONAIS = {"desemp_pnad", "desemp_pme", "nuci", "nfsp_primario", "dbgg"}  # sem elas, o filtro só perde informação
+    OPCIONAIS = {"desemp_pnad", "desemp_pme", "nuci", "nfsp_primario", "dbgg", "spread"}  # sem elas, o filtro só perde informação
     for nome, cod in SGS.items():
         try:
             if nome == "desemp_pnad":
@@ -453,6 +454,7 @@ def montar(bruto):
         return g.last()[g.count() == 3]
     base["PRIM_T"] = -fim_tri(bruto["nfsp_primario"]) if "nfsp_primario" in bruto else np.nan
     base["DIV"] = fim_tri(bruto["dbgg"]) if "dbgg" in bruto else np.nan
+    base["SPR"] = _tri(bruto["spread"]) if "spread" in bruto else np.nan
     base["E12"] = taxa(_tri(bruto["focus12"])) if "focus12" in bruto else np.nan
 
     base = base.loc[INICIO:]

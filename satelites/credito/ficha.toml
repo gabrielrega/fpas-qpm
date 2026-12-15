@@ -1,0 +1,41 @@
+chave = "credito"
+nome = "Crédito e condições financeiras"
+tema = "Financeiro"
+pergunta = "As condições financeiras estão apertando além da Selic, e para onde vai o spread do crédito?"
+frequencia = "mensal: edição nova a cada nota de estatísticas monetárias e de crédito do BCB"
+horizonte = "8 trimestres"
+agenda = "dias úteis, 11h19 de Brasília"
+modos = ["independente", "condicionado"]
+criterio = "passa se a projeção do spread, condicional à Selic, erra menos que o passeio aleatório fora da amostra em 4 trimestres"
+metodo = """
+Índice de condições financeiras (ICF): primeiro componente principal de quatro séries do crédito
+padronizadas desde 2012 (spread médio, inadimplência, crescimento real das concessões em quatro
+trimestres e variação do crédito/PIB em quatro trimestres; + = apertado). A parte do ICF além da
+Selic é o resíduo da regressão no juro real (Selic menos IPCA em 12 meses) corrente e defasado.
+
+Spread: a variação do spread médio em h trimestres é um repasse da variação da Selic no mesmo
+horizonte (MQO sem constante, por horizonte, sem 2020–21). A trajetória da Selic vem das medianas
+anuais do Focus (modo independente) ou da projeção da casa (condicionado).
+"""
+
+[[variaveis]]
+nome = "Spread médio do crédito"
+unidade = "p.p., média do trimestre"
+frequencia = "trimestral"
+
+[[variaveis]]
+nome = "Índice de condições financeiras"
+unidade = "desvios-padrão (+ = apertado)"
+frequencia = "trimestral"
+
+[ponte]
+variaveis = ["SPR"]
+descricao = "Spread médio dos próximos oito trimestres, condicional à Selic, com banda de 90% pelo erro fora da amostra"
+
+[condicionado]
+usa = ["RS"]
+descricao = "Selic da projeção da casa no lugar das medianas do Focus"
+
+[fontes]
+"BCB SGS" = "spread médio (20783), ICC (25351), concessões (20631), inadimplência (21082), crédito/PIB (20622), Selic (4189), IPCA (433), IBC-Br (24364)"
+"BCB Focus" = "Selic de fim de ano (Olinda), premissa do modo independente"
