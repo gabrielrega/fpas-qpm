@@ -34,10 +34,15 @@ def main():
         rel = r.with_name(r.name.replace(".resultado.json", ".relatorio.html"))
         if rel.exists():
             shutil.copy(rel, destino / "rodadas" / rel.name)
+        # Focus guardado no congelamento: a interface compara casa × base × mercado
+        foc = r.with_name(r.name.replace(".resultado.json", ".focus.json"))
+        if foc.exists():
+            shutil.copy(foc, destino / "rodadas" / foc.name)
         rodadas.append({"arquivo": r.name, "rodada": d.get("rodada"), "autor": d.get("autor"),
                         "base_vintage": d.get("base_vintage"), "congelado_em": d.get("congelado_em"),
                         "n_tunes": len(d.get("tunes", [])),
-                        "relatorio": rel.name if rel.exists() else None})
+                        "relatorio": rel.name if rel.exists() else None,
+                        "focus": foc.name if foc.exists() else None})
     rodadas.sort(key=lambda r: r["congelado_em"] or "")
 
     # Satélites: última saída de cada um

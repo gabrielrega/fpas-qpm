@@ -26,7 +26,10 @@ Código próprio, só dados públicos.
 ```
 
 1. **Rodada automática** (`.github/workflows/rodada.yml`). Baixa os dados, monta a base trimestral, filtra hiatos e tendências e projeta o cenário base do modelo, sem julgamento. Só grava uma vintage nova quando os dados mudaram, então na prática roda a cada divulgação. Cada vintage guarda a base usada (`base.csv`) e a solução do modelo, para a avaliação ex post. Vintages nunca são sobrescritas: uma segunda no mesmo dia recebe sufixo (`2026-12-14-2`).
-2. **Interface** (`site/`). Mostra o que mudou desde a vintage anterior, os meses já divulgados do trimestre corrente, os gráficos e a tabela anual. Na aba *Montar a projeção*, o analista fixa trajetórias (Selic, IPCA, PIB, hiato, câmbio, juro neutro, variáveis dos EUA) e o modelo refaz a projeção na hora, no próprio navegador. A tabela de choques mostra o tamanho, em desvios-padrão, do choque que cada tune exige.
+2. **Interface** (`site/`). Cinco abas:
+   - *Visão geral*: a projeção da casa por ano contra a base do modelo de hoje e o Focus do congelamento, um alerta quando a base se afasta da casa, o que mudou desde a vintage anterior, os meses já divulgados do trimestre, os gráficos e a tabela anual.
+   - *Montar a projeção*: grade de tunes (variáveis × trimestres) onde o analista fixa trajetórias (Selic, IPCA, núcleo, PIB, hiato, câmbio, juro neutro, variáveis dos EUA) e o modelo refaz a projeção na hora, no próprio navegador. A lista de tunes mostra o tamanho, em desvios-padrão, do choque que cada um exige; as sugestões dos satélites se aplicam com um clique; tudo se desfaz com Ctrl+Z.
+   - *Satélites*, *Rodadas* (histórico, detalhe, relatório e avaliação ex post) e *Método e fontes*.
 3. **Congelamento** (`.github/workflows/congelar.yml`). O botão *Enviar para congelar* abre o GitHub com o arquivo da rodada pronto em `rodadas/`. O commit registra quem fez. O Actions refaz a conta em Python, sobre a vintage de base (o resultado não muda se os dados forem atualizados depois), e a rodada vira a projeção da casa vigente.
 
 ## Relatório da rodada

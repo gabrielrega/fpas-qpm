@@ -3,81 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>FPAS · QPM Brasil</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2329'/%3E%3Cpath d='M7 22 13 15l5 4 7-9' stroke='%23e07a3f' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="estilo.css">
 <script src="vendor/chart.umd.js"></script>
 </head>
 <body>
-<header>
-  <div class="marca">FPAS <span>· QPM Brasil</span></div>
-  <div id="meta" class="meta">carregando…</div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <div class="marca"><span class="logo" aria-hidden="true"></span>FPAS <span>· QPM Brasil</span></div>
+    <div id="meta" class="meta" aria-live="polite">carregando…</div>
+  </div>
+  <nav class="abas" role="tablist" aria-label="Seções">
+    <button role="tab" data-aba="visao" id="tab-visao" aria-controls="visao">Visão geral</button>
+    <button role="tab" data-aba="montar" id="tab-montar" aria-controls="montar">Montar a projeção <span class="contador" id="cont-tunes" hidden></span></button>
+    <button role="tab" data-aba="satelites" id="tab-satelites" aria-controls="satelites">Satélites</button>
+    <button role="tab" data-aba="rodadas" id="tab-rodadas" aria-controls="rodadas">Rodadas</button>
+    <button role="tab" data-aba="metodo" id="tab-metodo" aria-controls="metodo">Método e fontes</button>
+  </nav>
 </header>
 
-<nav>
-  <button data-aba="painel" class="ativa">Rodada automática</button>
-  <button data-aba="montar">Montar a projeção</button>
-  <button data-aba="rodadas">Rodadas congeladas</button>
-</nav>
+<main id="conteudo">
+  <div id="avisos"></div>
 
-<main>
-  <!-- ======================= PAINEL ======================= -->
-  <section id="painel" class="aba ativa">
-    <div class="grade2">
-      <div class="cartao" id="mudou"><h3>O que mudou desde a última vintage</h3><div class="corpo"></div></div>
-      <div class="cartao" id="parcial"><h3>Trimestre corrente: dados já divulgados</h3><div class="corpo"></div></div>
+  <!-- ===================== VISÃO GERAL ===================== -->
+  <section id="visao" class="aba" role="tabpanel" aria-labelledby="tab-visao">
+    <div class="cabeca-secao">
+      <div>
+        <h2 id="titulo-visao">Projeção da casa</h2>
+        <p class="sub" id="sub-visao"></p>
+      </div>
+      <div class="seletor" id="sel-ano" role="radiogroup" aria-label="Ano"></div>
     </div>
-    <div class="cartao"><h3>Satélite: IPCA bottom-up</h3><div id="sat-ipca"></div></div>
-    <div class="cartao"><h3>Satélite: nowcast do PIB</h3><div id="sat-pib"></div></div>
-    <div class="cartao"><h3>Satélite: premissas externas (EUA)</h3><div id="sat-externo"></div></div>
-    <p class="legenda-graf"><span class="l-hist"></span>histórico (filtrado) <span class="l-base"></span>base do modelo <span class="l-casa"></span>projeção da casa</p>
-    <div class="graficos" id="graf-painel"></div>
-    <div class="cartao"><h3>Tabela anual</h3><div id="tab-painel"></div>
-      <p class="nota">IPCA: variação do 4º tri sobre o 4º tri do ano anterior (dessazonalizado). PIB: média anual. Selic e câmbio: média do 4º tri.</p></div>
-    <details class="cartao"><summary>Fontes e calibração</summary><div id="fontes"></div></details>
+    <div class="kpis" id="kpis"></div>
+    <div id="alerta-revisao"></div>
+
+    <div class="grade2">
+      <article class="cartao" id="mudou"><h3>O que mudou na última vintage</h3><div class="corpo"></div></article>
+      <article class="cartao" id="parcial"><h3>Trimestre corrente: já divulgado</h3><div class="corpo"></div></article>
+    </div>
+
+    <div class="cabeca-graf">
+      <h3>Trajetórias</h3>
+      <div class="seletor pequeno" data-horizonte role="radiogroup" aria-label="Início dos gráficos"></div>
+    </div>
+    <div class="graficos" id="graf-visao"></div>
+
+    <article class="cartao">
+      <div class="cabeca-cartao">
+        <h3>Tabela anual</h3>
+        <div class="seletor pequeno" id="sel-tabela" role="radiogroup" aria-label="Conteúdo da tabela"></div>
+      </div>
+      <div class="rolagem" id="tabela-visao"></div>
+      <p class="nota" id="nota-tabela-visao"></p>
+    </article>
   </section>
 
-  <!-- ======================= MONTAR ======================= -->
-  <section id="montar" class="aba">
-    <div class="cartao">
-      <h3>Tunes</h3>
-      <p class="nota">Cada tune fixa a variável no trimestre; o modelo escolhe o choque que leva até lá e refaz o resto da projeção. O rascunho fica salvo neste navegador.</p>
-      <table class="tunes"><thead><tr><th>Variável</th><th>Trimestre</th><th>Valor</th><th>Base</th><th>Motivo</th><th></th></tr></thead><tbody id="tunes"></tbody></table>
+  <!-- ===================== MONTAR ===================== -->
+  <section id="montar" class="aba" role="tabpanel" aria-labelledby="tab-montar">
+    <div class="barra-montar" id="barra-montar">
+      <div class="estado-rascunho" id="estado-rascunho"></div>
       <div class="botoes">
-        <button id="add-tune">+ tune</button>
-        <button id="carregar-casa" class="sec">Partir da última rodada</button>
-        <button id="limpar" class="sec">Limpar</button>
+        <button id="desfazer" class="sec" title="Desfazer (Ctrl+Z)" disabled>↶ Desfazer</button>
+        <button id="carregar-casa" class="sec">Partir da casa vigente</button>
+        <button id="limpar" class="sec">Limpar tunes</button>
+        <a class="botao" href="#fechar">Fechar a rodada ↓</a>
       </div>
-      <div id="erros" class="erros"></div>
     </div>
-    <div class="cartao"><h3>Sugestões dos satélites</h3><div id="sug"></div></div>
-    <p class="legenda-graf"><span class="l-hist"></span>histórico <span class="l-base"></span>base do modelo <span class="l-sua"></span>sua versão</p>
+
+    <article class="cartao">
+      <div class="cabeca-cartao">
+        <h3>Grade de tunes</h3>
+        <label class="chave"><input type="checkbox" id="so-tunadas"> só linhas com tune</label>
+      </div>
+      <p class="nota">Clique numa célula e digite o valor para fixar a variável naquele trimestre; Enter confirma, Esc cancela, célula vazia remove o tune. O modelo escolhe o choque que leva até lá e refaz o resto. <span class="marca-tune">Laranja</span> = tune; <span class="marca-efeito">sombreado</span> = difere da base por efeito dos tunes.</p>
+      <div class="rolagem grade-wrap"><table class="grade" id="grade"></table></div>
+      <div id="erros" class="erros" role="alert"></div>
+    </article>
+
+    <div class="grade2 larga-esq">
+      <article class="cartao">
+        <h3>Tunes ativos <span class="sutil" id="n-tunes"></span></h3>
+        <div class="rolagem" id="lista-tunes"></div>
+        <p class="nota">Choque em desvios-padrão. Acima de 2 dp, o modelo acha o tune pouco provável: vale justificar no motivo.</p>
+      </article>
+      <article class="cartao">
+        <h3>Sugestões dos satélites</h3>
+        <div id="sug"></div>
+      </article>
+    </div>
+
+    <div class="cabeca-graf">
+      <h3>Sua versão</h3>
+      <div class="controles-graf">
+        <label class="chave"><input type="checkbox" id="mostrar-casa" checked> casa vigente</label>
+        <div class="seletor pequeno" data-horizonte role="radiogroup" aria-label="Início dos gráficos"></div>
+      </div>
+    </div>
     <div class="graficos" id="graf-montar"></div>
-    <div class="grade2">
-      <div class="cartao"><h3>Tabela anual: sua versão × base</h3><div id="tab-montar"></div></div>
-      <div class="cartao"><h3>Choques usados</h3><p class="nota">Em desvios-padrão do choque. Acima de 2 indica um tune que o modelo acha pouco provável.</p><div id="choques"></div></div>
-    </div>
-    <div class="cartao fechar">
-      <h3>Fechar a rodada</h3>
-      <div class="form">
-        <label>Rodada <input id="f-rodada" placeholder="2026-12"></label>
-        <label>Autor <input id="f-autor" placeholder="seu nome"></label>
-        <label class="largo">Nota <textarea id="f-nota" rows="3" placeholder="história da projeção, riscos, o que decidiu os tunes"></textarea></label>
+
+    <article class="cartao">
+      <div class="cabeca-cartao">
+        <h3>Tabela anual: sua versão</h3>
+        <div class="seletor pequeno" id="sel-comp" role="radiogroup" aria-label="Comparar com"></div>
       </div>
+      <div class="rolagem" id="tabela-montar"></div>
+    </article>
+
+    <article class="cartao fechar" id="fechar">
+      <h3>Fechar a rodada</h3>
+      <ol class="passos">
+        <li>Confira os tunes e os motivos.</li>
+        <li>Escreva a nota: a história da projeção e os riscos.</li>
+        <li>Envie: o GitHub abre com o arquivo pronto; ao confirmar o commit, o Actions refaz a conta em Python e a rodada vira a projeção da casa.</li>
+      </ol>
+      <div class="form">
+        <label>Rodada <input id="f-rodada" placeholder="2026-12" autocomplete="off"></label>
+        <label>Autor <input id="f-autor" placeholder="seu nome" autocomplete="name"></label>
+        <label class="largo">Nota <textarea id="f-nota" rows="4" placeholder="história da projeção, riscos, o que decidiu os tunes"></textarea></label>
+      </div>
+      <ul class="checklist" id="checklist"></ul>
       <div class="botoes">
         <button id="congelar">Enviar para congelar no GitHub</button>
         <button id="baixar" class="sec">Baixar o arquivo</button>
       </div>
-      <p class="nota">O botão abre o GitHub com o arquivo da rodada pronto em <code>rodadas/</code>. Ao confirmar o commit, o Actions refaz a conta e grava a projeção da casa, com seu nome no histórico.</p>
+    </article>
+  </section>
+
+  <!-- ===================== SATÉLITES ===================== -->
+  <section id="satelites" class="aba" role="tabpanel" aria-labelledby="tab-satelites">
+    <div class="cabeca-secao">
+      <div>
+        <h2>Satélites</h2>
+        <p class="sub">Modelos de curto prazo que rodam à parte e só sugerem tunes. Nada entra sozinho na base: aplique na aba <a href="#montar">Montar a projeção</a>.</p>
+      </div>
+    </div>
+    <div id="lista-satelites"></div>
+  </section>
+
+  <!-- ===================== RODADAS ===================== -->
+  <section id="rodadas" class="aba" role="tabpanel" aria-labelledby="tab-rodadas">
+    <div class="cabeca-secao">
+      <div>
+        <h2>Rodadas congeladas</h2>
+        <p class="sub">O registro das projeções da casa. A mais recente é a vigente.</p>
+      </div>
+    </div>
+    <div class="rodadas-layout">
+      <div id="lista-rodadas" class="lista-rodadas"></div>
+      <div id="detalhe-rodada" class="detalhe-rodada"></div>
     </div>
   </section>
 
-  <!-- ======================= RODADAS ======================= -->
-  <section id="rodadas" class="aba">
-    <div class="cartao"><h3>Rodadas congeladas</h3><div id="lista-rodadas"></div></div>
-    <div class="cartao" id="detalhe-rodada" hidden></div>
+  <!-- ===================== MÉTODO ===================== -->
+  <section id="metodo" class="aba" role="tabpanel" aria-labelledby="tab-metodo">
+    <div class="cabeca-secao">
+      <div>
+        <h2>Método e fontes</h2>
+        <p class="sub">QPM de economia aberta (Berg, Karam e Laxton, 2006), calibrado para o Brasil, com bloco dos EUA. Só dados públicos.</p>
+      </div>
+    </div>
+    <div class="grade2">
+      <article class="cartao"><h3>Fontes desta vintage</h3><div class="rolagem" id="fontes"></div></article>
+      <article class="cartao"><h3>Convenções</h3><div id="convencoes"></div></article>
+    </div>
+    <article class="cartao"><h3>Calibração</h3><div class="rolagem" id="parametros"></div></article>
+    <article class="cartao"><h3>Vintages publicadas</h3><div id="vintages"></div></article>
   </section>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<footer class="rodape">FPAS · QPM Brasil · código próprio, dados públicos · <span id="versao"></span></footer>
 
 <script type="module" src="app.js"></script>
 </body>
