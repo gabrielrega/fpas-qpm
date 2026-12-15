@@ -1,0 +1,1 @@
+"""Satélite fiscal do FPAS."""

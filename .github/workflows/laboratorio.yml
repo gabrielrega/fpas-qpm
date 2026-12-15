@@ -37,6 +37,10 @@ jobs:
           python -m satelites.copom.rodar --modo condicionado --forcar --cache /tmp/copom/dados.pkl
       - name: Satélite de trabalho
         run: python -m satelites.trabalho.rodar --forcar
+      - name: Satélite fiscal
+        run: |
+          python -m satelites.fiscal.rodar --forcar
+          python -m satelites.fiscal.rodar --modo condicionado --forcar
       - name: Satélite de câmbio
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}

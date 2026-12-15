@@ -58,7 +58,7 @@ O resultado aparece no detalhe de cada rodada congelada. Nada é gravado no repo
 
 Equações em `qpm/modelo.py`, em texto, com `X{-1}` para defasagens e `X{+1}` para expectativas:
 
-- **IS**: hiato depende do próprio passado, do hiato do juro real e, pouco, do hiato dos EUA. O câmbio real ficou fora da IS: no teste de 14/12/26 (`analises/teste_curva_is.py`), o sinal estimado foi contrário ao do canal expansionista, e a projeção do PIB fora da amostra melhorou sem ele. O câmbio continua afetando a inflação pela curva de Phillips.
+- **IS**: hiato depende do próprio passado, do hiato do juro real, do impulso fiscal e, pouco, do hiato dos EUA. O câmbio real ficou fora da IS: no teste de 14/12/26 (`analises/teste_curva_is.py`), o sinal estimado foi contrário ao do canal expansionista, e a projeção do PIB fora da amostra melhorou sem ele. O câmbio continua afetando a inflação pela curva de Phillips.
 - **Inflação em dois blocos.** O IPCA cheio é a média ponderada do **núcleo** (bens industriais + serviços, 58,6%) e do **não-núcleo** (alimentação no domicílio + administrados).
   - Núcleo: curva de Phillips híbrida (passado e expectativa), com custos marginais reais (hiato e câmbio real) e um repasse (a4 = 0,25) do choque de oferta. Inércia e repasse usam a inflação de 12 meses do trimestre anterior, como na indexação brasileira, para um trimestre atípico não passar direto para a projeção.
   - Não-núcleo: choque de oferta que se dissipa (ρ = 0,60), voltando ao ritmo do núcleo. É aqui que entram custos, tarifas, clima e guerras.
@@ -68,14 +68,16 @@ Equações em `qpm/modelo.py`, em texto, com `X{-1}` para defasagens e `X{+1}` p
 - **Juro real ex ante**: Selic menos a inflação esperada para os próximos 12 meses (o mesmo para os EUA).
 - **UIP** em termos reais, com expectativa híbrida e prêmio de risco.
 - **Tendências**: PIB potencial, juro neutro (= juro neutro dos EUA + tendência do câmbio real + prêmio), câmbio real de equilíbrio e meta percebida.
-- **Meta percebida**: no lugar da meta do CMN, o modelo usa a mediana do Focus para o IPCA de 3 anos-calendário à frente (média do trimestre). Na projeção, ela quase não volta a 3% (ρ = 0,995): o modelo trata a descrença do mercado como persistente.
+- **Meta percebida**: no lugar da meta do CMN, o modelo usa a mediana do Focus para o IPCA de 3 anos-calendário à frente (média do trimestre). Na projeção, ela quase não volta a 3% (ρ = 0,995): o modelo trata a descrença do mercado como persistente. Desde a 1.10.0, a credibilidade é endógena: inflação acima da meta percebida a empurra para cima.
+- **Focus 12 meses** observado no filtro, igual à inflação esperada pelo modelo mais uma cunha.
+- **Fiscal** (1.10.0, ADR 0034): primário estrutural persistente que reage devagar à dívida, impulso fiscal na IS, dívida bruta pela dinâmica de r − g e prêmio de risco ligado à dívida e ao primário abaixo do que estabiliza a dívida (3,6% do PIB com DBGG de 80%).
 - **EUA**: hiato, CPI e Fed funds em processos simples.
 
 Taxas estão em capitalização contínua (100·log(1+r)); a interface converte para % a.a. comum. O câmbio nominal R$/US$ sai de uma identidade a partir do câmbio real e do diferencial de inflação.
 
 `qpm/motor.py` lê as equações (sympy), resolve as expectativas racionais (iteração da equação matricial quadrática, com checagem de Blanchard-Kahn), roda o filtro e o suavizador de Kalman e projeta com tunes. `site/motor.js` repete a conta da projeção no navegador; o teste `test_paridade_python_js` garante que as duas dão o mesmo resultado.
 
-**Filtro e hiato.** O hiato sai do filtro de Kalman com PIB, inflação cheia e núcleo, meta percebida, Selic e câmbio. Desde a 0.7.0, os choques do PIB potencial (nível e crescimento) têm desvio de 0,30, para o potencial absorver mais das recessões. O modelo já tem um bloco de desemprego (lei de Okun, PNAD Contínua com a PME emendada antes de 2012) e de utilização da capacidade, e as séries são coletadas em toda vintage, mas o bloco está fora do filtro: no teste de 14/12/26 (`analises/teste_filtro_multivariado.py`), o filtro multivariado deu um hiato mais coerente com o mercado de trabalho e mais estável na ponta, mas projetou pior o PIB (erro em 4 trimestres de 3,87 contra 3,32 p.p.). A escolha foi priorizar a projeção por ora.
+**Filtro e hiato.** O hiato sai do filtro de Kalman com PIB, inflação cheia e núcleo, meta percebida, Focus 12 meses, Selic, câmbio, primário e dívida bruta. Desde a 0.7.0, os choques do PIB potencial (nível e crescimento) têm desvio de 0,30, para o potencial absorver mais das recessões. O modelo já tem um bloco de desemprego (lei de Okun, PNAD Contínua com a PME emendada antes de 2012) e de utilização da capacidade, e as séries são coletadas em toda vintage, mas o bloco está fora do filtro: no teste de 14/12/26 (`analises/teste_filtro_multivariado.py`), o filtro multivariado deu um hiato mais coerente com o mercado de trabalho e mais estável na ponta, mas projetou pior o PIB (erro em 4 trimestres de 3,87 contra 3,32 p.p.). A escolha foi priorizar a projeção por ora.
 
 **Satélites.** Modelos próprios que funcionam sozinhos, com relatório e página próprios (`python -m satelites.<chave>.rodar --saida DIR` gera uma edição avulsa), e publicam sugestões de tune para o QPM; nada entra sozinho na base, o analista aplica o que fizer sentido na aba *Montar a projeção*. Todos seguem o contrato comum de `fpas/` (ficha, modos independente e condicionado à casa, edição padrão, avaliação e relatório); ver `docs/guias/criar-um-satelite.md`.
 
@@ -88,6 +90,8 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 - **Câmbio: global × doméstico** (`satelites/cambio`): reprodução em Python do `brl-decomp` (Evans e Gomez, 2026, FMI WP/26/249), um BVAR diário com restrições de sinal que divide a variação do real e do juro de 10 anos entre risco doméstico, política monetária doméstica, política monetária e notícias dos EUA, risco global e termos de troca. Usa dados do Yahoo Finance (liberados para este satélite), do FRED, do Tesouro Direto e do BCB. Sugere o câmbio médio do trimestre corrente e o juro neutro ajustado pelo risco doméstico. Edição diária (`.github/workflows/satelite-cambio.yml`).
 
 - **Mercado de trabalho** (`satelites/trabalho`): desocupação, ocupação, rendimento e massa salarial da PNAD Contínua para 12 meses, com o emprego formal do Novo Caged como indicador antecedente; avaliação contra o passeio aleatório e o modelo sem o Caged. Não sugere tunes (`.github/workflows/satelite-trabalho.yml`).
+
+- **Fiscal** (`satelites/fiscal`): primário estrutural (elasticidade ao hiato do IBC-Br), impulso fiscal e trajetória do primário do setor público consolidado com convergência parcial ao resultado efetivo projetado na LDO (`satelites/fiscal/premissas.toml`), entre os cenários de inércia e de metas; dívida bruta por r − g. Sugere o primário (`PRIM_T`) dos oito próximos trimestres; modo condicionado ao hiato, à Selic, ao IPCA e ao PIB da casa. Compara com a LDO e o Focus (`.github/workflows/satelite-fiscal.yml`).
 
 - **Premissas externas — EUA** (`satelites/externo`): trajetórias para fed funds, CPI e hiato dos EUA a partir das medianas do FOMC (Summary of Economic Projections) e do PIB potencial do CBO, via FRED. Fed funds interpolado até as medianas de fim de ano e de longo prazo; CPI = inflação PCE do FOMC + diferença média CPI − PCE dos últimos 10 anos; hiato acumulado pela diferença entre o crescimento do FOMC e o potencial do CBO; no ano corrente, o trimestre que falta fecha o ano dado o realizado. Sem avaliação fora da amostra: são premissas de fontes oficiais. Edição nova quando as trajetórias mudam (`.github/workflows/satelite-externo.yml`).
 
@@ -104,6 +108,9 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 | Selic | BCB SGS 4189 |
 | Câmbio R$/US$ | BCB SGS 3698 (PTAX venda, média mensal) |
 | Meta percebida | BCB Focus, IPCA 3 anos à frente (Olinda) |
+| Focus 12 meses | BCB Focus, IPCA 12 meses à frente, suavizada (Olinda) |
+| Primário do setor público consolidado | BCB SGS 5793 (NFSP primária em 12 meses, % do PIB, sinal trocado) |
+| Dívida bruta do governo geral | BCB SGS 13762 (DBGG, % do PIB) |
 | Meta do CMN (referência e reserva) | em `qpm/dados.py` |
 | PIB e PIB potencial dos EUA | FRED GDPC1, GDPPOT (CBO) |
 | CPI dos EUA | FRED CPIAUCSL |

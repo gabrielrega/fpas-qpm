@@ -1,0 +1,51 @@
+chave = "fiscal"
+nome = "Fiscal"
+tema = "Fiscal"
+pergunta = "Qual é o impulso fiscal e para onde vão o primário e a dívida bruta?"
+frequencia = "mensal: edição nova a cada nota de estatísticas fiscais do BCB"
+horizonte = "8 trimestres"
+agenda = "dias úteis, 11h07 de Brasília"
+modos = ["independente", "condicionado"]
+criterio = "premissa: trajetória do primário ancorada no resultado efetivo projetado na LDO, com convergência parcial; o erro fora da amostra da inércia dá a banda"
+metodo = """
+Primário do setor público consolidado em 12 meses (NFSP primária com o sinal trocado), dividido em
+componente cíclico e estrutural. O cíclico é a elasticidade ao hiato vezes o hiato médio de quatro
+trimestres; a elasticidade sai de MQO das variações em quatro trimestres (sem 2020–21), e o hiato é o
+do IBC-Br pelo filtro HP. O impulso fiscal é a queda do estrutural em quatro trimestres.
+
+Projeção: no cenário central, o estrutural fecha 15% por trimestre da distância até a âncora da LDO
+(resultado efetivo projetado do governo central mais regionais, já com as despesas fora da meta), e o
+cíclico segue o hiato projetado (AR(1) do hiato do IBC-Br no modo independente; hiato da casa no
+condicionado). Os cenários de inércia (estrutural parado) e de metas (âncora da LDO) cercam o central.
+A dívida bruta segue a dinâmica de r − g com a Selic, mais o ajuste médio dos últimos três anos que a
+conta com a Selic não explica. No modo independente, Selic, IPCA e PIB vêm das medianas anuais do
+Focus; no condicionado, da projeção da casa.
+"""
+
+[[variaveis]]
+nome = "Resultado primário do setor público consolidado"
+unidade = "% do PIB, 12 meses (+ = superávit)"
+frequencia = "trimestral"
+
+[[variaveis]]
+nome = "Impulso fiscal"
+unidade = "p.p. do PIB (+ = expansionista)"
+frequencia = "trimestral"
+
+[[variaveis]]
+nome = "Dívida bruta do governo geral"
+unidade = "% do PIB"
+frequencia = "trimestral"
+
+[ponte]
+variaveis = ["PRIM_T"]
+descricao = "Primário em 12 meses do cenário central nos próximos oito trimestres, com banda de 90% pelo erro da inércia"
+
+[condicionado]
+usa = ["L_GDP_GAP", "RS", "D4L_CPI", "D4L_GDP"]
+descricao = "hiato da casa para o componente cíclico; Selic, IPCA e PIB da casa para a dívida"
+
+[fontes]
+"BCB SGS" = "NFSP primária (5793, 5783) e nominal (5727) em 12 meses, DBGG (13762), IBC-Br (24364), Selic (4189), IPCA (433)"
+"BCB Focus" = "primário, dívida bruta, Selic, IPCA e PIB anuais (Olinda), para comparar e como premissa do modo independente"
+"LDO" = "metas e resultado efetivo projetado do governo central e dos regionais, dívida bruta projetada (premissas.toml)"

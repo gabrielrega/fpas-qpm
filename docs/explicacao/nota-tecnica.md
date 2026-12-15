@@ -38,14 +38,14 @@ Os \(\varepsilon\) são os choques (`SHK_*`), independentes e com média zero. \
 ### Demanda agregada (curva IS)
 
 $$
-\hat y_t = b_1\,\hat y_{t-1} - b_2\,mci_t + b_3\,\hat y^*_t + \varepsilon^{y}_t
+\hat y_t = b_1\,\hat y_{t-1} - b_2\,mci_t + b_3\,\hat y^*_t + b_5\,imp_t + \varepsilon^{y}_t
 $$
 
 $$
 mci_t = b_4\,\hat r_t + (1 - b_4)\,(-\hat z_t)
 $$
 
-Com \(b_4 = 1\), o câmbio real sai da IS: no teste de 14/12/2026, o sinal estimado do câmbio foi o contrário do canal expansionista, e a projeção do PIB melhorou sem ele ([ADR 0010](../adr/0010-cambio-real-fora-da-is.md)). O câmbio continua afetando a inflação pela curva de Phillips.
+O impulso fiscal \(imp_t\) vem do bloco fiscal (abaixo). Com \(b_4 = 1\), o câmbio real sai da IS: no teste de 14/12/2026, o sinal estimado do câmbio foi o contrário do canal expansionista, e a projeção do PIB melhorou sem ele ([ADR 0010](../adr/0010-cambio-real-fora-da-is.md)). O câmbio continua afetando a inflação pela curva de Phillips.
 
 O PIB se divide em potencial e hiato, com o crescimento potencial voltando devagar ao de longo prazo:
 
@@ -84,8 +84,20 @@ As inflações em 4 trimestres são médias móveis: \(\pi^4_t = \tfrac14(\pi_t 
 No lugar da meta do CMN, o modelo usa a mediana do Focus para o IPCA de três anos-calendário à frente ([ADR 0006](../adr/0006-meta-percebida.md)). Na projeção ela quase não volta a 3% (\(\rho_{tar} = 0{,}995\)): o modelo trata a descrença do mercado como persistente ([ADR 0013](../adr/0013-ancoras-pelo-teste-fora-da-amostra.md)).
 
 $$
-\pi^{tar}_t = \rho_{tar}\,\pi^{tar}_{t-1} + (1-\rho_{tar})\,\pi^{ss} + \varepsilon^{tar}_t
+\pi^{tar}_t = \rho_{tar}\,\pi^{tar}_{t-1} + (1-\rho_{tar})\,\pi^{ss} + c_{cred}\,\big(\pi^4_{t-1} - \pi^{tar}_{t-1}\big) + \varepsilon^{tar}_t
 $$
+
+Desde a 1.10.0, a credibilidade é endógena: inflação de 12 meses acima da meta percebida a empurra para cima (\(c_{cred}\)), e só volta a cair quando a inflação fica abaixo dela ([ADR 0034](../adr/0034-bloco-fiscal-e-credibilidade.md)).
+
+### Expectativas de mercado (Focus 12 meses)
+
+A mediana do Focus para o IPCA dos próximos 12 meses entra no filtro como observável, igual à expectativa do modelo mais uma cunha:
+
+$$
+e^{12}_t = E_t\,\pi^4_{t+4} + \varepsilon^{e12}_t
+$$
+
+A cunha não tem persistência: o Focus informa o filtro sobre o juro real ex ante e a meta percebida, sem obrigar o modelo a reproduzi-lo na projeção.
 
 ### Política monetária
 
@@ -104,11 +116,42 @@ $$
 O juro neutro é o neutro dos EUA mais a tendência do câmbio real e o prêmio de risco:
 
 $$
-\bar r_t = \bar r^*_t + \Delta\bar z_t + prem_t, \qquad
-prem_t = \rho_{prem}\,prem_{t-1} + (1-\rho_{prem})\,prem^{ss} + \varepsilon^{prem}_t
+\bar r_t = \bar r^*_t + \Delta\bar z_t + prem_t
 $$
 
+$$
+prem_t = \rho_{prem}\,prem_{t-1} + (1-\rho_{prem})\Big[prem^{ss} + f_{prem}\,(d_t - d^{ss}) + f_{prim}\,(p^{ss} - p_t)\Big] + \varepsilon^{prem}_t
+$$
+
+O prêmio sobe com a dívida acima da de longo prazo e com o primário estrutural abaixo do que a estabiliza (bloco fiscal, abaixo).
+
 No longo prazo, \(\bar r = r^{*ss} + dz^{ss} + prem^{ss} = 0{,}75 + 0 + 5{,}75 = 6{,}5\%\) a.a. (contínua).
+
+### Bloco fiscal
+
+Em % do PIB, desde a 1.10.0 ([ADR 0034](../adr/0034-bloco-fiscal-e-credibilidade.md)). O primário estrutural \(p_t\) é persistente e reage devagar à dívida; o observado soma um componente cíclico (hoje zerado, \(f_{cic} = 0\)); o impulso é a queda do estrutural em quatro trimestres:
+
+$$
+p_t = \rho_{prim}\,p_{t-1} + (1-\rho_{prim})\Big[p^{ss} + f_{div}\,(d_{t-1} - d^{ss})\Big] + \varepsilon^{p}_t,
+\qquad
+p^{obs}_t = p_t + f_{cic}\,\hat y_t,
+\qquad
+imp_t = p_{t-4} - p_t
+$$
+
+A dívida bruta do governo geral segue a dinâmica de r − g, com os ajustes patrimoniais no choque:
+
+$$
+d_t = d_{t-1} + \frac{d^{ss}}{400}\,\big(i_t - \pi_t - \Delta y_t\big) - \frac{p^{obs}_t}{4} + \varepsilon^{d}_t
+$$
+
+O primário de equilíbrio é o que estabiliza a dívida em \(d^{ss}\) com o juro real neutro e o crescimento de longo prazo:
+
+$$
+p^{ss} = \frac{d^{ss}}{100}\,\big(r^{*ss} + dz^{ss} + prem^{ss} - g^{ss}\big)
+$$
+
+Com \(d^{ss} = 80\%\) e \(\bar r - g = 4{,}5\) p.p., \(p^{ss} = 3{,}6\%\) do PIB. A dívida volta devagar ao longo prazo (autovalor de cerca de 0,996): na prática, o primário projetado decide a trajetória da dívida no horizonte da projeção.
 
 ### Câmbio
 
@@ -209,13 +252,13 @@ Os desvios dos choques do PIB potencial fazem o potencial absorver parte das rec
 
 ### Estimação dos desvios dos choques
 
-Desde a 1.9.0, os desvios \(\sigma\) dos choques que movem as observáveis são estimados por máxima verossimilhança a posteriori ([ADR 0033](../adr/0033-desvios-dos-choques-estimados.md)), com os parâmetros estruturais fixos:
+Desde a 1.9.0 (reestimados na 1.10.0, com o bloco fiscal e o Focus 12 meses), os desvios \(\sigma\) dos choques que movem as observáveis são estimados por máxima verossimilhança a posteriori ([ADR 0033](../adr/0033-desvios-dos-choques-estimados.md)), com os parâmetros estruturais fixos:
 
 $$
 \hat\sigma = \arg\max_{\sigma}\; \sum_{t > 8} -\tfrac12\left(\log\lvert S_t\rvert + v_t' S_t^{-1} v_t\right) \;-\; \sum_j \frac{(\log\sigma_j - \log\sigma^{cal}_j)^2}{2 \cdot 0{,}25^2},
 $$
 
-com \(v_t\) e \(S_t\) o erro de previsão do filtro e a variância dele, e \(\sigma^{cal}\) a calibração até a 1.8.0. Os choques de desemprego e de capacidade não movem as observáveis e ficam calibrados.
+com \(v_t\) e \(S_t\) o erro de previsão do filtro e a variância dele, e \(\sigma^{cal}\) a calibração até a 1.8.0 (para os choques do primário, da dívida e do Focus 12 meses, a calibração inicial da 1.10.0). Os choques de desemprego e de capacidade não movem as observáveis e ficam calibrados.
 
 ## Projeção e tunes
 
@@ -287,6 +330,17 @@ $$
 
 com \(\Delta_4 z\) a variação do hiato do câmbio real em 4 trimestres e \(y^*\) o hiato dos EUA (só nas exportações).
 
+## Contas fiscais a jusante
+
+Desde a 1.10.0 ([ADR 0036](../adr/0036-contas-fiscais-a-jusante.md)), os juros nominais em 12 meses saem da dívida e da Selic da projeção, com a razão \(k\) média dos últimos 8 trimestres:
+
+$$
+j_t = k\;\bar d_{t-4,t-1}\;\bar i_{t-3,t}\,/\,100, \qquad
+nom_t = p^{obs}_t - j_t,
+$$
+
+com \(\bar d\) e \(\bar i\) médias de quatro trimestres da dívida bruta e da Selic. O primário em reais usa o PIB nominal do bloco de PIB nominal.
+
 ## Tabela anual
 
 A tabela anual da interface, do relatório e do congelamento usa as mesmas convenções em Python (`qpm.rodada.tabela_anual`) e no navegador (`site/motor.js`):
@@ -300,7 +354,7 @@ A tabela anual da interface, do relatório e do congelamento usa as mesmas conve
 
 - Calibração, não estimação conjunta; as variâncias dos choques são um ponto de partida.
 - Tunes antecipados são conhecidos desde o início da projeção; ainda não há antecipação parcial (conhecida só alguns trimestres antes).
-- Sem bloco de energia e sem canal fiscal (ver o [roadmap](../roadmap.md)).
+- Sem bloco de energia (ver o [roadmap](../roadmap.md)). O bloco fiscal não tem regra fiscal explícita nem receita e despesa separadas; essas contas ficam a jusante e no satélite fiscal.
 - O leque de incerteza usa as variâncias calibradas dos choques e não inclui a incerteza dos parâmetros nem a do julgamento.
 - Núcleo com pesos fixos de ago/26 ([ADR 0019](../adr/0019-nucleo-com-pesos-fixos.md)).
 
