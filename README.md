@@ -36,7 +36,11 @@ Código próprio, só dados públicos.
 
 ## Relatório da rodada
 
-Ao congelar uma rodada, o Actions gera o relatório (`qpm/relatorio.py`) ao lado do resultado: `rodadas/<rodada>.relatorio.md` e uma página imprimível `.relatorio.html`, aberta pelo detalhe da rodada no painel. Ele traz a síntese, a projeção anual da casa contra a base do modelo e o Focus (guardado no momento do congelamento em `.focus.json`), a nota do analista, os tunes com a diferença para a base, o ponto de partida, a trajetória trimestral, método e fontes, no Padrão Macro.
+Ao congelar uma rodada, o Actions gera o relatório (`qpm/relatorio.py`) ao lado do resultado: `rodadas/<rodada>.relatorio.md` e uma página imprimível `.relatorio.html`, aberta pelo detalhe da rodada no painel. Ele traz a síntese, a projeção anual da casa contra a base do modelo e o Focus (guardado no momento do congelamento em `.focus.json`), as faixas de 70% do modelo, a contribuição de cada grupo de tunes para a diferença entre casa e base, a nota do analista, os tunes com a diferença para a base, o ponto de partida, a trajetória trimestral, método e fontes, no Padrão Macro.
+
+## Incerteza e história da projeção
+
+Desde a 1.3.0, cada projeção tem um leque de incerteza calculado pelo próprio modelo (incerteza do ponto de partida no filtro de Kalman mais a dos choques futuros; `qpm/leque.py`) e uma decomposição por choques (`qpm/decomposicao.py`): no painel, faixas de 70% e 90% nos gráficos e o cartão *História da projeção*, que mostra de onde vem cada trajetória e o que os tunes mudaram em relação à base.
 
 ## Avaliação ex post
 
@@ -131,7 +135,7 @@ mkdocs serve
 - **Tunes não antecipados.** Uma trajetória de Selic imposta entra como surpresa a cada trimestre. A versão com choques antecipados (o mercado já conhece a trajetória) fica para depois.
 - **Petróleo fora do modelo.** O satélite externo cobre só os EUA; Brent e o bloco de energia ficam para a próxima fase.
 - **Núcleo com pesos fixos.** Industriais e serviços são agregados com os pesos de ago/26 em toda a amostra, e o núcleo é dessazonalizado pelo pipeline, não pelo IBGE.
-- **Sem bloco de energia, sem leque de incerteza, sem cenários alternativos e sem decomposição por choques.** Estão no plano das próximas fases.
+- **Sem bloco de energia e sem cenários alternativos.** Estão no plano das próximas fases. O leque de incerteza (1.3.0) usa as variâncias calibradas dos choques, ainda não estimadas.
 
 O plano está em [`ROADMAP.md`](ROADMAP.md): satélites usáveis de forma independente em sete temas (preços, atividade, monetário, externo, fiscal, energia, hiato e riscos), blocos centrais novos (leque de incerteza, decomposição por choques, choques antecipados, energia, fiscal, expectativas) e blocos a jusante (definições de mercado, PIB nominal, trabalho, fiscal, energia, contas externas).
 

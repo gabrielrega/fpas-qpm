@@ -148,6 +148,8 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
                  + (f"Focus/BCB de {fdata}." if fdata else "Focus indisponível."))
 
     L = []
+    num = iter(range(1, 20))
+    sec = lambda t: L.append(f"## {next(num)}. {t}")
     L.append(f"PROJEÇÃO DA CASA · RODADA {res['rodada']}")
     ip = [casa[a]["ipca"] for a in anos[:2]]
     L.append(f"# IPCA de {n(ip[0])}% em {anos[0]} e {n(ip[1])}% em {anos[1]}; Selic de {n(casa[anos[1]]['selic_fim'], 2)}% no fim de {anos[1]}")
@@ -171,7 +173,7 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
     L.append("> **Síntese.** " + " ".join(frases))
 
     # 1. Projeção anual
-    L.append("## 1. Projeção anual")
+    sec("Projeção anual")
     linhas = [("PIB (%)", "pib", "pib", 1), ("IPCA (%)", "ipca", "ipca", 1),
               ("Selic no fim do ano (%)", "selic_fim", "selic", 2), ("Câmbio, média de dezembro (R$/US$)", "cambio_dez", "cambio", 2),
               ("Hiato médio (%)", "hiato_medio", None, 1)]
@@ -188,12 +190,81 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
              "dessazonalizados); Selic, meta no fim do ano; câmbio, média de dezembro. Para a casa e a base, Selic e câmbio "
              "são estimados das médias trimestrais do modelo (`blocos.mercado`).*")
 
+    # Incerteza do modelo
+    dps = {l["ano"]: l for l in (res.get("leque") or {}).get("anual_dp", [])}
+    if dps:
+        from .leque import NIVEIS
+        z = NIVEIS[70]
+        sec("Incerteza do modelo")
+        L.append("| | " + " | ".join(f"{a}" for a in anos) + " |")
+        L.append("|---" * (1 + len(anos)) + "|")
+        for rot, k, d in [("PIB (%)", "pib", 1), ("IPCA (%)", "ipca", 1), ("Selic no fim do ano (%)", "selic_fim", 2),
+                          ("Câmbio, média de dezembro (R$/US$)", "cambio_dez", 2)]:
+            cel = []
+            for a in anos:
+                dp, c = dps.get(a, {}).get(k), casa[a].get(k)
+                cel.append(f"{n(c - z * dp, d)} a {n(c + z * dp, d)}" if dp is not None and c is not None else "–")
+            L.append(f"| {rot} | " + " | ".join(cel) + " |")
+        L.append("*Faixas de 70% em torno da projeção da casa, pela incerteza que o próprio modelo atribui ao ponto de partida "
+                 "(filtro de Kalman) e aos choques futuros, com as variâncias calibradas. Não incluem a incerteza dos parâmetros "
+                 "nem a do julgamento (`qpm.leque`).*")
+
+    # Decomposição: por que a casa difere da base
+    dec = res.get("decomposicao")
+    if dec and res["tunes"]:
+        sec("Por que a casa difere da base")
+        proj = res["trimestres_proj"]
+        q4 = [(a, proj.index(f"{a}Q4")) for a in anos if f"{a}Q4" in proj]
+        for rot, v in [("IPCA 12 meses", "D4L_CPI"), ("Selic", "RS")]:
+            tv = dec["tunes"].get(v, {})
+            grupos = [g for g, x in tv.items() if any(abs(x[i]) >= 0.05 for _, i in q4)]
+            if not grupos:
+                continue
+            L.append(f"**{rot}, 4º trimestre (p.p.)**")
+            L.append("| Grupo de choques | " + " | ".join(str(a) for a, _ in q4) + " |")
+            L.append("|---" * (1 + len(q4)) + "|")
+            for g in grupos:
+                L.append(f"| {g} | " + " | ".join(s(tv[g][i], 2) for _, i in q4) + " |")
+            L.append("| **Total (casa − base)** | " + " | ".join(f"**{s(sum(tv[g][i] for g in tv), 2)}**" for _, i in q4) + " |")
+        L.append("*Contribuição dos choques dos tunes, propagados pelo modelo, para a diferença entre a casa e a base, nas "
+                 "unidades do modelo (taxas em % a.a. contínua, próximas de p.p.; `qpm.decomposicao`).*")
+
+    # Blocos a jusante
+    jc, jb = res.get("jusante") or {}, est.get("jusante_base") or {}
+    if jc.get("pib_nominal") or jc.get("trabalho"):
+        sec("Contas derivadas")
+        pn = {l["ano"]: l for l in jc.get("pib_nominal", [])}
+        pnb = {l["ano"]: l for l in jb.get("pib_nominal", [])}
+        tr = {l["ano"]: l for l in (jc.get("trabalho") or {}).get("anual", [])}
+        trb = {l["ano"]: l for l in (jb.get("trabalho") or {}).get("anual", [])}
+        L.append("| | " + " | ".join(f"{a} casa | {a} base" for a in anos) + " |")
+        L.append("|---" * (1 + 2 * len(anos)) + "|")
+        for rot, m, mb, k, d, f in [("PIB nominal (R$ tri)", pn, pnb, "pib_nominal", 2, 1e-3), ("PIB nominal (%)", pn, pnb, "nominal", 1, 1),
+                                    ("Deflator (%)", pn, pnb, "deflator", 1, 1), ("Desemprego médio (%)", tr, trb, "media", 1, 1),
+                                    ("Desemprego no 4º tri (%)", tr, trb, "t4", 1, 1)]:
+            cel = []
+            for a in anos:
+                v, vb = m.get(a, {}).get(k), mb.get(a, {}).get(k)
+                cel += [f"**{n(v * f, d)}**" if v is not None else "–", n(vb * f, d) if vb is not None else "–"]
+            L.append(f"| {rot} | " + " | ".join(cel) + " |")
+        ins = est.get("jusante_insumos") or {}
+        notas = []
+        if ins.get("pib_nominal"):
+            p_ = ins["pib_nominal"]
+            notas.append(f"deflator = IPCA médio + {n(p_['spread'], 2)} p.p. (mediana {p_['janela'][0]}–{p_['janela'][1]} da diferença "
+                         f"entre deflator e IPCA médio), a partir do PIB nominal de {p_['ultimo_ano']} (IBGE, via BCB SGS 1207)")
+        if ins.get("trabalho"):
+            t_ = ins["trabalho"]
+            notas.append(f"desemprego pela lei de Okun do modelo sobre o hiato projetado, a partir do último dado "
+                         f"({t_['ultimo']}: {n(t_['unr'][-1])}%)")
+        L.append(f"*Blocos a jusante (`blocos/`), que não voltam para o modelo: {'; '.join(notas)}.*")
+
     # 2. Nota
-    L.append("## 2. Leitura do analista")
+    sec("Leitura do analista")
     L.append(res.get("nota") or "Sem nota registrada nesta rodada.")
 
     # 3. Julgamento
-    L.append("## 3. Julgamento: tunes aplicados")
+    sec("Julgamento: tunes aplicados")
     if res["tunes"]:
         L.append("| Variável | Trimestre | Casa | Base | Diferença | Motivo |")
         L.append("|---|---|---|---|---|---|")
@@ -210,7 +281,7 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
         L.append("Sem tunes: a projeção da casa é a base do modelo.")
 
     # 4. Ponto de partida
-    L.append(f"## 4. Ponto de partida ({T})")
+    sec(f"Ponto de partida ({T})")
     pp = [("Hiato do produto (%)", "L_GDP_GAP", 1), ("IPCA 12 meses (%)", "D4L_CPI", 1),
           ("Núcleo, 12 meses (%)", "D4L_CPIX", 1), ("Meta percebida (%)", "D4L_CPI_TAR", 1),
           ("Selic (%)", "RS", 1), ("Juro real ex ante (%)", "RR", 1), ("Juro real neutro (%)", "RR_BAR", 1),
@@ -223,7 +294,7 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
     L.append(f"*Fonte: QPM do FPAS, filtro de Kalman sobre dados públicos (BCB, IBGE, FRED, Focus), vintage {res['base_vintage']}.*")
 
     # 5. Trajetória trimestral
-    L.append("## 5. Trajetória trimestral da casa")
+    sec("Trajetória trimestral da casa")
     tr = res["trimestres_proj"][:8]
     p = res["projecao"]
     vs = [("IPCA 12 meses (%)", "D4L_CPI", 1), ("Núcleo, 12 meses (%)", "D4L_CPIX", 1),
@@ -237,7 +308,7 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
     L.append(f"*Fonte: QPM do FPAS, rodada {res['rodada']}.*")
 
     # 6. Método e ressalvas
-    L.append("## 6. Método e ressalvas")
+    sec("Método e ressalvas")
     L.append("- QPM de economia aberta calibrado para o Brasil, com inflação em núcleo e não-núcleo, meta percebida pelo Focus "
              "de longo prazo e bloco externo dos EUA. Só dados públicos.")
     L.append("- Tunes exatos, não antecipados pelos agentes: cada um fixa a variável no trimestre com o choque da própria equação.")

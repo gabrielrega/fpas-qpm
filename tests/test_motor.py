@@ -105,8 +105,8 @@ def test_kalman_recupera_hiato(sol):
 @pytest.fixture(scope="module")
 def estado(sol):
     base, _ = base_simulada(sol)
-    m, s, xs = rodada.estimar(base)
-    return json.loads(json.dumps(rodada.montar_estado(base, m, s, xs, "2026-01-01", {"fontes": {}}, {})))
+    m, s, xs, P0 = rodada.estimar(base, cov_final=True)
+    return json.loads(json.dumps(rodada.montar_estado(base, m, s, xs, "2026-01-01", {"fontes": {}}, {}, P0=P0)))
 
 
 TUNES = [{"var": "RS", "trimestre": None, "valor": 14.75},
@@ -144,7 +144,7 @@ import fs from "fs";
 const e = JSON.parse(fs.readFileSync("{tmp_path / 'estado.json'}"));
 const t = JSON.parse(fs.readFileSync("{tmp_path / 'tunes.json'}"));
 const r = calcular(e, t);
-console.log(JSON.stringify({{serie: r.serie, anual: r.anual, mercado: r.mercado}}));
+console.log(JSON.stringify({{serie: r.serie, anual: r.anual, mercado: r.mercado, leque: r.leque, decomposicao: r.decomposicao}}));
 """
     (tmp_path / "t.mjs").write_text(script)
     out = json.loads(subprocess.check_output(["node", str(tmp_path / "t.mjs")]))
@@ -163,6 +163,25 @@ console.log(JSON.stringify({{serie: r.serie, anual: r.anual, mercado: r.mercado}
                 assert b[k] is None
             else:
                 assert a[k] == pytest.approx(b[k], abs=0.011), (a["ano"], k)
+    # Leque e decomposição
+    hist_py = congelar.historia(estado, tunes)
+    for v, d in hist_py["leque"]["bandas"].items():
+        assert np.allclose(d["dp"], out["leque"]["bandas"][v]["dp"], atol=1e-5), v
+        for n in ("50", "70", "90"):
+            for lado in ("inferior", "superior"):
+                assert np.allclose(d[n][lado], out["leque"]["bandas"][v][n][lado], atol=2e-4), (v, n, lado)
+    assert len(hist_py["leque"]["anual_dp"]) == len(out["leque"]["anual_dp"])
+    for a, b in zip(hist_py["leque"]["anual_dp"], out["leque"]["anual_dp"]):
+        assert set(a) == set(b)
+        for k in a:
+            assert a[k] == pytest.approx(b[k], abs=2e-4), (a["ano"], k)
+    for parte in ("inicial", "contrib", "tunes"):
+        for v, d in hist_py["decomposicao"][parte].items():
+            if parte == "inicial":
+                assert np.allclose(d, out["decomposicao"][parte][v], atol=2e-4), (parte, v)
+            else:
+                for g, x in d.items():
+                    assert np.allclose(x, out["decomposicao"][parte][v][g], atol=2e-4), (parte, v, g)
 
 
 def test_satelite_trimestralizar():
@@ -227,3 +246,53 @@ def test_assinatura_ignora_documentacao(tmp_path):
     assert rodada.codigo_sem_documentacao(f) == base
     f.write_text(orig.replace('"b1": 0.70,', '"b1": 0.71,'))
     assert rodada.codigo_sem_documentacao(f) != base
+
+
+def test_leque_cresce_e_cobre(estado, sol):
+    """O desvio-padrão cresce com o horizonte e a faixa contém a trajetória."""
+    b = estado["leque_base"]["bandas"]
+    for v in ["D4L_CPI", "RS", "L_GDP_GAP"]:
+        dp = np.array(b[v]["dp"])
+        assert np.all(np.diff(dp[:8]) > -1e-9), v
+        base = np.array(estado["base"][v])
+        assert np.all(np.array(b[v]["70"]["inferior"]) <= base + 1e-6)
+        assert np.all(np.array(b[v]["90"]["superior"]) >= np.array(b[v]["70"]["superior"]) - 1e-9)
+
+
+def test_leque_bate_com_simulacao(sol):
+    """A covariância analítica é a de uma simulação de Monte Carlo."""
+    from qpm import leque
+    rng = np.random.default_rng(0)
+    m = sol.modelo
+    n, h, N = len(m.variaveis), 4, 20000
+    P0 = np.eye(n) * 0.01
+    Sig = leque.covariancias(sol, P0, h)
+    sig = np.array([M.CHOQUES[s] for s in m.choques])
+    x = rng.normal(size=(N, n)) * 0.1
+    for _ in range(h):
+        x = x @ sol.P.T + (rng.normal(size=(N, len(sig))) * sig) @ sol.Q.T
+    i = m.idx("D4L_CPI")
+    assert np.var(x[:, i]) == pytest.approx(Sig[-1, i, i], rel=0.05)
+
+
+def test_decomposicao_exata(estado, sol):
+    """Condições iniciais + contribuições = trajetória, no histórico e na casa."""
+    from qpm import decomposicao
+    dec = estado["decomposicao"]
+    tunes = _tunes(estado)
+    for v in dec["variaveis"]:
+        soma = np.array(dec["inicial"][v]) + sum(np.array(x) for x in dec["contrib"][v].values())
+        hist = np.array(estado["hist"][v][-len(soma):], float)
+        conv = motor.exibir(v, soma)
+        assert np.allclose(conv, hist, atol=2e-3), v
+    hs = congelar.historia(estado, tunes)["decomposicao"]
+    serie, _, _ = congelar.calcular(estado, tunes)
+    base = estado["base"]
+    for v in dec["variaveis"]:
+        total = np.array(hs["inicial"][v]) + sum(np.array(x) for x in hs["contrib"][v].values())
+        assert np.allclose(motor.exibir(v, total), serie[v], atol=2e-3), v
+        # a parte dos tunes é o desvio da casa em relação à base (unidades do modelo)
+        desvio = sum(np.array(x) for x in hs["tunes"][v].values())
+        bm = np.array(estado["decomposicao_base"]["inicial"][v]) + sum(np.array(x) for x in estado["decomposicao_base"]["contrib"][v].values())
+        assert np.allclose(total - bm, desvio, atol=2e-3), v
+    assert sorted(sum(M.GRUPOS_CHOQUES.values(), [])) == sorted(M.CHOQUES)

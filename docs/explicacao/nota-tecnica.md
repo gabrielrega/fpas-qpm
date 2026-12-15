@@ -222,6 +222,37 @@ Com vários tunes no mesmo trimestre, o motor resolve um sistema linear com um c
 
 <!-- gerado:tunaveis -->
 
+## Leque de incerteza
+
+A projeção vem com faixas de probabilidade calculadas pelo próprio modelo ([ADR 0023](../adr/0023-leque-de-incerteza.md)). O filtro dá a covariância do estado no último trimestre, \(P_0\), condicionada ao câmbio nominal observado:
+
+$$
+P_0 \leftarrow P_0 - \frac{P_0\,e_s\,e_s' P_0}{e_s' P_0\,e_s},
+$$
+
+em que \(e_s\) seleciona \(L\_S\). O erro de projeção acumula a incerteza do ponto de partida e a dos choques futuros:
+
+$$
+\Sigma_h = P\,\Sigma_{h-1}\,P' + Q\,\mathrm{diag}(\sigma^2)\,Q', \qquad \Sigma_0 = P_0,
+\qquad \mathrm{Cov}(x_{t+a}, x_{t+b}) = P^{a-b}\,\Sigma_b \;\; (a \ge b).
+$$
+
+A faixa de um trimestre é \(g(x_{t+h} \pm z\,\sqrt{\Sigma_h^{(ii)}})\), com \(g\) a conversão para a unidade exibida e \(z\) o quantil normal (0,674 para 50%, 1,036 para 70%, 1,645 para 90%). As contas anuais \(f\) (PIB médio, IPCA dezembro sobre dezembro, Selic no fim do ano, câmbio de dezembro) usam o método delta, \(\mathrm{dp}(f) = \sqrt{\nabla f'\,C\,\nabla f}\), com \(C\) a covariância entre horizontes das variáveis que entram em \(f\). As derivadas usam \(\partial g/\partial x = 1 + v/100\) para as taxas em log, \(S/100\) para o câmbio e, no PIB médio, \(\partial f/\partial L\_GDP_q = N_q/B\) para os trimestres do ano e \(-A\,N_q/B^2\) para os do ano anterior (\(N\) o nível, \(A\) e \(B\) as somas dos níveis dos dois anos).
+
+As faixas têm a mesma largura em torno da base e da casa: os tunes entram como choques fixos e o modelo é linear.
+
+## Decomposição por choques
+
+Como o modelo é linear, cada trajetória é a soma exata das condições iniciais com a contribuição de cada choque ([ADR 0024](../adr/0024-decomposicao-por-choques.md)):
+
+$$
+x_t = x^0_t + \sum_j z^{(j)}_t, \qquad x^0_t = c + P\,x^0_{t-1}, \qquad z^{(j)}_t = P\,z^{(j)}_{t-1} + Q_{\cdot j}\,\varepsilon_{j,t}.
+$$
+
+No histórico, \(x^0\) parte do primeiro trimestre da amostra e os choques são os do estado suavizado, \(Q\,\hat\varepsilon_t = \hat x_t - c - P\,\hat x_{t-1}\) (mínimos quadrados, sem a linha do câmbio nominal). Na projeção, os choques são zero na base e os dos tunes na casa; a soma das contribuições dos tunes é exatamente a diferença entre a casa e a base. Os choques são agrupados assim:
+
+<!-- gerado:grupos_choques -->
+
 ## Tabela anual
 
 A tabela anual da interface, do relatório e do congelamento usa as mesmas convenções em Python (`qpm.rodada.tabela_anual`) e no navegador (`site/motor.js`):
@@ -235,7 +266,8 @@ A tabela anual da interface, do relatório e do congelamento usa as mesmas conve
 
 - Calibração, não estimação conjunta; as variâncias dos choques são um ponto de partida.
 - Tunes não antecipados: uma trajetória de Selic imposta entra como surpresa a cada trimestre.
-- Sem bloco de energia, sem canal fiscal, sem leque de incerteza e sem decomposição por choques (ver o [roadmap](../roadmap.md)).
+- Sem bloco de energia e sem canal fiscal (ver o [roadmap](../roadmap.md)).
+- O leque de incerteza usa as variâncias calibradas dos choques e não inclui a incerteza dos parâmetros nem a do julgamento.
 - Núcleo com pesos fixos de ago/26 ([ADR 0019](../adr/0019-nucleo-com-pesos-fixos.md)).
 
 ## Referência

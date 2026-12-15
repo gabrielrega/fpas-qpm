@@ -18,7 +18,7 @@ Revisto em 15/12/2026 (energia movida para a Fase 6; Fase 0 feita na 1.2.0). As 
 | Nowcast do PIB (`satelites/pib`) | PIB do trimestre corrente por bridge equations | a cada indicador | pseudo-OOS por meses de informação, DM contra AR(1) | `nowcast-pib-trimestral` |
 | Premissas externas, EUA (`satelites/externo`) | fed funds, CPI e hiato dos EUA pelo FOMC e pelo CBO, 12 trimestres | a cada reunião com projeções | premissa oficial | — |
 
-Desde a 1.2.0, os três seguem o contrato comum (ficha, edição padrão, relatório próprio, página gerada no painel); o de IPCA tem também o modo condicionado ao câmbio da casa.
+Desde a 1.2.0, os três seguem o contrato comum (ficha, edição padrão, relatório próprio, página gerada no painel); o de IPCA tem também o modo condicionado ao câmbio da casa. Na 1.3.0, a projeção ganhou leque de incerteza e decomposição por choques (blocos centrais da Fase 1).
 
 ## Fase 0 — Fundação: o contrato de satélite
 
@@ -111,8 +111,8 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 
 | Bloco | O que muda no modelo | Por que | Depende de | Fase |
 |---|---|---|---|---|
-| Leque de incerteza | Simulação de choques sobre a forma reduzida; bandas por variável na base e na casa | A projeção da casa hoje é um ponto, sem a incerteza que o próprio modelo já estima | — | 1 |
-| Decomposição por choques | Contribuição de cada choque para o histórico e para o desvio da casa em relação à base | Contar a história da projeção ("a Selic está alta por causa de quê?") | — | 1 |
+| Leque de incerteza | Feito na 1.3.0: covariância analítica do erro de projeção (estado inicial do filtro + choques), faixas por variável na base e na casa, cobertura na avaliação ex post | A projeção da casa hoje é um ponto, sem a incerteza que o próprio modelo já estima | — | 1 |
+| Decomposição por choques | Feito na 1.3.0: contribuição de cada grupo de choques para o histórico e para o desvio da casa em relação à base | Contar a história da projeção ("a Selic está alta por causa de quê?") | — | 1 |
 | Choques antecipados | Tunes conhecidos pelos agentes (trajetória de Selic anunciada, preços administrados contratados) | Hoje toda imposição entra como surpresa, o que subestima o efeito pelas expectativas | — | 2 |
 | Energia | Brent → combustíveis domésticos → administrados; termos de troca no câmbio de equilíbrio | O choque de petróleo é o mais relevante para a casa e hoje só entra como tune | satélites de petróleo, combustíveis e commodities | 6 |
 | Fiscal | Impulso fiscal na IS, prêmio de risco ligado à dívida e ao primário em relação à meta | A política fiscal hoje só entra por julgamento | satélite fiscal | 3 |
@@ -128,8 +128,8 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Bloco | O que calcula | A partir de | Fase |
 |---|---|---|---|
 | Definições de mercado | IPCA dezembro sobre dezembro, Selic e câmbio de fim de período, médias anuais, para comparar com o Focus na mesma definição | IPCA, Selic e câmbio trimestrais, mais o perfil mensal do satélite de IPCA e o calendário do Copom | 0 |
-| PIB nominal e deflator | PIB nominal trimestral e anual, deflator implícito | PIB real, IPCA e termos de troca | 1 |
-| Trabalho e renda | Desemprego por Okun, massa salarial real, rendimento | hiato, IPCA e satélite de trabalho | 1 |
+| PIB nominal e deflator | Feito na 1.3.0 (anual): PIB nominal, deflator implícito ancorado no IPCA médio | PIB real, IPCA e termos de troca | 1 |
+| Trabalho e renda | Desemprego por Okun feito na 1.3.0; massa salarial real e rendimento ficam com o satélite de trabalho | hiato, IPCA e satélite de trabalho | 1 |
 | Inflação por grupo | IPCA por grupo e livres × administrados coerentes com núcleo e não-núcleo da casa | núcleo, não-núcleo e pesos do IPCA | 2 |
 | Demanda e oferta | Consumo, investimento, exportações e importações; agro, indústria e serviços | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
 | Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 6 |

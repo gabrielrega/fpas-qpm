@@ -1,6 +1,7 @@
 // Motor da projeção no navegador. Faz a mesma conta de qpm/motor.py
-// (projetar) e qpm/rodada.py (series_exibidas, tabela_anual), a partir da
-// solução x_t = c + P x_{t-1} + Q e_t gravada na vintage.
+// (projetar), qpm/rodada.py (series_exibidas, tabela_anual), blocos/mercado.py,
+// qpm/leque.py e qpm/decomposicao.py, a partir da solução
+// x_t = c + P x_{t-1} + Q e_t gravada na vintage.
 
 function solve(G, b) {
   // Eliminação de Gauss com pivotamento parcial (sistemas pequenos)
@@ -150,7 +151,7 @@ export function calcular(estado, tunes) {
   const tri = estado.trimestres_hist.concat(estado.trimestres_proj);
   const anual = tabelaAnual(tri, comb);
   const mercado = anualMercado(tri, comb);
-  return { serie, anual, mercado, E };
+  return { serie, anual, mercado, E, leque: leque(estado, X, comb), decomposicao: decompor(estado, E) };
 }
 
 // Definições de mercado (blocos/mercado.py): IPCA dez/dez, Selic meta no fim
@@ -179,4 +180,191 @@ export function anualMercado(trimestres, s) {
     });
   }
   return linhas;
+}
+
+// ------------------------------------------------------------------ leque
+// Leque de incerteza (qpm/leque.py): covariância do estado no último
+// trimestre (solucao.P0) mais choques futuros, propagados pela forma reduzida.
+export const NIVEIS = { 50: 0.6744897501960817, 70: 1.0364333894937898, 90: 1.6448536269514722 };
+export const VARS_ANUAIS = ["L_GDP", "D4L_CPI", "RS", "L_S", "L_GDP_GAP"];
+
+const matmul = (A, B) => A.map((l) => B[0].map((_, j) => l.reduce((s, a, k) => s + a * B[k][j], 0)));
+const transp = (A) => A[0].map((_, j) => A.map((l) => l[j]));
+
+const _cacheCov = new WeakMap();
+export function covariancias(estado) {
+  if (_cacheCov.has(estado)) return _cacheCov.get(estado);
+  const { P, Q, P0 } = estado.solucao;
+  const sig = estado.choques.map((s) => estado.desvios_choques[s]);
+  const QS = Q.map((l) => l.map((q, j) => q * sig[j] * sig[j]));
+  const QQ = matmul(QS, transp(Q));
+  const Pt = transp(P);
+  const out = [];
+  let S = P0;
+  for (let k = 0; k < estado.trimestres_proj.length; k++) {
+    S = matmul(matmul(P, S), Pt).map((l, i) => l.map((v, j) => v + QQ[i][j]));
+    out.push(S);
+  }
+  _cacheCov.set(estado, out);
+  return out;
+}
+
+const indice = (estado, v) => estado.variaveis.indexOf(v === "S" ? "L_S" : v);
+
+export function bandas(estado, X, variaveis, niveis = [50, 70, 90]) {
+  const Sig = covariancias(estado);
+  const out = {};
+  for (const v of variaveis) {
+    const i = indice(estado, v);
+    const dp = Sig.map((S) => Math.sqrt(Math.max(S[i][i], 0)));
+    const d = { dp: dp.map((x) => r(x, 6)) };
+    for (const n of niveis) {
+      const z = NIVEIS[n];
+      d[n] = {
+        inferior: X.map((x, p) => r(exibir(estado, v, x[i] - z * dp[p]), 4)),
+        superior: X.map((x, p) => r(exibir(estado, v, x[i] + z * dp[p]), 4)),
+      };
+    }
+    out[v] = d;
+  }
+  return out;
+}
+
+// Cov(x(a)[v], x(b)[w]) = (P^(a−b) Σ(b))[v, w]; índice = j·h + passo − 1
+export function covCruzada(estado, variaveis = VARS_ANUAIS) {
+  const Sig = covariancias(estado);
+  const { P } = estado.solucao;
+  const h = Sig.length, n = P.length;
+  const sel = variaveis.map((v) => estado.variaveis.indexOf(v));
+  const k = sel.length;
+  const C = Array.from({ length: k * h }, () => new Array(k * h).fill(0));
+  // R = linhas sel de P^d, d = 0..h−1
+  let R = sel.map((i) => { const l = new Array(n).fill(0); l[i] = 1; return l; });
+  const pot = [R];
+  for (let d = 1; d < h; d++) { R = matmul(R, P); pot.push(R); }
+  for (let b = 0; b < h; b++) {
+    const SbSel = Sig[b].map((l) => sel.map((j) => l[j]));   // n × k
+    for (let a = b; a < h; a++) {
+      const bloco = matmul(pot[a - b], SbSel);                // k × k
+      for (let j1 = 0; j1 < k; j1++) for (let j2 = 0; j2 < k; j2++) {
+        C[j1 * h + a][j2 * h + b] = bloco[j1][j2];
+        C[j2 * h + b][j1 * h + a] = bloco[j1][j2];
+      }
+    }
+  }
+  return C;
+}
+
+export function gradientesAnuais(trimestres, proj, s) {
+  const pos = Object.fromEntries(trimestres.map((q, i) => [q, i]));
+  const passo = Object.fromEntries(proj.map((q, i) => [q, i + 1]));
+  const taxa = (v, q) => 1 + Number(s[v][pos[q]]) / 100;
+  const cambio = (q) => Number(s.S[pos[q]]) / 100;
+  let nv = 1;
+  const nivel = s.DLA_GDP.map((g) => { nv *= g == null ? 1 : (1 + g / 100) ** 0.25; return nv; });
+  const anos = [...new Set(proj.map((q) => Number(q.slice(0, 4))))].sort((a, b) => a - b);
+  const out = {};
+  for (const a of anos) {
+    const qs = [1, 2, 3, 4].map((k) => `${a}Q${k}`);
+    if (!qs.every((q) => q in pos)) continue;
+    const ant = [1, 2, 3, 4].map((k) => `${a - 1}Q${k}`);
+    const g = {};
+    const add = (conta, v, q, d) => {
+      if (!(q in passo)) return;
+      const ch = `${v}|${passo[q]}`;
+      g[conta] = g[conta] || {};
+      g[conta][ch] = (g[conta][ch] || 0) + d;
+    };
+    add("ipca", "D4L_CPI", qs[3], taxa("D4L_CPI", qs[3]));
+    add("selic_4t", "RS", qs[3], taxa("RS", qs[3]));
+    add("selic_fim", "RS", qs[3], (1 + MERCADO.alfaSelic) * taxa("RS", qs[3]));
+    add("selic_fim", "RS", qs[2], -MERCADO.alfaSelic * taxa("RS", qs[2]));
+    add("cambio_4t", "L_S", qs[3], cambio(qs[3]));
+    add("cambio_dez", "L_S", qs[3], (1 + MERCADO.alfaCambio) * cambio(qs[3]));
+    add("cambio_dez", "L_S", qs[2], -MERCADO.alfaCambio * cambio(qs[2]));
+    for (const q of qs) {
+      add("selic_media", "RS", q, taxa("RS", q) / 4);
+      add("cambio_media", "L_S", q, cambio(q) / 4);
+      add("hiato_medio", "L_GDP_GAP", q, 0.25);
+    }
+    if (ant.every((q) => q in pos)) {
+      const A = qs.reduce((x, q) => x + nivel[pos[q]], 0);
+      const B = ant.reduce((x, q) => x + nivel[pos[q]], 0);
+      for (const q of qs) add("pib", "L_GDP", q, nivel[pos[q]] / B);
+      for (const q of ant) add("pib", "L_GDP", q, -A * nivel[pos[q]] / B ** 2);
+    }
+    out[a] = g;
+  }
+  return out;
+}
+
+export function dpAnual(C, h, grad, variaveis = VARS_ANUAIS) {
+  const linhas = [];
+  for (const [a, contas] of Object.entries(grad)) {
+    const lin = { ano: Number(a) };
+    for (const [conta, g] of Object.entries(contas)) {
+      const ix = [], w = [];
+      for (const [ch, d] of Object.entries(g)) {
+        const [v, p] = ch.split("|");
+        ix.push(variaveis.indexOf(v) * h + Number(p) - 1); w.push(d);
+      }
+      let s = 0;
+      for (let i = 0; i < ix.length; i++) for (let j = 0; j < ix.length; j++) s += w[i] * C[ix[i]][ix[j]] * w[j];
+      lin[conta] = r(Math.sqrt(Math.max(s, 0)), 4);
+    }
+    linhas.push(lin);
+  }
+  return linhas;
+}
+
+const _cacheC = new WeakMap();
+export function leque(estado, X, comb) {
+  if (!estado.solucao.P0) return null;
+  if (!_cacheC.has(estado)) _cacheC.set(estado, covCruzada(estado));
+  const tri = estado.trimestres_hist.concat(estado.trimestres_proj);
+  const grad = gradientesAnuais(tri, estado.trimestres_proj, comb);
+  return {
+    bandas: bandas(estado, X, Object.keys(estado.rotulos)),
+    anual_dp: dpAnual(_cacheC.get(estado), estado.trimestres_proj.length, grad),
+  };
+}
+
+// ---------------------------------------------------------- decomposição
+// Decomposição por choques (qpm/decomposicao.py): continua na projeção a conta
+// do histórico gravada na vintage. Contribuições nas unidades do modelo.
+function propagar(estado, xIni, E, zIni) {
+  const { c, P, Q } = estado.solucao;
+  const n = c.length;
+  const grupos = estado.decomposicao.grupos;
+  const gi = Object.fromEntries(grupos.map((g) => [g, estado.grupos_choques[g].map((s) => estado.choques.indexOf(s))]));
+  const mv = (x) => P.map((l) => l.reduce((s, a, j) => s + a * x[j], 0));
+  let xa = xIni.slice();
+  const za = Object.fromEntries(grupos.map((g) => [g, zIni ? zIni[g].slice() : new Array(n).fill(0)]));
+  const x0 = [], z = Object.fromEntries(grupos.map((g) => [g, []]));
+  for (const e of E) {
+    xa = mv(xa).map((v, i) => v + c[i]);
+    x0.push(xa);
+    for (const g of grupos) {
+      const nv = mv(za[g]);
+      for (const j of gi[g]) if (e[j]) for (let i = 0; i < n; i++) nv[i] += Q[i][j] * e[j];
+      za[g] = nv; z[g].push(nv);
+    }
+  }
+  return { x0, z };
+}
+
+export function decompor(estado, E) {
+  const dec = estado.decomposicao;
+  if (!dec || !estado.grupos_choques) return null;
+  const n = estado.variaveis.length;
+  const a = propagar(estado, dec.x0_final, E, dec.z_final);
+  const b = propagar(estado, new Array(n).fill(0), E, null);
+  const col = (M, v) => M.map((x) => r(x[estado.variaveis.indexOf(v)], 4));
+  const out = { inicial: {}, contrib: {}, tunes: {} };
+  for (const v of dec.variaveis) {
+    out.inicial[v] = col(a.x0, v);
+    out.contrib[v] = Object.fromEntries(dec.grupos.map((g) => [g, col(a.z[g], v)]));
+    out.tunes[v] = Object.fromEntries(dec.grupos.map((g) => [g, col(b.z[g], v)]));
+  }
+  return out;
 }

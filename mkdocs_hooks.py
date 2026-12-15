@@ -144,6 +144,15 @@ def tabela_series():
     return "\n".join(linhas)
 
 
+def tabela_grupos_choques():
+    _caminho()
+    from qpm import modelo as M
+    linhas = ["| Grupo | Choques |", "|---|---|"]
+    for g, cs in M.GRUPOS_CHOQUES.items():
+        linhas.append(f"| {g} | {', '.join(f'`{c}`' for c in cs)} |")
+    return "\n".join(linhas)
+
+
 GERADORES = {
     "calibracao": tabela_calibracao,
     "choques": tabela_choques,
@@ -151,6 +160,7 @@ GERADORES = {
     "tunaveis": tabela_tunaveis,
     "observaveis": tabela_observaveis,
     "series": tabela_series,
+    "grupos_choques": tabela_grupos_choques,
 }
 _MARCA = re.compile(r"<!--\s*gerado:(\w+)\s*-->")
 

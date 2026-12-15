@@ -53,9 +53,25 @@
 
     <div class="cabeca-graf">
       <h3>Trajetórias</h3>
-      <div class="seletor pequeno" data-horizonte role="radiogroup" aria-label="Início dos gráficos"></div>
+      <div class="controles-graf">
+        <label class="chave"><input type="checkbox" data-leque checked> faixas de incerteza</label>
+        <div class="seletor pequeno" data-horizonte role="radiogroup" aria-label="Início dos gráficos"></div>
+      </div>
     </div>
     <div class="graficos" id="graf-visao"></div>
+
+    <article class="cartao historia" id="hist-visao" hidden>
+      <div class="cabeca-cartao">
+        <h3>História da projeção</h3>
+        <div class="controles-graf">
+          <div class="seletor pequeno" data-dec-modo role="radiogroup" aria-label="O que decompor"></div>
+          <select data-dec-var aria-label="Variável"></select>
+        </div>
+      </div>
+      <p class="nota sub-hist" style="margin-top:0"></p>
+      <div class="leg"></div>
+      <div class="area-hist"><canvas id="hist-visao-canvas" role="img" aria-label="Decomposição por choques"></canvas></div>
+    </article>
 
     <article class="cartao">
       <div class="cabeca-cartao">
@@ -67,6 +83,12 @@
       </div>
       <div class="rolagem" id="tabela-visao"></div>
       <p class="nota" id="nota-tabela-visao"></p>
+    </article>
+
+    <article class="cartao" id="jusante" hidden>
+      <h3>Contas derivadas</h3>
+      <div class="rolagem" id="tabela-jusante"></div>
+      <p class="nota" id="nota-jusante"></p>
     </article>
   </section>
 
@@ -108,10 +130,24 @@
       <h3>Sua versão</h3>
       <div class="controles-graf">
         <label class="chave"><input type="checkbox" id="mostrar-casa" checked> casa vigente</label>
+        <label class="chave"><input type="checkbox" data-leque checked> faixas</label>
         <div class="seletor pequeno" data-horizonte role="radiogroup" aria-label="Início dos gráficos"></div>
       </div>
     </div>
     <div class="graficos" id="graf-montar"></div>
+
+    <article class="cartao historia" id="hist-montar" hidden>
+      <div class="cabeca-cartao">
+        <h3>História da projeção</h3>
+        <div class="controles-graf">
+          <div class="seletor pequeno" data-dec-modo role="radiogroup" aria-label="O que decompor"></div>
+          <select data-dec-var aria-label="Variável"></select>
+        </div>
+      </div>
+      <p class="nota sub-hist" style="margin-top:0"></p>
+      <div class="leg"></div>
+      <div class="area-hist"><canvas id="hist-montar-canvas" role="img" aria-label="Decomposição por choques"></canvas></div>
+    </article>
 
     <article class="cartao">
       <div class="cabeca-cartao">

@@ -1,0 +1,62 @@
+"""Testes dos blocos a jusante de PIB nominal e trabalho (sem rede)."""
+import numpy as np
+import pandas as pd
+import pytest
+
+from blocos import jusante, pib_nominal, trabalho
+from qpm import modelo as M
+
+
+def _insumos_pib():
+    anos = pd.date_range("2010-01-01", "2025-01-01", freq="YS")
+    real = pd.Series(2.0, index=anos)
+    # deflator 5% a.a.: nominal cresce (1,02)(1,05)
+    nom = pd.Series(1e12 * (1.02 * 1.05) ** np.arange(len(anos)), index=anos)
+    meses = pd.date_range("2009-01-01", "2025-12-01", freq="MS")
+    ipca = pd.Series((1.04 ** (1 / 12) - 1) * 100, index=meses)
+    return pib_nominal.montar_insumos(nom, real, ipca)
+
+
+def test_pib_nominal_insumos():
+    ins = _insumos_pib()
+    assert ins["ultimo_ano"] == 2025
+    assert ins["spread"] == pytest.approx(1.0, abs=0.01)    # 5% − 4%
+    assert ins["janela"] == [2016, 2025]
+
+
+def test_pib_nominal_projecao():
+    ins = _insumos_pib()
+    tri = [f"{a}Q{k}" for a in range(2023, 2029) for k in range(1, 5)]
+    dla = [4.0] * len(tri)
+    anual = [{"ano": a, "pib": 2.5} for a in range(2024, 2029)]
+    out = pib_nominal.projetar(ins, tri, {"DLA_CPI": dla}, anual)
+    assert [l["ano"] for l in out] == [2026, 2027, 2028]
+    l = out[0]
+    assert l["ipca_medio"] == pytest.approx(4.0, abs=0.01)
+    assert l["deflator"] == pytest.approx(5.0, abs=0.02)
+    assert l["nominal"] == pytest.approx(((1.025 * 1.05) - 1) * 100, abs=0.02)
+    ult = ins["historico"][-1]["pib_nominal"]
+    assert l["pib_nominal"] == pytest.approx(ult * (1 + l["nominal"] / 100), abs=0.2)
+
+
+def test_trabalho_parte_do_dado_e_segue_okun():
+    tri = [f"{a}Q{k}" for a in range(2015, 2027) for k in range(1, 4 + 1)][:-1]   # até 2026Q3
+    unr = list(np.linspace(12, 6, len(tri)))
+    hiato = [0.0] * len(tri)
+    ins = trabalho.insumos(tri, unr, hiato)
+    assert ins["nairu"] == pytest.approx(unr[-1])
+    proj = ["2026Q4"] + [f"{a}Q{k}" for a in range(2027, 2030) for k in range(1, 5)]
+    # hiato zero: desemprego parado
+    p0 = trabalho.projetar(ins, proj, [0.0] * len(proj))
+    assert np.allclose(p0["trimestral"]["unr"], unr[-1])
+    # hiato negativo: desemprego sobe, em direção a NAIRU + tau2·|h|/(1 − tau1)
+    p1 = trabalho.projetar(ins, proj, [-1.0] * len(proj))
+    u = np.array(p1["trimestral"]["unr"])
+    assert np.all(np.diff(u) > 0)
+    lim = unr[-1] + M.PARAMETROS["tau2"] / (1 - M.PARAMETROS["tau1"])
+    assert u[-1] == pytest.approx(lim, abs=0.05)
+    assert p1["anual"][0]["ano"] == 2026 and len(p1["anual"]) == 4
+
+
+def test_jusante_calcular_sem_insumos():
+    assert jusante.calcular({}, [], [], {}, {}, []) == {}

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.0 — 2026-12-15
+
+Fase 1 do roadmap, blocos centrais: a projeção ganha incerteza e história.
+
+- **Leque de incerteza** (`qpm.leque`, também em `site/motor.js` com paridade): covariância do erro de projeção a partir da covariância filtrada do estado no último trimestre (agora devolvida por `motor.kalman` com `cov_final=True` e gravada em `solucao.P0`) e das variâncias dos choques. Faixas de 50, 70 e 90% por trimestre e desvio-padrão das contas anuais pelo método delta. Mesma largura na base e na casa (ADR 0023).
+- **Decomposição por choques** (`qpm.decomposicao`, também em `site/motor.js`): choques recuperados do estado suavizado, contribuições por grupo (`modelo.GRUPOS_CHOQUES`) no histórico e na projeção; a parte dos tunes é a diferença entre a casa e a base (ADR 0024).
+- **Vintage e resultado**: `solucao.P0`, `leque_base`, `decomposicao`, `decomposicao_base` e `grupos_choques` na vintage; `leque` e `decomposicao` no resultado congelado (`congelar.historia`).
+- **Painel**: faixas de 70% e 90% nos gráficos (visão geral e montagem, com chave para esconder), faixa de 70% nos números de destaque e cartão *História da projeção* (contribuições ou casa − base, por variável).
+- **Relatório da rodada**: seções *Incerteza do modelo* (faixas de 70% das contas anuais) e *Por que a casa difere da base* (contribuição de cada grupo de tunes para o IPCA e a Selic do 4º trimestre).
+- **Avaliação ex post**: cobertura das faixas (quantos realizados caíram dentro das de 70% e 90%).
+- **Blocos a jusante** (ADR 0025): PIB nominal e deflator (`blocos.pib_nominal`: deflator = IPCA médio + mediana de 10 anos da diferença deflator − IPCA médio, encadeado a partir do PIB nominal publicado) e desemprego pela lei de Okun do modelo, ancorado no último dado (`blocos.trabalho`). Rodam na rodada (base) e no congelamento (casa) a partir de insumos gravados na vintage (`blocos.jusante`); cartão *Contas derivadas* na visão geral e seção no relatório.
+- Correção: o satélite de IPCA cria a pasta do cache antes de gravar (o workflow falhava com `--cache /tmp/ipca`).
+- Mudança no código do modelo: a primeira rodada automática depois do merge grava uma vintage nova com os campos novos.
+
 ## 1.2.0 — 2026-12-15
 
 Fase 0 do roadmap: satélites como produtos independentes e primeiro bloco a jusante.

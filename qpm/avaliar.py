@@ -108,7 +108,10 @@ def avaliar(rodada: dict, estado_r: dict, estado_agora: dict, base_agora: pd.Dat
     dict
         ``status`` (``"aguardando"`` ou ``"avaliada"``) e, por variável, linhas
         trimestrais com realizado, casa, base, base revista e as três parcelas,
-        na unidade exibida (%, % a.a., R$/US$).
+        na unidade exibida (%, % a.a., R$/US$). Se a rodada guardou o leque
+        (desde a 1.3.0), cada linha diz também se o realizado caiu dentro das
+        faixas de 70% e 90% (``dentro_70``, ``dentro_90``), e ``cobertura``
+        resume a fração dentro de cada faixa, para conferir a calibração.
     """
     proj = estado_r["trimestres_proj"]
     hist_agora = estado_agora["trimestres_hist"]
@@ -122,6 +125,8 @@ def avaliar(rodada: dict, estado_r: dict, estado_agora: dict, base_agora: pd.Dat
         return out
     out["status"] = "avaliada"
     rev = base_revista(estado_r, base_agora)
+    bandas = (rodada.get("leque") or {}).get("bandas", {})
+    cob = {"70": [], "90": []}
     for v, rot in VARIAVEIS.items():
         linhas = []
         for q in comuns:
@@ -132,12 +137,20 @@ def avaliar(rodada: dict, estado_r: dict, estado_agora: dict, base_agora: pd.Dat
             br = float(rev[v][i])
             if None in (real, casa, base):
                 continue
-            linhas.append({"trimestre": q, "realizado": real, "casa": casa, "base": base, "base_revista": round(br, 4),
-                           "erro": round(real - casa, 4),
-                           "julgamento": round(base - casa, 4),
-                           "dados": round(br - base, 4),
-                           "modelo_choques": round(real - br, 4)})
+            lin = {"trimestre": q, "realizado": real, "casa": casa, "base": base, "base_revista": round(br, 4),
+                   "erro": round(real - casa, 4),
+                   "julgamento": round(base - casa, 4),
+                   "dados": round(br - base, 4),
+                   "modelo_choques": round(real - br, 4)}
+            if v in bandas:
+                for n in ("70", "90"):
+                    dentro = bandas[v][n]["inferior"][i] <= real <= bandas[v][n]["superior"][i]
+                    lin[f"dentro_{n}"] = dentro
+                    cob[n].append(dentro)
+            linhas.append(lin)
         out["variaveis"][v] = {"rotulo": rot, "linhas": linhas}
+    if cob["70"]:
+        out["cobertura"] = {n: {"dentro": int(sum(x)), "total": len(x), "fracao": round(sum(x) / len(x), 3)} for n, x in cob.items()}
     return out
 
 

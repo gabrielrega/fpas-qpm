@@ -275,7 +275,7 @@ def _checar_unicidade(m: Modelo):
 # Filtro e suavizador de Kalman
 # ---------------------------------------------------------------------------
 def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
-           var_med=1e-4, var_inicial=1e4, desvios=None):
+           var_med=1e-4, var_inicial=1e4, desvios=None, cov_final=False):
     """Filtro e suavizador de Kalman sobre a forma reduzida.
 
     Estado ``x(t) = c + P·x(t-1) + Q·e(t)``, com ``e ~ N(0, diag(σ²))``;
@@ -300,11 +300,18 @@ def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
     desvios : dict, optional
         Desvios-padrão dos choques por nome. Padrão: `modelo.CHOQUES`. Para
         refazer o filtro de uma vintage antiga, passe os dela.
+    cov_final : bool, default False
+        Se verdadeiro, devolve também a covariância do estado no último
+        trimestre (filtrada, igual à suavizada nesse ponto), base do leque de
+        incerteza (`qpm.leque`).
 
     Returns
     -------
     numpy.ndarray
         Estado suavizado, T × n, trimestral, nas unidades do modelo.
+    numpy.ndarray
+        Só com ``cov_final=True``: covariância n × n do estado no último
+        trimestre, nas unidades do modelo ao quadrado.
     """
     m = sol.modelo
     n = len(m.variaveis)
@@ -338,6 +345,8 @@ def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
     for t in range(T_ - 2, -1, -1):
         J = Pf[t] @ sol.P.T @ np.linalg.pinv(Pp[t + 1], rcond=1e-10)
         xs[t] = xf[t] + J @ (xs[t + 1] - xp[t + 1])
+    if cov_final:
+        return xs, Pf[-1].copy()
     return xs
 
 

@@ -4,7 +4,7 @@ A rodada congelada vira a projeção da casa vigente. Há dois caminhos; os dois
 
 ## Pelo painel
 
-1. Monte a projeção na aba **Montar a projeção** (ver o [tutorial](../tutorial/primeira-projecao.md)).
+1. Monte a projeção na aba **Montar a projeção** (ver o [tutorial](../tutorial/primeira-projecao.md)). Os gráficos mostram as faixas de 70% e 90% em torno da sua versão, e o cartão **História da projeção**, no modo *Sua versão − base*, mostra o que cada grupo de tunes mudou.
 2. Em **Fechar a rodada**, preencha rodada, autor e nota.
 3. Clique em **Enviar para congelar no GitHub** e confirme o commit no `main`.
 
