@@ -2,7 +2,7 @@
 // A conta da projeção fica em motor.js (paridade com qpm/motor.py); aqui só a interface.
 import { NIVEIS, anualMercado, calcular, decompor, exibir, paraModelo, projetar, validar } from "./motor.js";
 
-const VERSAO = "1.3.0";
+const VERSAO = "1.7.0";
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
 const CHAVE_PREFS = "fpas-qpm-prefs";
 
@@ -616,7 +616,7 @@ function decVisao() {
   if (CASA) {
     let proj = CASA.decomposicao;
     if (!proj && CASA.trimestres_proj.join() === E.trimestres_proj.join()) {
-      try { proj = decompor(E, projetar(E, CASA.tunes || []).E); } catch { proj = null; }
+      try { const pr = projetar(E, CASA.tunes || []); proj = decompor(E, pr.E, pr.EA); } catch { proj = null; }
     }
     if (proj) return { hist: E.decomposicao, proj, trimestres: CASA.trimestres_proj, rotulo: "casa" };
   }
@@ -788,7 +788,8 @@ function carregarTunesDe(rodada, nome) {
   const ok_ = rodada.tunes.filter((t) => E.trimestres_proj.includes(t.trimestre) && E.tunaveis[t.var]);
   const fora = rodada.tunes.length - ok_.length;
   guardar();
-  tunes = ok_.map((t) => ({ var: t.var, trimestre: t.trimestre, valor: Number(t.valor), motivo: t.motivo || "", ...(t.origem ? { origem: t.origem } : {}) }));
+  tunes = ok_.map((t) => ({ var: t.var, trimestre: t.trimestre, valor: Number(t.valor), motivo: t.motivo || "", ...(t.origem ? { origem: t.origem } : {}),
+    ...(t.antecipado && E.solucao.J ? { antecipado: true } : {}) }));
   recalcular();
   toast(`${ok_.length} tune(s) da ${nome} carregados${fora ? `; ${fora} ficaram fora do horizonte` : ""}.`, { rotulo: "Desfazer", fn: desfazer });
 }
@@ -1000,7 +1001,7 @@ function listaTunes() {
   if (!tunes.length) { box.innerHTML = "<p class='vazio'>Sem tunes: sua versão é igual à base do modelo. Clique numa célula da grade ou aplique uma sugestão.</p>"; return; }
   const qs = E.trimestres_proj;
   const ord = tunes.slice().sort((a, b) => qs.indexOf(a.trimestre) - qs.indexOf(b.trimestre) || a.var.localeCompare(b.var));
-  box.innerHTML = `<table class="lista-tunes"><thead><tr><th>Trimestre</th><th>Variável</th><th>Tune</th><th>Base</th><th>Choque</th><th style="text-align:left">Motivo</th><th></th></tr></thead><tbody>${
+  box.innerHTML = `<table class="lista-tunes"><thead><tr><th>Trimestre</th><th>Variável</th><th>Tune</th><th>Base</th><th>Choque</th><th title="Antecipado: os agentes conhecem o tune desde o início da projeção (trajetória anunciada, reajuste contratado)">Antecipado</th><th style="text-align:left">Motivo</th><th></th></tr></thead><tbody>${
     ord.map((t) => {
       const i = qs.indexOf(t.trimestre);
       const base = E.base[t.var]?.[i];
@@ -1008,13 +1009,15 @@ function listaTunes() {
       return `<tr data-k="${t.var}|${t.trimestre}"><td>${qlab(t.trimestre)}</td><td title="${esc(E.tunaveis[t.var].rotulo)}">${esc(rotulo(t.var))}</td>
         <td><b>${fmt(Number(t.valor), dec(t.var))}</b></td><td class="sutil">${fmt(base, 2)}<span class="dif">${sinal(Number(t.valor) - base, 2)}</span></td>
         <td class="${Math.abs(z ?? 0) > 2 ? "alto" : ""}" title="choque de ${esc(NOME_CHOQUE[E.tunaveis[t.var].choque] || "")}, em desvios-padrão">${sinal(z, 1)} dp</td>
-        <td><input value="${esc(t.motivo || "")}" placeholder="por quê" class="${String(t.motivo || "").trim() ? "" : "falta"}" aria-label="Motivo"></td>
+        <td><input type="checkbox" class="ant" ${t.antecipado ? "checked" : ""} ${E.solucao.J ? "" : "disabled"} aria-label="Tune antecipado pelos agentes"></td>
+        <td><input class="motivo ${String(t.motivo || "").trim() ? "" : "falta"}" value="${esc(t.motivo || "")}" placeholder="por quê" aria-label="Motivo"></td>
         <td><button class="x" title="remover" aria-label="Remover tune">×</button></td></tr>`;
     }).join("")}</tbody></table>`;
   $$("tr[data-k]", box).forEach((tr) => {
     const [v, q] = tr.dataset.k.split("|");
     const t = acharTune(v, q);
-    $("input", tr).addEventListener("input", (e) => { t.motivo = e.target.value; e.target.classList.toggle("falta", !e.target.value.trim()); salvarRascunho(); barraEstado(); checklist(); });
+    $("input.ant", tr).addEventListener("change", (e) => { guardar(); if (e.target.checked) t.antecipado = true; else delete t.antecipado; recalcular(); });
+    $("input.motivo", tr).addEventListener("input", (e) => { t.motivo = e.target.value; e.target.classList.toggle("falta", !e.target.value.trim()); salvarRascunho(); barraEstado(); checklist(); });
     $("button", tr).addEventListener("click", () => { guardar(); const m = definirTune(v, q, null); recalcular(); toast(m, { rotulo: "Desfazer", fn: desfazer }); });
   });
 }
@@ -1108,7 +1111,8 @@ function arquivoRodada() {
   const nome = `${rodada}-${slug}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}`;
   const conteudo = {
     rodada, base_vintage: E.vintage, autor, nota: $("#f-nota").value.trim(),
-    tunes: tunes.map(({ var: v, trimestre, valor, motivo, origem }) => ({ var: v, trimestre, valor: Number(valor), motivo: motivo || "", ...(origem ? { origem } : {}) })),
+    tunes: tunes.map(({ var: v, trimestre, valor, motivo, origem, antecipado }) => ({ var: v, trimestre, valor: Number(valor), motivo: motivo || "",
+      ...(origem ? { origem } : {}), ...(antecipado ? { antecipado: true } : {}) })),
   };
   return { nome: `${nome}.json`, texto: JSON.stringify(conteudo, null, 1) + "\n" };
 }

@@ -194,11 +194,16 @@ class Solucao:
         Matriz n × n de transição.
     Q : numpy.ndarray
         Matriz n × m de impacto dos choques.
+    J : numpy.ndarray, optional
+        Matriz n × n ``−(A·P + B)⁻¹·A`` dos choques antecipados: um choque
+        conhecido k trimestres antes move o estado em ``J^k·Q`` no trimestre
+        em que é anunciado (ver `projetar`).
     """
     modelo: Modelo
     c: np.ndarray
     P: np.ndarray
     Q: np.ndarray
+    J: np.ndarray | None = None
 
 
 def resolver(m: Modelo, tol=1e-12, max_iter=200000) -> Solucao:
@@ -208,7 +213,8 @@ def resolver(m: Modelo, tol=1e-12, max_iter=200000) -> Solucao:
     que converge para a solução estável quando ela existe e é única. Raízes
     unitárias das tendências (PIB potencial, câmbio real de equilíbrio) contam
     como estáveis. Depois verifica a condição de Blanchard-Kahn e calcula
-    ``Q = −(A·P + B)⁻¹·D`` e ``c = −(A·P + A + B)⁻¹·k``.
+    ``Q = −(A·P + B)⁻¹·D``, ``c = −(A·P + A + B)⁻¹·k`` e, para os choques
+    antecipados, ``J = −(A·P + B)⁻¹·A``.
 
     Parameters
     ----------
@@ -253,7 +259,8 @@ def resolver(m: Modelo, tol=1e-12, max_iter=200000) -> Solucao:
     F = m.A @ P + m.B
     Q = -np.linalg.solve(F, m.D)
     c = -np.linalg.solve(m.A @ P + m.A + m.B, m.k)
-    return Solucao(m, c, P, Q)
+    J = -np.linalg.solve(F, m.A)
+    return Solucao(m, c, P, Q, J)
 
 
 def _checar_unicidade(m: Modelo):
@@ -405,13 +412,59 @@ def exibir(var: str, valores):
     return v
 
 
-def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None):
+def resposta(sol: Solucao, coluna: int, passo: int, h: int, antecipado=False):
+    """Efeito de um choque unitário na trajetória projetada.
+
+    Parameters
+    ----------
+    sol : Solucao
+        Solução do modelo (com ``J`` se `antecipado`).
+    coluna : int
+        Índice do choque.
+    passo : int
+        Trimestre do choque (1 a h).
+    h : int
+        Horizonte, em trimestres.
+    antecipado : bool, default False
+        Sem antecipação, o choque é surpresa: nada muda antes de `passo` e
+        ``x(passo) = Q·e``. Antecipado, os agentes o conhecem desde o início
+        da projeção: ``x(p) = P·x(p−1) + J^(passo−p)·Q·e`` para ``p ≤ passo``,
+        e o efeito começa antes do trimestre do choque.
+
+    Returns
+    -------
+    numpy.ndarray
+        h × n, nas unidades do modelo por unidade do choque.
+    """
+    n = sol.P.shape[0]
+    q = sol.Q[:, coluna]
+    out = np.zeros((h, n))
+    if antecipado:
+        g = [q]
+        for _ in range(passo - 1):
+            g.append(sol.J @ g[-1])
+    y = np.zeros(n)
+    for p in range(1, h + 1):
+        y = sol.P @ y
+        if antecipado and p <= passo:
+            y = y + g[passo - p]
+        elif not antecipado and p == passo:
+            y = y + q
+        out[p - 1] = y
+    return out
+
+
+def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None, separar=False):
     """Projeta o modelo a partir de um estado, com tunes exatos.
 
-    A cada trimestre, a projeção sem choque é ``c + P·x(t-1)``. Se houver tunes
-    no trimestre, resolve o sistema ``Q[linhas, choques]·e = alvo − previsão``
-    para os choques associados (`modelo.TUNAVEIS`), um choque por tune. Os
-    choques não são antecipados pelos agentes nos trimestres anteriores.
+    Sem tunes, a projeção é ``x(p) = c + P·x(p−1)``. Cada tune fixa uma
+    variável num trimestre com o choque associado (`modelo.TUNAVEIS`), e todos
+    os choques são resolvidos juntos, num sistema linear com um choque por
+    tune: o modelo é linear, então a trajetória é a base mais a soma das
+    respostas (`resposta`). Por padrão o choque é uma surpresa no trimestre
+    do tune; com ``"antecipado": True``, os agentes o conhecem desde o início
+    da projeção (trajetória de Selic anunciada, reajuste contratado), e as
+    expectativas reagem antes.
 
     Parameters
     ----------
@@ -422,47 +475,60 @@ def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None):
     h : int
         Horizonte, em trimestres.
     tunes : list of dict, optional
-        Cada tune tem ``"var"`` (variável tunável), ``"passo"`` (1 a h) e
-        ``"valor"`` (na unidade exibida: % a.a. comum, %, R$/US$).
+        Cada tune tem ``"var"`` (variável tunável), ``"passo"`` (1 a h),
+        ``"valor"`` (na unidade exibida: % a.a. comum, %, R$/US$) e,
+        opcionalmente, ``"antecipado"`` (bool).
+    separar : bool, default False
+        Se verdadeiro, devolve também os choques antecipados à parte.
 
     Returns
     -------
     X : numpy.ndarray
         Trajetória h × n, trimestral, nas unidades do modelo.
     E : numpy.ndarray
-        Choques usados, h × m, nas unidades dos choques (divida pelo desvio para
-        ter em desvios-padrão).
+        Choques-surpresa usados, h × m, nas unidades dos choques (divida pelo
+        desvio para ter em desvios-padrão). Sem `separar`, inclui também os
+        antecipados, no trimestre de cada um.
+    EA : numpy.ndarray
+        Só com `separar`: choques antecipados, h × m.
 
     Raises
     ------
     ValueError
-        Se dois tunes do mesmo trimestre usarem o mesmo choque.
+        Se dois tunes do mesmo trimestre usarem o mesmo choque, ou se houver
+        tune antecipado numa solução sem ``J``.
     numpy.linalg.LinAlgError
         Se o sistema dos tunes for singular.
     """
     m = sol.modelo
     n, ns = len(m.variaveis), len(m.choques)
-    por_passo = {}
-    for t in tunes or []:
-        por_passo.setdefault(int(t["passo"]), []).append(t)
-
-    X = np.zeros((h, n)); E = np.zeros((h, ns))
+    X = np.zeros((h, n))
     x = np.asarray(x0, float)
-    for p in range(1, h + 1):
-        prev = sol.c + sol.P @ x
-        tp = por_passo.get(p, [])
-        if tp:
-            linhas, alvos, cols = [], [], []
-            for t in tp:
-                i, f = alvo_linha(sol, t["var"])
-                ch = m.choques.index(M.TUNAVEIS[t["var"]]["choque"])
-                if ch in cols:
-                    raise ValueError(f"dois tunes no passo {p} usam o mesmo choque ({m.choques[ch]})")
-                linhas.append(i); alvos.append(f(float(t["valor"]))); cols.append(ch)
-            G = sol.Q[np.ix_(linhas, cols)]
-            e = np.linalg.solve(G, np.array(alvos) - prev[linhas])
-            E[p - 1, cols] = e
-            prev = prev + sol.Q[:, cols] @ e
-        X[p - 1] = prev
-        x = prev
-    return X, E
+    for p in range(h):
+        x = sol.c + sol.P @ x
+        X[p] = x
+    E = np.zeros((h, ns)); EA = np.zeros((h, ns))
+    tunes = list(tunes or [])
+    if tunes:
+        vistos, linhas, alvos, resp, meta = set(), [], [], [], []
+        for t in tunes:
+            passo = int(t["passo"])
+            i, f = alvo_linha(sol, t["var"])
+            ch = m.choques.index(M.TUNAVEIS[t["var"]]["choque"])
+            if (passo, ch) in vistos:
+                raise ValueError(f"dois tunes no passo {passo} usam o mesmo choque ({m.choques[ch]})")
+            vistos.add((passo, ch))
+            ant = bool(t.get("antecipado"))
+            if ant and getattr(sol, "J", None) is None:
+                raise ValueError("a vintage não tem a matriz J dos choques antecipados")
+            linhas.append((passo - 1, i)); alvos.append(f(float(t["valor"])))
+            resp.append(resposta(sol, ch, passo, h, ant)); meta.append((passo - 1, ch, ant))
+        G = np.array([[r[p, i] for r in resp] for (p, i) in linhas])
+        b = np.array([a - X[p, i] for a, (p, i) in zip(alvos, linhas)])
+        e = np.linalg.solve(G, b)
+        for ek, r, (p, ch, ant) in zip(e, resp, meta):
+            X = X + ek * r
+            (EA if ant else E)[p, ch] += ek
+    if separar:
+        return X, E, EA
+    return X, E + EA

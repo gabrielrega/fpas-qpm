@@ -276,7 +276,7 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
             bv = est["base"].get(t["var"], [None] * len(proj))[i] if i is not None else None
             d = 3 if t["var"] == "S" else 1
             rot = M.TUNAVEIS.get(t["var"], {}).get("rotulo", t["var"])
-            L.append(f"| {rot} | {t['trimestre']} | {n(float(t['valor']), d)} | {n(bv, d)} | "
+            L.append(f"| {rot} | {t['trimestre']}{' (antecipado)' if t.get('antecipado') else ''} | {n(float(t['valor']), d)} | {n(bv, d)} | "
                      f"{s(float(t['valor']) - bv, d) if bv is not None else '–'} | {t.get('motivo') or ''} |")
         L.append(f"*Fonte: rodada {res['rodada']}; base do modelo da vintage {res['base_vintage']}.*")
     else:

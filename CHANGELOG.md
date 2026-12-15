@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 — 2026-12-15
+
+Fase 2 do roadmap, primeiro item.
+
+- **Tunes antecipados** (ADR 0031): um tune pode ser conhecido pelos agentes desde o início da projeção (`"antecipado": true`; caixa na lista de tunes do painel). A solução ganha a matriz `J = −(A·P + B)⁻¹·A`, gravada na vintage, e todos os tunes passam a ser resolvidos juntos num sistema linear (`motor.resposta`, `motor.projetar`); só com surpresas, o resultado é o mesmo de antes. Decomposição por choques, congelamento, relatório e `site/motor.js` (com paridade) tratam os antecipados.
+
 ## 1.6.0 — 2026-12-15
 
 - **Desemprego a jusante com o satélite de trabalho** (ADR 0030): nos dois trimestres seguintes ao último dado da PNAD, o bloco `blocos.trabalho` usa a projeção do satélite (emendada no nível da base); depois, a lei de Okun continua do hiato do desemprego implícito. A rodada lê a última edição do satélite (`blocos.jusante.ler_satelite_trabalho`) e guarda o trecho usado na vintage. Notas do painel e do relatório indicam a edição usada.

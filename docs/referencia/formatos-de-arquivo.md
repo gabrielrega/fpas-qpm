@@ -17,7 +17,7 @@ Campos principais de `estado.json`:
 | `vintage`, `gerado_em`, `ultimo_trimestre` | identificação |
 | `trimestres_hist`, `trimestres_proj` | trimestres (`"2026Q3"`); projeção de 16 trimestres |
 | `variaveis`, `choques`, `taxas_log`, `tunaveis`, `rotulos` | definição do modelo |
-| `solucao` | `c`, `P`, `Q`, `x0` (estado inicial) e, desde a 1.3.0, `P0` (covariância do estado inicial), unidades do modelo |
+| `solucao` | `c`, `P`, `Q`, `x0` (estado inicial), desde a 1.3.0 `P0` (covariância do estado inicial) e, desde a 1.7.0, `J` (matriz dos choques antecipados), unidades do modelo |
 | `hist`, `base` | séries exibidas do histórico filtrado e da base do modelo |
 | `observado` | observáveis do filtro, na unidade exibida |
 | `anual_base` | tabela anual (histórico e base) |
@@ -47,7 +47,7 @@ Campos principais de `estado.json`:
 }
 ```
 
-`valor` está na unidade exibida (% a.a. comum, %, R$/US$). Um tune que veio de um satélite leva também `origem`: `{"satelite": "ipca", "edicao": "2026-11", "modo": "independente"}`, usado na avaliação ex post das sugestões.
+`valor` está na unidade exibida (% a.a. comum, %, R$/US$). Um tune que veio de um satélite leva também `origem`: `{"satelite": "ipca", "edicao": "2026-11", "modo": "independente"}`, usado na avaliação ex post das sugestões. Um tune conhecido pelos agentes desde o início da projeção leva `"antecipado": true` (desde a 1.7.0).
 
 ## Resultado congelado
 

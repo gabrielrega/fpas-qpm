@@ -296,3 +296,45 @@ def test_decomposicao_exata(estado, sol):
         bm = np.array(estado["decomposicao_base"]["inicial"][v]) + sum(np.array(x) for x in estado["decomposicao_base"]["contrib"][v].values())
         assert np.allclose(total - bm, desvio, atol=2e-3), v
     assert sorted(sum(M.GRUPOS_CHOQUES.values(), [])) == sorted(M.CHOQUES)
+
+
+def test_tune_antecipado(estado, sol):
+    """Tune antecipado: exato no trimestre, mexe na trajetória antes dele e,
+    só com surpresas, a solução conjunta é a mesma do método antigo."""
+    p = estado["trimestres_proj"]
+    t_s = [{"var": "RS", "trimestre": p[4], "valor": 12.0}]
+    t_a = [dict(t_s[0], antecipado=True)]
+    s_s, _, _ = congelar.calcular(estado, t_s)
+    s_a, _, _ = congelar.calcular(estado, t_a)
+    assert s_s["RS"][4] == pytest.approx(12.0, abs=1e-3) and s_a["RS"][4] == pytest.approx(12.0, abs=1e-3)
+    assert np.allclose(s_s["D4L_CPI"][:4], estado["base"]["D4L_CPI"][:4], atol=1e-4)   # surpresa: nada antes
+    assert not np.allclose(s_a["D4L_CPI"][:4], estado["base"]["D4L_CPI"][:4], atol=1e-3)  # antecipado: expectativas reagem
+    # decomposição fecha com choques antecipados
+    hs = congelar.historia(estado, t_a)["decomposicao"]
+    v = "RS"
+    total = np.array(hs["inicial"][v]) + sum(np.array(x) for x in hs["contrib"][v].values())
+    assert np.allclose(motor.exibir(v, total), s_a[v], atol=2e-3)
+    assert congelar.validar(estado, {"tunes": t_a}) == []
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node ausente")
+def test_paridade_antecipado(estado, tmp_path):
+    p = estado["trimestres_proj"]
+    tunes = [{"var": "RS", "trimestre": p[2], "valor": 12.5, "antecipado": True},
+             {"var": "RS", "trimestre": p[5], "valor": 11.0, "antecipado": True},
+             {"var": "D4L_CPI", "trimestre": p[1], "valor": 4.0}]
+    serie_py, _, _ = congelar.calcular(estado, tunes)
+    dec_py = congelar.historia(estado, tunes)["decomposicao"]
+    (tmp_path / "e.json").write_text(json.dumps(estado)); (tmp_path / "t.json").write_text(json.dumps(tunes))
+    (tmp_path / "t.mjs").write_text(f"""
+import {{ calcular }} from "{(RAIZ / 'site' / 'motor.js').as_uri()}";
+import fs from "fs";
+const r = calcular(JSON.parse(fs.readFileSync("{tmp_path / 'e.json'}")), JSON.parse(fs.readFileSync("{tmp_path / 't.json'}")));
+console.log(JSON.stringify({{serie: r.serie, dec: r.decomposicao}}));
+""")
+    out = json.loads(subprocess.check_output(["node", str(tmp_path / "t.mjs")]))
+    for k, v in serie_py.items():
+        assert np.allclose(np.array(v, float), np.array(out["serie"][k], float), atol=2e-4), k
+    for v, d in dec_py["tunes"].items():
+        for g, x in d.items():
+            assert np.allclose(x, out["dec"]["tunes"][v][g], atol=2e-4), (v, g)

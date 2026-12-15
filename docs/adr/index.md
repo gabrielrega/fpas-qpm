@@ -19,7 +19,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0011](0011-potencial-flexivel.md) | PIB potencial mais flexível | 2026-12-14 | Aceita, a revisar |
 | [0012](0012-filtro-univariado.md) | Filtro univariado; desemprego e capacidade fora do filtro | 2026-12-14 | Aceita, a revisar |
 | [0013](0013-ancoras-pelo-teste-fora-da-amostra.md) | Âncoras revistas pelo teste fora da amostra do IPCA e da Selic | 2026-12-14 | Aceita, a revisar |
-| [0014](0014-tunes-exatos-nao-antecipados.md) | Tunes exatos, um choque por equação, não antecipados | 2026-12-13 | Aceita, a revisar |
+| [0014](0014-tunes-exatos-nao-antecipados.md) | Tunes exatos, um choque por equação, não antecipados | 2026-12-13 | Substituída em parte pelo 0031 |
 | [0015](0015-satelites-so-sugerem.md) | Satélites só sugerem tunes e replicam as skills | 2026-12-14 | Aceita, a revisar |
 | [0016](0016-premissas-externas-so-eua.md) | Premissas externas só dos EUA, por fontes oficiais | 2026-12-14 | Aceita, a revisar |
 | [0017](0017-avaliacao-ex-post-em-tres-parcelas.md) | Avaliação ex post em três parcelas, recalculada a cada vintage | 2026-12-14 | Aceita, a revisar |
@@ -36,6 +36,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0028](0028-pib-segunda-variante-sem-skill.md) | Nowcast do PIB: IMFNow como comparação, horizonte t+1 e fim do espelhamento com a skill | 2026-12-15 | Aceita |
 | [0029](0029-satelite-trabalho.md) | Satélite de mercado de trabalho: PNAD dessazonalizada e Novo Caged, sem tunes | 2026-12-15 | Aceita |
 | [0030](0030-desemprego-com-o-satelite-de-trabalho.md) | Desemprego a jusante: satélite de trabalho no começo, Okun depois | 2026-12-15 | Aceita |
+| [0031](0031-tunes-antecipados.md) | Tunes antecipados, resolvidos junto com as surpresas | 2026-12-15 | Aceita |
 
 ## Como escrever um ADR novo
 

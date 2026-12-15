@@ -5,7 +5,7 @@ Guia para o Claude Code neste repositório. As convenções gerais da pasta `pro
 ## Ficha
 
 - **Pergunta**: Qual é a projeção da casa para hiato, IPCA, Selic, PIB e câmbio, montada sobre um QPM com julgamento registrado?
-- **Status**: v1.6.0 (Fases 0 e 1 concluídas, com o desemprego a jusante ligado ao satélite de trabalho: satélites independentes, leque de incerteza, decomposição por choques, blocos a jusante e satélites de IPCA, PIB, trabalho, Copom, câmbio e EUA), na nuvem (Actions + Pages); calibração ainda em revisão.
+- **Status**: v1.7.0 (Fase 2 em andamento: tunes antecipados feitos. Fases 0 e 1 concluídas, com o desemprego a jusante ligado ao satélite de trabalho: satélites independentes, leque de incerteza, decomposição por choques, blocos a jusante e satélites de IPCA, PIB, trabalho, Copom, câmbio e EUA), na nuvem (Actions + Pages); calibração ainda em revisão.
 - **Entradas**: Dados públicos (BCB SGS e Focus, IBGE SIDRA, FRED); tunes dos analistas em `rodadas/*.json`.
 - **Saídas**: Vintages em `vintages/`, rodadas congeladas em `rodadas/*.resultado.json` com relatório (`.relatorio.md`/`.html`), painel no GitHub Pages e documentação em `/docs/` do mesmo site.
 - **Rodar**: `python -m pytest -q`; testes do modelo: `python -m analises.teste_curva_is --focus12m <csv>`, `python -m analises.teste_inflacao --focus12m <csv>` e `python -m analises.teste_filtro_multivariado`; `python -m qpm.rodada --forcar`; `python -m qpm.congelar rodadas/<arquivo>.json`; avaliação ex post: `python -m qpm.avaliar`; relatório da rodada: `python -m qpm.relatorio rodadas/<arquivo>.resultado.json`; documentação: `mkdocs build --strict` (ou `mkdocs serve`), com `pip install -r requirements-docs.txt`.
