@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1 — 2026-12-15
+
+- **Automação:** grupo de concorrência por workflow (antes, um grupo único fazia o GitHub cancelar as execuções pendentes quando vários satélites disparavam juntos), push com `--autostash` e até três tentativas, e o satélite de IPCA passa a gravar `dados/cache` (o commit falhava por causa da cópia local alterada).
+
 ## 1.5.0 — 2026-12-15
 
 Fase 1 do roadmap concluída: os três satélites que faltavam.
