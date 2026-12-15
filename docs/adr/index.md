@@ -35,6 +35,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0027](0027-satelite-cambio.md) | Satélite de câmbio: BVAR diário com restrições de sinal, com dados do Yahoo | 2026-12-15 | Aceita |
 | [0028](0028-pib-segunda-variante-sem-skill.md) | Nowcast do PIB: IMFNow como comparação, horizonte t+1 e fim do espelhamento com a skill | 2026-12-15 | Aceita |
 | [0029](0029-satelite-trabalho.md) | Satélite de mercado de trabalho: PNAD dessazonalizada e Novo Caged, sem tunes | 2026-12-15 | Aceita |
+| [0030](0030-desemprego-com-o-satelite-de-trabalho.md) | Desemprego a jusante: satélite de trabalho no começo, Okun depois | 2026-12-15 | Aceita |
 
 ## Como escrever um ADR novo
 

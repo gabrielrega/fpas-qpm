@@ -701,7 +701,10 @@ function tabelaJusante() {
     anos.map((a) => `<tr><td>${a}</td>${cols.map(([, m, mb, k, d, f]) => `<td>${cel(m, a, k, d, f)}${jc && jb ? `<span class="dif">base ${cel(mb, a, k, d, f)}</span>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const ins = E.jusante_insumos || {};
   const spread = ins.pib_nominal ? `deflator = IPCA médio do ano + ${fmt(ins.pib_nominal.spread, 2)} p.p. (mediana ${ins.pib_nominal.janela.join("–")} da diferença entre deflator e IPCA médio), a partir do PIB nominal de ${ins.pib_nominal.ultimo_ano} (IBGE, via SGS)` : "";
-  const okun = ins.trabalho ? `desemprego pela lei de Okun do modelo sobre o hiato ${jc ? "da casa" : "da base"}, a partir do último dado (${qlab(ins.trabalho.ultimo)}: ${fmt(ins.trabalho.unr.at(-1), 1)}%)` : "";
+  const sat = ins.trabalho?.satelite && Object.keys(ins.trabalho.satelite).length
+    ? `satélite de trabalho (edição ${ins.trabalho.satelite_edicao}) em ${Object.keys(ins.trabalho.satelite).map(qlab).join(" e ")}, depois `
+    : "";
+  const okun = ins.trabalho ? `desemprego pelo ${sat}lei de Okun do modelo sobre o hiato ${jc ? "da casa" : "da base"}, a partir do último dado (${qlab(ins.trabalho.ultimo)}: ${fmt(ins.trabalho.unr.at(-1), 1)}%)` : "";
   $("#nota-jusante").textContent = `${jc ? "Projeção da casa, com a base do modelo abaixo." : "Base do modelo."} Blocos a jusante, que não voltam para o modelo: ${[spread, okun].filter(Boolean).join("; ")}.`;
 }
 

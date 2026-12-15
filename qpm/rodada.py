@@ -380,7 +380,7 @@ def main(argv=None):
         n += 1
     m, sol, xs, P0 = estimar(base, cov_final=True)
     from blocos import jusante as J
-    jus = J.insumos(base, [str(q) for q in base.index], _r(xs[:, m.idx("L_GDP_GAP")]))
+    jus = J.insumos(base, [str(q) for q in base.index], _r(xs[:, m.idx("L_GDP_GAP")]), J.ler_satelite_trabalho())
     for a in jus["avisos"]:
         print("aviso:", a)
     estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]), P0=P0, jusante=jus)

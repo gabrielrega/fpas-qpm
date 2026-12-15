@@ -6,10 +6,38 @@ refaça as mesmas contas sobre a projeção da casa sem rede.
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from . import pib_nominal, trabalho
 
+SATELITE_TRABALHO = Path(__file__).resolve().parent.parent / "satelites" / "trabalho" / "saida" / "ultima.json"
+"""Última edição do satélite de mercado de trabalho, usada no começo da projeção do desemprego."""
 
-def insumos(base, trimestres_hist, hiato_hist):
+
+def ler_satelite_trabalho(caminho=SATELITE_TRABALHO):
+    """Desocupação trimestral da última edição do satélite de trabalho.
+
+    Parameters
+    ----------
+    caminho : pathlib.Path, default `SATELITE_TRABALHO`
+        Arquivo da edição.
+
+    Returns
+    -------
+    dict or None
+        ``{"edicao": "2026-10", "trimestral": {"2026Q4": 5.42, ...}}``
+        (desocupação dessazonalizada, %), ou ``None`` sem edição.
+    """
+    p = Path(caminho)
+    if not p.exists():
+        return None
+    ed = json.loads(p.read_text())
+    tri = (ed.get("dados") or {}).get("trimestral")
+    return {"edicao": ed.get("edicao"), "trimestral": tri} if tri else None
+
+
+def insumos(base, trimestres_hist, hiato_hist, satelite=None):
     """Insumos dos blocos a jusante para a vintage.
 
     Parameters
@@ -21,6 +49,9 @@ def insumos(base, trimestres_hist, hiato_hist):
         Trimestres do histórico.
     hiato_hist : list of float
         Hiato do produto filtrado, %, alinhado.
+    satelite : dict, optional
+        Saída de `ler_satelite_trabalho`, para o começo da projeção do
+        desemprego.
 
     Returns
     -------
@@ -35,7 +66,10 @@ def insumos(base, trimestres_hist, hiato_hist):
     except Exception as e:  # noqa: BLE001 - bloco a jusante não derruba a rodada
         avisos.append(f"PIB nominal: {e}")
     if "UNR" in base and base["UNR"].notna().any():
-        out["trabalho"] = trabalho.insumos(trimestres_hist, base["UNR"].tolist(), hiato_hist)
+        out["trabalho"] = trabalho.insumos(trimestres_hist, base["UNR"].tolist(), hiato_hist,
+                                           satelite=(satelite or {}).get("trimestral"))
+        if satelite and out["trabalho"]["satelite"]:
+            out["trabalho"]["satelite_edicao"] = satelite["edicao"]
     else:
         avisos.append("trabalho: sem série de desemprego")
     out["avisos"] = avisos
