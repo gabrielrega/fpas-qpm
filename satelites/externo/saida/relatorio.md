@@ -1,6 +1,6 @@
 # Premissas externas (EUA)
 
-<span class='sub'>Edição 2026-12-15 · independente · FOMC (SEP) · gerada em 2026-12-15 04:54 UTC</span>
+<span class='sub'>Edição 2026-12-15 · independente · FOMC (SEP), atualizado em 2026-12-09 · gerada em 2026-12-15 09:22 UTC</span>
 
 > Que trajetórias de juros, inflação e hiato dos EUA usar no bloco externo?
 
@@ -110,16 +110,16 @@ potencial do CBO. Depois do horizonte do FOMC, as medianas de longo prazo.
 
 ## Fontes
 
-- **GDPC1**: FRED GDPC1, cópia local até 01/07/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **GDPPOT**: FRED GDPPOT, cópia local até 01/10/2036 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPPOT: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **CPIAUCSL**: FRED CPIAUCSL, cópia local até 01/11/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **PCEPI**: FRED PCEPI, cópia local até 01/10/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **FEDFUNDS**: FRED FEDFUNDS, cópia local até 01/11/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **FEDTARMD**: FRED FEDTARMD, cópia local até 01/01/2029 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDTARMD: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **FEDTARMDLR**: FRED FEDTARMDLR, cópia local até 09/12/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDTARMDLR: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **PCECTPIMD**: FRED PCECTPIMD, cópia local até 01/01/2029 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCECTPIMD: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **PCECTPIMDLR**: FRED PCECTPIMDLR, cópia local até 09/12/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCECTPIMDLR: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **GDPC1MD**: FRED GDPC1MD, cópia local até 01/01/2029 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1MD: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **GDPC1MDLR**: FRED GDPC1MDLR, cópia local até 09/12/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1MDLR: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
+- **GDPC1**: FRED GDPC1 (API)
+- **GDPPOT**: FRED GDPPOT (API)
+- **CPIAUCSL**: FRED CPIAUCSL (API)
+- **PCEPI**: FRED PCEPI (API)
+- **FEDFUNDS**: FRED FEDFUNDS (API)
+- **FEDTARMD**: FRED FEDTARMD (API)
+- **FEDTARMDLR**: FRED FEDTARMDLR (API)
+- **PCECTPIMD**: FRED PCECTPIMD (API)
+- **PCECTPIMDLR**: FRED PCECTPIMDLR (API)
+- **GDPC1MD**: FRED GDPC1MD (API)
+- **GDPC1MDLR**: FRED GDPC1MDLR (API)
 
 *FPAS · satélite externo · só dados públicos.*

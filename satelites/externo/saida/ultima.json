@@ -4,7 +4,7 @@
  "edicao": "2026-12-15",
  "modo": "independente",
  "casa": null,
- "origem": "FOMC (SEP)",
+ "origem": "FOMC (SEP), atualizado em 2026-12-09",
  "chave": {
   "sugestoes": [
    [
@@ -219,7 +219,7 @@
    ]
   ]
  },
- "gerado_em": "2026-12-15T04:54:51+00:00",
+ "gerado_em": "2026-12-15T09:22:06+00:00",
  "resumo": [
   "Fed funds de 3,67% (2026Q3) para 3,40% no longo prazo",
   "Hiato dos EUA em 1,90% (2026Q3)",
@@ -466,7 +466,7 @@
    "var": "RS_RW",
    "trimestre": "2026Q4",
    "valor": 4.1,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -475,7 +475,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2026Q4",
    "valor": 3.942,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -484,7 +484,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2026Q4",
    "valor": 2.016,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -493,7 +493,7 @@
    "var": "RS_RW",
    "trimestre": "2027Q1",
    "valor": 4.225,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -502,7 +502,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2027Q1",
    "valor": 2.839,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -511,7 +511,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2027Q1",
    "valor": 2.101,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -520,7 +520,7 @@
    "var": "RS_RW",
    "trimestre": "2027Q2",
    "valor": 4.35,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -529,7 +529,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2027Q2",
    "valor": 2.839,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -538,7 +538,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2027Q2",
    "valor": 2.19,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -547,7 +547,7 @@
    "var": "RS_RW",
    "trimestre": "2027Q3",
    "valor": 4.475,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -556,7 +556,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2027Q3",
    "valor": 2.839,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -565,7 +565,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2027Q3",
    "valor": 2.282,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -574,7 +574,7 @@
    "var": "RS_RW",
    "trimestre": "2027Q4",
    "valor": 4.6,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -583,7 +583,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2027Q4",
    "valor": 2.839,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -592,7 +592,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2027Q4",
    "valor": 2.379,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -601,7 +601,7 @@
    "var": "RS_RW",
    "trimestre": "2028Q1",
    "valor": 4.475,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -610,7 +610,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2028Q1",
    "valor": 2.639,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -619,7 +619,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2028Q1",
    "valor": 2.405,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -628,7 +628,7 @@
    "var": "RS_RW",
    "trimestre": "2028Q2",
    "valor": 4.35,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -637,7 +637,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2028Q2",
    "valor": 2.639,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -646,7 +646,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2028Q2",
    "valor": 2.432,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -655,7 +655,7 @@
    "var": "RS_RW",
    "trimestre": "2028Q3",
    "valor": 4.225,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -664,7 +664,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2028Q3",
    "valor": 2.639,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -673,7 +673,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2028Q3",
    "valor": 2.462,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -682,7 +682,7 @@
    "var": "RS_RW",
    "trimestre": "2028Q4",
    "valor": 4.1,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -691,7 +691,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2028Q4",
    "valor": 2.639,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -700,7 +700,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2028Q4",
    "valor": 2.497,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -709,7 +709,7 @@
    "var": "RS_RW",
    "trimestre": "2029Q1",
    "valor": 3.975,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -718,7 +718,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2029Q1",
    "valor": 2.439,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -727,7 +727,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2029Q1",
    "valor": 2.564,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -736,7 +736,7 @@
    "var": "RS_RW",
    "trimestre": "2029Q2",
    "valor": 3.85,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -745,7 +745,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2029Q2",
    "valor": 2.439,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -754,7 +754,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2029Q2",
    "valor": 2.638,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -763,7 +763,7 @@
    "var": "RS_RW",
    "trimestre": "2029Q3",
    "valor": 3.725,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -772,7 +772,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2029Q3",
    "valor": 2.439,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -781,7 +781,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2029Q3",
    "valor": 2.709,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -790,7 +790,7 @@
    "var": "RS_RW",
    "trimestre": "2029Q4",
    "valor": 3.6,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -799,7 +799,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2029Q4",
    "valor": 2.439,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -808,7 +808,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2029Q4",
    "valor": 2.774,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -817,7 +817,7 @@
    "var": "RS_RW",
    "trimestre": "2030Q1",
    "valor": 3.55,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "Fed funds",
    "detalhe": "Fed funds",
    "banda": null
@@ -826,7 +826,7 @@
    "var": "DLA_CPI_RW",
    "trimestre": "2030Q1",
    "valor": 2.439,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
    "banda": null
@@ -835,7 +835,7 @@
    "var": "L_GDP_RW_GAP",
    "trimestre": "2030Q1",
    "valor": 2.815,
-   "fonte": "premissas EUA (FOMC, CBO)",
+   "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
    "banda": null
@@ -843,17 +843,17 @@
  ],
  "informacao": {},
  "fontes": {
-  "GDPC1": "FRED GDPC1, cópia local até 01/07/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)",
-  "GDPPOT": "FRED GDPPOT, cópia local até 01/10/2036 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPPOT: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)",
-  "CPIAUCSL": "FRED CPIAUCSL, cópia local até 01/11/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)",
-  "PCEPI": "FRED PCEPI, cópia local até 01/10/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)",
-  "FEDFUNDS": "FRED FEDFUNDS, cópia local até 01/11/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)",
-  "FEDTARMD": "FRED FEDTARMD, cópia local até 01/01/2029 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDTARMD: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)",
-  "FEDTARMDLR": "FRED FEDTARMDLR, cópia local até 09/12/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDTARMDLR: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)",
-  "PCECTPIMD": "FRED PCECTPIMD, cópia local até 01/01/2029 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCECTPIMD: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)",
-  "PCECTPIMDLR": "FRED PCECTPIMDLR, cópia local até 09/12/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCECTPIMDLR: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)",
-  "GDPC1MD": "FRED GDPC1MD, cópia local até 01/01/2029 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1MD: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)",
-  "GDPC1MDLR": "FRED GDPC1MDLR, cópia local até 09/12/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1MDLR: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)"
+  "GDPC1": "FRED GDPC1 (API)",
+  "GDPPOT": "FRED GDPPOT (API)",
+  "CPIAUCSL": "FRED CPIAUCSL (API)",
+  "PCEPI": "FRED PCEPI (API)",
+  "FEDFUNDS": "FRED FEDFUNDS (API)",
+  "FEDTARMD": "FRED FEDTARMD (API)",
+  "FEDTARMDLR": "FRED FEDTARMDLR (API)",
+  "PCECTPIMD": "FRED PCECTPIMD (API)",
+  "PCECTPIMDLR": "FRED PCECTPIMDLR (API)",
+  "GDPC1MD": "FRED GDPC1MD (API)",
+  "GDPC1MDLR": "FRED GDPC1MDLR (API)"
  },
  "avisos": [],
  "dados": {
