@@ -138,7 +138,9 @@ def coleta(cache):
     f12["Data"] = pd.to_datetime(f12["Data"])
     df["exp12"] = f12.set_index("Data")["Mediana"].resample("MS").mean()
     out = dict(df=df, fm=fm, fa=fa)
-    if cache: pd.to_pickle(out, f)
+    if cache:
+        os.makedirs(cache, exist_ok=True)
+        pd.to_pickle(out, f)
     return out
 
 # ---------------- 02_tratamento ----------------
