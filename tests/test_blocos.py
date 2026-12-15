@@ -78,3 +78,45 @@ def test_trabalho_usa_satelite_no_comeco():
     assert u[2] == pytest.approx(6.0 + 0.68 * 0.5, abs=1e-3)
     # sem satélite, igual ao bloco anterior
     assert trabalho.insumos(tri, unr, [0.0] * len(tri))["satelite"] == {}
+
+
+def test_inflacao_grupos_soma_o_bloco():
+    from blocos import inflacao_grupos as IG
+    meses = pd.date_range("2006-01-01", "2026-09-01", freq="MS")
+    rng = np.random.default_rng(2)
+    series = {g: pd.Series(0.3 + rng.normal(0, 0.2, len(meses)) + (0.1 if g == "serv" else 0), index=meses) for g in ["alim", "ind", "serv", "adm"]}
+    ins = IG.insumos(series)
+    assert ins["ultimo"] == "2026Q3" and 0 <= ins["nucleo"]["rho"] <= 0.95
+    proj = ["2026Q4", "2027Q1", "2027Q2", "2027Q3", "2027Q4"]
+    p = IG.projetar(ins, proj, {"DLA_CPIX": [4.0] * 5, "DLA_CPIN": [3.0] * 5})
+    t = p["trimestral"]
+    w = M.PESOS_GRUPOS
+    for i in range(5):
+        nuc = (w["ind"] * t["ind"][i] + w["serv"] * t["serv"][i]) / (w["ind"] + w["serv"])
+        nn = (w["alim"] * t["alim"][i] + w["adm"] * t["adm"][i]) / (w["alim"] + w["adm"])
+        assert nuc == pytest.approx(4.0, abs=1e-3) and nn == pytest.approx(3.0, abs=1e-3)
+    assert [a["ano"] for a in p["anual"]] == [2026, 2027]
+
+
+def test_demanda_oferta_recupera_elasticidade():
+    from blocos import demanda_oferta as DO
+    tri = pd.period_range("2003Q1", "2026Q3", freq="Q")
+    rng = np.random.default_rng(3)
+    g = rng.normal(2, 2, len(tri)); z = rng.normal(0, 5, len(tri)); y = rng.normal(0, 1, len(tri))
+    hist = {"D4L_GDP": list(g), "L_Z_GAP": list(z), "L_GDP_RW_GAP": list(y)}
+    dz = pd.Series(z).diff(4).to_numpy()
+    niveis = {}
+    for k, (_, _, regs) in DO.COMPONENTES.items():
+        cres = 1.0 + 1.5 * g if "g" in regs else np.full(len(tri), 3.0)
+        lv = np.full(len(tri), 100.0)
+        for i in range(4, len(tri)):
+            lv[i] = lv[i - 4] * (1 + cres[i] / 100)
+        niveis[k] = lv
+    nv = pd.DataFrame(niveis, index=tri)
+    ins = DO.insumos(nv, [str(q) for q in tri], hist)
+    assert ins["consumo"]["coef"]["g"] == pytest.approx(1.5, abs=1e-6)
+    assert ins["agro"]["coef"]["const"] == pytest.approx(3.0, abs=1e-6)
+    proj = [str(tri[-1] + k) for k in range(1, 9)]
+    p = DO.projetar(ins, [str(q) for q in tri], proj, hist, {"D4L_GDP": [2.0] * 8, "L_Z_GAP": [0.0] * 8, "L_GDP_RW_GAP": [0.0] * 8})
+    assert p["trimestral"]["consumo"][0] == pytest.approx(4.0, abs=1e-6)
+    assert any(a["ano"] == 2027 for a in p["anual"])

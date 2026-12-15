@@ -37,6 +37,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0029](0029-satelite-trabalho.md) | Satélite de mercado de trabalho: PNAD dessazonalizada e Novo Caged, sem tunes | 2026-12-15 | Aceita |
 | [0030](0030-desemprego-com-o-satelite-de-trabalho.md) | Desemprego a jusante: satélite de trabalho no começo, Okun depois | 2026-12-15 | Aceita |
 | [0031](0031-tunes-antecipados.md) | Tunes antecipados, resolvidos junto com as surpresas | 2026-12-15 | Aceita |
+| [0032](0032-inflacao-por-grupo-e-demanda-e-oferta.md) | Inflação por grupo e demanda e oferta como blocos a jusante simples | 2026-12-15 | Aceita |
 
 ## Como escrever um ADR novo
 

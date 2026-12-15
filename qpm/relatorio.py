@@ -260,6 +260,22 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
             notas.append(f"desemprego pelo {via}lei de Okun do modelo sobre o hiato projetado, a partir do último dado "
                          f"({t_['ultimo']}: {n(t_['unr'][-1])}%)")
         L.append(f"*Blocos a jusante (`blocos/`), que não voltam para o modelo: {'; '.join(notas)}.*")
+        for chave, titulo, colunas in [("inflacao_grupos", "Inflação por grupo (dezembro sobre dezembro, %)",
+                                        [("alim", "Alim. domicílio"), ("ind", "Industriais"), ("serv", "Serviços"), ("adm", "Administrados"), ("livres", "Livres")]),
+                                       ("demanda_oferta", "Demanda e oferta (crescimento da média anual, %)",
+                                        [("consumo", "Consumo"), ("governo", "Governo"), ("fbcf", "Investimento"), ("exportacoes", "Exportações"),
+                                         ("importacoes", "Importações"), ("agro", "Agro"), ("industria", "Indústria"), ("servicos", "Serviços")])]:
+            mc = {l["ano"]: l for l in (jc.get(chave) or {}).get("anual", [])}
+            if not mc:
+                continue
+            L.append(f"**{titulo}**")
+            L.append("| | " + " | ".join(r for _, r in colunas) + " |")
+            L.append("|---" * (1 + len(colunas)) + "|")
+            for a in anos:
+                if a in mc:
+                    L.append(f"| {a} | " + " | ".join(n(mc[a].get(k)) for k, _ in colunas) + " |")
+        L.append("*Grupos do IPCA: divisão do núcleo e do não-núcleo da casa, com as diferenças entre grupos voltando à média "
+                 "histórica. Demanda e oferta: elasticidades ao PIB, ao câmbio real e ao hiato dos EUA; os componentes não somam o PIB.*")
 
     # 2. Nota
     sec("Leitura do analista")

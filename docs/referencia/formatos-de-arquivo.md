@@ -28,7 +28,7 @@ Campos principais de `estado.json`:
 | `decomposicao` | decomposição por choques do histórico desde 2015 (`grupos`, `trimestres`, `variaveis`, `inicial`, `contrib`) e o estado final de cada parte (`x0_final`, `z_final`), nas unidades do modelo; desde a 1.3.0 |
 | `decomposicao_base` | a mesma decomposição continuada na base (`inicial`, `contrib`, `tunes`) |
 | `jusante_insumos` | insumos dos blocos a jusante baixados na rodada: `pib_nominal` (histórico anual, `spread`, `janela`, `ultimo_ano`) e `trabalho` (desemprego observado recente, `nairu`, `gap_final`, `tau1`, `tau2` e, desde a 1.6.0, `satelite` e `satelite_edicao`: o trecho tirado do satélite de trabalho); desde a 1.3.0 |
-| `jusante_base` | blocos a jusante sobre a base: `pib_nominal` (anual: `real`, `ipca_medio`, `deflator`, `nominal`, `pib_nominal` em R$ bilhões) e `trabalho` (`trimestral` e `anual` com `media` e `t4`, %) |
+| `jusante_base` | blocos a jusante sobre a base: `pib_nominal` (anual: `real`, `ipca_medio`, `deflator`, `nominal`, `pib_nominal` em R$ bilhões), `trabalho` (`trimestral` e `anual` com `media` e `t4`, %) e, desde a 1.8.0, `inflacao_grupos` (`alim`, `ind`, `serv`, `adm`, `livres`: tri anualizado e dezembro sobre dezembro, %) e `demanda_oferta` (componentes: crescimento em 4 trimestres e da média anual, %); os insumos deles também vão em `jusante_insumos` |
 | `mudancas` | diferenças contra a vintage anterior |
 
 ## Arquivo da rodada
