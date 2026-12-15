@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-14 · independente · dados até 14/12/2026 · gerada em 2026-12-15 10:35 UTC</span>
+<span class='sub'>Edição 2026-12-14 · independente · dados até 14/12/2026 · gerada em 2026-12-15 15:18 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global?
 
@@ -60,7 +60,7 @@
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
 | S | 2026Q4 | 5,51 | 5,47 a 5,55 | 50 de 63 dias observados; resto pelo último valor |
-| RR_BAR | 2026Q4 | 6,76 | 6,03 a 7,48 | neutro de 6,59% +0,17 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
+| RR_BAR | 2026Q4 | 6,88 | 6,15 a 7,60 | neutro de 6,71% +0,17 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
 
 ## Avaliação
 
