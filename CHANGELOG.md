@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.1 — 2026-12-16
+
+- **Correção:** o congelamento (`qpm.congelar`) quebrava em vintages anteriores à 1.10.0, que não têm as variáveis e os choques do bloco fiscal, do Focus 12 meses e do spread: `rodada.series_exibidas` e `decomposicao.grupos_indices` usavam a lista do modelo atual. Agora usam só o que existe na vintage, como o painel. As rodadas de 14 e 15/12 se refazem igual ao gravado (teste novo em `tests/test_motor.py`).
+
 ## 1.15.0 — 2026-12-16
 
 Revisão geral de 16/12/2026, item 1: o trimestre em curso entra no filtro.

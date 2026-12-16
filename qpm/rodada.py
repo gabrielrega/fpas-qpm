@@ -195,11 +195,16 @@ def series_exibidas(m, X, extra_s=None):
     Returns
     -------
     dict of list
-        Uma lista por variável de `modelo.ROTULOS`, mais ``S`` (R$/US$),
-        arredondadas a 4 casas, com ``None`` onde não há valor finito.
+        Uma lista por variável de `modelo.ROTULOS` que exista no modelo de `m`,
+        mais ``S`` (R$/US$), arredondadas a 4 casas, com ``None`` onde não há
+        valor finito. Uma vintage antiga não tem as variáveis criadas depois
+        dela (``PRIM_T`` antes da 1.10.0, por exemplo), e elas ficam de fora,
+        como no painel (`site/motor.js` usa os rótulos da própria vintage).
     """
     out = {}
     for v in MOSTRAR:
+        if v not in m.variaveis:
+            continue
         out[v] = _r(motor.exibir(v, X[:, m.idx(v)]))
     out["S"] = _r(motor.exibir("S", X[:, m.idx("L_S")]))
     if extra_s is not None:
