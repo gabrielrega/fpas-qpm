@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.15.0 — 2026-12-16
+
+Revisão geral de 16/12/2026, item 1: o trimestre em curso entra no filtro.
+
+- **Borda irregular** (ADR 0043): os trimestres depois do último com PIB entram no filtro com o que já saiu deles (`qpm.dados.borda`). Com o trimestre fechado, toda observável, como no histórico; incompleto, só Selic, câmbio nominal, Focus 12 meses e meta percebida, pela média do que já saiu. O PIB e os meses avulsos do IPCA continuam com os satélites. A base passa pelos dados da borda (`motor.projetar(..., borda=...)`, `rodada.filtrar`); os trimestres da borda continuam tunáveis.
+- Câmbio nominal (`L_S`) observado no filtro a partir do último trimestre com câmbio real, no lugar da troca pela PTAX depois do filtro; sem borda, o resultado é o mesmo.
+- Leque com a covariância suavizada nos trimestres da borda; choques da borda nas contribuições da decomposição; congelamento e avaliação ex post refazem a conta com a borda da vintage da rodada; `site/motor.js` com paridade (`tests/test_borda.py`).
+- Vintage grava `borda.csv`, `borda` e `solucao.borda`/`cov_borda`; a assinatura inclui a borda (vintage nova a cada dia útil com dado novo).
+- Teste fora da amostra (`analises/teste_borda.py`): melhora IPCA, Selic e PIB em todos os horizontes (IPCA em 4 trimestres de 2,68 para 1,93 p.p. na situação típica; Selic, de 2,28 para 1,35); com a mesma informação, empata com o AR(1) no IPCA em 4 trimestres e perde em 8. Na vintage de 16/12, o IPCA de 2027 na base sobe de 3,8% para 4,4%.
+- Painel: o cartão do trimestre corrente diz o que já entrou na base.
+
 ## 1.14.0 — 2026-12-15
 
 Fase 4 do roadmap, quarta entrega: contas externas.

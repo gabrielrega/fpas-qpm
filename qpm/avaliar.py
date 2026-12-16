@@ -12,7 +12,8 @@ Para cada rodada congelada, nos trimestres que já têm dado, decompõe o erro
 
 "Base com dados revistos" refaz o filtro e a projeção com a solução e os
 choques da vintage da rodada, sobre a base da vintage mais recente cortada no
-último trimestre da rodada. O resultado não fica no repositório: é recalculado
+último trimestre da rodada, mais a borda irregular gravada na vintage da
+rodada (os dados parciais como eram então; ADR 0043). O resultado não fica no repositório: é recalculado
 a cada publicação (qpm/publicar.py).
 
 Uso: ``python -m qpm.avaliar``  (imprime um resumo)
@@ -28,7 +29,7 @@ import pandas as pd
 
 from . import chave_vintage
 from . import modelo as M
-from . import motor
+from . import motor, rodada
 
 RAIZ = Path(__file__).resolve().parent.parent
 VARIAVEIS = {
@@ -75,10 +76,16 @@ def base_revista(estado_r, base_agora: pd.DataFrame):
     obs = estado_r.get("observaveis") or [o for o in M.OBSERVAVEIS if o in var]
     T = pd.Period(estado_r["ultimo_trimestre"], freq="Q")
     b = base_agora.loc[:T]
-    xs = motor.kalman(sol, b.reindex(columns=obs).to_numpy(float), obs, desvios=estado_r["desvios_choques"])
-    if "PTAX" in b and np.isfinite(b["PTAX"].iloc[-1]):
-        xs[-1, var.index("L_S")] = 100 * np.log(b["PTAX"].iloc[-1])
-    X, _ = motor.projetar(sol, xs[-1], len(estado_r["trimestres_proj"]))
+    # Borda irregular da rodada: os mesmos dados parciais de então (ADR 0043)
+    bo = None
+    if estado_r.get("borda"):
+        eb = estado_r["borda"]
+        bo = pd.DataFrame({v: np.array([np.nan if x is None else x for x in vals], float)
+                           for v, vals in eb["observado"].items()},
+                          index=pd.PeriodIndex(eb["trimestres"], freq="Q"))
+    f = rodada.filtrar(sol, b, bo, desvios=estado_r["desvios_choques"], observaveis=obs)
+    X, _ = motor.projetar(sol, f["xs"][-1], len(estado_r["trimestres_proj"]),
+                          borda=f["borda"] if len(f["borda"]) else None)
     out = {v: _exibir(estado_r, v, X[:, var.index(v)]) for v in VARIAVEIS if v != "S"}
     out["S"] = _exibir(estado_r, "S", X[:, var.index("L_S")])
     return out

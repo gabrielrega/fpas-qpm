@@ -354,7 +354,15 @@ def baixar():
     return bruto, meta
 
 
-def montar(bruto):
+def _periodos(s: pd.Series) -> pd.Series:
+    """Cópia de uma série trimestral com índice ``PeriodIndex``."""
+    s = s.copy()
+    if not isinstance(s.index, pd.PeriodIndex):
+        s.index = s.index.to_period("Q")
+    return s
+
+
+def montar(bruto, fim=None):
     """Base trimestral nas unidades do modelo.
 
     Agrega as séries mensais por trimestre (só trimestres completos) e converte
@@ -363,7 +371,11 @@ def montar(bruto):
     Parameters
     ----------
     bruto : dict
-        Saída de `baixar`.
+        Saída de `baixar`. Não é alterado.
+    fim : pandas.Period, optional
+        Último trimestre da base. Padrão: o último com PIB divulgado. Um `fim`
+        posterior deixa em branco o que ainda não fechou o trimestre (usado por
+        `borda`).
 
     Returns
     -------
@@ -392,9 +404,8 @@ def montar(bruto):
     def taxa(x):  # % comum -> 100*log(1+x/100)
         return 100 * np.log1p(x / 100)
 
-    pib = bruto["pib_dessaz"]
-    pib.index = pib.index.to_period("Q")
-    base = pd.DataFrame(index=pd.period_range(INICIO, pib.index.max(), freq="Q"))
+    pib = _periodos(bruto["pib_dessaz"])
+    base = pd.DataFrame(index=pd.period_range(INICIO, fim or pib.index.max(), freq="Q"))
 
     base["L_GDP"] = 100 * np.log(pib / pib[INICIO])
 
@@ -429,8 +440,8 @@ def montar(bruto):
     base["PTAX"] = _tri(ptax)
 
     if "us_pib" in bruto and "us_pot" in bruto:
-        up = bruto["us_pib"]; up.index = up.index.to_period("Q")
-        pot = bruto["us_pot"]; pot.index = pot.index.to_period("Q")
+        up = _periodos(bruto["us_pib"])
+        pot = _periodos(bruto["us_pot"])
         base["L_GDP_RW_GAP"] = 100 * np.log(up / pot.reindex(up.index))
     else:
         base["L_GDP_RW_GAP"] = np.nan
@@ -460,6 +471,95 @@ def montar(bruto):
     base = base.loc[INICIO:]
     base.index.name = "trimestre"
     return base
+
+
+OBS_PARCIAIS = ["RS", "L_S", "E12", "D4L_CPI_TAR"]
+"""Observáveis que entram no filtro mesmo com o trimestre incompleto (borda
+irregular): Selic, câmbio nominal e as duas expectativas do Focus, pela média
+dos meses (ou dias) já divulgados. As demais só entram com o trimestre fechado
+(ADR 0043)."""
+
+
+def borda(bruto, ultimo):
+    """Dados já divulgados dos trimestres seguintes ao último com PIB.
+
+    É a borda irregular do filtro (ADR 0043). Para cada trimestre depois de
+    `ultimo` até o do dado mensal mais recente:
+
+    - toda observável cujo trimestre já fechou entra como no histórico
+      (`montar`): IPCA cheio e núcleo, câmbio real, fiscal, spread, EUA;
+    - Selic (``RS``), câmbio nominal (``L_S``, da PTAX), Focus 12 meses
+      (``E12``) e meta percebida (``D4L_CPI_TAR``) entram também com o
+      trimestre incompleto, pela média do que já saiu (`OBS_PARCIAIS`);
+    - o PIB e os meses avulsos do IPCA não entram: o curto prazo da inflação e
+      da atividade continua com os satélites (ADR 0007).
+
+    Parameters
+    ----------
+    bruto : dict
+        Saída de `baixar`. Não é alterado.
+    ultimo : pandas.Period
+        Último trimestre da base (`montar`).
+
+    Returns
+    -------
+    observado : pandas.DataFrame
+        Uma linha por trimestre da borda (``PeriodIndex``), colunas
+        `modelo.OBSERVAVEIS` mais ``L_S`` (100·log da PTAX média, R$/US$), nas
+        unidades do modelo, com NaN onde não há dado. Vazio se não houver
+        trimestre novo.
+    meses : dict
+        Por trimestre (``"2026Q4"``), os meses usados de cada série parcial
+        (``"selic"``, ``"ptax"``, ``"focus12"``, ``"focus_anual"``, em
+        ``"MM/AAAA"``; o último mês pode estar em curso) e a lista
+        ``"completos"`` das demais observáveis com o trimestre fechado.
+    """
+    def taxa(x):
+        return 100 * np.log1p(x / 100)
+
+    cols = list(M.OBSERVAVEIS) + ["L_S"]
+    mensais = {k: bruto[k].dropna() for k in ("selic", "ptax", "focus12") if k in bruto}
+    datas = [s.index.max() for s in mensais.values() if len(s)]
+    if "focus_anual" in bruto and len(bruto["focus_anual"]):
+        datas.append(bruto["focus_anual"]["Data"].max())
+    if not datas:
+        return pd.DataFrame(columns=cols, dtype=float), {}
+    fim = pd.Period(max(datas), freq="Q")
+    if fim <= ultimo:
+        return pd.DataFrame(columns=cols, dtype=float), {}
+
+    q = montar(bruto, fim=fim).loc[ultimo + 1:]
+    obs = q.reindex(columns=cols).astype(float)
+    obs["L_GDP"] = np.nan
+    completos = {str(t): [c for c in M.OBSERVAVEIS if c not in OBS_PARCIAIS and np.isfinite(obs.loc[t, c])]
+                 for t in obs.index}
+    # Meta percebida só do Focus (sem a meta do CMN como reserva)
+    obs["D4L_CPI_TAR"] = np.nan
+    if "focus_anual" in bruto:
+        obs["D4L_CPI_TAR"] = taxa(meta_percebida(bruto["focus_anual"]).reindex(obs.index))
+    # Séries parciais: média do que já saiu no trimestre
+    parciais = {"RS": ("selic", taxa), "E12": ("focus12", taxa), "L_S": ("ptax", lambda x: 100 * np.log(x))}
+    meses = {str(t): {"completos": completos[str(t)]} for t in obs.index}
+    for col, (nome, f) in parciais.items():
+        if nome not in mensais:
+            continue
+        s = mensais[nome]
+        s = s[s.index.to_period("Q") > ultimo]
+        media = _tri(s, completos=False)
+        for t in obs.index:
+            if t in media.index:
+                obs.loc[t, col] = f(media[t])
+                meses[str(t)][nome] = [d.strftime("%m/%Y") for d in s.index if d.to_period("Q") == t]
+    if "focus_anual" in bruto:
+        fa = bruto["focus_anual"]
+        for t in obs.index:
+            d = fa["Data"][fa["Data"].dt.to_period("Q") == t]
+            if len(d):
+                meses[str(t)]["focus_anual"] = sorted({x.strftime("%m/%Y") for x in d})
+    obs = obs.dropna(how="all")
+    meses = {k: v for k, v in meses.items() if k in {str(t) for t in obs.index}}
+    obs.index.name = "trimestre"
+    return obs, meses
 
 
 def trabalho_capacidade(bruto) -> pd.DataFrame:

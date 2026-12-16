@@ -27,8 +27,8 @@ def choques_suavizados(sol, xs: np.ndarray) -> np.ndarray:
 
     Resolve ``Q·e(t) = x(t) − c − P·x(t−1)`` por mínimos quadrados para
     ``t ≥ 1`` (o primeiro trimestre fica como condição inicial), sem a linha do
-    câmbio nominal ``L_S``: é uma identidade fora do filtro e, no último
-    trimestre, vem da PTAX.
+    câmbio nominal ``L_S``: é uma identidade sem choque próprio, observada só a
+    partir do último trimestre com câmbio real (PTAX).
 
     Parameters
     ----------
@@ -175,7 +175,7 @@ def para_estado(sol, xs: np.ndarray, desde: str, trimestres, variaveis=M.DECOMPO
     }
 
 
-def projecao(sol, dec: dict, E: np.ndarray, variaveis=None, EA=None):
+def projecao(sol, dec: dict, E: np.ndarray, variaveis=None, EA=None, borda=None):
     """Continua a decomposição na projeção.
 
     Parameters
@@ -191,6 +191,10 @@ def projecao(sol, dec: dict, E: np.ndarray, variaveis=None, EA=None):
     EA : numpy.ndarray, optional
         Choques antecipados dos tunes (h × m), somados ao grupo de cada um
         pela resposta antecipada (`motor.resposta`).
+    borda : numpy.ndarray, optional
+        Choques da borda irregular (k × m, `motor.projetar`). Entram nas
+        contribuições dos grupos, como os choques do histórico, e não na parte
+        dos tunes.
 
     Returns
     -------
@@ -202,7 +206,11 @@ def projecao(sol, dec: dict, E: np.ndarray, variaveis=None, EA=None):
     """
     m = sol.modelo
     variaveis = variaveis or dec["variaveis"]
-    x0, z = contribuicoes(sol, dec["x0_final"], E, dec["z_final"])
+    Eb = np.array(E, float)
+    if borda is not None and len(borda):
+        B = np.atleast_2d(np.asarray(borda, float))
+        Eb[:B.shape[0]] += B
+    x0, z = contribuicoes(sol, dec["x0_final"], Eb, dec["z_final"])
     _, zt = contribuicoes(sol, np.zeros(len(m.variaveis)), E)
     # a parte "inicial" de zt é c acumulado; só interessa a dos choques
     if EA is not None and np.any(EA):

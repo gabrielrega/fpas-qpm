@@ -282,7 +282,7 @@ def _checar_unicidade(m: Modelo):
 # Filtro e suavizador de Kalman
 # ---------------------------------------------------------------------------
 def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
-           var_med=1e-4, var_inicial=1e4, desvios=None, cov_final=False):
+           var_med=1e-4, var_inicial=1e4, desvios=None, cov_final=False, covs=False):
     """Filtro e suavizador de Kalman sobre a forma reduzida.
 
     Estado ``x(t) = c + P·x(t-1) + Q·e(t)``, com ``e ~ N(0, diag(σ²))``;
@@ -311,6 +311,10 @@ def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
         Se verdadeiro, devolve também a covariância do estado no último
         trimestre (filtrada, igual à suavizada nesse ponto), base do leque de
         incerteza (`qpm.leque`).
+    covs : bool, default False
+        Se verdadeiro, devolve também as covariâncias suavizadas do estado em
+        todos os trimestres (Rauch-Tung-Striebel), usadas na borda irregular
+        (`qpm.rodada.filtrar`). Tem precedência sobre `cov_final`.
 
     Returns
     -------
@@ -318,7 +322,8 @@ def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
         Estado suavizado, T × n, trimestral, nas unidades do modelo.
     numpy.ndarray
         Só com ``cov_final=True``: covariância n × n do estado no último
-        trimestre, nas unidades do modelo ao quadrado.
+        trimestre, nas unidades do modelo ao quadrado. Com ``covs=True``:
+        covariâncias suavizadas, T × n × n.
     """
     m = sol.modelo
     n = len(m.variaveis)
@@ -349,9 +354,15 @@ def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
         xf[t], Pf[t] = x, Pv
 
     xs = xf.copy()
+    Ps = Pf.copy() if covs else None
     for t in range(T_ - 2, -1, -1):
         J = Pf[t] @ sol.P.T @ np.linalg.pinv(Pp[t + 1], rcond=1e-10)
         xs[t] = xf[t] + J @ (xs[t + 1] - xp[t + 1])
+        if covs:
+            Ps[t] = Pf[t] + J @ (Ps[t + 1] - Pp[t + 1]) @ J.T
+            Ps[t] = (Ps[t] + Ps[t].T) / 2
+    if covs:
+        return xs, Ps
     if cov_final:
         return xs, Pf[-1].copy()
     return xs
@@ -454,7 +465,7 @@ def resposta(sol: Solucao, coluna: int, passo: int, h: int, antecipado=False):
     return out
 
 
-def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None, separar=False):
+def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None, separar=False, borda=None):
     """Projeta o modelo a partir de um estado, com tunes exatos.
 
     Sem tunes, a projeção é ``x(p) = c + P·x(p−1)``. Cada tune fixa uma
@@ -480,6 +491,14 @@ def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None, separar=False):
         opcionalmente, ``"antecipado"`` (bool).
     separar : bool, default False
         Se verdadeiro, devolve também os choques antecipados à parte.
+    borda : numpy.ndarray, optional
+        Choques da borda irregular, k × m (k ≤ h), nas unidades dos choques:
+        os que o filtro atribui aos primeiros k trimestres da projeção a partir
+        dos dados já divulgados deles (Selic, câmbio e expectativas no
+        trimestre em curso; toda série cujo trimestre já fechou). A base passa a
+        ser ``x(p) = c + P·x(p−1) + Q·borda(p)`` nesses trimestres
+        (`qpm.rodada.filtrar`, ADR 0043). Não entram em `E`: os tunes se
+        somam por cima.
 
     Returns
     -------
@@ -504,8 +523,11 @@ def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None, separar=False):
     n, ns = len(m.variaveis), len(m.choques)
     X = np.zeros((h, n))
     x = np.asarray(x0, float)
+    B = np.zeros((0, ns)) if borda is None else np.atleast_2d(np.asarray(borda, float))
     for p in range(h):
         x = sol.c + sol.P @ x
+        if p < B.shape[0]:
+            x = x + sol.Q @ B[p]
         X[p] = x
     E = np.zeros((h, ns)); EA = np.zeros((h, ns))
     tunes = list(tunes or [])

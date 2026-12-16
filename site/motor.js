@@ -80,14 +80,21 @@ export function resposta(estado, coluna, passo, h, antecipado = false) {
 
 // Devolve {X: h x n (unidade do modelo), E: h x m (choques-surpresa), EA: h x m (antecipados)}.
 // Todos os tunes são resolvidos juntos (sistema linear, um choque por tune).
+// Borda irregular (qpm/motor.py: projetar, ADR 0043): nos primeiros k trimestres,
+// a base soma Q·borda(p), os choques que o filtro tirou dos dados já divulgados.
 export function projetar(estado, tunes = []) {
-  const { c, P, x0, J } = estado.solucao;
+  const { c, P, Q, x0, J } = estado.solucao;
+  const borda = estado.solucao.borda || [];
   const n = c.length, ns = estado.choques.length;
   const h = estado.trimestres_proj.length;
   const X = [];
   let x = x0.slice();
   for (let p = 1; p <= h; p++) {
     x = P.map((l, i) => c[i] + l.reduce((s, a, k) => s + a * x[k], 0));
+    if (p <= borda.length) {
+      const e = borda[p - 1];
+      x = x.map((v, i) => v + Q[i].reduce((s, q, j) => s + q * e[j], 0));
+    }
     X.push(x);
   }
   const E = Array.from({ length: h }, () => new Array(ns).fill(0));
@@ -199,6 +206,7 @@ export function anualMercado(trimestres, s) {
 // ------------------------------------------------------------------ leque
 // Leque de incerteza (qpm/leque.py): covariância do estado no último
 // trimestre (solucao.P0) mais choques futuros, propagados pela forma reduzida.
+// Nos trimestres da borda irregular, a covariância suavizada (solucao.cov_borda).
 export const NIVEIS = { 50: 0.6744897501960817, 70: 1.0364333894937898, 90: 1.6448536269514722 };
 export const VARS_ANUAIS = ["L_GDP", "D4L_CPI", "RS", "L_S", "L_GDP_GAP"];
 
@@ -213,10 +221,11 @@ export function covariancias(estado) {
   const QS = Q.map((l) => l.map((q, j) => q * sig[j] * sig[j]));
   const QQ = matmul(QS, transp(Q));
   const Pt = transp(P);
+  const ini = estado.solucao.cov_borda || [];
   const out = [];
   let S = P0;
   for (let k = 0; k < estado.trimestres_proj.length; k++) {
-    S = matmul(matmul(P, S), Pt).map((l, i) => l.map((v, j) => v + QQ[i][j]));
+    S = k < ini.length ? ini[k] : matmul(matmul(P, S), Pt).map((l, i) => l.map((v, j) => v + QQ[i][j]));
     out.push(S);
   }
   _cacheCov.set(estado, out);
@@ -371,7 +380,10 @@ export function decompor(estado, E, EA = null) {
   const dec = estado.decomposicao;
   if (!dec || !estado.grupos_choques) return null;
   const n = estado.variaveis.length;
-  const a = propagar(estado, dec.x0_final, E, dec.z_final);
+  // Choques da borda irregular: entram nas contribuições, não na parte dos tunes
+  const borda = estado.solucao.borda || [];
+  const Eb = E.map((l, p) => (p < borda.length ? l.map((v, j) => v + borda[p][j]) : l));
+  const a = propagar(estado, dec.x0_final, Eb, dec.z_final);
   const b = propagar(estado, new Array(n).fill(0), E, null);
   if (EA && EA.some((l) => l.some((v) => v))) {
     const h = EA.length;

@@ -49,11 +49,13 @@ def condicionar(Pv: np.ndarray, i: int) -> np.ndarray:
     return (out + out.T) / 2
 
 
-def covariancias(sol, P0: np.ndarray, h: int, desvios=None) -> np.ndarray:
+def covariancias(sol, P0: np.ndarray, h: int, desvios=None, inicio=None) -> np.ndarray:
     """Covariância do erro de projeção a cada horizonte.
 
     ``Σ(1) = P·P0·P' + QQ`` e ``Σ(k) = P·Σ(k−1)·P' + QQ``, com
-    ``QQ = Q·diag(σ²)·Q'``.
+    ``QQ = Q·diag(σ²)·Q'``. Com a borda irregular, os primeiros trimestres já
+    têm dados parciais no filtro: ``Σ(k)`` é a covariância suavizada deles
+    (`inicio`), e a recursão continua a partir da última.
 
     Parameters
     ----------
@@ -66,6 +68,10 @@ def covariancias(sol, P0: np.ndarray, h: int, desvios=None) -> np.ndarray:
         Horizonte, em trimestres.
     desvios : dict, optional
         Desvios-padrão dos choques. Padrão: `modelo.CHOQUES`.
+    inicio : sequence of numpy.ndarray, optional
+        Covariâncias suavizadas dos k primeiros trimestres da projeção (borda
+        irregular, `qpm.rodada.filtrar`), k × n × n. Substituem a recursão
+        nesses trimestres.
 
     Returns
     -------
@@ -76,9 +82,10 @@ def covariancias(sol, P0: np.ndarray, h: int, desvios=None) -> np.ndarray:
     sig = np.array([(desvios or M.CHOQUES)[s] for s in m.choques])
     QQ = sol.Q @ np.diag(sig**2) @ sol.Q.T
     S = np.asarray(P0, float)
+    ini = [] if inicio is None else [np.asarray(c, float) for c in inicio]
     out = np.zeros((h, *S.shape))
     for k in range(h):
-        S = sol.P @ S @ sol.P.T + QQ
+        S = ini[k] if k < len(ini) else sol.P @ S @ sol.P.T + QQ
         out[k] = S
     return out
 
@@ -262,7 +269,7 @@ def dp_anual(C: np.ndarray, h: int, gradientes, variaveis=VARS_ANUAIS):
     return linhas
 
 
-def leque(sol, P0, X, trimestres_hist, trimestres_proj, series, variaveis, desvios=None):
+def leque(sol, P0, X, trimestres_hist, trimestres_proj, series, variaveis, desvios=None, inicio=None):
     """Bandas trimestrais e desvios anuais de uma trajetória.
 
     Parameters
@@ -281,6 +288,8 @@ def leque(sol, P0, X, trimestres_hist, trimestres_proj, series, variaveis, desvi
         Variáveis com banda trimestral.
     desvios : dict, optional
         Desvios dos choques; padrão `modelo.CHOQUES`.
+    inicio : sequence of numpy.ndarray, optional
+        Covariâncias da borda irregular (ver `covariancias`).
 
     Returns
     -------
@@ -288,7 +297,7 @@ def leque(sol, P0, X, trimestres_hist, trimestres_proj, series, variaveis, desvi
         ``{"bandas": ..., "anual_dp": [...]}`` (ver `bandas` e `dp_anual`).
     """
     h = len(trimestres_proj)
-    Sig = covariancias(sol, P0, h, desvios)
+    Sig = covariancias(sol, P0, h, desvios, inicio)
     C = cov_cruzada(sol, Sig, VARS_ANUAIS)
     grad = gradientes_anuais(trimestres_hist + trimestres_proj, trimestres_proj, series)
     return {"bandas": bandas(sol, X, Sig, variaveis), "anual_dp": dp_anual(C, h, grad)}
