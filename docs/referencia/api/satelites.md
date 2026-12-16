@@ -26,6 +26,12 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 
 ::: satelites.trabalho.trabalho_modelo
 
+## Commodities e IGPs
+
+::: satelites.igp.rodar
+
+::: satelites.igp.igp_modelo
+
 ## Curva de juros
 
 ::: satelites.curva.rodar

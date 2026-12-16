@@ -47,6 +47,10 @@ jobs:
         run: |
           python -m satelites.credito.rodar --forcar
           python -m satelites.credito.rodar --modo condicionado --forcar
+      - name: Satélite de commodities e IGPs
+        run: |
+          python -m satelites.igp.rodar --forcar
+          python -m satelites.igp.rodar --modo condicionado --forcar
       - name: Satélite de câmbio
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}

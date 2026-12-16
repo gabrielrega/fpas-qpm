@@ -2,7 +2,7 @@
 // A conta da projeção fica em motor.js (paridade com qpm/motor.py); aqui só a interface.
 import { NIVEIS, anualMercado, calcular, decompor, exibir, paraModelo, projetar, validar } from "./motor.js";
 
-const VERSAO = "1.12.0";
+const VERSAO = "1.13.0";
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
 const CHAVE_PREFS = "fpas-qpm-prefs";
 
@@ -238,7 +238,7 @@ async function carregarSatelites() {
     if (!ed.independente) ed.independente = await json(`data/satelites/${info.chave}.json`).catch(() => null); // formato antigo
     if (ed.independente || ed.condicionado) SATS.push({ chave: info.chave, info, ficha, ed });
   }));
-  const ordem = ["ipca", "pib", "trabalho", "copom", "cambio", "credito", "curva", "fiscal", "externo"];
+  const ordem = ["ipca", "pib", "trabalho", "copom", "cambio", "credito", "curva", "igp", "fiscal", "externo"];
   SATS.sort((a, b) => ((ordem.indexOf(a.chave) + 1) || 99) - ((ordem.indexOf(b.chave) + 1) || 99) || a.chave.localeCompare(b.chave));
   USO_SAT = await json("data/avaliacoes/satelites.json").catch(() => ({}));
 }
