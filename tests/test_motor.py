@@ -415,3 +415,18 @@ def test_congelar_vintage_antiga_reproduz_o_gravado():
         for k in ("leque", "decomposicao"):
             if k in g:
                 assert h[k] == g[k], (res.name, k)
+
+
+def test_cunha_do_focus_persistente(sol):
+    """A cunha entre o Focus 12 meses e a expectativa do modelo volta a zero
+    à taxa rho_e12 na projeção, sem afetar o resto do modelo (ADR 0044)."""
+    m = sol.modelo
+    x0 = estado_ss(sol)
+    x1 = x0.copy(); x1[m.idx("W_E12")] = 1.0
+    X0, _ = motor.projetar(sol, x0, 6)
+    X1, _ = motor.projetar(sol, x1, 6)
+    rho = M.PARAMETROS["rho_e12"]
+    assert np.allclose(X1[:, m.idx("W_E12")] - X0[:, m.idx("W_E12")], rho ** np.arange(1, 7))
+    assert np.allclose(X1[:, m.idx("E12")] - X0[:, m.idx("E12")], rho ** np.arange(1, 7))
+    for v in ["D4L_CPI", "RS", "L_GDP_GAP", "L_S"]:
+        assert np.allclose(X1[:, m.idx(v)], X0[:, m.idx(v)]), v

@@ -100,13 +100,13 @@ Desde a 1.10.0, a credibilidade é endógena: inflação de 12 meses acima da me
 
 ### Expectativas de mercado (Focus 12 meses)
 
-A mediana do Focus para o IPCA dos próximos 12 meses entra no filtro como observável, igual à expectativa do modelo mais uma cunha:
+A mediana do Focus para o IPCA dos próximos 12 meses entra no filtro como observável, igual à expectativa do modelo mais uma cunha persistente ([ADR 0044](../adr/0044-cunha-do-focus-persistente.md)):
 
 $$
-e^{12}_t = E_t\,\pi^4_{t+4} + \varepsilon^{e12}_t
+e^{12}_t = E_t\,\pi^4_{t+4} + w_t, \qquad w_t = \rho_{e12}\,w_{t-1} + \varepsilon^{e12}_t
 $$
 
-A cunha não tem persistência: o Focus informa o filtro sobre o juro real ex ante e a meta percebida, sem obrigar o modelo a reproduzi-lo na projeção.
+A cunha \(w\) é a distância entre o mercado e o modelo. Ela só descreve o Focus: não entra no juro real nem na meta percebida. O Focus informa o filtro sobre o estado da economia, sem obrigar o modelo a reproduzi-lo na projeção; ali, a distância de hoje fecha à taxa \(\rho_{e12}\) por trimestre, em vez de sumir de uma vez (até a 1.15.1, \(\rho_{e12} = 0\)).
 
 ### Política monetária
 
