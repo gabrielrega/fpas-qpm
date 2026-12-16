@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.18.0 — 2026-12-16
+
+Revisão geral de 16/12/2026, item 3: estimação conjunta do núcleo, com janela reservada.
+
+- **Estimação conjunta** (ADR 0046, `analises/estimacao_conjunta.py`): máximo a posteriori de 17 parâmetros estruturais e dos desvios dos choques, com prioris centradas na calibração anterior; regra de Taylor e estados estacionários fixos. Verossimilhança de −1.718,1 para −1.579,4.
+- **Janela reservada** (`analises/teste_estimacao.py`): estimado até 2022T4, avaliado nas origens 2022T4–2025T3 com Diebold-Mariano. IPCA em 4 trimestres de 1,12 para 0,96 p.p.; PIB de 1,04 para 0,93; Selic de 1,20 para 1,30; nada significativo com 12 origens.
+- Principais mudanças: a4 0,25 → 0,04; ρn 0,60 → 0,19; a3 0,75 → 0,49; b2 0,15 → 0,09; b3 0,05 → 0,22; e1 0,40 → 0,24; c_cred 0,02 → 0,008; ρe12 0,50 → 0,64; inovação da cunha do Focus 1,34 → 0,47.
+- Na base de 16/12: IPCA de 2027 de 4,14% para 4,52%; Selic no fim de 2027 de 12,50% para 13,04%; hiato do 3T26 de −0,7% para +0,4%.
+
 ## 1.17.0 — 2026-12-16
 
 Revisão geral de 16/12/2026, item 4: âncora do BC.
