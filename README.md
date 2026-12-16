@@ -91,6 +91,8 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 - **Mercado de trabalho** (`satelites/trabalho`): desocupação, ocupação, rendimento e massa salarial da PNAD Contínua para 12 meses, com o emprego formal do Novo Caged como indicador antecedente; avaliação contra o passeio aleatório e o modelo sem o Caged. Não sugere tunes (`.github/workflows/satelite-trabalho.yml`).
 
+- **Contas externas** (`satelites/contas_externas`): balanço de pagamentos por trimestre; transações correntes, balança de bens, investimento direto e necessidade de financiamento externo até o 4º trimestre de dois anos à frente, com câmbio e PIB nominal do Focus ou da casa, e sensibilidade a câmbio, PIB e commodities. Sem tunes; alimenta o bloco a jusante de contas externas (`.github/workflows/satelite-contas-externas.yml`).
+
 - **Commodities e IGPs** (`satelites/igp`): IC-Br total e por grupo em reais e em dólares; IGP-M até dezembro do ano seguinte por uma ponte com o IC-Br em reais e o IPCA, com câmbio e IPCA do Focus ou da casa. Sem tunes (`.github/workflows/satelite-igp.yml`).
 
 - **Curva de juros** (`satelites/curva`): curvas prefixada e real do Tesouro Direto pelo Nelson-Siegel, prêmio de prazo em relação à Selic esperada no Focus e inflação implícita. Mede, não sugere tunes; o prêmio alimenta os juros de mercado a jusante (`.github/workflows/satelite-curva.yml`).

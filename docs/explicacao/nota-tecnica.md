@@ -350,6 +350,17 @@ $$
 
 com \(\bar d\) e \(\bar i\) médias de quatro trimestres da dívida bruta e da Selic. O primário em reais usa o PIB nominal do bloco de PIB nominal.
 
+## Contas externas a jusante
+
+Desde a 1.14.0 ([ADR 0042](../adr/0042-contas-externas.md)), cada fluxo do balanço de pagamentos \(f\) (exportações, importações, serviços, rendas, investimento direto) repete a razão ao PIB de 12 meses em dólares do mesmo trimestre do ano anterior:
+
+$$
+f_t = f_{t-4}\,\frac{Y^{\$}_t}{Y^{\$}_{t-4}}, \qquad
+Y^{\$}_t = \frac{Y_t}{\tfrac14\sum_{k=0}^{3} e_{t-k}},
+$$
+
+com \(Y\) o PIB nominal de 12 meses em reais, que cresce pelo PIB e pelo IPCA da projeção, e \(e\) o câmbio. As transações correntes somam bens, serviços e rendas; a necessidade de financiamento externo é \(-(TC + IDP)\) em % do PIB.
+
 ## Juros de mercado a jusante
 
 Desde a 1.12.0 ([ADR 0040](../adr/0040-juros-de-mercado-a-jusante.md)), a taxa prefixada de prazo \(h\) anos no fim de cada ano da projeção é a Selic média projetada no prazo mais o prêmio de prazo do satélite de curva, que volta à média histórica:

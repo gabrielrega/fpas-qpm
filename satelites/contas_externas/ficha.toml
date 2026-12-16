@@ -1,0 +1,42 @@
+chave = "contas_externas"
+nome = "Contas externas"
+tema = "Externo"
+pergunta = "Para onde vão a conta corrente e o investimento direto, e quanto o país precisa de financiamento externo?"
+frequencia = "mensal: edição nova a cada trimestre fechado do balanço de pagamentos"
+horizonte = "até o 4º trimestre de dois anos à frente"
+agenda = "dias úteis, 11h43 de Brasília"
+modos = ["independente", "condicionado"]
+criterio = "passa se a projeção central das transações correntes em % do PIB erra menos que o passeio aleatório em 4 trimestres fora da amostra"
+metodo = """
+Balanço de pagamentos do BCB (BPM6) por trimestre: exportações e importações de bens, serviços,
+rendas primária e secundária e investimento direto no país, em dólares. Projeção central: cada
+fluxo repete a razão ao PIB de 12 meses em dólares do mesmo trimestre do ano anterior; o PIB em
+dólares segue o PIB nominal e o câmbio do Focus (independente) ou da casa (condicionado).
+
+Sensibilidade: elasticidades das exportações ao IC-Br em dólares e das importações à atividade e
+ao câmbio (MQO das variações em 4 trimestres desde 2004, sem 2020–21). Fora da amostra, essas
+elasticidades erraram mais que o passeio aleatório, mesmo com as premissas realizadas: ficam como
+ordem de grandeza dos efeitos de câmbio, atividade e commodities.
+"""
+
+[[variaveis]]
+nome = "Transações correntes e balança de bens"
+unidade = "% do PIB (4 trimestres) e US$ bilhões"
+frequencia = "trimestral"
+
+[[variaveis]]
+nome = "Investimento direto e necessidade de financiamento externo"
+unidade = "% do PIB (4 trimestres)"
+frequencia = "trimestral"
+
+[ponte]
+variaveis = []
+descricao = "Sem tunes: as contas externas não estão no QPM; a edição alimenta o bloco a jusante de contas externas"
+
+[condicionado]
+usa = ["D4L_GDP", "D4L_CPI", "S"]
+descricao = "PIB, IPCA e câmbio da projeção da casa no lugar das medianas do Focus"
+
+[fontes]
+"BCB SGS" = "balanço de pagamentos (22701, 22708, 22709, 22719, 22800, 22838, 22885), PIB de 12 meses (4382), IC-Br em dólares (29042), IBC-Br (24364), PTAX (3698), IPCA (433)"
+"BCB Focus" = "medianas anuais de PIB, IPCA, câmbio, conta corrente e investimento direto"
