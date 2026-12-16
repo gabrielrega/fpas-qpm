@@ -1,6 +1,6 @@
 # ADR 0045 — Âncora do BC: meta efetiva entre a percebida e a do CMN
 
-- **Status:** Proposta · em laboratório (`lab/ancora-bc`)
+- **Status:** Aceita (implementada na 1.17.0)
 - **Data da decisão:** 2026-12-16
 - **Origem:** revisão geral de 16/12/2026 (item 4); `analises/teste_ancora.py`; muda a regra de Taylor do [ADR 0006](0006-meta-percebida.md)
 

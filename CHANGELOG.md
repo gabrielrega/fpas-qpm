@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.17.0 — em laboratório (`lab/ancora-bc`)
+## 1.17.0 — 2026-12-16
 
 Revisão geral de 16/12/2026, item 4: âncora do BC.
 
