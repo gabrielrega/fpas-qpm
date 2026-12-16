@@ -395,3 +395,23 @@ def test_spread_de_credito(sol):
     x1 = sol.c + sol.P @ x0 + sol.Q @ e
     assert x1[m.idx("MCI")] == pytest.approx(M.PARAMETROS["b6"], abs=0.02)   # o juro real reage um pouco no mesmo trimestre
     assert x1[m.idx("L_GDP_GAP")] < 0
+
+
+def test_congelar_vintage_antiga_reproduz_o_gravado():
+    """Rodadas congeladas sobre vintages antigas (sem as variáveis e os choques
+    criados depois, como o bloco fiscal da 1.10.0) se refazem igual ao gravado."""
+    for res in sorted((RAIZ / "rodadas").glob("*.resultado.json")):
+        g = json.loads(res.read_text())
+        rod = json.loads(res.with_name(res.name.replace(".resultado.json", ".json")).read_text())
+        vint = RAIZ / "vintages" / g["base_vintage"] / "estado.json"
+        if not vint.exists():
+            continue
+        e = json.loads(vint.read_text())
+        serie, anual, _ = congelar.calcular(e, rod.get("tunes", []))
+        assert set(serie) == set(g["projecao"]), res.name
+        for k, v in g["projecao"].items():
+            assert np.allclose(np.array(serie[k], float), np.array(v, float), atol=1e-6, equal_nan=True), (res.name, k)
+        h = json.loads(json.dumps(congelar.historia(e, rod.get("tunes", []))))
+        for k in ("leque", "decomposicao"):
+            if k in g:
+                assert h[k] == g[k], (res.name, k)

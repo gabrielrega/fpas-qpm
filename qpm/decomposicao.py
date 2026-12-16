@@ -54,6 +54,11 @@ def choques_suavizados(sol, xs: np.ndarray) -> np.ndarray:
 def grupos_indices(m):
     """Índices dos choques de cada grupo de `modelo.GRUPOS_CHOQUES`.
 
+    Só os choques que existem no modelo de `m`; grupos sem nenhum ficam de
+    fora. Assim a decomposição de uma vintage antiga (sem o bloco fiscal, por
+    exemplo) usa os grupos que ela tinha, como ``site/motor.js``, que lê os
+    grupos da própria vintage.
+
     Parameters
     ----------
     m : motor.Modelo
@@ -63,7 +68,8 @@ def grupos_indices(m):
     -------
     dict of list of int
     """
-    return {g: [m.choques.index(c) for c in cs] for g, cs in M.GRUPOS_CHOQUES.items()}
+    out = {g: [m.choques.index(c) for c in cs if c in m.choques] for g, cs in M.GRUPOS_CHOQUES.items()}
+    return {g: ix for g, ix in out.items() if ix}
 
 
 def contribuicoes(sol, x_ini: np.ndarray, E: np.ndarray, z_ini=None):
