@@ -246,9 +246,9 @@ def test_assinatura_ignora_documentacao(tmp_path):
     orig = (RAIZ / "qpm" / "modelo.py").read_text()
     base = rodada.codigo_sem_documentacao(RAIZ / "qpm" / "modelo.py")
     f = tmp_path / "modelo.py"
-    f.write_text('"""outra docstring"""\n# comentário novo\n' + orig.replace('"b1": 0.70,', '"b1": 0.70,  # outro comentário'))
+    f.write_text('"""outra docstring"""\n# comentário novo\n' + orig.replace('"g3": 0.50,', '"g3": 0.50,  # outro comentário'))
     assert rodada.codigo_sem_documentacao(f) == base
-    f.write_text(orig.replace('"b1": 0.70,', '"b1": 0.71,'))
+    f.write_text(orig.replace('"g3": 0.50,', '"g3": 0.51,'))
     assert rodada.codigo_sem_documentacao(f) != base
 
 

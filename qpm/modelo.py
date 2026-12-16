@@ -13,39 +13,39 @@ frente; defasagens e avanços maiores que 1 viram variáveis auxiliares.
 
 PARAMETROS = {
     # Curva IS
-    "b1": 0.70,   # persistência do hiato
-    "b2": 0.15,   # sensibilidade ao juro real (teste da IS, 14/12/26: estimado −0,26; 0,15 projeta melhor)
-    "b3": 0.05,   # efeito do hiato externo (estimado 0,04, não significativo)
+    "b1": 0.745,   # estimado na 1.18.0, ADR 0046 (antes: 0.7); persistência do hiato
+    "b2": 0.088,   # estimado na 1.18.0, ADR 0046 (antes: 0.15); sensibilidade ao juro real (teste da IS, 14/12/26: estimado −0,26; 0,15 projeta melhor)
+    "b3": 0.216,   # estimado na 1.18.0, ADR 0046 (antes: 0.05); efeito do hiato externo (estimado 0,04, não significativo)
     "b4": 1.00,   # peso do juro real nas condições monetárias (resto: câmbio real).
                   # 1,0: câmbio fora da IS; o sinal estimado é contrário (depreciação contracionista)
-    "b5": 0.10,   # impulso fiscal na IS: 1 p.p. do PIB de impulso em 12 meses → 0,1 p.p. de hiato por trimestre
-    "b6": 0.10,   # peso do hiato do spread de crédito nas condições monetárias (p.p. de MCI por p.p. de spread);
+    "b5": 0.081,   # estimado na 1.18.0, ADR 0046 (antes: 0.1); impulso fiscal na IS: 1 p.p. do PIB de impulso em 12 meses → 0,1 p.p. de hiato por trimestre
+    "b6": 0.094,   # estimado na 1.18.0, ADR 0046 (antes: 0.1); peso do hiato do spread de crédito nas condições monetárias (p.p. de MCI por p.p. de spread);
                   # teste de 15/12/26: 0 e 0,10 projetam igual, 0,30 piora o PIB
     # Spread de crédito (p.p.): tendência + hiato, que anda com o juro real
-    "rho_spr": 0.85,  # persistência do hiato do spread
-    "c_spr": 0.30,    # resposta do hiato do spread ao hiato do juro real (0 piora a Selic projetada; 0,5 também)
+    "rho_spr": 0.732,  # estimado na 1.18.0, ADR 0046 (antes: 0.85); persistência do hiato do spread
+    "c_spr": 0.336,    # estimado na 1.18.0, ADR 0046 (antes: 0.3); resposta do hiato do spread ao hiato do juro real (0 piora a Selic projetada; 0,5 também)
     # Curva de Phillips
-    "a1": 0.75,   # peso da inflação passada de 12 meses (resto: expectativa)
-    "a2": 0.10,   # sensibilidade aos custos marginais reais
-    "a3": 0.75,   # peso do hiato nos custos marginais (resto: hiato do câmbio real)
-    "a4": 0.25,   # efeito de segunda ordem: repasse do choque de oferta passado ao núcleo (teste de 14/12/26)
+    "a1": 0.802,   # estimado na 1.18.0, ADR 0046 (antes: 0.75); peso da inflação passada de 12 meses (resto: expectativa)
+    "a2": 0.149,   # estimado na 1.18.0, ADR 0046 (antes: 0.1); sensibilidade aos custos marginais reais
+    "a3": 0.494,   # estimado na 1.18.0, ADR 0046 (antes: 0.75); peso do hiato nos custos marginais (resto: hiato do câmbio real)
+    "a4": 0.041,   # estimado na 1.18.0, ADR 0046 (antes: 0.25); efeito de segunda ordem: repasse do choque de oferta passado ao núcleo (teste de 14/12/26)
     # Inflação cheia = núcleo (industriais + serviços) + não-núcleo (alimentação
     # no domicílio + administrados), com os pesos do IPCA
     "w_x": 0.586,  # peso do núcleo no IPCA
-    "rho_n": 0.60, # persistência do desvio do não-núcleo em relação ao núcleo (teste de 14/12/26)
+    "rho_n": 0.193, # estimado na 1.18.0, ADR 0046 (antes: 0.6); persistência do desvio do não-núcleo em relação ao núcleo (teste de 14/12/26)
     # Regra de Taylor
     "g1": 0.80,   # suavização
     "g2": 1.50,   # resposta ao desvio da inflação esperada da meta efetiva do BC
     "g3": 0.50,   # resposta ao hiato
     "k_meta": 0.5,  # peso da meta do CMN na meta efetiva do BC (resto: meta percebida); escolha de 16/12/26, ADR 0045
     # Paridade descoberta de juros
-    "e1": 0.40,   # peso do componente adaptativo na expectativa cambial
+    "e1": 0.242,   # estimado na 1.18.0, ADR 0046 (antes: 0.4); peso do componente adaptativo na expectativa cambial
     # Tendências
-    "rho_g": 0.90, "g_ss": 2.00,            # PIB potencial, % a.a.
+    "rho_g": 0.940, "g_ss": 2.00,            # estimado na 1.18.0, ADR 0046 (antes: 0.9); PIB potencial, % a.a.
     "rho_tar": 0.995,  # meta percebida quase não volta à meta do CMN (meia-vida ~35 anos)
-    "c_cred": 0.02,  # credibilidade: a meta percebida anda 2% do desvio da inflação de 12 meses a cada trimestre
-    "rho_e12": 0.50,  # persistência da cunha entre o Focus 12 meses e a expectativa do modelo; máxima verossimilhança (ADR 0044)
-    "rho_prem": 0.95, "prem_ss": 5.75,      # prêmio de risco
+    "c_cred": 0.008,  # estimado na 1.18.0, ADR 0046 (antes: 0.02); credibilidade: fração do desvio da inflação de 12 meses que desloca a meta percebida a cada trimestre (era 2%)
+    "rho_e12": 0.641,  # estimado na 1.18.0, ADR 0046 (antes: 0.5); persistência da cunha entre o Focus 12 meses e a expectativa do modelo (ADR 0044: 0,5 pelo perfil)
+    "rho_prem": 0.970, "prem_ss": 5.75,      # estimado na 1.18.0, ADR 0046 (antes: 0.95); prêmio de risco
     # Bloco fiscal (1.10.0): dívida bruta, primário estrutural e o prêmio de risco
     "rho_prim": 0.97,  # persistência do primário estrutural
     "f_div": 0.03,     # reação do primário à dívida (p.p. do PIB por p.p. de dívida acima de div_ss)
@@ -76,18 +76,18 @@ PARAMETROS["prim_ss"] = PARAMETROS["div_ss"] / 100 * (PARAMETROS["rrrw_ss"] + PA
 # Desvios-padrão dos choques (mesmas unidades das variáveis). Definem a divisão
 # entre tendência e hiato no filtro de Kalman.
 CHOQUES = {
-    "SHK_L_GDP_GAP": 1.38,   # estimado na 1.10.0 (calibrado: 0.70)
-    "SHK_L_GDP_BAR": 0.33,   # estimado na 1.10.0 (calibrado: 0.30)
-    "SHK_DLA_GDP_BAR": 0.48,   # estimado na 1.10.0 (calibrado: 0.30)
-    "SHK_DLA_CPIX": 1.57,   # estimado na 1.10.0 (calibrado: 0.80)
-    "SHK_DLA_CPIN": 5.74,   # estimado na 1.10.0 (calibrado: 4.00)
+    "SHK_L_GDP_GAP": 1.27,   # estimado na 1.18.0, ADR 0046 (antes: 1.38); estimado na 1.10.0 (calibrado: 0.70)
+    "SHK_L_GDP_BAR": 0.34,   # estimado na 1.18.0, ADR 0046 (antes: 0.33); estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_DLA_GDP_BAR": 0.50,   # estimado na 1.18.0, ADR 0046 (antes: 0.48); estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_DLA_CPIX": 1.75,   # estimado na 1.18.0, ADR 0046 (antes: 1.57); estimado na 1.10.0 (calibrado: 0.80)
+    "SHK_DLA_CPIN": 5.22,   # estimado na 1.18.0, ADR 0046 (antes: 5.74); estimado na 1.10.0 (calibrado: 4.00)
     "SHK_D4L_CPI_TAR": 0.15,   # estimado na 1.10.0 (calibrado: 0.10)
     "SHK_D4L_CPI_META": 0.10,  # mudança da meta do CMN, p.p.; calibrado (ADR 0045)
-    "SHK_RS": 0.49,   # estimado na 1.10.0 (calibrado: 0.50)
-    "SHK_PREM": 0.60,   # estimado na 1.10.0 (calibrado: 0.30)
-    "SHK_DLA_Z_BAR": 0.65,   # estimado na 1.10.0 (calibrado: 0.50)
-    "SHK_L_Z_BAR": 6.92,   # estimado na 1.10.0 (calibrado: 2.00)
-    "SHK_L_Z": 3.63,   # estimado na 1.10.0 (calibrado: 4.00)
+    "SHK_RS": 0.53,   # estimado na 1.18.0, ADR 0046 (antes: 0.49); estimado na 1.10.0 (calibrado: 0.50)
+    "SHK_PREM": 0.38,   # estimado na 1.18.0, ADR 0046 (antes: 0.6); estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_DLA_Z_BAR": 0.49,   # estimado na 1.18.0, ADR 0046 (antes: 0.65); estimado na 1.10.0 (calibrado: 0.50)
+    "SHK_L_Z_BAR": 5.80,   # estimado na 1.18.0, ADR 0046 (antes: 6.92); estimado na 1.10.0 (calibrado: 2.00)
+    "SHK_L_Z": 3.12,   # estimado na 1.18.0, ADR 0046 (antes: 3.63); estimado na 1.10.0 (calibrado: 4.00)
     "SHK_UNR_GAP": 0.34,   # calibrado: não move as observáveis do filtro
     "SHK_UNR_BAR": 0.40,    # NAIRU: passeio aleatório
     "SHK_NUCI": 0.97,   # calibrado: não move as observáveis do filtro
@@ -95,12 +95,12 @@ CHOQUES = {
     "SHK_L_GDP_RW_GAP": 1.20,   # estimado na 1.10.0 (calibrado: 0.50)
     "SHK_DLA_CPI_RW": 2.36,   # estimado na 1.10.0 (calibrado: 1.50)
     "SHK_RS_RW": 0.75,   # estimado na 1.10.0 (calibrado: 0.30)
-    "SHK_RR_RW_BAR": 0.23,   # estimado na 1.10.0 (calibrado: 0.15)
+    "SHK_RR_RW_BAR": 0.24,   # estimado na 1.18.0, ADR 0046 (antes: 0.23); estimado na 1.10.0 (calibrado: 0.15)
     "SHK_PRIM": 0.95,   # primário estrutural, p.p. do PIB (estimado na 1.10.0; calibrado: 0.40)
     "SHK_DIV": 1.82,    # ajustes patrimoniais da dívida (câmbio, reservas, bancos públicos), p.p. do PIB  # estimado na 1.10.0 (calibrado: 1.50)
-    "SHK_SPR_GAP": 0.85,  # hiato do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.80)
-    "SHK_SPR_BAR": 0.31,  # tendência do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.30)
-    "SHK_E12": 1.34,    # inovação da cunha entre o Focus 12 meses e a expectativa do modelo, p.p.; reestimado com a cunha persistente na 1.16.0 (1.10.0: 1.52; calibrado: 0.50)
+    "SHK_SPR_GAP": 0.63,  # estimado na 1.18.0, ADR 0046 (antes: 0.85); hiato do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.80)
+    "SHK_SPR_BAR": 0.30,  # estimado na 1.18.0, ADR 0046 (antes: 0.31); tendência do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.30)
+    "SHK_E12": 0.47,    # estimado na 1.18.0, ADR 0046 (antes: 1.34); inovação da cunha entre o Focus 12 meses e a expectativa do modelo, p.p.; reestimado com a cunha persistente na 1.16.0 (1.10.0: 1.52; calibrado: 0.50)
 }
 
 """Desvios-padrão dos choques, nas unidades da equação de cada um (p.p. de hiato, p.p. a.a. de inflação ou de juros, % do câmbio real). Dividem tendência e hiato no filtro, medem o tamanho dos tunes e dão a largura do leque. Desde a 1.9.0, os que movem as observáveis são estimados por máxima verossimilhança a posteriori, com priori log-normal em torno da calibração anterior (`analises/estimar_variancias.py`, ADR 0033)."""
