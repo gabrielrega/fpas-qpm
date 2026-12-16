@@ -1,6 +1,6 @@
 # ADR 0044 — Cunha do Focus 12 meses persistente
 
-- **Status:** Proposta · em laboratório (`lab/cunha-focus`)
+- **Status:** Aceita (implementada na 1.16.0)
 - **Data da decisão:** 2026-12-16
 - **Origem:** revisão geral de 16/12/2026 (item 5, opção A); `analises/teste_cunha.py`; muda a cunha do [ADR 0034](0034-bloco-fiscal-e-credibilidade.md)
 

@@ -49,7 +49,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0041](0041-satelite-de-commodities-e-igps.md) | Satélite de commodities e IGPs: IC-Br e ponte do IGP-M | 2026-12-15 | Aceita |
 | [0042](0042-contas-externas.md) | Contas externas: razões ao PIB em dólares paradas, elasticidades só como sensibilidade | 2026-12-15 | Aceita |
 | [0043](0043-borda-irregular.md) | Borda irregular: o trimestre em curso entra no filtro | 2026-12-16 | Aceita |
-| [0044](0044-cunha-do-focus-persistente.md) | Cunha do Focus 12 meses persistente | 2026-12-16 | Proposta (laboratório) |
+| [0044](0044-cunha-do-focus-persistente.md) | Cunha do Focus 12 meses persistente | 2026-12-16 | Aceita |
 
 ## Como escrever um ADR novo
 

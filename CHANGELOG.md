@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.16.0 — em laboratório (`lab/cunha-focus`)
+## 1.16.0 — 2026-12-16
 
 Revisão geral de 16/12/2026, item 5 (opção A): cunha do Focus 12 meses persistente.
 
