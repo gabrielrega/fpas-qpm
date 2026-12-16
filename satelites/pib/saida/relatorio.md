@@ -1,6 +1,6 @@
 # Nowcast do PIB
 
-<span class='sub'>Edição 2026T4-m1 · independente · 2026T4, 1/3 meses · gerada em 2026-12-15 21:24 UTC</span>
+<span class='sub'>Edição 2026T4-m1 · independente · 2026T4, 1/3 meses · gerada em 2026-12-16 12:03 UTC</span>
 
 > Quanto o PIB cresce no trimestre ainda não divulgado, com os indicadores mensais já disponíveis?
 
