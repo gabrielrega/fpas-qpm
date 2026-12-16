@@ -27,7 +27,7 @@ HORIZONTE = 16
 DECOMPOR_DESDE = "2015Q1"
 ARQUIVOS_MODELO = ["qpm/modelo.py", "qpm/motor.py", "qpm/leque.py", "qpm/decomposicao.py",
                    "blocos/mercado.py", "blocos/pib_nominal.py", "blocos/trabalho.py", "blocos/jusante.py",
-                   "blocos/inflacao_grupos.py", "blocos/demanda_oferta.py", "blocos/contas_fiscais.py", "blocos/juros_mercado.py"]
+                   "blocos/inflacao_grupos.py", "blocos/demanda_oferta.py", "blocos/contas_fiscais.py", "blocos/juros_mercado.py", "blocos/contas_externas.py"]
 """Arquivos cujo código (sem documentação) entra na assinatura da vintage."""
 
 MOSTRAR = list(M.ROTULOS)

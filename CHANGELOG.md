@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.14.0 — 2026-12-15
+
+Fase 4 do roadmap, quarta entrega: contas externas.
+
+- **Satélite de contas externas** (`satelites/contas_externas`, ADR 0042): balanço de pagamentos por trimestre; projeção com as razões ao PIB em dólares do ano anterior e o PIB em dólares do câmbio e do PIB nominal (Focus ou casa); sensibilidade a câmbio, PIB e commodities pelas elasticidades de exportações e importações. As razões paradas batem o passeio aleatório fora da amostra (1,06 contra 1,12 p.p. do PIB em 4 trimestres); as elasticidades não (1,78) e ficam só na sensibilidade. Sem tunes. Workflow `satelite-contas-externas.yml`, também no laboratório (antes da rodada).
+- **Contas externas a jusante** (`blocos.contas_externas`): balança de bens, transações correntes, investimento direto e necessidade de financiamento em % do PIB e transações correntes em US$ bilhões, no cartão Contas derivadas e no relatório.
+
 ## 1.13.0 — 2026-12-15
 
 Fase 4 do roadmap, terceira entrega: preços (commodities e IGPs).
