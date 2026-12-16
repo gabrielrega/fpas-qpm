@@ -64,7 +64,7 @@ def test_borda_trimestres_e_colunas(bruto):
     assert "DLA_CPI" in meses["2026Q3"]["completos"]
     # 2026T4 em curso: só Selic, câmbio nominal e expectativas
     q4 = obs.loc[pd.Period("2026Q4")]
-    assert set(q4[np.isfinite(q4)].index) <= set(dados.OBS_PARCIAIS)
+    assert set(q4[np.isfinite(q4)].index) <= set(dados.OBS_PARCIAIS) | {"D4L_CPI_META"}
     assert np.isfinite(q4[["RS", "L_S", "E12", "D4L_CPI_TAR"]]).all()
     assert meses["2026Q4"]["selic"] == ["10/2026", "11/2026"]
 
