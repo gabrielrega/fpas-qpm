@@ -85,7 +85,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 |---|---|---|---|---|---|
 | Câmbio | O real se moveu por risco doméstico ou pelo dólar global? | Feito na 1.5.0: BVAR diário de decomposição (Evans e Gomez, FMI, 2026) em Python | PTAX, juros e demais séries públicas do modelo | `S`, `PREM` | 1 |
 | Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Parte feita na 1.13.0 (`satelites/igp`): IC-Br em reais e em dólares, passeio aleatório nos preços; curvas do Banco Mundial e da EIA e termos de troca ficam para depois | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 4 |
-| Contas externas | Para onde vão conta corrente e investimento direto? | Modelo de fluxos com hiato, câmbio real e termos de troca | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 4 |
+| Contas externas | Para onde vão conta corrente e investimento direto? | Feito na 1.14.0: razões ao PIB em dólares paradas, elasticidades a atividade, câmbio e commodities só como sensibilidade (pioraram a projeção) | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 4 |
 | Economia global além dos EUA | Como estão China e área do euro? | Premissas oficiais (FMI, BCE) e nowcast simples da China | FMI (WEO), BCE, FRED | futuro bloco global | 5 |
 
 ### Fiscal
@@ -138,7 +138,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Demanda e oferta | Feito na 1.8.0: consumo, governo, investimento, exportações e importações; agro, indústria e serviços (sem fechar a identidade) | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
 | Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 6 |
 | Contas fiscais | Feito na 1.10.0: juros nominais pela taxa implícita histórica em relação à Selic, resultado nominal, primário em reais e meta (primário e dívida vêm do modelo central); receita pela elasticidade ao PIB nominal fica para depois, com o RTN | PIB nominal, Selic, primário e dívida do modelo | 3 |
-| Contas externas | Balança comercial, conta corrente e necessidade de financiamento em % do PIB | hiato, câmbio real, termos de troca e satélite externo | 4 |
+| Contas externas | Feito na 1.14.0: balança de bens, transações correntes, investimento direto e necessidade de financiamento em % do PIB e em dólares | câmbio, PIB nominal e satélite de contas externas | 4 |
 | Juros de mercado | Feito na 1.12.0: prefixados de 1, 2 e 5 anos pela Selic da casa e o prêmio de prazo voltando à média | Selic e satélite de curva | 4 |
 | Cenários para clientes | Tabelas no formato de cada cliente (energia, varejo, crédito) a partir da projeção da casa | todos os anteriores | 5 |
 
@@ -150,7 +150,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | feita (1.3.0 a 1.5.0) |
 | 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | blocos feitos (1.7.0 e 1.8.0); satélites adiados |
 | 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | feita (1.10.0) |
-| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0) feitos |
+| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0) feitos; faltam safra e alta frequência |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias feita (1.9.0) |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | |
 

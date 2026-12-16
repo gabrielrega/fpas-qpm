@@ -1,0 +1,48 @@
+name: Satélite de contas externas
+
+on:
+  schedule:
+    # Dias úteis, 11h43 de Brasília: edição nova a cada trimestre fechado do balanço de pagamentos
+    - cron: "43 14 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["satelites/contas_externas/*.py", "satelites/contas_externas/ficha.toml", "blocos/contas_externas.py", "fpas/**", ".github/workflows/satelite-contas-externas.yml"]
+  # Casa nova: refaz a edição condicionada à projeção da casa
+  workflow_run:
+    workflows: ["Congelar projeção da casa"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: commits-${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  satelite:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Balanço de pagamentos (independente)
+        run: python -m satelites.contas_externas.rodar ${{ github.event_name == 'push' && '--forcar' || '' }}
+      - name: Condicionada à projeção da casa
+        run: python -m satelites.contas_externas.rodar --modo condicionado ${{ github.event_name == 'push' && '--forcar' || '' }}
+      - name: Gravar edição
+        run: |
+          git config user.name "fpas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add satelites/contas_externas/saida dados/cache
+          if git diff --cached --quiet; then
+            echo "sem edição nova"
+          else
+            git commit -m "satélite de contas externas: nova edição"
+            ok=0; for i in 1 2 3; do git pull --rebase --autostash && git push && { ok=1; break; }; sleep $((i * 10)); done; [ "$ok" = 1 ]
+          fi
