@@ -60,7 +60,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 | Administrados desagregados (módulo do IPCA) | Quanto sobem energia elétrica, combustíveis, saúde e transporte? | Regras de reajuste por item (Aneel, ANS, contratos) e repasse de preços de referência | Aneel (bandeiras, reajustes), ANP, ANS, IBGE | `DLA_CPIN` | 2 |
 | Alimentos (módulo do IPCA) | Para onde vai a alimentação no domicílio? | Repasse de commodities agrícolas em reais e do câmbio; clima | IC-Br agro (BCB), Banco Mundial, NOAA (ENSO) | `DLA_CPIN` | 2 |
 | Serviços e salários | Quanto da inflação de serviços vem do mercado de trabalho? | Curva de Phillips de salários e repasse para serviços subjacentes | PNAD (rendimento), Caged, IPCA serviços | `DLA_CPIX` | 2 |
-| IGPs e atacado | Para onde vão IGP-M e IPA, que indexam aluguéis e contratos? | Bridge com commodities, câmbio e IPA por estágio | BCB SGS (IGP-M, IPA), IC-Br, PTAX | — | 4 |
+| IGPs e atacado | Para onde vão IGP-M e IPA, que indexam aluguéis e contratos? | Feito na 1.13.0 (`satelites/igp`, com commodities): ponte do IGP-M com o IC-Br em reais e o IPCA; IPA por estágio fica para depois | BCB SGS (IGP-M, IPA), IC-Br, PTAX | — | 4 |
 
 ### Atividade e mercado de trabalho
 
@@ -84,7 +84,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
 | Câmbio | O real se moveu por risco doméstico ou pelo dólar global? | Feito na 1.5.0: BVAR diário de decomposição (Evans e Gomez, FMI, 2026) em Python | PTAX, juros e demais séries públicas do modelo | `S`, `PREM` | 1 |
-| Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Curvas do Banco Mundial e da EIA, índice de termos de troca | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 4 |
+| Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Parte feita na 1.13.0 (`satelites/igp`): IC-Br em reais e em dólares, passeio aleatório nos preços; curvas do Banco Mundial e da EIA e termos de troca ficam para depois | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 4 |
 | Contas externas | Para onde vão conta corrente e investimento direto? | Modelo de fluxos com hiato, câmbio real e termos de troca | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 4 |
 | Economia global além dos EUA | Como estão China e área do euro? | Premissas oficiais (FMI, BCE) e nowcast simples da China | FMI (WEO), BCE, FRED | futuro bloco global | 5 |
 
@@ -150,7 +150,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | feita (1.3.0 a 1.5.0) |
 | 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | blocos feitos (1.7.0 e 1.8.0); satélites adiados |
 | 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | feita (1.10.0) |
-| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0) feitos |
+| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0) feitos |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias feita (1.9.0) |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | |
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.0 — 2026-12-15
+
+Fase 4 do roadmap, terceira entrega: preços (commodities e IGPs).
+
+- **Satélite de commodities e IGPs** (`satelites/igp`, ADR 0041): IC-Br total e por grupo em reais e em dólares; IGP-M projetado até dezembro do ano seguinte por uma ponte mensal com o IC-Br em reais e o IPCA, com câmbio e IPCA do Focus ou da casa. Bate o passeio aleatório em 12 meses fora da amostra (5,5 contra 7,6 p.p.), mas não o Focus (4,7). Sem tunes: o IGP-M não está no QPM. Workflow `satelite-igp.yml`, também no laboratório.
+- Satélite de curva passa a rodar às 18h07, antes da rodada das 18h17, para o bloco de juros de mercado usar a curva do dia.
+
 ## 1.12.0 — 2026-12-15
 
 Fase 4 do roadmap, segunda entrega: curva e juros de mercado.
