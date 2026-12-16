@@ -2,8 +2,8 @@ name: Satélite de curva
 
 on:
   schedule:
-    # Dias úteis, 18h23 de Brasília: edição nova a cada dia útil com taxas novas do Tesouro Direto
-    - cron: "23 21 * * 1-5"
+    # Dias úteis, 18h07 de Brasília (antes da rodada das 18h17): edição nova a cada dia útil com taxas novas do Tesouro Direto
+    - cron: "7 21 * * 1-5"
   push:
     branches: [main]
     paths: ["satelites/curva/*.py", "satelites/curva/ficha.toml", "fpas/**", ".github/workflows/satelite-curva.yml"]

@@ -9,7 +9,8 @@ Horários em Brasília (os crons estão em UTC). Cada workflow que grava no repo
 | Satélite PIB | `satelite-pib.yml` | dias úteis, 10h37; push em `satelites/pib/` | edição nova quando muda a informação |
 | Satélite Copom | `satelite-copom.yml` | dias úteis, 10h47; push em `satelites/copom/` ou `fpas/`; depois de cada congelamento | edição nova a cada semana de Focus ou reunião (independente) e a cada casa nova (condicionada) |
 | Satélite trabalho | `satelite-trabalho.yml` | dias úteis, 10h57; push em `satelites/trabalho/` ou `fpas/` | edição nova a cada PNAD ou Novo Caged |
-| Satélite de curva | `satelite-curva.yml` | dias úteis, 18h23; push em `satelites/curva/` ou `fpas/` | edição nova a cada dia com taxas novas do Tesouro Direto |
+| Satélite de commodities e IGPs | `satelite-igp.yml` | dias úteis, 11h31; push em `satelites/igp/` ou `fpas/`; depois de cada congelamento | edição nova a cada IGP-M (independente) e a cada casa nova (condicionada) |
+| Satélite de curva | `satelite-curva.yml` | dias úteis, 18h07 (antes da rodada das 18h17); push em `satelites/curva/` ou `fpas/` | edição nova a cada dia com taxas novas do Tesouro Direto |
 | Satélite de crédito | `satelite-credito.yml` | dias úteis, 11h19; push em `satelites/credito/` ou `fpas/`; depois de cada congelamento | edição nova a cada dado de crédito (independente) e a cada casa nova (condicionada) |
 | Satélite fiscal | `satelite-fiscal.yml` | dias úteis, 11h07; push em `satelites/fiscal/` (inclusive `premissas.toml`) ou `fpas/`; depois de cada congelamento | edição nova a cada dado fiscal (independente) e a cada casa nova (condicionada) |
 | Satélite câmbio | `satelite-cambio.yml` | dias úteis, 19h37; push em `satelites/cambio/` ou `fpas/` | edição nova a cada dia com dado |
