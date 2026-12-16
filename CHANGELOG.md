@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.15.0 — em laboratório (`lab/borda-irregular`)
+## 1.15.0 — 2026-12-16
 
 Revisão geral de 16/12/2026, item 1: o trimestre em curso entra no filtro.
 

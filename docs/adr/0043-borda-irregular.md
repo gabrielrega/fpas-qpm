@@ -1,6 +1,6 @@
 # ADR 0043 — Borda irregular: o trimestre em curso entra no filtro
 
-- **Status:** Proposta · em laboratório (`lab/borda-irregular`)
+- **Status:** Aceita (implementada na 1.15.0)
 - **Data da decisão:** 2026-12-16
 - **Origem:** revisão geral de 16/12/2026 (item 1); `analises/teste_borda.py`; complementa o [ADR 0007](0007-sem-curto-prazo-automatico.md)
 
