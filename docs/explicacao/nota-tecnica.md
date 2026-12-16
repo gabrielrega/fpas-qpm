@@ -255,7 +255,17 @@ O hiato, o potencial, o juro neutro e o câmbio real de equilíbrio não são ob
 
 <!-- gerado:observaveis -->
 
-A equação de medida é \(y_t = H x_t + u_t\), com \(H\) selecionando as observáveis e erro de medida pequeno (variância \(10^{-4}\)). O estado começa em zero com variância grande (inicialização quase difusa), e os trimestres com dado faltante são tratados um a um. O suavizador é o de Rauch-Tung-Striebel. O último estado suavizado é o ponto de partida da projeção; o câmbio nominal desse trimestre vem direto da PTAX.
+A equação de medida é \(y_t = H x_t + u_t\), com \(H\) selecionando as observáveis e erro de medida pequeno (variância \(10^{-4}\)). O estado começa em zero com variância grande (inicialização quase difusa), e os trimestres com dado faltante são tratados um a um. O suavizador é o de Rauch-Tung-Striebel. O último estado suavizado do histórico é o ponto de partida da projeção. O câmbio nominal \(L\_S\) (100·log da PTAX) é observado a partir do último trimestre com câmbio real observado; antes dele seria redundante com \(L\_Z\) e a inflação.
+
+### Borda irregular
+
+O histórico termina no último trimestre com PIB, \(T\). Os trimestres seguintes entram no filtro com o que já saiu deles ([ADR 0043](../adr/0043-borda-irregular.md)): toda observável com o trimestre fechado, como no histórico, e, com o trimestre incompleto, só Selic, câmbio nominal, Focus 12 meses e meta percebida, pela média do que já saiu. O PIB e os meses avulsos do IPCA ficam com os satélites. Os \(k\) trimestres da borda continuam sendo os primeiros da projeção; a base passa por eles com os choques implícitos no estado suavizado,
+
+$$
+\hat\varepsilon_{T+p} = \arg\min_{\varepsilon}\big\lVert \hat x_{T+p} - c - P\,\hat x_{T+p-1} - Q\,\varepsilon \big\rVert, \qquad p = 1, \dots, k,
+$$
+
+(mínimos quadrados sem a linha de \(L\_S\), que é identidade), e os tunes se somam por cima.
 
 Os desvios dos choques do PIB potencial fazem o potencial absorver parte das recessões, o que reduziu o viés da projeção do PIB ([ADR 0011](../adr/0011-potencial-flexivel.md)).
 
@@ -271,7 +281,7 @@ com \(v_t\) e \(S_t\) o erro de previsão do filtro e a variância dele, e \(\si
 
 ## Projeção e tunes
 
-Sem julgamento, a projeção é \(x_{t+h} = c + P\,x_{t+h-1}\): o cenário base do modelo, gravado em cada vintage.
+Sem julgamento, a projeção é \(x_{t+h} = c + P\,x_{t+h-1}\), mais \(Q\,\hat\varepsilon_{t+h}\) nos trimestres da borda irregular: o cenário base do modelo, gravado em cada vintage.
 
 O analista condiciona a projeção com **tunes**: fixa o valor de uma variável num trimestre. Cada variável tunável tem um choque associado. No trimestre do tune, o motor escolhe o choque que leva a variável exatamente ao valor pedido:
 
@@ -294,16 +304,10 @@ de modo que um choque antecipado no trimestre \(s\) entra em cada trimestre \(p 
 
 ## Leque de incerteza
 
-A projeção vem com faixas de probabilidade calculadas pelo próprio modelo ([ADR 0023](../adr/0023-leque-de-incerteza.md)). O filtro dá a covariância do estado no último trimestre, \(P_0\), condicionada ao câmbio nominal observado:
+A projeção vem com faixas de probabilidade calculadas pelo próprio modelo ([ADR 0023](../adr/0023-leque-de-incerteza.md)). O filtro dá a covariância suavizada do estado no último trimestre do histórico, \(P_0\), já com o câmbio nominal observado. Nos \(k\) trimestres da borda irregular, \(\Sigma_p\) é a covariância suavizada do filtro ([ADR 0043](../adr/0043-borda-irregular.md)); depois, o erro de projeção acumula a incerteza do ponto de partida e a dos choques futuros:
 
 $$
-P_0 \leftarrow P_0 - \frac{P_0\,e_s\,e_s' P_0}{e_s' P_0\,e_s},
-$$
-
-em que \(e_s\) seleciona \(L\_S\). O erro de projeção acumula a incerteza do ponto de partida e a dos choques futuros:
-
-$$
-\Sigma_h = P\,\Sigma_{h-1}\,P' + Q\,\mathrm{diag}(\sigma^2)\,Q', \qquad \Sigma_0 = P_0,
+\Sigma_h = P\,\Sigma_{h-1}\,P' + Q\,\mathrm{diag}(\sigma^2)\,Q' \;\; (h > k), \qquad \Sigma_0 = P_0,
 \qquad \mathrm{Cov}(x_{t+a}, x_{t+b}) = P^{a-b}\,\Sigma_b \;\; (a \ge b).
 $$
 
@@ -319,7 +323,7 @@ $$
 x_t = x^0_t + \sum_j z^{(j)}_t, \qquad x^0_t = c + P\,x^0_{t-1}, \qquad z^{(j)}_t = P\,z^{(j)}_{t-1} + Q_{\cdot j}\,\varepsilon_{j,t}.
 $$
 
-No histórico, \(x^0\) parte do primeiro trimestre da amostra e os choques são os do estado suavizado, \(Q\,\hat\varepsilon_t = \hat x_t - c - P\,\hat x_{t-1}\) (mínimos quadrados, sem a linha do câmbio nominal). Na projeção, os choques são zero na base e os dos tunes na casa; a soma das contribuições dos tunes é exatamente a diferença entre a casa e a base. Os choques são agrupados assim:
+No histórico, \(x^0\) parte do primeiro trimestre da amostra e os choques são os do estado suavizado, \(Q\,\hat\varepsilon_t = \hat x_t - c - P\,\hat x_{t-1}\) (mínimos quadrados, sem a linha do câmbio nominal). Na projeção, os choques são os da borda irregular na base (zero depois dela) e, na casa, esses mais os dos tunes; a soma das contribuições dos tunes é exatamente a diferença entre a casa e a base. Os choques são agrupados assim:
 
 <!-- gerado:grupos_choques -->
 

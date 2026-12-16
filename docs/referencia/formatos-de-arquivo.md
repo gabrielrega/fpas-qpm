@@ -7,7 +7,8 @@
 | Arquivo | Conteúdo |
 |---|---|
 | `base.csv` | Base trimestral nas unidades do modelo (`qpm.dados.montar`), 6 casas |
-| `hash.txt` | Assinatura: base + código do modelo sem documentação (`qpm.rodada.assinatura`) |
+| `borda.csv` | Desde a 1.15.0, quando há: borda irregular, os trimestres depois do último com PIB com o que já saiu deles (`qpm.dados.borda`), nas unidades do modelo, 6 casas |
+| `hash.txt` | Assinatura: base, borda e código do modelo sem documentação (`qpm.rodada.assinatura`) |
 | `estado.json` | Tudo o que o painel e o congelamento usam (abaixo) |
 
 Campos principais de `estado.json`:
@@ -17,11 +18,12 @@ Campos principais de `estado.json`:
 | `vintage`, `gerado_em`, `ultimo_trimestre` | identificação |
 | `trimestres_hist`, `trimestres_proj` | trimestres (`"2026Q3"`); projeção de 16 trimestres |
 | `variaveis`, `choques`, `taxas_log`, `tunaveis`, `rotulos` | definição do modelo |
-| `solucao` | `c`, `P`, `Q`, `x0` (estado inicial), desde a 1.3.0 `P0` (covariância do estado inicial) e, desde a 1.7.0, `J` (matriz dos choques antecipados), unidades do modelo |
+| `solucao` | `c`, `P`, `Q`, `x0` (estado inicial), desde a 1.3.0 `P0` (covariância do estado inicial) e, desde a 1.7.0, `J` (matriz dos choques antecipados) e, desde a 1.15.0, `borda` (choques dos trimestres da borda irregular, k × m) e `cov_borda` (covariâncias suavizadas deles, k × n × n), unidades do modelo |
 | `hist`, `base` | séries exibidas do histórico filtrado e da base do modelo |
 | `observado` | observáveis do filtro, na unidade exibida |
 | `anual_base` | tabela anual (histórico e base) |
 | `parcial` | meses já divulgados do trimestre corrente |
+| `borda` | desde a 1.15.0, quando há: `trimestres`, `observado` (observáveis da borda nas unidades do modelo, por variável) e `meses` (meses usados de cada série parcial e as observáveis com o trimestre fechado), ver [ADR 0043](../adr/0043-borda-irregular.md) |
 | `fontes` | fonte efetiva de cada série, com falhas |
 | `parametros`, `desvios_choques`, `observaveis`, `grupos_choques` | calibração, filtro e grupos de choques usados |
 | `leque_base` | faixas de 50, 70 e 90% da base por variável (`bandas`) e desvio-padrão das contas anuais (`anual_dp`); desde a 1.3.0 |

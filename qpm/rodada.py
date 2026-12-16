@@ -37,7 +37,64 @@ def _r(a, n=4):
     return [None if (x is None or not np.isfinite(x)) else round(float(x), n) for x in a]
 
 
-def estimar(base: pd.DataFrame, cov_final=False):
+def filtrar(sol, base: pd.DataFrame, borda: pd.DataFrame | None = None, desvios=None, observaveis=None) -> dict:
+    """Filtro e suavizador de Kalman sobre o histórico e a borda irregular.
+
+    O histórico (`base`) vai até o último trimestre com PIB. A borda
+    (`dados.borda`) traz os trimestres seguintes com o que já saiu deles; o
+    filtro usa tudo junto (ADR 0043). O câmbio nominal ``L_S`` (100·log da
+    PTAX) é observado a partir do último trimestre com câmbio real observado:
+    antes dele seria redundante com ``L_Z`` e a inflação.
+
+    Parameters
+    ----------
+    sol : motor.Solucao
+        Forma reduzida (ou objeto com ``modelo``, ``c``, ``P`` e ``Q``).
+    base : pandas.DataFrame
+        Base trimestral de `dados.montar`, nas unidades do modelo, com a coluna
+        ``PTAX`` (R$/US$, média do trimestre) se houver.
+    borda : pandas.DataFrame, optional
+        Saída de `dados.borda` (colunas `modelo.OBSERVAVEIS` e ``L_S``, nas
+        unidades do modelo). Vazia ou ``None``: sem borda.
+    desvios : dict, optional
+        Desvios dos choques. Padrão: `modelo.CHOQUES`.
+    observaveis : list of str, optional
+        Observáveis do filtro (sem ``L_S``). Padrão: `modelo.OBSERVAVEIS`; a
+        avaliação ex post passa as da vintage da rodada.
+
+    Returns
+    -------
+    dict
+        ``xs``: estado suavizado do histórico, T × n, trimestral, nas unidades
+        do modelo; ``P0``: covariância suavizada do estado no último trimestre
+        do histórico (n × n); ``borda``: choques implícitos nos k trimestres da
+        borda (k × m, para `motor.projetar`); ``cov_borda``: covariâncias
+        suavizadas desses trimestres (k × n × n, para `leque.covariancias`).
+    """
+    m = sol.modelo
+    obs = list(observaveis or M.OBSERVAVEIS) + ["L_S"]
+    h = base.reindex(columns=obs).astype(float)
+    if "PTAX" in base:
+        h["L_S"] = 100 * np.log(base["PTAX"].astype(float))
+    b = (borda if borda is not None else pd.DataFrame(columns=obs)).reindex(columns=obs).astype(float)
+    Y = pd.concat([h, b]).to_numpy(float)
+    T, k = len(h), len(b)
+    # L_S só a partir do último trimestre com câmbio real observado
+    il = obs.index("L_S")
+    com_z = np.flatnonzero(np.isfinite(Y[:, obs.index("L_Z")])) if "L_Z" in obs else []
+    corte = com_z[-1] if len(com_z) else T - 1
+    Y[:corte, il] = np.nan
+    xs_all, Ps = motor.kalman(sol, Y, obs, desvios=desvios, covs=True)
+    from .decomposicao import choques_suavizados
+    out = {"xs": xs_all[:T], "P0": Ps[T - 1].copy(),
+           "borda": np.zeros((0, len(m.choques))), "cov_borda": np.zeros((0, *Ps.shape[1:]))}
+    if k:
+        out["borda"] = choques_suavizados(sol, xs_all)[T:]
+        out["cov_borda"] = Ps[T:].copy()
+    return out
+
+
+def estimar(base: pd.DataFrame, cov_final=False, borda=None):
     """Resolve o modelo e filtra a base.
 
     Parameters
@@ -46,7 +103,10 @@ def estimar(base: pd.DataFrame, cov_final=False):
         Base trimestral de `dados.montar`, nas unidades do modelo.
     cov_final : bool, default False
         Se verdadeiro, devolve também a covariância do estado no último
-        trimestre, já condicionada ao câmbio nominal observado (`qpm.leque`).
+        trimestre do histórico (`qpm.leque`).
+    borda : pandas.DataFrame, optional
+        Borda irregular (`dados.borda`). Com ela, devolve também o resultado
+        completo de `filtrar`.
 
     Returns
     -------
@@ -55,24 +115,24 @@ def estimar(base: pd.DataFrame, cov_final=False):
     sol : motor.Solucao
         Forma reduzida.
     xs : numpy.ndarray
-        Estado suavizado, T × n, trimestral. No último trimestre, ``L_S`` (câmbio
-        nominal) vem direto da PTAX, porque o câmbio nominal é uma identidade fora
-        do filtro.
+        Estado suavizado do histórico, T × n, trimestral. O câmbio nominal
+        (``L_S``) é observado (PTAX) a partir do último trimestre com câmbio
+        real; nos anteriores, é só a identidade.
     P0 : numpy.ndarray
         Só com ``cov_final=True``: covariância n × n do estado no último
         trimestre, nas unidades do modelo ao quadrado.
+    f : dict
+        Só com `borda`: saída de `filtrar` (choques e covariâncias da borda).
     """
     m = motor.ler_modelo()
     sol = motor.resolver(m)
-    Y = base[M.OBSERVAVEIS].to_numpy(float)
-    xs, P0 = motor.kalman(sol, Y, M.OBSERVAVEIS, cov_final=True)
-    # Câmbio nominal: identidade fora do filtro; nível vem direto da PTAX
-    if "PTAX" in base and np.isfinite(base["PTAX"].iloc[-1]):
-        xs[-1, m.idx("L_S")] = 100 * np.log(base["PTAX"].iloc[-1])
-        P0 = leque.condicionar(P0, m.idx("L_S"))
+    f = filtrar(sol, base, borda)
+    out = [m, sol, f["xs"]]
     if cov_final:
-        return m, sol, xs, P0
-    return m, sol, xs
+        out.append(f["P0"])
+    if borda is not None:
+        out.append(f)
+    return tuple(out)
 
 
 def tabela_anual(trimestres, series):
@@ -147,7 +207,7 @@ def series_exibidas(m, X, extra_s=None):
     return out
 
 
-def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=None):
+def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=None, borda=None):
     """Monta o ``estado.json`` da vintage.
 
     Parameters
@@ -173,13 +233,20 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
         Insumos dos blocos a jusante (`blocos.jusante.insumos`). Com eles, a
         vintage grava ``jusante_insumos`` e ``jusante_base`` (PIB nominal e
         desemprego da base).
+    borda : dict, optional
+        Borda irregular: ``choques`` e ``covs`` (de `filtrar`), ``observado``
+        (`dados.borda`, DataFrame nas unidades do modelo) e ``meses``. A base
+        passa pelos dados já divulgados dos primeiros trimestres da projeção, e
+        a vintage grava tudo em ``borda`` e em ``solucao`` (``borda`` e
+        ``cov_borda``) para o congelamento e a avaliação refazerem a conta.
 
     Returns
     -------
     dict
         Tudo o que a interface e o congelamento precisam: trimestres do
         histórico e da projeção (`HORIZONTE` trimestres), solução (c, P, Q, x0,
-        J dos choques antecipados e a covariância P0), séries exibidas do histórico e da base, tabela
+        J dos choques antecipados, a covariância P0 e, com borda, os choques e
+        as covariâncias da borda), séries exibidas do histórico e da base, tabela
         anual, leque de incerteza da base (`qpm.leque`), decomposição por
         choques do histórico (`qpm.decomposicao`, desde `DECOMPOR_DESDE`),
         tunáveis, fontes, parâmetros e desvios dos choques.
@@ -187,7 +254,9 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
     T = base.index[-1]
     trim_hist = [str(q) for q in base.index]
     trim_proj = [str(T + i) for i in range(1, HORIZONTE + 1)]
-    Xb, _ = motor.projetar(sol, xs[-1], HORIZONTE)
+    choques_b = None if not borda or not len(borda["choques"]) else np.asarray(borda["choques"], float)
+    covs_b = None if choques_b is None else np.asarray(borda["covs"], float)
+    Xb, _ = motor.projetar(sol, xs[-1], HORIZONTE, borda=choques_b)
 
     hist = series_exibidas(m, xs, extra_s=base["PTAX"].to_numpy())
     proj = series_exibidas(m, Xb)
@@ -203,13 +272,22 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
     if getattr(sol, "J", None) is not None:
         solucao["J"] = [_r(l, 10) for l in sol.J]
     extras = {}
+    if choques_b is not None:
+        solucao["borda"] = [_r(l, 10) for l in choques_b]
+        solucao["cov_borda"] = [[_r(l, 10) for l in c] for c in covs_b]
+        ob = borda["observado"]
+        extras["borda"] = {
+            "trimestres": [str(q) for q in ob.index],
+            "observado": {v: _r(ob[v].to_numpy(float), 6) for v in ob.columns if np.isfinite(ob[v].to_numpy(float)).any()},
+            "meses": borda.get("meses", {}),
+        }
     if P0 is not None:
         solucao["P0"] = [_r(l, 10) for l in P0]
         comb = {k: hist[k] + proj[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]}
-        extras["leque_base"] = leque.leque(sol, P0, Xb, trim_hist, trim_proj, comb, MOSTRAR + ["S"])
+        extras["leque_base"] = leque.leque(sol, P0, Xb, trim_hist, trim_proj, comb, MOSTRAR + ["S"], inicio=covs_b)
     dec = decomposicao.para_estado(sol, xs, DECOMPOR_DESDE, trim_hist)
     extras["decomposicao"] = dec
-    extras["decomposicao_base"] = decomposicao.projecao(sol, dec, np.zeros((HORIZONTE, len(m.choques))))
+    extras["decomposicao_base"] = decomposicao.projecao(sol, dec, np.zeros((HORIZONTE, len(m.choques))), borda=choques_b)
     if jusante:
         from blocos import jusante as J
         extras["jusante_insumos"] = jusante
@@ -314,7 +392,7 @@ def codigo_sem_documentacao(caminho: Path) -> str:
     return ast.unparse(arv)
 
 
-def assinatura(csv: str) -> str:
+def assinatura(csv: str, borda_csv: str = "") -> str:
     """Assinatura da vintage: dados e código do modelo.
 
     A vintage muda quando mudam os dados ou o próprio modelo (equações,
@@ -325,15 +403,18 @@ def assinatura(csv: str) -> str:
     ----------
     csv : str
         Base trimestral em CSV (valores com 6 casas).
+    borda_csv : str, default ""
+        Borda irregular em CSV (`dados.borda`, 6 casas): os dados parciais do
+        trimestre em curso também geram vintage nova.
 
     Returns
     -------
     str
-        Primeiros 16 caracteres do SHA-256 da base e do código, sem
+        Primeiros 16 caracteres do SHA-256 da base, da borda e do código, sem
         documentação, de `ARQUIVOS_MODELO`.
     """
     codigo = "".join(codigo_sem_documentacao(RAIZ / f) for f in ARQUIVOS_MODELO)
-    return hashlib.sha256((csv + codigo).encode()).hexdigest()[:16]
+    return hashlib.sha256((csv + borda_csv + codigo).encode()).hexdigest()[:16]
 
 
 def _ultima_vintage():
@@ -366,8 +447,10 @@ def main(argv=None):
 
     bruto, meta = dados.baixar()
     base = dados.montar(bruto)
+    obs_b, meses_b = dados.borda(bruto, base.index[-1])
     csv = base.round(6).to_csv()
-    h = assinatura(csv)
+    borda_csv = obs_b.round(6).to_csv() if len(obs_b) else ""
+    h = assinatura(csv, borda_csv)
 
     ult = _ultima_vintage()
     if ult and not args.forcar and (ult / "hash.txt").read_text().strip() == h:
@@ -381,19 +464,23 @@ def main(argv=None):
     while (VINTAGES / vintage).exists():
         vintage = f"{dt.date.today().isoformat()}-{n}"
         n += 1
-    m, sol, xs, P0 = estimar(base, cov_final=True)
+    m, sol, xs, P0, f = estimar(base, cov_final=True, borda=obs_b)
     from blocos import jusante as J
     jus = J.insumos(base, [str(q) for q in base.index], _r(xs[:, m.idx("L_GDP_GAP")]), J.ler_satelite_trabalho(),
                     hist=series_exibidas(m, xs))
     for a in jus["avisos"]:
         print("aviso:", a)
-    estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]), P0=P0, jusante=jus)
+    bor = {"choques": f["borda"], "covs": f["cov_borda"], "observado": obs_b, "meses": meses_b} if len(obs_b) else None
+    estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]), P0=P0, jusante=jus,
+                           borda=bor)
     velho = json.loads((ult / "estado.json").read_text()) if ult else None
     estado["mudancas"] = mudancas(estado, velho)
 
     pasta = VINTAGES / vintage
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "base.csv").write_text(csv)
+    if borda_csv:
+        (pasta / "borda.csv").write_text(borda_csv)
     (pasta / "hash.txt").write_text(h + "\n")
     (pasta / "estado.json").write_text(json.dumps(estado, ensure_ascii=False))
     print(f"vintage {vintage} gravada (último trimestre {estado['ultimo_trimestre']})")

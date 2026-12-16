@@ -45,7 +45,9 @@ def solucao_da_vintage(estado):
         Variáveis, choques e ``idx`` (mesma interface de `motor.Modelo`).
     sol : types.SimpleNamespace
         ``c``, ``P``, ``Q`` e ``J`` (``None`` em vintages anteriores à 1.7.0)
-        da vintage (mesma interface de `motor.Solucao`).
+        da vintage (mesma interface de `motor.Solucao`), mais ``borda`` e
+        ``cov_borda``: choques (k × m) e covariâncias (k × n × n) da borda
+        irregular, ``None`` em vintages sem borda (ADR 0043).
     x0 : numpy.ndarray
         Estado no último trimestre do histórico, nas unidades do modelo.
     """
@@ -53,7 +55,9 @@ def solucao_da_vintage(estado):
     m = SimpleNamespace(variaveis=estado["variaveis"], choques=estado["choques"],
                         idx=lambda v: estado["variaveis"].index(v))
     sol = SimpleNamespace(modelo=m, c=np.array(s["c"]), P=np.array(s["P"]), Q=np.array(s["Q"]),
-                          J=np.array(s["J"]) if "J" in s else None)
+                          J=np.array(s["J"]) if "J" in s else None,
+                          borda=np.array(s["borda"], float) if s.get("borda") else None,
+                          cov_borda=np.array(s["cov_borda"], float) if s.get("cov_borda") else None)
     return m, sol, np.array(s["x0"])
 
 
@@ -133,7 +137,7 @@ def calcular(estado, tunes):
     """
     m, sol, x0 = solucao_da_vintage(estado)
     proj = estado["trimestres_proj"]
-    X, E = motor.projetar(sol, x0, len(proj), _passos(tunes, proj))
+    X, E = motor.projetar(sol, x0, len(proj), _passos(tunes, proj), borda=sol.borda)
     series = rodada.series_exibidas(m, X)
     h = estado["hist"]
     anual = rodada.tabela_anual(estado["trimestres_hist"] + proj,
@@ -189,15 +193,15 @@ def historia(estado, tunes):
     out = {}
     m, sol, x0 = solucao_da_vintage(estado)
     proj = estado["trimestres_proj"]
-    X, E, EA = motor.projetar(sol, x0, len(proj), _passos(tunes, proj), separar=True)
+    X, E, EA = motor.projetar(sol, x0, len(proj), _passos(tunes, proj), separar=True, borda=sol.borda)
     if "P0" in estado["solucao"]:
         series = rodada.series_exibidas(m, X)
         h = estado["hist"]
         comb = {k: h[k] + series[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]}
         out["leque"] = leque.leque(sol, np.array(estado["solucao"]["P0"]), X, estado["trimestres_hist"], proj,
-                                   comb, list(estado["rotulos"]), estado.get("desvios_choques"))
+                                   comb, list(estado["rotulos"]), estado.get("desvios_choques"), inicio=sol.cov_borda)
     if "decomposicao" in estado:
-        out["decomposicao"] = decomposicao.projecao(sol, estado["decomposicao"], E, EA=EA)
+        out["decomposicao"] = decomposicao.projecao(sol, estado["decomposicao"], E, EA=EA, borda=sol.borda)
     return out
 
 
