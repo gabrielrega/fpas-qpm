@@ -1,6 +1,6 @@
 # ADR 0046 — Estimação conjunta do núcleo, com janela reservada
 
-- **Status:** Proposta · em laboratório (`lab/estimacao-conjunta`)
+- **Status:** Aceita (implementada na 1.18.0)
 - **Data da decisão:** 2026-12-16
 - **Origem:** revisão geral de 16/12/2026 (item 3); `analises/estimacao_conjunta.py` e `analises/teste_estimacao.py`. Substitui os valores escolhidos um a um nos ADRs [0010](0010-cambio-real-fora-da-is.md) e [0013](0013-ancoras-pelo-teste-fora-da-amostra.md) e nas decisões seguintes de calibração; reestima os desvios do [ADR 0033](0033-desvios-dos-choques-estimados.md) junto com os parâmetros.
 
@@ -64,7 +64,7 @@ Na base de 16/12/2026, com a borda irregular:
 |---|---|---|
 | IPCA 2027 / 2028 / 2029 | 4,14 / 3,79 / 3,61 | 4,52 / 3,93 / 3,62 |
 | Selic fim de 2027 / 2028 / 2029 | 12,50 / 11,73 / 11,37 | 13,04 / 12,07 / 11,37 |
-| PIB 2027 / 2028 | 2,15 / 2,43 | 1,80 / 1,94 |
+| PIB 2027 / 2028 (4º tri contra 4º tri) | 2,15 / 2,43 | 1,80 / 1,94 |
 | Hiato 3T26 / 2027 | −0,73 / −0,97 | +0,41 / −0,12 |
 
 O hiato muda de sinal no 3T26: com a IS e a Phillips reestimadas e o Focus 12 meses com mais peso no filtro, a inflação alta e as expectativas altas são lidas como economia ainda aquecida. O IPCA de 2027 fica mais perto do Focus (5,3%).

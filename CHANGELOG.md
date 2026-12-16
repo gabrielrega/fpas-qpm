@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.18.0 — em laboratório (`lab/estimacao-conjunta`)
+## 1.18.0 — 2026-12-16
 
 Revisão geral de 16/12/2026, item 3: estimação conjunta do núcleo, com janela reservada.
 
