@@ -1,6 +1,6 @@
 # Copom
 
-<span class='sub'>Edição 2026-12-11 · condicionado (casa: 2026-12-gabriel-rega-202612151248.resultado.json) · meta até R8/2026; Focus de 11/12/2026 · gerada em 2026-12-15 21:24 UTC</span>
+<span class='sub'>Edição 2026-12-11 · condicionado (casa: 2026-12-gabriel-rega-202612151248.resultado.json) · meta até R8/2026; Focus de 11/12/2026 · gerada em 2026-12-16 18:27 UTC</span>
 
 > O que o Copom faz nas próximas reuniões, e o que isso dá de Selic média por trimestre?
 
@@ -110,7 +110,7 @@ referência.
 ## Fontes
 
 - **Focus**: BCB Focus (Olinda): Selic por reunião e IPCA 12 meses
-- **meta Selic**: BCB SGS 432
+- **meta Selic**: BCB SGS 432, cópia local até 16/12/2026 (download falhou: SGS 432: sem dados)
 - **ipca12**: BCB SGS 13522
 - **meta_inf**: BCB SGS 13521
 - **ibc**: BCB SGS 24364
@@ -120,7 +120,7 @@ referência.
 
 | Série | Último dado | Observações |
 |---|---|---|
-| meta | 2026-12-15 | 8385 |
+| meta | 2026-12-16 | 8386 |
 | ipca12 | 2026-11-01 | 287 |
 | ibc | 2026-10-01 | 286 |
 | focus12 | 2026-12-11 | 6274 |
