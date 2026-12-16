@@ -19,8 +19,12 @@ def sol():
     return motor.resolver(motor.ler_modelo())
 
 
+PI_META = 100 * np.log(1.03)   # meta do CMN de 3%, contínua
+
+
 def estado_ss(sol, n=20000):   # dívida volta devagar (autovalor ~0,996)
     x = np.zeros(len(sol.modelo.variaveis))
+    x[sol.modelo.idx("D4L_CPI_META")] = PI_META   # passeio aleatório: o nível vem de fora
     for _ in range(n):
         x = sol.c + sol.P @ x
     return x
@@ -30,9 +34,9 @@ def test_estado_estacionario(sol):
     m = sol.modelo
     x = estado_ss(sol)
     p = M.PARAMETROS
-    assert x[m.idx("D4L_CPI")] == pytest.approx(p["pi_ss"], abs=1e-6)
+    assert x[m.idx("D4L_CPI")] == pytest.approx(PI_META, abs=1e-6)
     assert x[m.idx("RR_BAR")] == pytest.approx(p["rrrw_ss"] + p["dz_ss"] + p["prem_ss"], abs=1e-6)
-    assert x[m.idx("RS")] == pytest.approx(x[m.idx("RR_BAR")] + p["pi_ss"], abs=1e-6)
+    assert x[m.idx("RS")] == pytest.approx(x[m.idx("RR_BAR")] + PI_META, abs=1e-6)
     assert x[m.idx("L_GDP_GAP")] == pytest.approx(0, abs=1e-8)
 
 
@@ -349,7 +353,7 @@ def test_bloco_fiscal_estado_estacionario(sol):
     assert x[m.idx("PRIM")] == pytest.approx(p["prim_ss"], abs=1e-4)
     assert x[m.idx("PREM")] == pytest.approx(p["prem_ss"], abs=1e-4)
     assert x[m.idx("IMP")] == pytest.approx(0, abs=1e-6)
-    assert x[m.idx("E12")] == pytest.approx(p["pi_ss"], abs=1e-4)
+    assert x[m.idx("E12")] == pytest.approx(PI_META, abs=1e-4)
     # primário que estabiliza a dívida: d · (r − g)
     assert p["prim_ss"] == pytest.approx(p["div_ss"] / 100 * (x[m.idx("RR_BAR")] - p["g_ss"]), abs=1e-3)
 

@@ -34,11 +34,15 @@ def ler_base():
     vintage : str
         Nome da vintage.
     base : pandas.DataFrame
-        Base trimestral nas unidades do modelo (`qpm.dados.montar`).
+        Base trimestral nas unidades do modelo (`qpm.dados.montar`). Em
+        vintages anteriores à 1.17.0, a meta do CMN em taxa contínua
+        (``D4L_CPI_META``) é refeita da coluna ``META_CMN``.
     """
     v = sorted((p.name for p in (RAIZ / "vintages").iterdir()), key=chave_vintage)[-1]
     b = pd.read_csv(RAIZ / "vintages" / v / "base.csv")
     b["trimestre"] = pd.PeriodIndex(b["trimestre"], freq="Q")
+    if "D4L_CPI_META" not in b and "META_CMN" in b:
+        b["D4L_CPI_META"] = 100 * np.log1p(b["META_CMN"] / 100)
     return v, b.set_index("trimestre")
 
 

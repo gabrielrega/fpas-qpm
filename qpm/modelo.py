@@ -35,13 +35,14 @@ PARAMETROS = {
     "rho_n": 0.60, # persistência do desvio do não-núcleo em relação ao núcleo (teste de 14/12/26)
     # Regra de Taylor
     "g1": 0.80,   # suavização
-    "g2": 1.50,   # resposta ao desvio da inflação esperada da meta
+    "g2": 1.50,   # resposta ao desvio da inflação esperada da meta efetiva do BC
     "g3": 0.50,   # resposta ao hiato
+    "k_meta": 0.5,  # peso da meta do CMN na meta efetiva do BC (resto: meta percebida); escolha de 16/12/26, ADR 0045
     # Paridade descoberta de juros
     "e1": 0.40,   # peso do componente adaptativo na expectativa cambial
     # Tendências
     "rho_g": 0.90, "g_ss": 2.00,            # PIB potencial, % a.a.
-    "rho_tar": 0.995, "pi_ss": 2.956,       # meta percebida quase não volta a 3% (meia-vida ~35 anos)
+    "rho_tar": 0.995,  # meta percebida quase não volta à meta do CMN (meia-vida ~35 anos)
     "c_cred": 0.02,  # credibilidade: a meta percebida anda 2% do desvio da inflação de 12 meses a cada trimestre
     "rho_e12": 0.50,  # persistência da cunha entre o Focus 12 meses e a expectativa do modelo; máxima verossimilhança (ADR 0044)
     "rho_prem": 0.95, "prem_ss": 5.75,      # prêmio de risco
@@ -66,7 +67,7 @@ PARAMETROS = {
     "rho_rrrw": 0.95, "rrrw_ss": 0.75,
 }
 
-"""Calibração do QPM, por bloco. Taxas de longo prazo (``g_ss``, ``pi_ss``, ``prem_ss``, ``dz_ss``, ``pirw_ss``, ``rrrw_ss``) em % a.a. contínua; ``nuci_ss`` em %; os demais são adimensionais. Ver a nota técnica."""
+"""Calibração do QPM, por bloco. Taxas de longo prazo (``g_ss``, ``prem_ss``, ``dz_ss``, ``pirw_ss``, ``rrrw_ss``) em % a.a. contínua; ``nuci_ss`` em %; os demais são adimensionais. Ver a nota técnica."""
 # Primário estrutural de equilíbrio: o que estabiliza a dívida em div_ss com o
 # juro real neutro e o crescimento potencial de longo prazo, em % do PIB
 PARAMETROS["prim_ss"] = PARAMETROS["div_ss"] / 100 * (PARAMETROS["rrrw_ss"] + PARAMETROS["dz_ss"]
@@ -81,6 +82,7 @@ CHOQUES = {
     "SHK_DLA_CPIX": 1.57,   # estimado na 1.10.0 (calibrado: 0.80)
     "SHK_DLA_CPIN": 5.74,   # estimado na 1.10.0 (calibrado: 4.00)
     "SHK_D4L_CPI_TAR": 0.15,   # estimado na 1.10.0 (calibrado: 0.10)
+    "SHK_D4L_CPI_META": 0.10,  # mudança da meta do CMN, p.p.; calibrado (ADR 0045)
     "SHK_RS": 0.49,   # estimado na 1.10.0 (calibrado: 0.50)
     "SHK_PREM": 0.60,   # estimado na 1.10.0 (calibrado: 0.30)
     "SHK_DLA_Z_BAR": 0.65,   # estimado na 1.10.0 (calibrado: 0.50)
@@ -127,14 +129,17 @@ EQUACOES = [
     "D4L_CPI = (DLA_CPI + DLA_CPI{-1} + DLA_CPI{-2} + DLA_CPI{-3})/4",
     "D4L_CPIX = (DLA_CPIX + DLA_CPIX{-1} + DLA_CPIX{-2} + DLA_CPIX{-3})/4",
     "D4L_CPIN = (DLA_CPIN + DLA_CPIN{-1} + DLA_CPIN{-2} + DLA_CPIN{-3})/4",
-    # Meta percebida: volta devagar à meta e anda com a inflação realizada (credibilidade)
-    "D4L_CPI_TAR = rho_tar*D4L_CPI_TAR{-1} + (1-rho_tar)*pi_ss + c_cred*(D4L_CPI{-1} - D4L_CPI_TAR{-1}) + SHK_D4L_CPI_TAR",
+    # Meta do CMN: passeio aleatório observado (2004: 5,5%; 2005-18: 4,5%; ...; 2025-: 3% contínua)
+    "D4L_CPI_META = D4L_CPI_META{-1} + SHK_D4L_CPI_META",
+    # Meta percebida: volta devagar à meta do CMN e anda com a inflação realizada (credibilidade)
+    "D4L_CPI_TAR = rho_tar*D4L_CPI_TAR{-1} + (1-rho_tar)*D4L_CPI_META + c_cred*(D4L_CPI{-1} - D4L_CPI_TAR{-1}) + SHK_D4L_CPI_TAR",
     # Focus 12 meses: expectativa do modelo mais uma cunha persistente (ADR 0044)
     "E12 = D4L_CPI{+4} + W_E12",
     "W_E12 = rho_e12*W_E12{-1} + SHK_E12",
     # --- Política monetária
-    # O BC olha o núcleo: não reage diretamente a choques de oferta
-    "RS = g1*RS{-1} + (1-g1)*(RR_BAR + D4L_CPIX{+1} + g2*(D4L_CPIX{+3} - D4L_CPI_TAR{+3}) + g3*L_GDP_GAP) + SHK_RS",
+    # O BC olha o núcleo: não reage diretamente a choques de oferta. A meta efetiva
+    # do BC mistura a meta percebida e a do CMN (ADR 0045)
+    "RS = g1*RS{-1} + (1-g1)*(RR_BAR + D4L_CPIX{+1} + g2*(D4L_CPIX{+3} - (1-k_meta)*D4L_CPI_TAR{+3} - k_meta*D4L_CPI_META{+3}) + g3*L_GDP_GAP) + SHK_RS",
     # Juro real ex ante: Selic menos a inflação esperada nos próximos 12 meses
     "RR = RS - D4L_CPI{+4}",
     "RR_GAP = RR - RR_BAR",
@@ -170,18 +175,18 @@ EQUACOES = [
 
 """Equações do modelo, trimestrais, em texto: ``X{-1}`` é a defasagem e ``X{+1}`` a expectativa um trimestre à frente. Lidas por `qpm.motor.ler_modelo`."""
 # D4L_CPI_TAR é a meta percebida, observada pela mediana do Focus para o IPCA
-# de 3 anos-calendário à frente (ver qpm/dados.py), e não a meta do CMN.
+# de 3 anos-calendário à frente (ver qpm/dados.py); D4L_CPI_META é a meta do CMN.
 
 # Variáveis observadas no filtro de Kalman. O bloco de desemprego e capacidade
 # (UNR, NUCI) está no modelo, mas fora do filtro: na decisão de 14/12/26, o
 # filtro univariado com potencial flexível projetou melhor o PIB. Para testar o
 # multivariado: analises/teste_filtro_multivariado.py (usa OBSERVAVEIS_MV).
 OBSERVAVEIS = [
-    "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "RS", "L_Z",
+    "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "D4L_CPI_META", "RS", "L_Z",
     "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW", "PRIM_T", "DIV", "E12", "SPR",
 ]
 """Variáveis observadas no filtro de Kalman (filtro univariado do hiato)."""
-OBSERVAVEIS_MV = OBSERVAVEIS[:4] + ["UNR", "NUCI"] + OBSERVAVEIS[4:]
+OBSERVAVEIS_MV = OBSERVAVEIS[:5] + ["UNR", "NUCI"] + OBSERVAVEIS[5:]
 """Observáveis do filtro multivariado (com desemprego e utilização da capacidade), usado só em ``analises/teste_filtro_multivariado.py``."""
 
 # Variáveis que o analista pode fixar (tunes) e o choque que absorve cada uma.
@@ -204,6 +209,7 @@ TUNAVEIS = {
     "SPR":          {"choque": "SHK_SPR_GAP",      "rotulo": "Spread médio do crédito (p.p.)"},
     "DIV":          {"choque": "SHK_DIV",          "rotulo": "Dívida bruta (% do PIB)"},
     "D4L_CPI_TAR":  {"choque": "SHK_D4L_CPI_TAR",  "rotulo": "Meta percebida (Focus 3 anos, %)"},
+    "D4L_CPI_META": {"choque": "SHK_D4L_CPI_META", "rotulo": "Meta do CMN (%)"},
 }
 """Variáveis tunáveis: choque que absorve cada tune e rótulo exibido. Tunes no mesmo trimestre precisam de choques diferentes."""
 
@@ -216,6 +222,7 @@ ROTULOS = {
     "DLA_CPIX": "Núcleo (industriais e serviços), tri anualizado, dessaz. (%)",
     "DLA_CPIN": "Alimentação no domicílio e administrados, tri anualizado, dessaz. (%)",
     "D4L_CPI_TAR": "Meta percebida: Focus 3 anos à frente (%)",
+    "D4L_CPI_META": "Meta do CMN (%)",
     "RS": "Selic (% a.a.)",
     "RR": "Juro real ex ante, expectativa 12 meses (% a.a.)",
     "RR_BAR": "Juro real neutro (% a.a.)",
@@ -243,7 +250,7 @@ ROTULOS = {
 # Variáveis em taxa contínua: exibição em % comum = (exp(x/100) - 1) * 100,
 # e o valor de um tune em % comum entra como 100*log(1 + v/100).
 TAXAS_LOG = [
-    "DLA_CPI", "D4L_CPI", "DLA_CPIX", "D4L_CPIX", "DLA_CPIN", "D4L_CPIN", "D4L_CPI_TAR", "E12", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
+    "DLA_CPI", "D4L_CPI", "DLA_CPIX", "D4L_CPIX", "DLA_CPIN", "D4L_CPIN", "D4L_CPI_TAR", "D4L_CPI_META", "E12", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
     "RS", "RR", "RR_BAR", "PREM", "DLA_CPI_RW", "D4L_CPI_RW", "RS_RW", "RR_RW", "RR_RW_BAR",
 ]
 """Variáveis em taxa contínua (100·log(1 + r/100)); a interface mostra em % a.a. comum."""
@@ -263,6 +270,7 @@ GRUPOS_CHOQUES = {
     "Política monetária": ["SHK_RS"],
     "Câmbio e prêmio de risco": ["SHK_L_Z", "SHK_PREM", "SHK_L_Z_BAR", "SHK_DLA_Z_BAR"],
     "Meta percebida": ["SHK_D4L_CPI_TAR"],
+    "Meta do CMN": ["SHK_D4L_CPI_META"],
     "EUA": ["SHK_L_GDP_RW_GAP", "SHK_DLA_CPI_RW", "SHK_RS_RW", "SHK_RR_RW_BAR"],
     "Potencial": ["SHK_L_GDP_BAR", "SHK_DLA_GDP_BAR"],
     "Trabalho e capacidade": ["SHK_UNR_GAP", "SHK_UNR_BAR", "SHK_NUCI", "SHK_NUCI_BAR"],

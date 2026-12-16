@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.17.0 — em laboratório (`lab/ancora-bc`)
+
+Revisão geral de 16/12/2026, item 4: âncora do BC.
+
+- **Meta efetiva do BC** (ADR 0045): a regra de Taylor reage ao núcleo esperado contra `(1 − k_meta)·meta percebida + k_meta·meta do CMN`, com `k_meta` = 0,5 (até a 1.16.0, só a meta percebida). Com a meta percebida acima da do CMN, o BC do modelo aperta mais, sem ignorar as expectativas.
+- **Meta do CMN no modelo**: `D4L_CPI_META`, observável em passeio aleatório (choque calibrado de 0,10 p.p.), tunável. A meta percebida volta à meta do CMN do momento, não mais a 3% fixos; sai `pi_ss`.
+- Os dados não escolhem `k_meta` (verossimilhança e erros fora da amostra praticamente iguais de 0 a 1, `analises/teste_ancora.py`): o Focus de 3 anos ficou quase sempre perto da meta. Escolha do coordenador.
+- Na base de 16/12: IPCA de 2027 de 4,31% para 4,14% e de 2028 de 4,11% para 3,79%; Selic no fim de 2027 de 12,58% para 12,50%; hiato de 2027 de −0,80% para −0,97%.
+
 ## 1.16.0 — 2026-12-16
 
 Revisão geral de 16/12/2026, item 5 (opção A): cunha do Focus 12 meses persistente.

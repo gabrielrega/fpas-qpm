@@ -385,8 +385,9 @@ def montar(bruto, fim=None):
         - ``L_GDP``: PIB dessazonalizado, 100·log, base 2004T1 = 0;
         - ``DLA_CPI``, ``DLA_CPIX``: IPCA cheio (IBGE) e núcleo dessazonalizados,
           variação trimestral anualizada contínua (400·Δlog), % a.a.;
-        - ``D4L_CPI_TAR``: meta percebida, % a.a. contínua; ``META_CMN`` e
-          ``META_PERCEBIDA`` em % a.a. comum, para referência;
+        - ``D4L_CPI_TAR``: meta percebida, % a.a. contínua;
+          ``D4L_CPI_META``: meta do CMN do ano, % a.a. contínua; ``META_CMN``
+          e ``META_PERCEBIDA`` em % a.a. comum, para referência;
         - ``RS``: Selic, média do trimestre, % a.a. contínua; ``RS_RW``: fed
           funds, idem;
         - ``L_Z``: câmbio real bilateral (PTAX × CPI EUA / IPCA), 100·log, base
@@ -422,6 +423,7 @@ def montar(bruto, fim=None):
     else:
         base["META_PERCEBIDA"] = meta_cmn
     base["D4L_CPI_TAR"] = taxa(base["META_PERCEBIDA"])
+    base["D4L_CPI_META"] = taxa(meta_cmn)
 
     # Núcleo (industriais + serviços), dessazonalizado pelo pipeline
     nuc = dessazonalizar(composto(grupos_ipca(bruto), M.NUCLEO))
@@ -491,6 +493,7 @@ def borda(bruto, ultimo):
     - Selic (``RS``), câmbio nominal (``L_S``, da PTAX), Focus 12 meses
       (``E12``) e meta percebida (``D4L_CPI_TAR``) entram também com o
       trimestre incompleto, pela média do que já saiu (`OBS_PARCIAIS`);
+    - a meta do CMN (``D4L_CPI_META``) entra sempre: é conhecida de antemão;
     - o PIB e os meses avulsos do IPCA não entram: o curto prazo da inflação e
       da atividade continua com os satélites (ADR 0007).
 
@@ -531,7 +534,8 @@ def borda(bruto, ultimo):
     q = montar(bruto, fim=fim).loc[ultimo + 1:]
     obs = q.reindex(columns=cols).astype(float)
     obs["L_GDP"] = np.nan
-    completos = {str(t): [c for c in M.OBSERVAVEIS if c not in OBS_PARCIAIS and np.isfinite(obs.loc[t, c])]
+    completos = {str(t): [c for c in M.OBSERVAVEIS
+                          if c not in OBS_PARCIAIS + ["D4L_CPI_META"] and np.isfinite(obs.loc[t, c])]
                  for t in obs.index}
     # Meta percebida só do Focus (sem a meta do CMN como reserva)
     obs["D4L_CPI_TAR"] = np.nan

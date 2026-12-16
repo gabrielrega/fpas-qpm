@@ -23,6 +23,7 @@ Todas as séries são **trimestrais**.
 | \(\pi^x_t\), \(\pi^n_t\), \(\pi_t\) | `DLA_CPIX`, `DLA_CPIN`, `DLA_CPI` | núcleo, não-núcleo e IPCA cheio, tri anualizados |
 | \(\pi^{4}_t\) | `D4L_CPI` (e `D4L_CPIX`, `D4L_CPIN`) | inflação em 4 trimestres |
 | \(\pi^{tar}_t\) | `D4L_CPI_TAR` | meta percebida |
+| \(\pi^{cmn}_t\) | `D4L_CPI_META` | meta do CMN |
 | \(i_t\) | `RS` | Selic, média do trimestre |
 | \(r_t\), \(\bar r_t\), \(\hat r_t\) | `RR`, `RR_BAR`, `RR_GAP` | juro real ex ante, neutro e hiato do juro |
 | \(z_t\), \(\bar z_t\), \(\hat z_t\) | `L_Z`, `L_Z_BAR`, `L_Z_GAP` | câmbio real (alta = depreciação), equilíbrio e hiato |
@@ -88,12 +89,18 @@ $$
 
 As inflações em 4 trimestres são médias móveis: \(\pi^4_t = \tfrac14(\pi_t + \pi_{t-1} + \pi_{t-2} + \pi_{t-3})\), e o mesmo para o núcleo e o não-núcleo.
 
-### Meta percebida
+### Metas: a do CMN e a percebida
 
-No lugar da meta do CMN, o modelo usa a mediana do Focus para o IPCA de três anos-calendário à frente ([ADR 0006](../adr/0006-meta-percebida.md)). Na projeção ela quase não volta a 3% (\(\rho_{tar} = 0{,}995\)): o modelo trata a descrença do mercado como persistente ([ADR 0013](../adr/0013-ancoras-pelo-teste-fora-da-amostra.md)).
+A meta do CMN entra como observável, em passeio aleatório (5,5% em 2004, 4,5% de 2005 a 2018, depois 4,25%, 4%, 3,75%, 3,5%, 3,25% e 3% contínua desde 2025); na projeção, fica onde está, a não ser por tune ([ADR 0045](../adr/0045-ancora-do-bc.md)):
 
 $$
-\pi^{tar}_t = \rho_{tar}\,\pi^{tar}_{t-1} + (1-\rho_{tar})\,\pi^{ss} + c_{cred}\,\big(\pi^4_{t-1} - \pi^{tar}_{t-1}\big) + \varepsilon^{tar}_t
+\pi^{cmn}_t = \pi^{cmn}_{t-1} + \varepsilon^{cmn}_t
+$$
+
+A meta percebida é a mediana do Focus para o IPCA de três anos-calendário à frente ([ADR 0006](../adr/0006-meta-percebida.md)). Na projeção ela quase não volta à meta do CMN (\(\rho_{tar} = 0{,}995\)): o modelo trata a descrença do mercado como persistente ([ADR 0013](../adr/0013-ancoras-pelo-teste-fora-da-amostra.md)). Até a 1.16.0, voltava a 3% fixos; desde a 1.17.0, volta à meta do CMN de cada momento.
+
+$$
+\pi^{tar}_t = \rho_{tar}\,\pi^{tar}_{t-1} + (1-\rho_{tar})\,\pi^{cmn}_t + c_{cred}\,\big(\pi^4_{t-1} - \pi^{tar}_{t-1}\big) + \varepsilon^{tar}_t
 $$
 
 Desde a 1.10.0, a credibilidade é endógena: inflação de 12 meses acima da meta percebida a empurra para cima (\(c_{cred}\)), e só volta a cair quando a inflação fica abaixo dela ([ADR 0034](../adr/0034-bloco-fiscal-e-credibilidade.md)).
@@ -110,11 +117,19 @@ A cunha \(w\) é a distância entre o mercado e o modelo. Ela só descreve o Foc
 
 ### Política monetária
 
-A Selic segue uma regra de Taylor suavizada que reage ao **núcleo** esperado três trimestres à frente contra a meta percebida e ao hiato. O Banco Central do modelo não reage diretamente a choques de oferta:
+A Selic segue uma regra de Taylor suavizada que reage ao **núcleo** esperado três trimestres à frente contra a meta efetiva do BC e ao hiato. O Banco Central do modelo não reage diretamente a choques de oferta:
 
 $$
-i_t = g_1\,i_{t-1} + (1-g_1)\Big[\bar r_t + E_t\,\pi^{x,4}_{t+1} + g_2\big(E_t\,\pi^{x,4}_{t+3} - E_t\,\pi^{tar}_{t+3}\big) + g_3\,\hat y_t\Big] + \varepsilon^{i}_t
+i_t = g_1\,i_{t-1} + (1-g_1)\Big[\bar r_t + E_t\,\pi^{x,4}_{t+1} + g_2\big(E_t\,\pi^{x,4}_{t+3} - E_t\,\pi^{bc}_{t+3}\big) + g_3\,\hat y_t\Big] + \varepsilon^{i}_t
 $$
+
+A meta efetiva mistura a percebida e a do CMN ([ADR 0045](../adr/0045-ancora-do-bc.md)):
+
+$$
+\pi^{bc}_t = (1-k_{meta})\,\pi^{tar}_t + k_{meta}\,\pi^{cmn}_t
+$$
+
+Com \(k_{meta} = 0\) (até a 1.16.0), o BC do modelo perseguia a meta percebida e acomodava a desancoragem; com \(k_{meta} = 1\), perseguiria só a meta oficial. Desde a 1.17.0, \(k_{meta} = 0{,}5\): com a meta percebida acima da do CMN, o BC aperta mais do que apertaria só pela meta percebida, sem ignorar as expectativas.
 
 O juro real ex ante usa a inflação esperada para os próximos 12 meses ([ADR 0005](../adr/0005-juro-real-ex-ante-12-meses.md)):
 

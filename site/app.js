@@ -68,7 +68,7 @@ const NOME_CHOQUE = {
   SHK_L_GDP_BAR: "nível do potencial", SHK_D4L_CPI_TAR: "meta percebida", SHK_DLA_Z_BAR: "tendência do câmbio real",
   SHK_L_Z_BAR: "câmbio real de equilíbrio", SHK_UNR_GAP: "hiato do desemprego", SHK_UNR_BAR: "NAIRU",
   SHK_NUCI: "utilização da capacidade", SHK_NUCI_BAR: "NUCI de equilíbrio", SHK_RR_RW_BAR: "neutro dos EUA",
-  SHK_SPR_GAP: "spread de crédito", SHK_SPR_BAR: "tendência do spread", SHK_PRIM: "primário estrutural", SHK_DIV: "ajuste patrimonial da dívida", SHK_E12: "Focus 12 meses",
+  SHK_SPR_GAP: "spread de crédito", SHK_SPR_BAR: "tendência do spread", SHK_PRIM: "primário estrutural", SHK_DIV: "ajuste patrimonial da dívida", SHK_E12: "Focus 12 meses", SHK_D4L_CPI_META: "meta do CMN",
 };
 // Situação da avaliação de um satélite: true, false ou null (premissa, sem teste fora da amostra)
 // Situação da avaliação de uma edição: "passa", "nao_passa" ou "premissa"
@@ -78,9 +78,9 @@ const PARAM_GRUPOS = [
   ["Curva IS", { b1: "persistência do hiato", b2: "sensibilidade ao juro real", b3: "efeito do hiato dos EUA", b4: "peso do juro real nas condições monetárias (1 = câmbio fora da IS)", b5: "peso do impulso fiscal", b6: "peso do hiato do spread de crédito" }],
   ["Curva de Phillips do núcleo", { a1: "peso da inflação passada de 12 meses", a2: "sensibilidade aos custos marginais reais", a3: "peso do hiato nos custos marginais (resto: câmbio real)", a4: "repasse do choque de oferta ao núcleo" }],
   ["Inflação cheia", { w_x: "peso do núcleo no IPCA", rho_n: "persistência do choque de oferta" }],
-  ["Regra de Taylor", { g1: "suavização", g2: "resposta à inflação esperada contra a meta", g3: "resposta ao hiato" }],
+  ["Regra de Taylor", { g1: "suavização", g2: "resposta à inflação esperada contra a meta efetiva", g3: "resposta ao hiato", k_meta: "peso da meta do CMN na meta efetiva (resto: percebida)" }],
   ["Câmbio (UIP)", { e1: "peso do componente adaptativo na expectativa" }],
-  ["Tendências", { rho_g: "persistência do crescimento potencial", g_ss: "crescimento potencial de longo prazo (% a.a.)", rho_tar: "persistência da meta percebida", pi_ss: "inflação de longo prazo (contínua)", rho_prem: "persistência do prêmio de risco", prem_ss: "prêmio de risco de longo prazo (p.p.)", rho_dz: "persistência da tendência do câmbio real", dz_ss: "tendência do câmbio real de longo prazo (% a.a.)" }],
+  ["Tendências", { rho_g: "persistência do crescimento potencial", g_ss: "crescimento potencial de longo prazo (% a.a.)", rho_tar: "persistência da meta percebida", rho_prem: "persistência do prêmio de risco", prem_ss: "prêmio de risco de longo prazo (p.p.)", rho_dz: "persistência da tendência do câmbio real", dz_ss: "tendência do câmbio real de longo prazo (% a.a.)" }],
   ["Fiscal", { rho_prim: "persistência do primário estrutural", f_div: "reação do primário à dívida", f_cic: "componente cíclico do primário (zerado)", div_ss: "DBGG de longo prazo (% do PIB)", prim_ss: "primário que estabiliza a dívida (% do PIB)", f_prem: "prêmio por p.p. de dívida acima da de longo prazo", f_prim: "prêmio por p.p. de primário abaixo do que estabiliza a dívida" }],
   ["Expectativas", { c_cred: "deslocamento da meta percebida pela inflação acima dela" }],
   ["Crédito", { rho_spr: "persistência do hiato do spread", c_spr: "resposta do spread ao juro real" }],

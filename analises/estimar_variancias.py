@@ -32,7 +32,7 @@ PRIORI_DP = 0.25
 
 CALIBRACAO = {
     "SHK_L_GDP_GAP": 0.70, "SHK_L_GDP_BAR": 0.30, "SHK_DLA_GDP_BAR": 0.30, "SHK_DLA_CPIX": 0.80,
-    "SHK_DLA_CPIN": 4.00, "SHK_D4L_CPI_TAR": 0.10, "SHK_RS": 0.50, "SHK_PREM": 0.30, "SHK_DLA_Z_BAR": 0.50,
+    "SHK_DLA_CPIN": 4.00, "SHK_D4L_CPI_TAR": 0.10, "SHK_D4L_CPI_META": 0.10, "SHK_RS": 0.50, "SHK_PREM": 0.30, "SHK_DLA_Z_BAR": 0.50,
     "SHK_L_Z_BAR": 2.00, "SHK_L_Z": 4.00, "SHK_UNR_GAP": 0.34, "SHK_UNR_BAR": 0.40, "SHK_NUCI": 0.97,
     "SHK_NUCI_BAR": 0.30, "SHK_L_GDP_RW_GAP": 0.50, "SHK_DLA_CPI_RW": 1.50, "SHK_RS_RW": 0.30, "SHK_RR_RW_BAR": 0.15,
     "SHK_PRIM": 0.40, "SHK_DIV": 1.50, "SHK_E12": 0.50, "SHK_SPR_GAP": 0.80, "SHK_SPR_BAR": 0.30,
@@ -40,8 +40,8 @@ CALIBRACAO = {
 """Calibração até a 1.8.0 (e, para os choques do bloco fiscal e do Focus 12 meses, a da 1.10.0; para os do spread de crédito, a da 1.11.0): centro da priori, fixo para a reestimação não andar sozinha."""
 DESCARTE = 8
 """Trimestres iniciais fora da verossimilhança (o filtro parte de uma priori difusa)."""
-FIXOS = ["SHK_UNR_GAP", "SHK_UNR_BAR", "SHK_NUCI", "SHK_NUCI_BAR"]
-"""Choques que não movem as observáveis do filtro univariado: ficam calibrados."""
+FIXOS = ["SHK_UNR_GAP", "SHK_UNR_BAR", "SHK_NUCI", "SHK_NUCI_BAR", "SHK_D4L_CPI_META"]
+"""Choques que ficam calibrados: os que não movem as observáveis do filtro univariado e a mudança da meta do CMN (observada sem erro, rara e anunciada)."""
 
 
 def verossimilhanca(sol, Y, observaveis, desvios, var_med=1e-4, var_inicial=1e4, descarte=DESCARTE):

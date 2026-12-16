@@ -6,7 +6,7 @@
 
 | Arquivo | Conteúdo |
 |---|---|
-| `base.csv` | Base trimestral nas unidades do modelo (`qpm.dados.montar`), 6 casas |
+| `base.csv` | Base trimestral nas unidades do modelo (`qpm.dados.montar`), 6 casas; desde a 1.17.0, com a meta do CMN em taxa contínua (`D4L_CPI_META`) |
 | `borda.csv` | Desde a 1.15.0, quando há: borda irregular, os trimestres depois do último com PIB com o que já saiu deles (`qpm.dados.borda`), nas unidades do modelo, 6 casas |
 | `hash.txt` | Assinatura: base, borda e código do modelo sem documentação (`qpm.rodada.assinatura`) |
 | `estado.json` | Tudo o que o painel e o congelamento usam (abaixo) |
