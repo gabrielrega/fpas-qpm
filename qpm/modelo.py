@@ -43,6 +43,7 @@ PARAMETROS = {
     "rho_g": 0.90, "g_ss": 2.00,            # PIB potencial, % a.a.
     "rho_tar": 0.995, "pi_ss": 2.956,       # meta percebida quase não volta a 3% (meia-vida ~35 anos)
     "c_cred": 0.02,  # credibilidade: a meta percebida anda 2% do desvio da inflação de 12 meses a cada trimestre
+    "rho_e12": 0.50,  # persistência da cunha entre o Focus 12 meses e a expectativa do modelo; máxima verossimilhança (ADR 0044)
     "rho_prem": 0.95, "prem_ss": 5.75,      # prêmio de risco
     # Bloco fiscal (1.10.0): dívida bruta, primário estrutural e o prêmio de risco
     "rho_prim": 0.97,  # persistência do primário estrutural
@@ -97,7 +98,7 @@ CHOQUES = {
     "SHK_DIV": 1.82,    # ajustes patrimoniais da dívida (câmbio, reservas, bancos públicos), p.p. do PIB  # estimado na 1.10.0 (calibrado: 1.50)
     "SHK_SPR_GAP": 0.85,  # hiato do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.80)
     "SHK_SPR_BAR": 0.31,  # tendência do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.30)
-    "SHK_E12": 1.52,    # cunha entre o Focus 12 meses e a expectativa do modelo, p.p.  # estimado na 1.10.0 (calibrado: 0.50)
+    "SHK_E12": 1.34,    # inovação da cunha entre o Focus 12 meses e a expectativa do modelo, p.p.; reestimado com a cunha persistente na 1.16.0 (1.10.0: 1.52; calibrado: 0.50)
 }
 
 """Desvios-padrão dos choques, nas unidades da equação de cada um (p.p. de hiato, p.p. a.a. de inflação ou de juros, % do câmbio real). Dividem tendência e hiato no filtro, medem o tamanho dos tunes e dão a largura do leque. Desde a 1.9.0, os que movem as observáveis são estimados por máxima verossimilhança a posteriori, com priori log-normal em torno da calibração anterior (`analises/estimar_variancias.py`, ADR 0033)."""
@@ -128,8 +129,9 @@ EQUACOES = [
     "D4L_CPIN = (DLA_CPIN + DLA_CPIN{-1} + DLA_CPIN{-2} + DLA_CPIN{-3})/4",
     # Meta percebida: volta devagar à meta e anda com a inflação realizada (credibilidade)
     "D4L_CPI_TAR = rho_tar*D4L_CPI_TAR{-1} + (1-rho_tar)*pi_ss + c_cred*(D4L_CPI{-1} - D4L_CPI_TAR{-1}) + SHK_D4L_CPI_TAR",
-    # Focus 12 meses: expectativa do modelo mais uma cunha
-    "E12 = D4L_CPI{+4} + SHK_E12",
+    # Focus 12 meses: expectativa do modelo mais uma cunha persistente (ADR 0044)
+    "E12 = D4L_CPI{+4} + W_E12",
+    "W_E12 = rho_e12*W_E12{-1} + SHK_E12",
     # --- Política monetária
     # O BC olha o núcleo: não reage diretamente a choques de oferta
     "RS = g1*RS{-1} + (1-g1)*(RR_BAR + D4L_CPIX{+1} + g2*(D4L_CPIX{+3} - D4L_CPI_TAR{+3}) + g3*L_GDP_GAP) + SHK_RS",
@@ -232,6 +234,7 @@ ROTULOS = {
     "IMP": "Impulso fiscal em 12 meses (p.p. do PIB)",
     "DIV": "Dívida bruta (% do PIB)",
     "E12": "Focus: IPCA 12 meses à frente (%)",
+    "W_E12": "Cunha: Focus 12 meses menos a expectativa do modelo (p.p.)",
     "SPR": "Spread médio do crédito (p.p.)",
     "SPR_GAP": "Hiato do spread de crédito (p.p.)",
 }

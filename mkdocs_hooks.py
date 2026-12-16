@@ -62,6 +62,7 @@ DESCRICAO_PARAMETROS = {
     "c_spr": ("Crédito", "resposta do hiato do spread ao hiato do juro real (p.p. por p.p.)"),
     "b5": ("Curva IS", "peso do impulso fiscal (variação do primário estrutural em 4 trimestres) no hiato"),
     "c_cred": ("Expectativas", "quanto a inflação acima da meta desloca a meta percebida (credibilidade endógena)"),
+    "rho_e12": ("Expectativas", "persistência da cunha entre o Focus 12 meses e a expectativa do modelo (ADR 0044)"),
     "rho_prim": ("Fiscal", "persistência do primário estrutural"),
     "f_div": ("Fiscal", "reação do primário estrutural à dívida acima da de longo prazo (p.p. do PIB por p.p.)"),
     "f_cic": ("Fiscal", "componente cíclico do primário (p.p. do PIB por 1% de hiato); zerado na 1.10.0"),
@@ -95,7 +96,7 @@ DESCRICAO_CHOQUES = {
     "SHK_SPR_BAR": "tendência do spread de crédito, p.p.",
     "SHK_PRIM": "primário estrutural, p.p. do PIB",
     "SHK_DIV": "ajustes patrimoniais da dívida (câmbio, reservas, bancos públicos), p.p. do PIB",
-    "SHK_E12": "cunha entre o Focus 12 meses e a expectativa do modelo, p.p.",
+    "SHK_E12": "inovação da cunha entre o Focus 12 meses e a expectativa do modelo, p.p. (a cunha é persistente desde a 1.16.0)",
 }
 
 

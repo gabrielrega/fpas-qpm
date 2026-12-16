@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.16.0 — em laboratório (`lab/cunha-focus`)
+
+Revisão geral de 16/12/2026, item 5 (opção A): cunha do Focus 12 meses persistente.
+
+- **Cunha persistente** (ADR 0044): `E12 = D4L_CPI{+4} + W_E12`, com `W_E12 = rho_e12·W_E12{-1} + SHK_E12`. A cunha só descreve o Focus (não entra no juro real nem na meta percebida). Na projeção, a distância entre o Focus e o modelo fecha aos poucos, em vez de sumir no primeiro trimestre.
+- `rho_e12` = 0,5 pela verossimilhança (perfil com os desvios reestimados: −1.826,5 com ρ = 0, −1.815,6 com 0,5); desvio da inovação reestimado de 1,52 para 1,34. Os demais desvios ficam como estavam.
+- Teste fora da amostra (`analises/teste_cunha.py`): o Focus projetado erra bem menos no trimestre seguinte (1,82 para 0,85 p.p.); IPCA, Selic e PIB praticamente iguais.
+- Na base de 16/12: o Focus 12 meses projetado vai de 5,1% no 4T26 a 4,6% no 1T27 (antes, 4,3%); IPCA de 2027 de 4,4% para 4,3%.
+
 ## 1.15.1 — 2026-12-16
 
 - **Correção:** o congelamento (`qpm.congelar`) quebrava em vintages anteriores à 1.10.0, que não têm as variáveis e os choques do bloco fiscal, do Focus 12 meses e do spread: `rodada.series_exibidas` e `decomposicao.grupos_indices` usavam a lista do modelo atual. Agora usam só o que existe na vintage, como o painel. As rodadas de 14 e 15/12 se refazem igual ao gravado (teste novo em `tests/test_motor.py`).

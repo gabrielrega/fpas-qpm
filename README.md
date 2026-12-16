@@ -69,7 +69,7 @@ Equações em `qpm/modelo.py`, em texto, com `X{-1}` para defasagens e `X{+1}` p
 - **UIP** em termos reais, com expectativa híbrida e prêmio de risco.
 - **Tendências**: PIB potencial, juro neutro (= juro neutro dos EUA + tendência do câmbio real + prêmio), câmbio real de equilíbrio e meta percebida.
 - **Meta percebida**: no lugar da meta do CMN, o modelo usa a mediana do Focus para o IPCA de 3 anos-calendário à frente (média do trimestre). Na projeção, ela quase não volta a 3% (ρ = 0,995): o modelo trata a descrença do mercado como persistente. Desde a 1.10.0, a credibilidade é endógena: inflação acima da meta percebida a empurra para cima.
-- **Focus 12 meses** observado no filtro, igual à inflação esperada pelo modelo mais uma cunha.
+- **Focus 12 meses** observado no filtro, igual à inflação esperada pelo modelo mais uma cunha; desde a 1.16.0, a cunha é persistente (ρ = 0,5, ADR 0044) e, na projeção, fecha aos poucos.
 - **Fiscal** (1.10.0, ADR 0034): primário estrutural persistente que reage devagar à dívida, impulso fiscal na IS, dívida bruta pela dinâmica de r − g e prêmio de risco ligado à dívida e ao primário abaixo do que estabiliza a dívida (3,6% do PIB com DBGG de 80%).
 - **EUA**: hiato, CPI e Fed funds em processos simples.
 
