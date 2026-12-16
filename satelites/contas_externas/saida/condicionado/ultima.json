@@ -1,0 +1,546 @@
+{
+ "satelite": "contas_externas",
+ "nome": "Contas externas",
+ "edicao": "2026-T3",
+ "modo": "condicionado",
+ "casa": "2026-12-gabriel-rega-202612151248.resultado.json",
+ "origem": "balanço de pagamentos até 2026T3",
+ "chave": {
+  "tri": "2026Q3",
+  "focus": "2026-12-11",
+  "casa": "2026-12-gabriel-rega-202612151248.resultado.json"
+ },
+ "gerado_em": "2026-12-16T01:45:16+00:00",
+ "resumo": [
+  "Transações correntes de −2,34% do PIB em 4 trimestres até 2026T3 (US$ −60,7 bi); investimento direto de 3,41% do PIB",
+  "2026: transações correntes de −2,38% do PIB (US$ −62,2 bi; Focus US$ −60,0 bi)",
+  "2027: transações correntes de −2,42% do PIB (US$ −64,4 bi; Focus US$ −58,4 bi)",
+  "2028: transações correntes de −2,43% do PIB (US$ −68,6 bi; Focus US$ −62,5 bi)",
+  "Câmbio 10% mais depreciado melhora as transações correntes de 2028 em 0,52 p.p. do PIB pelas elasticidades",
+  "Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612151248.resultado.json)."
+ ],
+ "tabelas": [
+  {
+   "chave": "anual",
+   "titulo": "Contas externas (4 trimestres)",
+   "colunas": [
+    "Período",
+    "Balança de bens (% PIB)",
+    "Transações correntes (% PIB)",
+    "Investimento direto (% PIB)",
+    "Necessidade de financiamento (% PIB)",
+    "Transações correntes (US$ bi)",
+    "Focus: conta corrente (US$ bi)",
+    "Focus: IDP (US$ bi)"
+   ],
+   "linhas": [
+    [
+     "2026T3 (realizado)",
+     2.85,
+     -2.34,
+     3.41,
+     -1.07,
+     -60.7,
+     null,
+     null
+    ],
+    [
+     "2026",
+     2.923,
+     -2.38,
+     3.446,
+     -1.066,
+     -62.2,
+     -60.0,
+     85.0
+    ],
+    [
+     "2027",
+     2.953,
+     -2.422,
+     3.501,
+     -1.079,
+     -64.4,
+     -58.4,
+     80.0
+    ],
+    [
+     "2028",
+     2.973,
+     -2.432,
+     3.522,
+     -1.09,
+     -68.6,
+     -62.51,
+     80.0
+    ]
+   ],
+   "nota": "Projeção central: cada fluxo repete a razão ao PIB em dólares do mesmo trimestre do ano anterior; o PIB em dólares segue o câmbio e o PIB nominal da casa. Necessidade de financiamento = − transações correntes − investimento direto.",
+   "decimais": 2
+  },
+  {
+   "chave": "sensibilidade",
+   "titulo": "Sensibilidade das transações correntes em 2028",
+   "colunas": [
+    "Choque",
+    "Transações correntes (p.p. do PIB)",
+    "Balança de bens (p.p. do PIB)"
+   ],
+   "linhas": [
+    [
+     "câmbio 10% mais depreciado",
+     0.52,
+     0.52
+    ],
+    [
+     "PIB 1 p.p. maior",
+     -1.29,
+     -1.31
+    ],
+    [
+     "commodities 10% mais caras",
+     1.19,
+     1.19
+    ]
+   ],
+   "nota": "Pelas elasticidades de exportações (IC-Br em dólares) e importações (atividade e câmbio), em relação à projeção com as mesmas premissas. As elasticidades pioraram a projeção fora da amostra: valem como ordem de grandeza.",
+   "decimais": 2
+  },
+  {
+   "chave": "elasticidades",
+   "titulo": "Elasticidades",
+   "colunas": [
+    "Equação",
+    "Coeficiente",
+    "Valor"
+   ],
+   "linhas": [
+    [
+     "Exportações",
+     "constante",
+     4.02
+    ],
+    [
+     "Exportações",
+     "IC-Br em dólares",
+     0.8
+    ],
+    [
+     "Importações",
+     "constante",
+     -1.41
+    ],
+    [
+     "Importações",
+     "atividade (IBC-Br)",
+     4.4
+    ],
+    [
+     "Importações",
+     "câmbio",
+     -0.19
+    ]
+   ],
+   "nota": "MQO das variações em 4 trimestres desde 2004, sem 2020–21 (R² 0,63 e 0,68).",
+   "decimais": 2
+  }
+ ],
+ "graficos": [
+  {
+   "chave": "tc",
+   "titulo": "Transações correntes em 4 trimestres",
+   "x": [
+    "2021T4",
+    "2022T1",
+    "2022T2",
+    "2022T3",
+    "2022T4",
+    "2023T1",
+    "2023T2",
+    "2023T3",
+    "2023T4",
+    "2024T1",
+    "2024T2",
+    "2024T3",
+    "2024T4",
+    "2025T1",
+    "2025T2",
+    "2025T3",
+    "2025T4",
+    "2026T1",
+    "2026T2",
+    "2026T3",
+    "2026T4",
+    "2027T1",
+    "2027T2",
+    "2027T3",
+    "2027T4",
+    "2028T1",
+    "2028T2",
+    "2028T3",
+    "2028T4"
+   ],
+   "series": [
+    {
+     "nome": "realizado",
+     "valores": [
+      -2.36,
+      -1.7,
+      -2.18,
+      -2.69,
+      -2.15,
+      -2.28,
+      -2.31,
+      -1.59,
+      -1.23,
+      -1.18,
+      -1.46,
+      -2.19,
+      -2.99,
+      -3.57,
+      -3.72,
+      -3.55,
+      -2.94,
+      -2.59,
+      -2.36,
+      -2.34,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nome": "projeção",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      -2.34,
+      -2.38,
+      -2.454,
+      -2.481,
+      -2.473,
+      -2.422,
+      -2.398,
+      -2.382,
+      -2.419,
+      -2.432
+     ],
+     "cor": "#c2571a"
+    },
+    {
+     "nome": "elasticidades",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      -2.34,
+      -2.086,
+      -1.889,
+      -1.8,
+      -1.812,
+      -1.881,
+      -2.033,
+      -2.206,
+      -2.429,
+      -2.588
+     ],
+     "estilo": "tracejado",
+     "cor": "#9aa0a3"
+    }
+   ],
+   "unidade": "% do PIB",
+   "nota": "Transações correntes em 4 trimestres sobre o PIB de 12 meses em dólares."
+  }
+ ],
+ "avaliacao": {
+  "status": "passa",
+  "aprovado": true,
+  "criterio": "passa se a projeção central das transações correntes em % do PIB erra menos que o passeio aleatório em 4 trimestres fora da amostra",
+  "tabela": {
+   "titulo": "Avaliação fora da amostra",
+   "colunas": [
+    "Horizonte",
+    "Razões paradas (central)",
+    "Elasticidades",
+    "Passeio aleatório",
+    "Origens"
+   ],
+   "linhas": [
+    [
+     "4 trimestres",
+     1.062,
+     1.78,
+     1.122,
+     47
+    ],
+    [
+     "8 trimestres",
+     1.344,
+     2.877,
+     1.476,
+     43
+    ]
+   ],
+   "nota": "Origens trimestrais desde 2012, condicional à atividade, ao câmbio, ao IC-Br e ao PIB nominal realizados, sem alvos em 2020–21. As elasticidades erram mais que o passeio aleatório: ficam só na sensibilidade.",
+   "unidade": "RMSE das transações correntes em % do PIB"
+  }
+ },
+ "sugestoes": [],
+ "informacao": {
+  "exp": {
+   "ultimo": "2026-10-01",
+   "n": 322,
+   "hash": "78e5fbbf0aac"
+  },
+  "imp": {
+   "ultimo": "2026-10-01",
+   "n": 322,
+   "hash": "cfa1df7d1672"
+  },
+  "serv": {
+   "ultimo": "2026-10-01",
+   "n": 322,
+   "hash": "5ff63934cb27"
+  },
+  "renda1": {
+   "ultimo": "2026-10-01",
+   "n": 322,
+   "hash": "d4351f448de8"
+  },
+  "renda2": {
+   "ultimo": "2026-10-01",
+   "n": 322,
+   "hash": "bad0f43cd8e4"
+  },
+  "tc": {
+   "ultimo": "2026-10-01",
+   "n": 322,
+   "hash": "b870e8a05576"
+  },
+  "idp": {
+   "ultimo": "2026-10-01",
+   "n": 322,
+   "hash": "bd5c10bcf5cc"
+  },
+  "pib_brl": {
+   "ultimo": "2026-11-01",
+   "n": 323,
+   "hash": "02ecb0e5c8c4"
+  },
+  "icbr_usd": {
+   "ultimo": "2026-11-01",
+   "n": 323,
+   "hash": "83cc2beaa1c6"
+  },
+  "ibc": {
+   "ultimo": "2026-10-01",
+   "n": 286,
+   "hash": "86b4a85270b6"
+  },
+  "ptax": {
+   "ultimo": "2026-11-01",
+   "n": 323,
+   "hash": "6fbdcbcadd7b"
+  },
+  "ipca": {
+   "ultimo": "2026-11-01",
+   "n": 323,
+   "hash": "ec8718fe6c5c"
+  }
+ },
+ "fontes": {
+  "exp": "BCB SGS 22708",
+  "imp": "BCB SGS 22709",
+  "serv": "BCB SGS 22719",
+  "renda1": "BCB SGS 22800",
+  "renda2": "BCB SGS 22838",
+  "tc": "BCB SGS 22701",
+  "idp": "BCB SGS 22885",
+  "pib_brl": "BCB SGS 4382",
+  "icbr_usd": "BCB SGS 29042",
+  "ibc": "BCB SGS 24364",
+  "ptax": "BCB SGS 3698",
+  "ipca": "BCB SGS 433",
+  "focus": "BCB Focus (Olinda), 2026-12-11"
+ },
+ "avisos": [],
+ "dados": {
+  "ultimo": "2026Q3",
+  "coef": {
+   "ax": 4.018754975162094,
+   "bx": 0.795357689700108,
+   "am": -1.41053582411469,
+   "bm": 4.399421429279539,
+   "cm": -0.18684512206994075,
+   "r2x": 0.6268192842319359,
+   "r2m": 0.6840775812981499
+  },
+  "ini": {
+   "exp": [
+    90822.5,
+    82973.2,
+    101681.9,
+    100573.9
+   ],
+   "imp": [
+    71388.7,
+    71025.7,
+    77297.9,
+    82681.9
+   ],
+   "serv": [
+    -12267.7,
+    -12383.2,
+    -15622.4,
+    -15986.4
+   ],
+   "renda1": [
+    -20201.4,
+    -20693.2,
+    -19271.0,
+    -24065.8
+   ],
+   "renda2": [
+    2321.9,
+    1227.8,
+    1235.1,
+    1379.2
+   ],
+   "idp": [
+    12561.4,
+    22681.3,
+    27368.6,
+    25658.9
+   ],
+   "icbr": [
+    179.8,
+    190.1,
+    202.2,
+    201.6
+   ],
+   "fx": [
+    5.3932,
+    5.2567,
+    5.0481,
+    5.1373
+   ],
+   "pib_brl": 13477380.9,
+   "pib_usd": [
+    2293805.0,
+    2398299.0,
+    2512763.0,
+    2587413.0
+   ]
+  },
+  "trimestres": [
+   "2026Q4",
+   "2027Q1",
+   "2027Q2",
+   "2027Q3",
+   "2027Q4",
+   "2028Q1",
+   "2028Q2",
+   "2028Q3",
+   "2028Q4"
+  ],
+  "central": {
+   "tc_pib": [
+    -2.38,
+    -2.454,
+    -2.481,
+    -2.473,
+    -2.422,
+    -2.398,
+    -2.382,
+    -2.419,
+    -2.432
+   ],
+   "bc_pib": [
+    2.923,
+    2.974,
+    3.021,
+    3.01,
+    2.953,
+    2.899,
+    2.917,
+    2.94,
+    2.973
+   ],
+   "idp_pib": [
+    3.446,
+    3.534,
+    3.588,
+    3.575,
+    3.501,
+    3.453,
+    3.47,
+    3.509,
+    3.522
+   ],
+   "nfe_pib": [
+    -1.066,
+    -1.08,
+    -1.107,
+    -1.102,
+    -1.079,
+    -1.055,
+    -1.088,
+    -1.09,
+    -1.09
+   ]
+  },
+  "avaliacao": {
+   "4": {
+    "razoes": 1.062,
+    "elasticidades": 1.78,
+    "passeio": 1.122,
+    "n": 47
+   },
+   "8": {
+    "razoes": 1.344,
+    "elasticidades": 2.877,
+    "passeio": 1.476,
+    "n": 43
+   }
+  }
+ }
+}
