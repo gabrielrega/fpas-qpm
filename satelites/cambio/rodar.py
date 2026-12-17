@@ -231,12 +231,13 @@ def editar(r, dados, estado=None, proj=None):
         tabs, grafs = tp + tabs, [gp] + grafs
         op, av = proj["opcoes"], proj["avaliacao"]
         h4 = {lin[0]: lin for lin in av["tabela"]}.get(4)
-        fim_op = lambda k: _br(float(np.exp(op[k][-1] / 100)), 2)
+        fim_op = lambda k: f"{float(np.exp(op[k][-1] / 100)):.2f}".replace(".", ",")
+        pc = lambda v: f"{v:.1f}".replace(".", ",")
         resumo.append(f"Opções para {op['trimestres'][-1]}: passeio aleatório {fim_op('passeio')}, a termo {fim_op('termo')}, "
                       f"BEER {fim_op('beer')} e combinação {fim_op('comb')} R$/US$")
         if h4:
-            resumo.append(f"Erro médio em 4 trimestres, fora da amostra: passeio {_br(h4[1], 1)}%, a termo {_br(h4[2], 1)}%, "
-                          f"BEER {_br(h4[3], 1)}% e combinação {_br(h4[4], 1)}%")
+            resumo.append(f"RMSE fora da amostra em 4 trimestres: passeio {pc(h4[1])}%, a termo {pc(h4[2])}%, "
+                          f"BEER {pc(h4[3])}% e combinação {pc(h4[4])}%")
         if estado:
             sug += ponte.sugestoes_opcoes(op, av, f"{op['origem']:%d/%m/%Y}")
     elif proj and "erro" in proj:
