@@ -75,8 +75,8 @@ def insumos(niveis: pd.DataFrame, trimestres_hist, hist: dict):
     dict
         ``ultimo`` (último trimestre com dado dos componentes), ``niveis``
         (últimos 8 trimestres de cada índice) e, por componente, ``coef``
-        (``{"const", "g", "z", "yrw"}``), ``r2`` e ``dp`` (desvio do resíduo,
-        p.p.).
+        (``{"const", "g", "z", "yrw"}``), ``r2`` (``None`` se a série for
+        constante) e ``dp`` (desvio do resíduo, p.p.).
     """
     q = pd.PeriodIndex(trimestres_hist, freq="Q")
     x = pd.DataFrame({"g": hist["D4L_GDP"], "z": pd.Series(hist["L_Z_GAP"], index=q).diff(4).to_numpy(),
@@ -93,7 +93,9 @@ def insumos(niveis: pd.DataFrame, trimestres_hist, hist: dict):
         res = d["y"].to_numpy() - X @ b
         coef = {"const": round(float(b[0]), 4), "g": 0.0, "z": 0.0, "yrw": 0.0}
         coef.update({r: round(float(v), 4) for r, v in zip(regs, b[1:])})
-        out[k] = {"coef": coef, "r2": round(float(1 - res.var() / d["y"].var()), 3), "dp": round(float(res.std()), 3), "n": len(d)}
+        vy = float(d["y"].var())
+        r2 = round(float(1 - res.var() / vy), 3) if vy > 0 else None   # série constante: R² indefinido
+        out[k] = {"coef": coef, "r2": r2, "dp": round(float(res.std()), 3), "n": len(d)}
     return out
 
 

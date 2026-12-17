@@ -8,7 +8,8 @@
 |---|---|
 | `base.csv` | Base trimestral nas unidades do modelo (`qpm.dados.montar`), 6 casas; desde a 1.17.0, com a meta do CMN em taxa contínua (`D4L_CPI_META`) |
 | `borda.csv` | Desde a 1.15.0, quando há: borda irregular, os trimestres depois do último com PIB com o que já saiu deles (`qpm.dados.borda`), nas unidades do modelo, 6 casas |
-| `hash.txt` | Assinatura: base, borda e código do modelo sem documentação (`qpm.rodada.assinatura`) |
+| `hash.txt` | Assinatura: base, borda, satélites lidos pela rodada (desde a 1.19.0) e código do modelo sem documentação (`qpm.rodada.assinatura`) |
+| `assinaturas.json` | Desde a 1.19.0: hash de cada componente da assinatura, `dados`, `satelites` e `codigo` (`qpm.rodada.partes_da_assinatura`) |
 | `estado.json` | Tudo o que o painel e o congelamento usam (abaixo) |
 
 Campos principais de `estado.json`:
@@ -32,6 +33,7 @@ Campos principais de `estado.json`:
 | `jusante_insumos` | insumos dos blocos a jusante baixados na rodada: `pib_nominal` (histórico anual, `spread`, `janela`, `ultimo_ano`) e `trabalho` (desemprego observado recente, `nairu`, `gap_final`, `tau1`, `tau2` e, desde a 1.6.0, `satelite` e `satelite_edicao`: o trecho tirado do satélite de trabalho); desde a 1.3.0 |
 | `jusante_base` | blocos a jusante sobre a base: `pib_nominal` (anual: `real`, `ipca_medio`, `deflator`, `nominal`, `pib_nominal` em R$ bilhões), `trabalho` (`trimestral` e `anual` com `media` e `t4`, %) e, desde a 1.8.0, `inflacao_grupos` (`alim`, `ind`, `serv`, `adm`, `livres`: tri anualizado e dezembro sobre dezembro, %) e `demanda_oferta` (componentes: crescimento em 4 trimestres e da média anual, %); os insumos deles também vão em `jusante_insumos` |
 | `mudancas` | diferenças contra a vintage anterior |
+| `motivo` | desde a 1.19.0: o que mudou desde a vintage anterior, `dados`, `satelites` e/ou `codigo` (`["desconhecido"]` quando a anterior não tem `assinaturas.json`; `["forcada"]` numa rodada forçada sem mudança), ver [ADR 0047](../adr/0047-fechamento-da-revisao.md) |
 
 ## Arquivo da rodada
 

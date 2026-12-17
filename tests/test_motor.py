@@ -434,3 +434,25 @@ def test_cunha_do_focus_persistente(sol):
     assert np.allclose(X1[:, m.idx("E12")] - X0[:, m.idx("E12")], rho ** np.arange(1, 7))
     for v in ["D4L_CPI", "RS", "L_GDP_GAP", "L_S"]:
         assert np.allclose(X1[:, m.idx(v)], X0[:, m.idx(v)]), v
+
+
+def test_partes_e_motivo_da_vintage(tmp_path):
+    """Assinatura por componente e motivo da vintage (ADR 0047)."""
+    from qpm import rodada
+    a = rodada.partes_da_assinatura("csv1", "")
+    assert set(a) == {"dados", "satelites", "codigo"}
+    b = rodada.partes_da_assinatura("csv2", "")
+    assert a["dados"] != b["dados"] and a["codigo"] == b["codigo"] and a["satelites"] == b["satelites"]
+    assert rodada.motivo(b, a) == ["dados"]
+    assert rodada.motivo(a, a) == [] and rodada.motivo(a, a, forcada=True) == ["forcada"]
+    assert rodada.motivo(a, None) == ["desconhecido"]
+    # satélite novo muda só a parte dos satélites
+    raiz = tmp_path
+    for f in rodada.ARQUIVOS_MODELO:
+        (raiz / f).parent.mkdir(parents=True, exist_ok=True)
+        (raiz / f).write_text((rodada.RAIZ / f).read_text())
+    c = rodada.partes_da_assinatura("csv1", "", raiz=raiz)
+    s = raiz / "satelites" / "curva" / "saida"; s.mkdir(parents=True)
+    (s / "ultima.json").write_text("{}")
+    d = rodada.partes_da_assinatura("csv1", "", raiz=raiz)
+    assert rodada.motivo(d, c) == ["satelites"]
