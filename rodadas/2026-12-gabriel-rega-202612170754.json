@@ -1,0 +1,74 @@
+{
+ "rodada": "2026-12",
+ "base_vintage": "2026-12-17",
+ "autor": "Gabriel Rega",
+ "nota": "Primeira rodada congelada, aceitando as entradas do modelo de inflação integralmente.",
+ "tunes": [
+  {
+   "var": "DLA_CPI",
+   "trimestre": "2026Q4",
+   "valor": 3.391,
+   "motivo": "satélite IPCA bottom-up, origem 2026-11 (condicionado à casa) (10/26 obs, 11/26 obs, 12/26 proj)",
+   "origem": {
+    "satelite": "ipca",
+    "edicao": "2026-11",
+    "modo": "condicionado"
+   }
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2026Q4",
+   "valor": 1.371,
+   "motivo": "satélite IPCA bottom-up, origem 2026-11 (condicionado à casa) (10/26 obs, 11/26 obs, 12/26 proj)",
+   "origem": {
+    "satelite": "ipca",
+    "edicao": "2026-11",
+    "modo": "condicionado"
+   }
+  },
+  {
+   "var": "DLA_CPI",
+   "trimestre": "2027Q1",
+   "valor": 5.778,
+   "motivo": "satélite IPCA bottom-up, origem 2026-11 (condicionado à casa) (01/27 proj, 02/27 proj, 03/27 proj)",
+   "origem": {
+    "satelite": "ipca",
+    "edicao": "2026-11",
+    "modo": "condicionado"
+   }
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2027Q1",
+   "valor": 4.596,
+   "motivo": "satélite IPCA bottom-up, origem 2026-11 (condicionado à casa) (01/27 proj, 02/27 proj, 03/27 proj)",
+   "origem": {
+    "satelite": "ipca",
+    "edicao": "2026-11",
+    "modo": "condicionado"
+   }
+  },
+  {
+   "var": "DLA_GDP",
+   "trimestre": "2026Q4",
+   "valor": 0.6817,
+   "motivo": "satélite PIB (bridge v2), 2026T4 (QoQ +0.17%; IBC 1/3, PIM 1/3, PMC 1/3)",
+   "origem": {
+    "satelite": "pib",
+    "edicao": "2026T4-m1",
+    "modo": "independente"
+   }
+  },
+  {
+   "var": "DLA_GDP",
+   "trimestre": "2027Q1",
+   "valor": 1.2458,
+   "motivo": "satélite PIB, t+1 (AR(1) sobre o nowcast bridge v2) (QoQ +0.31%; RMSE 0.88)",
+   "origem": {
+    "satelite": "pib",
+    "edicao": "2026T4-m1",
+    "modo": "independente"
+   }
+  }
+ ]
+}
