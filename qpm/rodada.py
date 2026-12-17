@@ -397,10 +397,71 @@ def codigo_sem_documentacao(caminho: Path) -> str:
     return ast.unparse(arv)
 
 
-def assinatura(csv: str, borda_csv: str = "") -> str:
-    """Assinatura da vintage: dados e código do modelo.
+SATELITES_DA_RODADA = ["trabalho", "curva", "contas_externas"]
+"""Satélites cuja última edição a rodada lê (blocos a jusante: desemprego,
+juros de mercado e contas externas). Uma edição nova deles também gera vintage
+(ADR 0047)."""
 
-    A vintage muda quando mudam os dados ou o próprio modelo (equações,
+
+def partes_da_assinatura(csv: str, borda_csv: str = "", raiz=None) -> dict:
+    """Componentes da assinatura da vintage, cada um com seu próprio hash.
+
+    Parameters
+    ----------
+    csv : str
+        Base trimestral em CSV (6 casas).
+    borda_csv : str, default ""
+        Borda irregular em CSV (6 casas).
+    raiz : pathlib.Path, optional
+        Raiz do repositório (padrão: a deste pacote).
+
+    Returns
+    -------
+    dict
+        ``dados`` (base e borda), ``satelites`` (últimas edições de
+        `SATELITES_DA_RODADA`) e ``codigo`` (código do modelo sem
+        documentação): 16 primeiros caracteres do SHA-256 de cada um.
+    """
+    raiz = raiz or RAIZ
+    h = lambda s: hashlib.sha256(s.encode()).hexdigest()[:16]
+    sat = ""
+    for nome in SATELITES_DA_RODADA:
+        f = raiz / "satelites" / nome / "saida" / "ultima.json"
+        sat += nome + ":" + (hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else "-") + ";"
+    codigo = "".join(codigo_sem_documentacao(raiz / f) for f in ARQUIVOS_MODELO)
+    return {"dados": h(csv + borda_csv), "satelites": h(sat), "codigo": h(codigo)}
+
+
+def motivo(partes: dict, anteriores: dict | None, forcada: bool = False) -> list:
+    """Por que a vintage foi gravada: o que mudou desde a anterior.
+
+    Parameters
+    ----------
+    partes : dict
+        Saída de `partes_da_assinatura` desta rodada.
+    anteriores : dict or None
+        A mesma coisa da vintage anterior (``assinaturas.json``), se houver.
+    forcada : bool, default False
+        Rodada com ``--forcar``.
+
+    Returns
+    -------
+    list of str
+        Componentes que mudaram (``"dados"``, ``"satelites"``, ``"codigo"``);
+        ``["desconhecido"]`` sem a assinatura anterior; ``["forcada"]`` quando
+        nada mudou e a rodada foi forçada.
+    """
+    if not anteriores:
+        return ["desconhecido"]
+    m = [k for k in ("dados", "satelites", "codigo") if partes.get(k) != anteriores.get(k)]
+    return m or (["forcada"] if forcada else [])
+
+
+def assinatura(csv: str, borda_csv: str = "", satelites: str = "") -> str:
+    """Assinatura da vintage: dados, satélites lidos pela rodada e código do modelo.
+
+    A vintage muda quando mudam os dados, a última edição de um satélite que a
+    rodada lê (`SATELITES_DA_RODADA`) ou o próprio modelo (equações,
     calibração, motor, leque, decomposição e blocos a jusante), e não quando
     muda só a documentação.
 
@@ -411,15 +472,18 @@ def assinatura(csv: str, borda_csv: str = "") -> str:
     borda_csv : str, default ""
         Borda irregular em CSV (`dados.borda`, 6 casas): os dados parciais do
         trimestre em curso também geram vintage nova.
+    satelites : str, default ""
+        Hash das últimas edições dos satélites lidos pela rodada
+        (``partes_da_assinatura(...)["satelites"]``).
 
     Returns
     -------
     str
-        Primeiros 16 caracteres do SHA-256 da base, da borda e do código, sem
-        documentação, de `ARQUIVOS_MODELO`.
+        Primeiros 16 caracteres do SHA-256 da base, da borda, dos satélites e
+        do código, sem documentação, de `ARQUIVOS_MODELO`.
     """
     codigo = "".join(codigo_sem_documentacao(RAIZ / f) for f in ARQUIVOS_MODELO)
-    return hashlib.sha256((csv + borda_csv + codigo).encode()).hexdigest()[:16]
+    return hashlib.sha256((csv + borda_csv + codigo + satelites).encode()).hexdigest()[:16]
 
 
 def _ultima_vintage():
@@ -432,9 +496,10 @@ def _ultima_vintage():
 def main(argv=None):
     """Rodada automática: baixa, filtra, projeta e grava a vintage.
 
-    Só grava quando a assinatura (base de dados + código do modelo, ver
-    `assinatura`) mudou, salvo com ``--forcar``. Uma vintage nunca é
-    sobrescrita: a segunda do mesmo dia recebe sufixo.
+    Só grava quando a assinatura (base de dados, satélites lidos pela rodada e
+    código do modelo, ver `assinatura`) mudou, salvo com ``--forcar``. Uma
+    vintage nunca é sobrescrita: a segunda do mesmo dia recebe sufixo. Grava
+    também o que mudou (``assinaturas.json`` e ``motivo`` no estado).
 
     Parameters
     ----------
@@ -455,7 +520,8 @@ def main(argv=None):
     obs_b, meses_b = dados.borda(bruto, base.index[-1])
     csv = base.round(6).to_csv()
     borda_csv = obs_b.round(6).to_csv() if len(obs_b) else ""
-    h = assinatura(csv, borda_csv)
+    partes = partes_da_assinatura(csv, borda_csv)
+    h = assinatura(csv, borda_csv, partes["satelites"])
 
     ult = _ultima_vintage()
     if ult and not args.forcar and (ult / "hash.txt").read_text().strip() == h:
@@ -480,6 +546,8 @@ def main(argv=None):
                            borda=bor)
     velho = json.loads((ult / "estado.json").read_text()) if ult else None
     estado["mudancas"] = mudancas(estado, velho)
+    ant = json.loads((ult / "assinaturas.json").read_text()) if ult and (ult / "assinaturas.json").exists() else None
+    estado["motivo"] = motivo(partes, ant, args.forcar)
 
     pasta = VINTAGES / vintage
     pasta.mkdir(parents=True, exist_ok=True)
@@ -487,8 +555,9 @@ def main(argv=None):
     if borda_csv:
         (pasta / "borda.csv").write_text(borda_csv)
     (pasta / "hash.txt").write_text(h + "\n")
+    (pasta / "assinaturas.json").write_text(json.dumps(partes) + "\n")
     (pasta / "estado.json").write_text(json.dumps(estado, ensure_ascii=False))
-    print(f"vintage {vintage} gravada (último trimestre {estado['ultimo_trimestre']})")
+    print(f"vintage {vintage} gravada (último trimestre {estado['ultimo_trimestre']}; motivo: {', '.join(estado['motivo']) or '-'})")
     return 0
 
 

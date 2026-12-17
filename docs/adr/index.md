@@ -52,6 +52,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0044](0044-cunha-do-focus-persistente.md) | Cunha do Focus 12 meses persistente | 2026-12-16 | Aceita |
 | [0045](0045-ancora-do-bc.md) | Âncora do BC: meta efetiva entre a percebida e a do CMN | 2026-12-16 | Aceita |
 | [0046](0046-estimacao-conjunta.md) | Estimação conjunta do núcleo, com janela reservada | 2026-12-16 | Aceita |
+| [0047](0047-fechamento-da-revisao.md) | Fechamento da revisão geral de 16/12/2026 | 2026-12-16 | Aceita |
 
 ## Como escrever um ADR novo
 

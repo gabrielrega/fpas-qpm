@@ -124,6 +124,10 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 | Condições financeiras | Feito na 1.11.0: spread de crédito observado, ligado ao juro real e nas condições monetárias da IS | A transmissão da Selic varia com o ciclo de crédito | satélite de crédito | 4 |
 | Mercado de trabalho no filtro | Volta do bloco de Okun e NUCI ao filtro, com dados melhores ou peso calibrado | Hiato mais estável na ponta ([ADR 0012](https://gabrielrega.github.io/fpas-qpm/docs/adr/0012-filtro-univariado/)) | conjunto de estimativas do hiato | 5 |
 | Estimação das variâncias | Feito na 1.9.0 (antecipado da Fase 5): máxima verossimilhança a posteriori dos desvios dos choques, com a calibração como priori; cobertura do leque perto do nominal | A divisão entre tendência e hiato era calibrada à mão | leque de incerteza | 5 |
+| Revisão geral de 16/12/2026 | Feito nas 1.15.0–1.19.0: borda irregular, cunha do Focus persistente, meta efetiva do BC, estimação conjunta com janela reservada, rodada encadeada nos satélites e motivo da vintage (ADRs 0043–0047) | O núcleo ficou para trás enquanto os satélites cresciam | — | — |
+| Primário de equilíbrio | Rever `prim_ss` (3,6% do PIB): a base embute um ajuste fiscal que ninguém projeta; até lá, tunes de `PRIM_T` pelo satélite fiscal ([ADR 0047](https://gabrielrega.github.io/fpas-qpm/docs/adr/0047-fechamento-da-revisao/)) | Coerência da base com o cenário fiscal | satélite fiscal | 5 |
+| Juro neutro e prêmio | Explicar o viés da Selic para baixo em 2023–2026 (−2,7 a −3,5 p.p. em 8 trimestres) | Selic da base baixa demais em ciclos de aperto | estimação conjunta | 5 |
+| Expectativa de mercado no juro real | Opção B da cunha do Focus ([ADR 0044](https://gabrielrega.github.io/fpas-qpm/docs/adr/0044-cunha-do-focus-persistente/)) | Canal de expectativas mais realista | âncora do BC (feita) | 5 |
 
 ## Blocos a jusante
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.19.0 — 2026-12-16
+
+Fechamento da revisão geral de 16/12/2026 (ADR 0047).
+
+- **Rodada encadeada nos satélites:** o workflow da rodada dispara também quando terminam os satélites de trabalho, de curva e de contas externas (`workflow_run`), além dos horários; as últimas edições deles entram na assinatura da vintage (`rodada.SATELITES_DA_RODADA`).
+- **Motivo da vintage:** `assinaturas.json` com o hash de cada componente (`dados`, `satelites`, `codigo`) e `motivo` no estado (`rodada.partes_da_assinatura`, `rodada.motivo`).
+- **Vereditos dos 19 ADRs "a revisar"** (0001–0019) e pontos em aberto (primário de equilíbrio, viés da Selic, opção B da cunha, repositório público) no ADR 0047 e no ROADMAP.
+- Análises: rótulos da variante em uso lidos da calibração (`teste_inflacao`, `teste_curva_is`).
+- Demanda e oferta a jusante: R² indefinido (`None`) para série constante, sem aviso de divisão por zero.
+
 ## 1.18.0 — 2026-12-16
 
 Revisão geral de 16/12/2026, item 3: estimação conjunta do núcleo, com janela reservada.

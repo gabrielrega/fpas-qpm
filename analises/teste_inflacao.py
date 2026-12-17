@@ -181,8 +181,10 @@ def main():
     real = realizados(base)
 
     cx = "DLA_CPIX = "
+    pm = M.PARAMETROS
+    atual = f"em uso (ρn {pm['rho_n']:.2f}; a4 {pm['a4']:.2f})"   # rótulo lido da calibração, nunca fixo
     V = {
-        "atual (ρn 0,3; a4 0,10)": variante(),
+        atual: variante(),
         "ρn = 0,0": variante(params={"rho_n": 0.0}),
         "ρn = 0,6": variante(params={"rho_n": 0.6}),
         "a4 = 0": variante(params={"a4": 0.0}),
@@ -192,7 +194,7 @@ def main():
     P = {n: projecoes(base, s, origens) for n, s in V.items()}
     base_cmn = base.copy()
     base_cmn["D4L_CPI_TAR"] = 100 * np.log1p(base["META_CMN"] / 100)
-    P["meta do CMN (não a percebida)"] = projecoes(base_cmn, V["atual (ρn 0,3; a4 0,10)"], origens)
+    P["meta do CMN (não a percebida)"] = projecoes(base_cmn, V[atual], origens)
     B = benchmarks(base, origens, focus12)
 
     def tabela(var, bench):

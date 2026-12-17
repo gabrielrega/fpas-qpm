@@ -231,12 +231,14 @@ def main():
     focus12 = pd.Series(f.iloc[:, 1].values, index=pd.PeriodIndex(f.iloc[:, 0], freq="Q"))
 
     print(f"Vintage {v}\n\n1) IS estimada com medidas independentes (HP, juro de mercado)")
-    print("   Calibração atual: b1 = 0,70; juro = −b2·b4 = −0,14; câmbio = +b2·(1−b4) = +0,06; EUA = 0,20")
+    pm = M.PARAMETROS   # lido da calibração em uso, nunca fixo no texto
+    print(f"   Calibração em uso: b1 = {pm['b1']:.2f}; juro = −b2·b4 = {-pm['b2'] * pm['b4']:.2f}; "
+          f"câmbio = +b2·(1−b4) = {pm['b2'] * (1 - pm['b4']):+.2f}; EUA = {pm['b3']:.2f}")
     print(estimacao(base, focus12).round(3).to_string(index=False))
 
     origens = [q for q in pd.period_range("2012Q4", "2024Q4", freq="Q")]
     V = {
-        "atual (b2 = 0,20)": variante(),
+        f"em uso (b2 = {M.PARAMETROS['b2']:.2f})": variante(),
         "b2 = 0,10": variante(params={"b2": 0.10}),
         "b2 = 0,30": variante(params={"b2": 0.30}),
         "b1 = 0,85": variante(params={"b1": 0.85}),
