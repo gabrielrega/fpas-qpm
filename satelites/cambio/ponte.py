@@ -1,5 +1,5 @@
-"""Ponte do satélite de câmbio para o QPM: câmbio do trimestre corrente e
-prêmio de risco doméstico."""
+"""Ponte do satélite de câmbio para o QPM: câmbio do trimestre corrente,
+prêmio de risco doméstico e as opções de projeção (`projecao`)."""
 from __future__ import annotations
 
 import numpy as np
@@ -83,3 +83,55 @@ def sugestoes(ptax, trimestre, rr_bar=None, risco_br10y=None, desde=None, origem
                             f"do risco doméstico no juro de 10 anos desde {desde}",
                             (rr_bar + lo, rr_bar + hi)))
     return out
+
+
+def sugestoes_opcoes(op, avaliacao, origem=""):
+    """Sugestões de tune das opções de projeção do câmbio.
+
+    Cada opção (`projecao.OPCOES`) sugere o câmbio médio ``S`` nos trimestres
+    depois do corrente, sem banda (a incerteza está na avaliação fora da
+    amostra). O BEER sugere também o câmbio real de equilíbrio ``L_Z_BAR`` no
+    primeiro trimestre depois dos fundamentos (o primeiro da projeção do QPM;
+    ADR 0048), com a banda de 90% do nível estimado; o modelo leva a
+    tendência adiante com o seu próprio drift.
+
+    Parameters
+    ----------
+    op : dict
+        Saída de `projecao.opcoes`.
+    avaliacao : dict
+        Saída de `projecao.avaliar` (para citar o erro em 4 trimestres).
+    origem : str
+        Último dia da PTAX (``dd/mm/aaaa``).
+
+    Returns
+    -------
+    list of dict
+        Sugestões com o campo ``opcao``.
+    """
+    from satelites.cambio import projecao as pj
+
+    tab = {lin[0]: lin for lin in avaliacao["tabela"]}
+    rm = lambda k: tab.get(4, [None] * 5)[1 + list(pj.OPCOES).index(k)]
+    pct = lambda v: "—" if v is None else f"{v:.1f}".replace(".", ",")
+    det = {"passeio": f"PTAX de {origem} em todos os trimestres",
+           "termo": f"paridade coberta: curva prefixada do Tesouro ({op['curva_br']}) e Treasuries",
+           "beer": f"volta do câmbio real ao BEER ({_meia(op['ajuste'])}) e inflação esperada do Focus e dos EUA",
+           "comb": "média dos logs do passeio aleatório, do a termo e do BEER"}
+    out = []
+    for k, rot in pj.OPCOES.items():
+        d = f"{det[k]}; RMSE fora da amostra em 4 trimestres de {pct(rm(k))}%" + ("" if k == "passeio" else f" (passeio: {pct(rm('passeio'))}%)")
+        for q, v in zip(op["trimestres"], op[k]):
+            out.append(sugestao("S", str(q), float(np.exp(v / 100)), f"satélite câmbio, opção {rot}, PTAX até {origem}",
+                                d, opcao=rot))
+    q1 = str(pd.Period(op["ultimo_tri"], freq="Q") + 1)
+    out.append(sugestao("L_Z_BAR", q1, op["beer_nivel"], f"satélite câmbio, BEER com fundamentos até {op['ultimo_tri']}",
+                        "câmbio real de equilíbrio pelos termos de troca, produtividade relativa, ativos externos "
+                        "líquidos e diferencial de juro real (100·log, 2004T1 = 0)", op["beer_banda"], opcao=pj.OPCOES["beer"]))
+    return out
+
+
+def _meia(aj):
+    """Meia-vida do desvio do BEER, em texto."""
+    mv = aj.get("meia_vida")
+    return "sem volta estimada" if mv is None else f"meia-vida de {mv:.1f} trimestres".replace(".", ",")

@@ -83,7 +83,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Câmbio | O real se moveu por risco doméstico ou pelo dólar global? | Feito na 1.5.0: BVAR diário de decomposição (Evans e Gomez, FMI, 2026) em Python | PTAX, juros e demais séries públicas do modelo | `S`, `PREM` | 1 |
+| Câmbio | O real se moveu por risco doméstico ou pelo dólar global? Que trajetória projetar? | Feito na 1.5.0: BVAR diário de decomposição (Evans e Gomez, FMI, 2026) em Python; na 1.20.0, opções de projeção (passeio, a termo, BEER, combinação) e BEER como tendência (ADR 0048). A seguir: BEER multilateral e fundamentos projetados | PTAX, juros e demais séries públicas do modelo; Funcex, posição de investimento internacional, PNAD | `S`, `PREM`, `L_Z_BAR` | 1 |
 | Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Parte feita na 1.13.0 (`satelites/igp`): IC-Br em reais e em dólares, passeio aleatório nos preços; curvas do Banco Mundial e da EIA e termos de troca ficam para depois | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 4 |
 | Contas externas | Para onde vão conta corrente e investimento direto? | Feito na 1.14.0: razões ao PIB em dólares paradas, elasticidades a atividade, câmbio e commodities só como sensibilidade (pioraram a projeção) | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 4 |
 | Economia global além dos EUA | Como estão China e área do euro? | Premissas oficiais (FMI, BCE) e nowcast simples da China | FMI (WEO), BCE, FRED | futuro bloco global | 5 |

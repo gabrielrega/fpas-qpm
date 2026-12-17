@@ -47,7 +47,7 @@ const GRUPOS = [
   ["Política monetária", ["RS", "RR_BAR"]],
   ["Inflação", ["D4L_CPI", "DLA_CPI", "DLA_CPIX", "DLA_CPIN"]],
   ["Atividade", ["DLA_GDP", "L_GDP_GAP", "DLA_GDP_BAR"]],
-  ["Câmbio", ["S"]],
+  ["Câmbio", ["S", "L_Z_BAR"]],
   ["Fiscal e expectativas", ["PRIM_T", "DIV", "D4L_CPI_TAR"]],
   ["Crédito", ["SPR"]],
   ["EUA", ["RS_RW", "DLA_CPI_RW", "L_GDP_RW_GAP"]],
@@ -58,6 +58,7 @@ const CURTO = {
   DLA_CPIX: ["Núcleo", "ind. + serviços, tri anualiz."], DLA_CPIN: ["Alim. + administrados", "tri anualizado, dessaz."],
   DLA_GDP: ["PIB", "tri anualizado, dessaz."], L_GDP_GAP: ["Hiato do produto", "%"],
   DLA_GDP_BAR: ["Crescimento potencial", "% a.a."], S: ["Câmbio", "R$/US$, média do tri"],
+  L_Z_BAR: ["Câmbio real de equilíbrio", "100·log, 2004T1 = 0"],
   RS_RW: ["Fed funds", "% a.a."], DLA_CPI_RW: ["CPI EUA", "tri anualizado"], L_GDP_RW_GAP: ["Hiato dos EUA", "%"],
   SPR: ["Spread do crédito", "p.p., média do tri"], PRIM_T: ["Primário", "% do PIB, 12 meses"], DIV: ["Dívida bruta", "% do PIB, fim do tri"], D4L_CPI_TAR: ["Meta percebida", "%"],
 };
@@ -1067,7 +1068,7 @@ function sugestoes() {
   for (const S of SATS) for (const [modo, ed] of Object.entries(S.ed)) {
     if (!ed?.sugestoes?.length) continue;
     const grupo = (S.ficha?.nome || ed.nome || S.chave) + (modo === "condicionado" ? " · condicionado à casa" : "");
-    for (const t of ed.sugestoes) todas.push({ ...t, grupo, status: statusSat(ed), origem: { satelite: S.chave, edicao: ed.edicao ?? ed.origem ?? null, modo } });
+    for (const t of ed.sugestoes) todas.push({ ...t, grupo: t.opcao ? `${grupo} · opção ${t.opcao}` : grupo, status: statusSat(ed), origem: { satelite: S.chave, edicao: ed.edicao ?? ed.origem ?? null, modo, ...(t.opcao ? { opcao: t.opcao } : {}) } });
   }
   const lista = todas.filter((t) => E.trimestres_proj.includes(t.trimestre) && E.tunaveis[t.var]);
   const box = $("#sug");
