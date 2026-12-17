@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.24.0 — 2026-12-17
+
+Fase 5 concluída: blocos centrais testados (ADR 0054) e cenários para clientes (ADR 0055).
+
+- **Bateria de variantes do núcleo** (`analises/teste_fase5.py`): mercado de trabalho no filtro, primário de equilíbrio mais baixo ou mais persistente, prêmio mais alto e juro real pela expectativa de mercado, em pseudo-OOS 2012T4–2025T3. Nenhuma entra: trabalho no filtro piora o PIB; primário de equilíbrio mais baixo prevê melhor o primário, mas a dívida da base deixa de estabilizar com o r − g do modelo; o prêmio mais alto só reduz em parte o viés da Selic de 2023–26 e piora PIB e primário; a expectativa de mercado quase não muda nada. O modelo não muda.
+- **Cenários para clientes** (`blocos/cenarios.py`, `blocos/cenarios.toml`): tabelas anuais de energia, varejo e crédito montadas da casa e dos blocos a jusante; no resultado congelado (`cenarios`), no relatório e no painel.
+
 ## 1.23.0 — 2026-12-17
 
 Fase 5: satélites de hiato, recessão e economia global (ADRs 0051 a 0053).

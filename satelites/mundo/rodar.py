@@ -42,6 +42,8 @@ def editar(D, ficha, ano=None):
     anos = [a for a in range(ano - 1, ano + 3)]
     tabs = []
     for ind, nome in gm.INDICADORES.items():
+        if ind not in D["fmi"]:
+            continue
         t = D["fmi"][ind]
         lin = [[gm.PAISES[p]] + [None if a not in t.index or t.loc[a, p] != t.loc[a, p] else float(t.loc[a, p]) for a in anos]
                for p in gm.PAISES]
@@ -53,22 +55,25 @@ def editar(D, ficha, ano=None):
         ["PIB real, em 4 trimestres", r["pib"]["periodo"], r["pib"]["anual"]],
         ["HICP, 12 meses", r["hicp"]["periodo"], r["hicp"]["doze_meses"]],
         ["Taxa de depósito do BCE", r["deposito"]["data"], r["deposito"]["taxa"]]], "FRED.", 2, "area_euro")
-    g = D["fmi"]["NGDP_RPCH"]
-    xs = [str(a) for a in g.index if ano - 10 <= a <= ano + 2]
-    graf = fs.grafico("PIB real: FMI", xs, [{"nome": gm.PAISES[p], "valores": [None if g.loc[int(a), p] != g.loc[int(a), p] else round(float(g.loc[int(a), p]), 2) for a in xs]}
-                                             for p in gm.PAISES], "% no ano", f"De {ano} em diante, projeção do WEO.", chave="pib")
-    v = lambda p, a: g.loc[a, p] if a in g.index else float("nan")
-    resumo = [f"FMI: China {_br(v('CHN', ano))}% em {ano} e {_br(v('CHN', ano + 1))}% em {ano + 1}; área do euro "
-              f"{_br(v('EURO', ano))}% e {_br(v('EURO', ano + 1))}%; mundo {_br(v('WEOWORLD', ano + 1))}% em {ano + 1}",
-              f"Área do euro: PIB {_br(r['pib']['anual'])}% em 4 trimestres ({r['pib']['periodo']}), HICP {_br(r['hicp']['doze_meses'])}% "
-              f"em 12 meses ({r['hicp']['periodo']}), depósito do BCE em {r['deposito']['taxa']:.2f}%".replace(".", ",", 1)]
-    chave = {"fmi": {ind: round(float(D["fmi"][ind].fillna(0).sum().sum()), 3) for ind in gm.INDICADORES},
+    graf = []
+    resumo = []
+    if "NGDP_RPCH" in D["fmi"]:
+        g = D["fmi"]["NGDP_RPCH"]
+        xs = [str(a) for a in g.index if ano - 10 <= a <= ano + 2]
+        graf.append(fs.grafico("PIB real: FMI", xs, [{"nome": gm.PAISES[p], "valores": [None if g.loc[int(a), p] != g.loc[int(a), p] else round(float(g.loc[int(a), p]), 2) for a in xs]}
+                                                     for p in gm.PAISES], "% no ano", f"De {ano} em diante, projeção do WEO.", chave="pib"))
+        v = lambda p, a: g.loc[a, p] if a in g.index else float("nan")
+        resumo.append(f"FMI: China {_br(v('CHN', ano))}% em {ano} e {_br(v('CHN', ano + 1))}% em {ano + 1}; área do euro "
+                      f"{_br(v('EURO', ano))}% e {_br(v('EURO', ano + 1))}%; mundo {_br(v('WEOWORLD', ano + 1))}% em {ano + 1}")
+    resumo.append(f"Área do euro: PIB {_br(r['pib']['anual'])}% em 4 trimestres ({r['pib']['periodo']}), HICP {_br(r['hicp']['doze_meses'])}% "
+                  f"em 12 meses ({r['hicp']['periodo']}), depósito do BCE em {r['deposito']['taxa']:.2f}%".replace(".", ",", 1))
+    chave = {"fmi": {ind: round(float(D["fmi"][ind].fillna(0).sum().sum()), 3) for ind in D["fmi"]},
              "pib": r["pib"]["periodo"], "hicp": r["hicp"]["periodo"], "deposito": r["deposito"]["data"]}
     avaliacao = fav.resumo(ficha["criterio"], "premissa", [], ["Fonte"], "—", "Premissas oficiais do FMI; dados recentes do FRED.")
-    return fs.edicao(ficha, r["deposito"]["data"], "independente", chave, resumo, tabs + [tab_r], [graf], avaliacao, [],
-                     fdados.informacao(D["series"]), {k: str(x) for k, x in D["fontes"].items()}, [],
+    return fs.edicao(ficha, r["deposito"]["data"], "independente", chave, resumo, tabs + [tab_r], graf, avaliacao, [],
+                     fdados.informacao(D["series"]), {k: str(x) for k, x in D["fontes"].items()}, D.get("avisos", []),
                      {"fmi": {ind: {gm.PAISES[p]: {str(a): (None if D["fmi"][ind].loc[a, p] != D["fmi"][ind].loc[a, p] else float(D["fmi"][ind].loc[a, p]))
-                                                   for a in anos if a in D["fmi"][ind].index} for p in gm.PAISES} for ind in gm.INDICADORES},
+                                                   for a in anos if a in D["fmi"][ind].index} for p in gm.PAISES} for ind in D["fmi"]},
                       "area_euro": r}, origem=f"dados até {r['deposito']['data']}")
 
 

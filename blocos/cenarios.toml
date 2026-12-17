@@ -1,0 +1,50 @@
+# Cenários para clientes: tabelas anuais montadas da projeção da casa (ADR 0055).
+# Cada linha: rótulo, unidade, fonte ("bloco.chave" no resultado congelado) e casas decimais.
+# Fontes: anual (tabela anual do QPM), mercado (definições de mercado), pib_nominal,
+# trabalho, demanda_oferta, inflacao_grupos, contas_fiscais, juros_mercado e contas_externas.
+
+[energia]
+nome = "Energia"
+descricao = "Atividade, indústria, câmbio e preços para demanda e receita de energia"
+linhas = [
+  ["PIB", "%", "anual.pib", 1],
+  ["Indústria", "%", "demanda_oferta.industria", 1],
+  ["Agropecuária", "%", "demanda_oferta.agro", 1],
+  ["Consumo das famílias", "%", "demanda_oferta.consumo", 1],
+  ["IPCA (dez/dez)", "%", "mercado.ipca", 1],
+  ["Administrados (dez/dez)", "%", "inflacao_grupos.adm", 1],
+  ["Câmbio médio", "R$/US$", "mercado.cambio_media", 2],
+  ["Câmbio em dezembro", "R$/US$", "mercado.cambio_dez", 2],
+  ["Selic no fim do ano", "% a.a.", "mercado.selic_fim", 2],
+]
+
+[varejo]
+nome = "Varejo"
+descricao = "Consumo, renda, emprego, preços e juros para vendas e margens"
+linhas = [
+  ["Consumo das famílias", "%", "demanda_oferta.consumo", 1],
+  ["PIB", "%", "anual.pib", 1],
+  ["Desemprego médio", "%", "trabalho.media", 1],
+  ["IPCA (dez/dez)", "%", "mercado.ipca", 1],
+  ["Alimentação no domicílio (dez/dez)", "%", "inflacao_grupos.alim", 1],
+  ["Industriais (dez/dez)", "%", "inflacao_grupos.ind", 1],
+  ["Serviços (dez/dez)", "%", "inflacao_grupos.serv", 1],
+  ["Selic média", "% a.a.", "mercado.selic_media", 2],
+  ["Câmbio médio", "R$/US$", "mercado.cambio_media", 2],
+]
+
+[credito]
+nome = "Crédito"
+descricao = "Juros, curva, emprego, atividade e fiscal para originação, custo de captação e inadimplência"
+linhas = [
+  ["Selic no fim do ano", "% a.a.", "mercado.selic_fim", 2],
+  ["Selic média", "% a.a.", "mercado.selic_media", 2],
+  ["Prefixado de 1 ano (dez)", "% a.a.", "juros_mercado.pre_1a", 2],
+  ["Prefixado de 2 anos (dez)", "% a.a.", "juros_mercado.pre_2a", 2],
+  ["Prefixado de 5 anos (dez)", "% a.a.", "juros_mercado.pre_5a", 2],
+  ["IPCA (dez/dez)", "%", "mercado.ipca", 1],
+  ["PIB", "%", "anual.pib", 1],
+  ["PIB nominal", "%", "pib_nominal.nominal", 1],
+  ["Desemprego médio", "%", "trabalho.media", 1],
+  ["Dívida bruta (dez)", "% do PIB", "contas_fiscais.divida", 1],
+]

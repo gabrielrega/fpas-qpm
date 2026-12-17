@@ -93,6 +93,7 @@ nav:
       - Congelar uma rodada: guias/congelar-uma-rodada.md
       - Testar uma mudança no modelo: guias/testar-mudanca-no-modelo.md
       - Criar um satélite: guias/criar-um-satelite.md
+      - Mudar os cenários para clientes: guias/cenarios-para-clientes.md
       - Quando uma fonte sai do ar: guias/fonte-fora-do-ar.md
       - Manter a documentação: guias/manter-a-documentacao.md
   - Referência:
@@ -170,5 +171,7 @@ nav:
       - adr/0051-satelite-de-hiato.md
       - adr/0052-satelite-de-recessao.md
       - adr/0053-satelite-de-economia-global.md
+      - adr/0054-blocos-centrais-da-fase-5.md
+      - adr/0055-cenarios-para-clientes.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

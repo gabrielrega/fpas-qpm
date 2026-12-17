@@ -1,0 +1,18 @@
+# Premissas do WEO do FMI para quando a API do FMI recusar o acesso automatizado
+# (ADR 0053). Atualizar a cada WEO (abril e outubro) com a tabela do relatório:
+# crescimento do PIB real e inflação média, % no ano. Deixe vazio o que não souber.
+
+[weo]
+edicao = ""          # por exemplo, "WEO de outubro de 2026"
+
+[weo.NGDP_RPCH]      # PIB real (%)
+CHN = {}             # por exemplo, { 2026 = 4.0, 2027 = 3.8 }
+EURO = {}
+WEOWORLD = {}
+USA = {}
+
+[weo.PCPIPCH]        # inflação média (%)
+CHN = {}
+EURO = {}
+WEOWORLD = {}
+USA = {}

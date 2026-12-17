@@ -12,7 +12,8 @@ Crescimento do PIB real e inflação média do World Economic Outlook do FMI (AP
 China, área do euro, mundo e EUA, no ano corrente e nos dois seguintes. Dados recentes da área do
 euro pelo FRED: PIB real (variação trimestral anualizada e em 4 trimestres), HICP em 12 meses e
 taxa de depósito do BCE. Sem modelo próprio: são premissas, e o nowcast da China fica para quando
-houver série pública mensal com histórico (ADR 0053).
+houver série pública mensal com histórico (ADR 0053). A API do FMI recusa acessos de servidores
+de nuvem; sem ela, valem a última cópia local e as premissas digitadas em premissas.toml a cada WEO.
 """
 
 [[variaveis]]
@@ -25,5 +26,5 @@ variaveis = []
 descricao = "Sem tunes: o QPM só tem os EUA como economia externa (ADR 0016); insumo de um futuro bloco global"
 
 [fontes]
-"FMI" = "World Economic Outlook, API do DataMapper (NGDP_RPCH e PCPIPCH)"
+"FMI" = "World Economic Outlook, API do DataMapper (NGDP_RPCH e PCPIPCH) ou premissas.toml"
 "FRED" = "PIB real da área do euro (CLVMNACSCAB1GQEA19), HICP (CP0000EZ19M086NEST), taxa de depósito do BCE (ECBDFR)"

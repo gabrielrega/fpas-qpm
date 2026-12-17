@@ -288,6 +288,20 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
                  "Juros de mercado: Selic média projetada no prazo mais o prêmio de prazo do satélite de curva, voltando à média. "
                  "Contas externas: razões ao PIB em dólares paradas, com o câmbio e o PIB nominal da projeção.*")
 
+    # Cenários para clientes (blocos/cenarios.toml)
+    cen = res.get("cenarios") or {}
+    if cen:
+        sec("Cenários para clientes")
+        for c in cen.values():
+            L.append(f"**{c['nome']}**: {c['descricao']}")
+            L.append("| | Unidade | " + " | ".join(str(a) for a in c["anos"]) + " |")
+            L.append("|---" * (2 + len(c["anos"])) + "|")
+            for l in c["linhas"]:
+                L.append(f"| {l['rotulo']} | {l['unidade']} | " + " | ".join(n(v, l["decimais"]) for v in l["valores"]) + " |")
+            L.append("")
+        L.append("*Tabelas montadas da projeção da casa e dos blocos a jusante, no formato de cada cliente (`blocos/cenarios.toml`). "
+                 "Crescimento em média anual; IPCA e grupos em dezembro sobre dezembro; Selic e câmbio nas definições de mercado.*")
+
     # 2. Nota
     sec("Leitura do analista")
     L.append(res.get("nota") or "Sem nota registrada nesta rodada.")

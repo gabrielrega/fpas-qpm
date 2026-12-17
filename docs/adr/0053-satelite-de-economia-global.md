@@ -26,4 +26,8 @@ O QPM só tem os EUA como economia externa ([ADR 0016](0016-premissas-externas-s
 ## Consequências
 
 - O satélite muda quando o FMI publica um WEO (abril e outubro, com atualizações em janeiro e julho) e quando sai um dado novo da área do euro.
-- Depende de dois sites fora do Brasil. Se o FMI falhar, vale a última cópia local em `dados/cache/fmi_*.csv`.
+- **A API do FMI recusa acessos vindos dos servidores do GitHub Actions** (HTTP 403 no primeiro teste). O satélite não tenta contornar a recusa. A ordem é:
+    1. a API;
+    2. a última cópia local em `dados/cache/fmi_*.csv`;
+    3. as premissas digitadas pelo analista em `satelites/mundo/premissas.toml` a cada WEO, como no satélite fiscal com a LDO.
+- **Sem nenhuma das três fontes,** a edição sai só com a área do euro e um aviso.

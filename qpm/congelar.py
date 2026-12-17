@@ -274,6 +274,11 @@ def main(argv=None):
         **historia(estado, rod.get("tunes", [])),
         **jusante(estado, series, anual),
     }
+    if res.get("jusante"):
+        from blocos import cenarios
+        a0 = int(estado["trimestres_proj"][0][:4])
+        anos = sorted({int(l["ano"]) for l in res["anual_mercado"] if int(l["ano"]) >= a0})
+        res["cenarios"] = cenarios.montar(anual, res["anual_mercado"], res["jusante"], anos)
     saida = arq.with_name(arq.stem + ".resultado.json")
     saida.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     print(f"projeção da casa congelada em {saida}")

@@ -161,6 +161,10 @@ mkdocs serve
 - Rodar *Actions → Rodada automática → Run workflow* com "forçar" para criar a primeira vintage.
 - Recomendado: criar o secret `FRED_API_KEY` (chave gratuita em fred.stlouisfed.org). Sem ela, o pipeline usa o CSV público do FRED, que às vezes não responde a servidores do GitHub. Se a fonte falhar, a rodada usa a última cópia baixada em `dados/cache/` e registra isso nas fontes da vintage.
 
+## Cenários para clientes
+
+Desde a 1.24.0, cada rodada congelada traz tabelas anuais no formato de cada cliente (energia, varejo, crédito), montadas da casa e dos blocos a jusante e configuradas em `blocos/cenarios.toml` (ADR 0055). Aparecem no relatório da rodada e no painel.
+
 ## Limites desta versão
 
 - **Parâmetros e desvios estimados juntos.** Desde a 1.18.0, 17 parâmetros estruturais e os desvios dos choques são estimados juntos por máximo a posteriori, com a calibração anterior como priori e uma janela reservada (2023–2026) para o teste fora da amostra (ADR 0046); a regra de Taylor e os estados estacionários seguem calibrados. Antes, os desvios eram estimados à parte desde a 1.9.0 (ADR 0033). O teste da IS mostrou viés de ~1,5 p.p. para cima no PIB a 4 trimestres: o modelo fechava o hiato rápido demais depois de recessões (2017–19). Na 0.7.0, o potencial ficou mais flexível (ver Filtro), o que reduziu o viés; um modelo mais robusto do hiato é o próximo passo.
