@@ -98,9 +98,9 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Petróleo | Qual trajetória de Brent usar? | Premissa por fontes oficiais, com cenários | EIA (STEO), Banco Mundial | bloco de energia | 6 |
-| Combustíveis no Brasil | Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao GLP? | Paridade de importação calculada com dados públicos e repasse estimado aos preços da ANP | ANP (preços e importações), EIA, PTAX | `DLA_CPIN` | 6 |
-| Eletricidade e hidrologia | Que bandeira vem e quanto ela pesa no IPCA? | Modelo de bandeiras com reservatórios, energia natural afluente e carga | ONS, Aneel, NOAA | `DLA_CPIN` | 6 |
+| Petróleo | Qual trajetória de Brent usar? | Feito na 1.25.0 (ADR 0057): STEO da EIA com cenários pela volatilidade histórica | EIA (STEO e Brent spot) | `L_POIL` (bloco de petróleo) | 6 |
+| Combustíveis no Brasil | Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao GLP? | Feito na 1.25.0 (ADR 0057): repasse do Brent em reais aos itens do IPCA no regime atual da Petrobras; a defasagem contra a paridade de importação fica para depois | IBGE (IPCA por item), EIA, PTAX | — (energia a jusante; o QPM usa o bloco de petróleo) | 6 |
+| Eletricidade e hidrologia | Que bandeira vem e quanto ela pesa no IPCA? | Feito na 1.25.0 (ADR 0057): reservatórios do SIN e energia elétrica no IPCA por mês e variação da EAR; não bate a média do mês (a política tarifária domina); bandeiras da Aneel ficam para depois | ONS, IBGE | — | 6 |
 
 ### Hiato, oferta e riscos
 
@@ -118,7 +118,7 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 | Leque de incerteza | Feito na 1.3.0: covariância analítica do erro de projeção (estado inicial do filtro + choques), faixas por variável na base e na casa, cobertura na avaliação ex post | A projeção da casa hoje é um ponto, sem a incerteza que o próprio modelo já estima | — | 1 |
 | Decomposição por choques | Feito na 1.3.0: contribuição de cada grupo de choques para o histórico e para o desvio da casa em relação à base | Contar a história da projeção ("a Selic está alta por causa de quê?") | — | 1 |
 | Choques antecipados | Feito na 1.7.0: tunes conhecidos pelos agentes desde o início da projeção, resolvidos junto com as surpresas | Hoje toda imposição entra como surpresa, o que subestima o efeito pelas expectativas | — | 2 |
-| Energia | Brent → combustíveis domésticos → administrados; termos de troca no câmbio de equilíbrio | O choque de petróleo é o mais relevante para a casa e hoje só entra como tune | satélites de petróleo, combustíveis e commodities | 6 |
+| Energia | Feito na 1.25.0 (ADR 0056): Brent no modelo e variação real do Brent em reais no não-núcleo, calibrada pelos repasses item a item; termos de troca ficaram de fora (sem significância no BEER) | O choque de petróleo é o mais relevante para a casa e hoje só entra como tune | satélites de petróleo, combustíveis e commodities | 6 |
 | Fiscal | Feito na 1.10.0: primário estrutural, impulso fiscal na IS, dívida bruta por r − g e prêmio ligado à dívida e ao primário | A política fiscal só entrava por julgamento | satélite fiscal (para os tunes do primário) | 3 |
 | Expectativas e credibilidade | Feito na 1.10.0: Focus 12 meses observado no filtro; meta percebida empurrada pela inflação acima dela | A meta percebida era exógena e quase não voltava a 3% | — | 3 |
 | Condições financeiras | Feito na 1.11.0: spread de crédito observado, ligado ao juro real e nas condições monetárias da IS | A transmissão da Selic varia com o ciclo de crédito | satélite de crédito | 4 |
@@ -141,7 +141,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Trabalho e renda | Desemprego por Okun feito na 1.3.0, com o satélite de trabalho nos dois primeiros trimestres desde a 1.6.0; massa salarial real e rendimento ficam com o satélite | hiato, IPCA e satélite de trabalho | 1 |
 | Inflação por grupo | Feito na 1.8.0: IPCA por grupo e livres coerentes com núcleo e não-núcleo da casa | núcleo, não-núcleo e pesos do IPCA | 2 |
 | Demanda e oferta | Feito na 1.8.0: consumo, governo, investimento, exportações e importações; agro, indústria e serviços (sem fechar a identidade); agro do satélite de safra desde a 1.21.0 | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
-| Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 6 |
+| Energia | Feito na 1.25.0 (ADR 0058): demanda de diesel, ciclo Otto e carga pelas elasticidades ao PIB; preços de combustíveis do satélite | PIB, renda, preços de combustíveis e bandeiras | 6 |
 | Contas fiscais | Feito na 1.10.0: juros nominais pela taxa implícita histórica em relação à Selic, resultado nominal, primário em reais e meta (primário e dívida vêm do modelo central); receita pela elasticidade ao PIB nominal fica para depois, com o RTN | PIB nominal, Selic, primário e dívida do modelo | 3 |
 | Contas externas | Feito na 1.14.0: balança de bens, transações correntes, investimento direto e necessidade de financiamento em % do PIB e em dólares | câmbio, PIB nominal e satélite de contas externas | 4 |
 | Juros de mercado | Feito na 1.12.0: prefixados de 1, 2 e 5 anos pela Selic da casa e o prêmio de prazo voltando à média | Selic e satélite de curva | 4 |
@@ -157,7 +157,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | feita (1.10.0) |
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0), safra (1.21.0) e alta frequência (1.22.0) feitos: fase concluída |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias (1.9.0), satélites de hiato, recessão e economia global (1.23.0), blocos centrais testados e cenários para clientes (1.24.0): fase concluída |
-| 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | |
+| 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | feita (1.25.0) |
 
 Os satélites de administrados, alimentos e serviços e salários foram adiados em 15/12/2026. Na avaliação inicial (fora da amostra desde 2012, com séries públicas do SGS), só alimentos, com as commodities agrícolas em reais, bateu um AR(1) (erro de 5,5 contra 5,8 p.p. em 4 trimestres); administrados com energia e IGP-M, serviços com salários, expectativas e desemprego e o núcleo inteiro perderam. Voltam com dados próprios (reajustes da Aneel e da ANS, preços da ANP, clima) ou só com o de alimentos; a base comum e a avaliação ficam no ramo `lab/fase2-satelites`.
 

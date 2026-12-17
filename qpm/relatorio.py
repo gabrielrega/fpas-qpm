@@ -272,7 +272,10 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
                                         [("pre_1a", "Prefixado 1 ano"), ("pre_2a", "Prefixado 2 anos"), ("pre_5a", "Prefixado 5 anos")]),
                                        ("contas_externas", "Contas externas (4 trimestres até o 4º, % do PIB)",
                                         [("bc", "Balança de bens"), ("tc", "Transações correntes"), ("idp", "Investimento direto"),
-                                         ("nfe", "Necessidade de financiamento"), ("tc_usd", "Transações correntes (US$ bi)")])]:
+                                         ("nfe", "Necessidade de financiamento"), ("tc_usd", "Transações correntes (US$ bi)")]),
+                                       ("energia", "Energia (crescimento anual, %; preços em dezembro sobre dezembro)",
+                                        [("diesel", "Diesel"), ("otto", "Ciclo Otto"), ("carga", "Carga de energia"),
+                                         ("gasolina_ipca", "Gasolina no IPCA"), ("diesel_ipca", "Diesel no IPCA")])]:
             mc = {l["ano"]: l for l in (jc.get(chave) or {}).get("anual", [])}
             if not mc:
                 continue

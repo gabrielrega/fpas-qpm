@@ -29,6 +29,7 @@ Todas as séries do modelo são **trimestrais**. Dentro do modelo, níveis estã
 | `L_GDP_RW_GAP` | Hiato dos EUA | % do potencial (CBO) | trimestral |
 | `DLA_CPI_RW` | CPI dos EUA | % a.a., variação tri anualizada | trimestral |
 | `RS_RW` | Fed funds | % a.a., média do trimestre | trimestral |
+| `BRENT`, `L_POIL` | Brent spot (EIA), média do trimestre; `L_POIL` = 100·log (desde a 1.25.0) | US$/barril; 100·log | trimestral |
 
 ## Variáveis tunáveis
 

@@ -54,7 +54,7 @@ def fontes(anual, mercado, jus):
         Fonte → ano → linha.
     """
     out = {"anual": _por_ano(anual), "mercado": _por_ano(mercado), "pib_nominal": _por_ano(jus.get("pib_nominal"))}
-    for k in ("trabalho", "demanda_oferta", "inflacao_grupos", "contas_fiscais", "juros_mercado", "contas_externas"):
+    for k in ("trabalho", "demanda_oferta", "inflacao_grupos", "contas_fiscais", "juros_mercado", "contas_externas", "energia"):
         out[k] = _por_ano((jus.get(k) or {}).get("anual"))
     return out
 

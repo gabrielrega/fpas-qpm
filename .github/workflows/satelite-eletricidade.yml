@@ -1,0 +1,41 @@
+name: Satélite de eletricidade
+
+on:
+  schedule:
+    # Dias úteis, 10h11 de Brasília: edição nova a cada dia com EAR nova
+    - cron: "11 13 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["satelites/eletricidade/*.py", "satelites/eletricidade/ficha.toml", "fpas/**", ".github/workflows/satelite-eletricidade.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: commits-${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  satelite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Reservatórios e energia elétrica no IPCA
+        run: python -m satelites.eletricidade.rodar ${{ github.event_name == 'push' && '--forcar' || '' }}
+      - name: Gravar edição
+        run: |
+          git config user.name "fpas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add satelites/eletricidade/saida dados/cache
+          if git diff --cached --quiet; then
+            echo "sem edição nova"
+          else
+            git commit -m "satélite de eletricidade: nova edição"
+            ok=0; for i in 1 2 3; do git pull --rebase --autostash && git push && { ok=1; break; }; sleep $((i * 10)); done; [ "$ok" = 1 ]
+          fi

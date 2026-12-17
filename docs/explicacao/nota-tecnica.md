@@ -82,10 +82,22 @@ $$
 Não-núcleo: choque de oferta que se dissipa, voltando ao ritmo do núcleo. É aqui que entram custos, tarifas, clima e guerras:
 
 $$
-\pi^n_t = \rho_n\,\pi^n_{t-1} + (1-\rho_n)\,\pi^x_t + \varepsilon^{n}_t,
+\pi^n_t = \rho_n\,\pi^n_{t-1} + (1-\rho_n)\,\pi^x_t + a_{oil}\,\big(\pi^{oil,r}_t + 4\,\Delta z_t\big) + \varepsilon^{n}_t,
 \qquad
 \pi_t = w_x\,\pi^x_t + (1-w_x)\,\pi^n_t
 $$
+
+Desde a 1.25.0 ([ADR 0056](../adr/0056-bloco-de-petroleo.md)), o petróleo entra no não-núcleo pela variação real do Brent em reais: a variação real em dólares \(\pi^{oil,r}_t\) (descontado o CPI dos EUA) mais a variação do câmbio real \(z\). O Brent (`L_POIL`, \(100\log\) do Brent em US$) segue
+
+$$
+\pi^{oil,r}_t = \rho_{oil}\,\pi^{oil,r}_{t-1} + \varepsilon^{oil}_t,
+\qquad
+\pi^{oil}_t = \pi^{rw}_t + \pi^{oil,r}_t,
+\qquad
+l^{oil}_t = l^{oil}_{t-1} + \pi^{oil}_t/4,
+$$
+
+com \(a_{oil}\) calibrado pelos repasses de gasolina, diesel e gás de botijão no IPCA desde maio de 2023 e pelos pesos dos itens, e \(\rho_{oil}\) e o desvio de \(\varepsilon^{oil}\) pelo AR(1) trimestral do Brent real desde 2004.
 
 As inflações em 4 trimestres são médias móveis: \(\pi^4_t = \tfrac14(\pi_t + \pi_{t-1} + \pi_{t-2} + \pi_{t-3})\), e o mesmo para o núcleo e o não-núcleo.
 
@@ -389,6 +401,10 @@ i_t(h) = \frac{1}{4h}\sum_{k=1}^{4h} i_{t+k} + \bar\pi(h) + \rho^{\,t}\,\big(\pi
 $$
 
 com \(\pi_0(h)\) o último prêmio medido, \(\bar\pi(h)\) a média desde 2010, \(\rho = 0{,}8\) e \(t\) em trimestres desde o início da projeção.
+
+## Energia a jusante
+
+Desde a 1.25.0 ([ADR 0058](../adr/0058-energia-a-jusante.md)), a demanda de diesel, do ciclo Otto e de eletricidade cresce com o PIB da projeção: \(g^k_a = \alpha_k + \beta_k\,g^{PIB}_a\), estimada por ano de 2004 em diante sem 2020–21. Os preços de energia (gasolina, diesel e gás de botijão no IPCA) vêm da última edição do satélite de combustíveis.
 
 ## Tabela anual
 

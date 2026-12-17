@@ -393,6 +393,8 @@ def alvo_linha(sol: Solucao, var: str):
     m = sol.modelo
     if var == "S":
         return m.idx("L_S"), lambda v: 100.0 * np.log(v)
+    if var in M.NIVEIS_LOG:
+        return m.idx(var), lambda v: 100.0 * np.log(v)
     if var in M.TAXAS_LOG:
         return m.idx(var), lambda v: 100.0 * np.log1p(v / 100.0)
     return m.idx(var), lambda v: v
@@ -416,7 +418,7 @@ def exibir(var: str, valores):
         %, prêmio em p.p.).
     """
     v = np.asarray(valores, float)
-    if var == "S" or var == "L_S":
+    if var == "S" or var in M.NIVEIS_LOG:
         return np.exp(v / 100.0)
     if var in M.TAXAS_LOG:
         return np.expm1(v / 100.0) * 100.0

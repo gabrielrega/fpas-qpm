@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.25.0 — 2026-12-17
+
+Fase 6 concluída: energia no QPM, nos satélites e a jusante (ADRs 0056 a 0058). Com ela, o roadmap original está completo.
+
+- **Bloco de petróleo no QPM:** Brent (`L_POIL`, observável e tunável em US$/barril) com a variação real em AR(1); a variação real do Brent em reais entra no não-núcleo com `a_oil` = 0,023, calibrado pelos repasses de gasolina, diesel e gás de botijão desde mai/2023 e pelos pesos no IPCA. Pseudo-OOS: IPCA em 4 trimestres de 1,41 para 1,38 p.p. (p = 0,07). Mudança de modelo: vintage nova.
+- **Satélite de petróleo:** Brent pelo STEO da EIA com cenários; sugere `L_POIL`.
+- **Satélite de combustíveis:** repasse do Brent em reais aos combustíveis do IPCA e contribuição ao IPCA até dezembro do ano seguinte.
+- **Satélite de eletricidade:** reservatórios do SIN e energia elétrica no IPCA nos próximos 3 meses (monitor; não bate a média do mês).
+- **Energia a jusante:** demanda de diesel, ciclo Otto e carga de energia pelas elasticidades ao PIB e preços de combustíveis do satélite; no relatório, no painel e no cenário do cliente de energia.
+- Coleta: `qpm.dados.brent_diario` (EIA, com cópia local); a base da rodada ganha `BRENT` e `L_POIL`. `qpm.modelo.NIVEIS_LOG` e `niveis_log` no estado, para o painel tratar o Brent como o câmbio.
+
 ## 1.24.0 — 2026-12-17
 
 Fase 5 concluída: blocos centrais testados (ADR 0054) e cenários para clientes (ADR 0055).

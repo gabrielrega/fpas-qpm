@@ -48,6 +48,7 @@ const GRUPOS = [
   ["Inflação", ["D4L_CPI", "DLA_CPI", "DLA_CPIX", "DLA_CPIN"]],
   ["Atividade", ["DLA_GDP", "L_GDP_GAP", "DLA_GDP_BAR"]],
   ["Câmbio", ["S", "L_Z_BAR"]],
+  ["Petróleo", ["L_POIL"]],
   ["Fiscal e expectativas", ["PRIM_T", "DIV", "D4L_CPI_TAR"]],
   ["Crédito", ["SPR"]],
   ["EUA", ["RS_RW", "DLA_CPI_RW", "L_GDP_RW_GAP"]],
@@ -59,6 +60,7 @@ const CURTO = {
   DLA_GDP: ["PIB", "tri anualizado, dessaz."], L_GDP_GAP: ["Hiato do produto", "%"],
   DLA_GDP_BAR: ["Crescimento potencial", "% a.a."], S: ["Câmbio", "R$/US$, média do tri"],
   L_Z_BAR: ["Câmbio real de equilíbrio", "100·log, 2004T1 = 0"],
+  L_POIL: ["Brent", "US$/barril, média do tri"],
   RS_RW: ["Fed funds", "% a.a."], DLA_CPI_RW: ["CPI EUA", "tri anualizado"], L_GDP_RW_GAP: ["Hiato dos EUA", "%"],
   SPR: ["Spread do crédito", "p.p., média do tri"], PRIM_T: ["Primário", "% do PIB, 12 meses"], DIV: ["Dívida bruta", "% do PIB, fim do tri"], D4L_CPI_TAR: ["Meta percebida", "%"],
 };
@@ -241,7 +243,7 @@ async function carregarSatelites() {
     if (!ed.independente) ed.independente = await json(`data/satelites/${info.chave}.json`).catch(() => null); // formato antigo
     if (ed.independente || ed.condicionado) SATS.push({ chave: info.chave, info, ficha, ed });
   }));
-  const ordem = ["ipca", "pib", "atividade", "trabalho", "copom", "cambio", "credito", "curva", "igp", "safra", "contas_externas", "fiscal", "externo", "mundo", "hiato", "recessao"];
+  const ordem = ["ipca", "pib", "atividade", "trabalho", "copom", "cambio", "credito", "curva", "igp", "safra", "contas_externas", "fiscal", "externo", "mundo", "hiato", "recessao", "petroleo", "combustiveis", "eletricidade"];
   SATS.sort((a, b) => ((ordem.indexOf(a.chave) + 1) || 99) - ((ordem.indexOf(b.chave) + 1) || 99) || a.chave.localeCompare(b.chave));
   USO_SAT = await json("data/avaliacoes/satelites.json").catch(() => ({}));
 }
@@ -727,6 +729,8 @@ function tabelaJusante() {
   tabBloco("#tabela-externas", "contas_externas", [["bc", "Balança de bens"], ["tc", "Transações correntes"], ["idp", "Investimento direto"],
     ["nfe", "Necessidade de financiamento"], ["tc_usd", "Transações correntes (US$ bi)"]]);
   tabBloco("#tabela-juros", "juros_mercado", [["pre_1a", "Prefixado 1 ano"], ["pre_2a", "Prefixado 2 anos"], ["pre_5a", "Prefixado 5 anos"]]);
+  tabBloco("#tabela-energia", "energia", [["diesel", "Demanda de diesel"], ["otto", "Demanda do ciclo Otto"], ["carga", "Carga de energia"],
+    ["gasolina_ipca", "Gasolina no IPCA"], ["diesel_ipca", "Diesel no IPCA"]]);
   // Cenários para clientes (blocos/cenarios.toml), só na casa congelada
   const cen = CASA?.cenarios || {};
   $("#cenarios-clientes").innerHTML = Object.values(cen).map((c) => `<div class="sat-sub">Cenário para clientes: ${esc(c.nome)} <span class="sutil">${esc(c.descricao)}</span></div>
@@ -743,7 +747,8 @@ function tabelaJusante() {
   const juros = ins.juros_mercado ? `prefixados = Selic média projetada no prazo + prêmio de prazo do satélite de curva (${ins.juros_mercado.mes}), voltando à média histórica` : "";
   const externas = ins.contas_externas ? `contas externas com as razões ao PIB em dólares de ${qlab(ins.contas_externas.ultimo)} paradas, câmbio e PIB nominal da projeção` : "";
   const fiscal = ins.contas_fiscais ? `primário e dívida do modelo; juros nominais = ${fmt(ins.contas_fiscais.k, 2)} × dívida média × Selic média (razão média ${ins.contas_fiscais.janela.map(qlab).join("–")})` : "";
-  $("#nota-jusante").textContent = `${jc ? "Projeção da casa, com a base do modelo abaixo." : "Base do modelo."} Blocos a jusante, que não voltam para o modelo: ${[spread, okun, grupos, demanda, fiscal, juros, externas].filter(Boolean).join("; ")}.`;
+  const energia = ins.energia ? `demanda de diesel, ciclo Otto e carga de energia pelas elasticidades ao PIB${ins.energia.precos_edicao ? `, preços de combustíveis do satélite (IPCA de ${ins.energia.precos_edicao})` : ""}` : "";
+  $("#nota-jusante").textContent = `${jc ? "Projeção da casa, com a base do modelo abaixo." : "Base do modelo."} Blocos a jusante, que não voltam para o modelo: ${[spread, okun, grupos, demanda, fiscal, juros, externas, energia].filter(Boolean).join("; ")}.`;
 }
 
 function tabelaVisao() {
@@ -943,7 +948,7 @@ function abrirEditor(td) {
     let msg = null, mudou = false;
     if (salvar && (txt.trim() !== texto0 || (txt.trim() === "" && t))) {
       const n = parseNum(txt);
-      if (Number.isNaN(n) || (v === "S" && n != null && n <= 0)) { toast("Valor inválido."); grade(); return; }
+      if (Number.isNaN(n) || ((v === "S" || v === "L_POIL") && n != null && n <= 0)) { toast("Valor inválido."); grade(); return; }
       if (n == null && !t) { grade(); }
       else { guardar(); msg = definirTune(v, q, n); mudou = true; }
     }

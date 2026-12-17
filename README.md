@@ -95,6 +95,9 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 - **Contas externas** (`satelites/contas_externas`): balanço de pagamentos por trimestre; transações correntes, balança de bens, investimento direto e necessidade de financiamento externo até o 4º trimestre de dois anos à frente, com câmbio e PIB nominal do Focus ou da casa, e sensibilidade a câmbio, PIB e commodities. Sem tunes; alimenta o bloco a jusante de contas externas (`.github/workflows/satelite-contas-externas.yml`).
 
+- **Petróleo** (`satelites/petroleo`): Brent pelo STEO da EIA, com cenários pela volatilidade histórica; sugere o Brent (`L_POIL`) de cada trimestre (`.github/workflows/satelite-petroleo.yml`).
+- **Combustíveis no Brasil** (`satelites/combustiveis`): repasse do Brent em reais à gasolina, ao diesel e ao gás de botijão no IPCA, projeção até dezembro do ano seguinte e contribuição ao IPCA; alimenta a energia a jusante (`.github/workflows/satelite-combustiveis.yml`).
+- **Eletricidade e hidrologia** (`satelites/eletricidade`): reservatórios do SIN (ONS) e energia elétrica no IPCA nos próximos 3 meses (`.github/workflows/satelite-eletricidade.yml`).
 - **Conjunto de estimativas do hiato** (`satelites/hiato`): QPM, QPM multivariado, HP, utilização da capacidade e desemprego, com a faixa entre eles, a revisão na ponta e o teste de cada medida na previsão do núcleo. Roda depois de cada rodada (`.github/workflows/satelite-hiato.yml`).
 - **Risco de recessão** (`satelites/recessao`): chance de recessão no trimestre seguinte e em 4 trimestres por logits com PIB e confiança do consumidor, com as recessões do Codace e escore de Brier fora da amostra (`.github/workflows/satelite-recessao.yml`).
 - **Economia global além dos EUA** (`satelites/mundo`): PIB e inflação de China, área do euro e mundo pelo WEO do FMI e dados recentes da área do euro pelo FRED; premissa, sem tunes (`.github/workflows/satelite-mundo.yml`).

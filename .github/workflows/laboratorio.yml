@@ -67,6 +67,12 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -m satelites.mundo.rodar --forcar
+      - name: Satélite de petróleo
+        run: python -m satelites.petroleo.rodar --forcar
+      - name: Satélite de combustíveis
+        run: python -m satelites.combustiveis.rodar --forcar
+      - name: Satélite de eletricidade
+        run: python -m satelites.eletricidade.rodar --forcar
       - name: Satélite de câmbio
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}

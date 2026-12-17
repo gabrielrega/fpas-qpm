@@ -15,6 +15,10 @@ Todos os comandos rodam na raiz do repositório.
 | `python -m satelites.copom.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--cache ARQ] [--forcar]` | Satélite Copom (`--cache` guarda ou reaproveita a coleta) |
 | `python -m satelites.trabalho.rodar [--saida DIR] [--forcar]` | Satélite de mercado de trabalho |
 | `python -m satelites.contas_externas.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--forcar]` | Satélite de contas externas |
+| `python -m satelites.petroleo.rodar [--saida DIR] [--forcar]` | Satélite de petróleo (Brent pelo STEO) |
+| `python -m satelites.combustiveis.rodar [--saida DIR] [--forcar]` | Satélite de combustíveis no Brasil |
+| `python -m satelites.eletricidade.rodar [--saida DIR] [--forcar]` | Satélite de eletricidade e hidrologia |
+| `python -m analises.teste_energia` | Calibração e teste do bloco de petróleo (ADR 0056) |
 | `python -m satelites.hiato.rodar [--saida DIR] [--forcar]` | Conjunto de estimativas do hiato (lê a vintage mais recente) |
 | `python -m satelites.recessao.rodar [--saida DIR] [--forcar]` | Risco de recessão |
 | `python -m satelites.mundo.rodar [--saida DIR] [--forcar]` | Economia global além dos EUA |

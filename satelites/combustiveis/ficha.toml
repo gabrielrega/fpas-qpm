@@ -1,0 +1,33 @@
+chave = "combustiveis"
+nome = "Combustíveis no Brasil"
+tema = "Energia"
+pergunta = "Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao gás de botijão no IPCA?"
+frequencia = "mensal: edição nova a cada IPCA e a cada STEO"
+horizonte = "até dezembro do ano seguinte"
+agenda = "dias úteis, 10h03 de Brasília"
+modos = ["independente"]
+criterio = "passa se, com o Brent conhecido, erra menos que a média histórica na variação mensal da gasolina e do diesel no IPCA, fora da amostra"
+metodo = """
+Para gasolina, óleo diesel e gás de botijão (itens do IPCA, tabelas 1419 e 7060 do SIDRA),
+regressão mensal da variação do item na variação do Brent em reais (Brent spot da EIA vezes a
+PTAX) no mês e nos três anteriores, estimada no regime de preços atual da Petrobras (desde maio de
+2023). Projeção com o Brent observado e, adiante, o STEO da EIA, com o câmbio parado na última
+PTAX. Contribuição ao IPCA: peso do item vezes a variação.
+
+Avaliação fora da amostra desde out/2017: previsão de 1 mês com o Brent conhecido, regressão com os
+meses desde out/2016 (paridade de importação e regime atual), contra a média do mesmo período.
+"""
+
+[[variaveis]]
+nome = "Gasolina, diesel e gás de botijão no IPCA"
+unidade = "% ao mês, dezembro sobre dezembro e contribuição em p.p."
+frequencia = "mensal"
+
+[ponte]
+variaveis = []
+descricao = "Sem tunes: o efeito do petróleo no não-núcleo vem do bloco de petróleo do QPM, com o Brent do satélite de petróleo (ADR 0056)"
+
+[fontes]
+"IBGE SIDRA" = "IPCA por item (1419 e 7060): variação mensal e peso"
+"EIA" = "Brent spot diário e STEO"
+"BCB SGS" = "PTAX diária (1)"

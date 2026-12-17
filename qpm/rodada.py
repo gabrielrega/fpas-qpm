@@ -27,7 +27,7 @@ HORIZONTE = 16
 DECOMPOR_DESDE = "2015Q1"
 ARQUIVOS_MODELO = ["qpm/modelo.py", "qpm/motor.py", "qpm/leque.py", "qpm/decomposicao.py",
                    "blocos/mercado.py", "blocos/pib_nominal.py", "blocos/trabalho.py", "blocos/jusante.py",
-                   "blocos/inflacao_grupos.py", "blocos/demanda_oferta.py", "blocos/contas_fiscais.py", "blocos/juros_mercado.py", "blocos/contas_externas.py"]
+                   "blocos/inflacao_grupos.py", "blocos/demanda_oferta.py", "blocos/contas_fiscais.py", "blocos/juros_mercado.py", "blocos/contas_externas.py", "blocos/energia.py"]
 """Arquivos cujo código (sem documentação) entra na assinatura da vintage."""
 
 MOSTRAR = list(M.ROTULOS)
@@ -308,6 +308,7 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
         "variaveis": m.variaveis,
         "choques": m.choques,
         "taxas_log": M.TAXAS_LOG,
+        "niveis_log": M.NIVEIS_LOG,
         "tunaveis": M.TUNAVEIS,
         "rotulos": dict(M.ROTULOS, S="Câmbio R$/US$ (média do tri)"),
         "solucao": solucao,
@@ -397,7 +398,7 @@ def codigo_sem_documentacao(caminho: Path) -> str:
     return ast.unparse(arv)
 
 
-SATELITES_DA_RODADA = ["trabalho", "curva", "contas_externas", "safra"]
+SATELITES_DA_RODADA = ["trabalho", "curva", "contas_externas", "safra", "combustiveis"]
 """Satélites cuja última edição a rodada lê (blocos a jusante: desemprego,
 juros de mercado e contas externas). Uma edição nova deles também gera vintage
 (ADR 0047)."""

@@ -12,6 +12,7 @@ As tabelas por cliente saem de `blocos/cenarios.toml` ([ADR 0055](../adr/0055-ce
     - `inflacao_grupos.alim`, `ind`, `serv`, `adm`, `livres`;
     - `contas_fiscais.primario`, `juros`, `nominal`, `divida`, `meta_gc`, `primario_rs`;
     - `juros_mercado.pre_1a`, `pre_2a`, `pre_5a`;
-    - `contas_externas.bc`, `tc`, `idp`, `nfe`, `tc_usd`.
+    - `contas_externas.bc`, `tc`, `idp`, `nfe`, `tc_usd`;
+    - `energia.diesel`, `otto`, `carga` (crescimento, %), `diesel_nivel`, `otto_nivel`, `carga_nivel`, `gasolina_ipca`, `diesel_ipca`, `glp_ipca`.
 3. Rode `python -m pytest -q tests/test_cenarios.py`: o teste confere que toda fonte existe.
 4. Congele a rodada de novo (`python -m qpm.congelar rodadas/<arquivo>.json`) para ver a tabela no resultado, no relatório e no painel.

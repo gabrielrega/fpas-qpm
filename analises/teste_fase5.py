@@ -47,6 +47,7 @@ VARIANTES = {
     "prem_ss_725": {"params": {"prem_ss": 7.25}, "prim_ss_coerente": True},
     "prem_ss_725_prim_15": {"params": {"prem_ss": 7.25, "prim_ss": 1.5}},
     "rr_mercado": {"eqs": {"RR =": "RR = RS - E12"}},
+    "sem_petroleo": {"params": {"a_oil": 0.0}},
 }
 """Variantes: parâmetros a trocar, equações a substituir (pelo início do
 texto) e observáveis do filtro. ``prim_ss_coerente`` recalcula ``prim_ss``
@@ -118,7 +119,7 @@ def projecoes(base, sol, origens, obs=None):
     return pd.DataFrame(reg)
 
 
-def avaliar(variantes, origens=None):
+def avaliar(variantes, origens=None, base=None):
     """RMSE, viés e Diebold-Mariano contra o modelo em uso.
 
     Parameters
@@ -127,6 +128,8 @@ def avaliar(variantes, origens=None):
         Nomes de `VARIANTES` (``"atual"`` sempre entra).
     origens : list of pandas.Period, optional
         Padrão: 2012T4–2025T3 sem 2020–21.
+    base : pandas.DataFrame, optional
+        Base trimestral (padrão: a da vintage mais recente).
 
     Returns
     -------
@@ -134,7 +137,8 @@ def avaliar(variantes, origens=None):
         Uma linha por variante, variável e horizonte: ``rmse``, ``vies``,
         ``dm`` e ``p`` (contra ``atual``), ``n``.
     """
-    v, base = T.ler_base()
+    if base is None:
+        v, base = T.ler_base()
     covid = set(T.COVID)
     origens = origens or [o for o in pd.period_range("2012Q4", "2025Q3", freq="Q") if o in base.index and o not in covid]
     real = TI.realizados(base)

@@ -18,6 +18,8 @@ Contas feitas a partir da projeção do QPM, sem voltar para ela ([ADR 0022](../
 
 ::: blocos.contas_externas
 
+::: blocos.energia
+
 ::: blocos.cenarios
 
 ::: blocos.jusante
