@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19.1 — 2026-12-17
+
+- **Correção:** com muitos tunes, **Enviar para congelar no GitHub** falhava porque o conteúdo ia no endereço (erro "URI too long"). Acima de 6.000 caracteres, o painel copia o conteúdo e abre o editor só com o nome do arquivo; se não der para copiar, baixa o arquivo para envio pelo **Upload files**. O arquivo da rodada passou a ter um tune por linha (mais curto e com diff legível).
+
 ## 1.19.0 — 2026-12-16
 
 Fechamento da revisão geral de 16/12/2026 (ADR 0047).

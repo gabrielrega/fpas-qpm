@@ -8,6 +8,8 @@ A rodada congelada vira a projeção da casa vigente. Há dois caminhos; os dois
 2. Em **Fechar a rodada**, preencha rodada, autor e nota.
 3. Clique em **Enviar para congelar no GitHub** e confirme o commit no `main`.
 
+Com muitos tunes, a rodada não cabe no endereço do GitHub (erro "URI too long"). Nesse caso, o painel copia o conteúdo e abre o editor do GitHub só com o nome do arquivo: cole (Ctrl+V, ou tocar e colar no celular) e confirme o commit. Se o navegador não deixar copiar, o arquivo é baixado; envie-o em `rodadas/` pelo GitHub (**Add file → Upload files**).
+
 O workflow *Congelar projeção da casa* roda sozinho quando um arquivo novo chega em `rodadas/`.
 
 Sem acesso de escrita, use **Baixar o arquivo** e envie para quem tem.
