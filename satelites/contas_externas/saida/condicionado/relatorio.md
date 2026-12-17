@@ -1,6 +1,6 @@
 # Contas externas
 
-<span class='sub'>Edição 2026-T3 · condicionado (casa: 2026-12-2-gabriel-rega-202612170805.resultado.json) · balanço de pagamentos até 2026T3 · gerada em 2026-12-17 13:30 UTC</span>
+<span class='sub'>Edição 2026-T3 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · balanço de pagamentos até 2026T3 · gerada em 2026-12-17 14:46 UTC</span>
 
 > Para onde vão a conta corrente e o investimento direto, e quanto o país precisa de financiamento externo?
 
@@ -8,10 +8,10 @@
 
 - Transações correntes de −2,34% do PIB em 4 trimestres até 2026T3 (US$ −60,7 bi); investimento direto de 3,41% do PIB
 - 2026: transações correntes de −2,38% do PIB (US$ −62,1 bi; Focus US$ −60,0 bi)
-- 2027: transações correntes de −2,48% do PIB (US$ −63,3 bi; Focus US$ −58,4 bi)
-- 2028: transações correntes de −2,43% do PIB (US$ −64,7 bi; Focus US$ −62,5 bi)
-- Câmbio 10% mais depreciado melhora as transações correntes de 2028 em 0,57 p.p. do PIB pelas elasticidades
-- Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2026-12-2-gabriel-rega-202612170805.resultado.json).
+- 2027: transações correntes de −2,48% do PIB (US$ −63,2 bi; Focus US$ −58,4 bi)
+- 2028: transações correntes de −2,43% do PIB (US$ −64,4 bi; Focus US$ −62,5 bi)
+- Câmbio 10% mais depreciado melhora as transações correntes de 2028 em 0,58 p.p. do PIB pelas elasticidades
+- Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612171444.resultado.json).
 
 ![Transações correntes em 4 trimestres](grafico-1.png)
 
@@ -24,9 +24,9 @@
 | Período | Balança de bens (% PIB) | Transações correntes (% PIB) | Investimento direto (% PIB) | Necessidade de financiamento (% PIB) | Transações correntes (US$ bi) | Focus: conta corrente (US$ bi) | Focus: IDP (US$ bi) |
 |---|---|---|---|---|---|---|---|
 | 2026T3 (realizado) | 2,85 | -2,34 | 3,41 | -1,07 | -60,70 | – | – |
-| 2026 | 2,93 | -2,38 | 3,45 | -1,07 | -62,10 | -60,00 | 85,00 |
-| 2027 | 3,01 | -2,48 | 3,58 | -1,11 | -63,30 | -58,40 | 80,00 |
-| 2028 | 2,96 | -2,43 | 3,51 | -1,08 | -64,70 | -62,51 | 80,00 |
+| 2026 | 2,92 | -2,38 | 3,45 | -1,07 | -62,10 | -60,00 | 85,00 |
+| 2027 | 3,02 | -2,48 | 3,59 | -1,11 | -63,20 | -58,40 | 80,00 |
+| 2028 | 2,97 | -2,43 | 3,52 | -1,09 | -64,40 | -62,51 | 80,00 |
 
 *Projeção central: cada fluxo repete a razão ao PIB em dólares do mesmo trimestre do ano anterior; o PIB em dólares segue o câmbio e o PIB nominal da casa. Necessidade de financiamento = − transações correntes − investimento direto.*
 
@@ -34,8 +34,8 @@
 
 | Choque | Transações correntes (p.p. do PIB) | Balança de bens (p.p. do PIB) |
 |---|---|---|
-| câmbio 10% mais depreciado | 0,57 | 0,57 |
-| PIB 1 p.p. maior | -1,35 | -1,37 |
+| câmbio 10% mais depreciado | 0,58 | 0,57 |
+| PIB 1 p.p. maior | -1,36 | -1,37 |
 | commodities 10% mais caras | 1,26 | 1,26 |
 
 *Pelas elasticidades de exportações (IC-Br em dólares) e importações (atividade e câmbio), em relação à projeção com as mesmas premissas. As elasticidades pioraram a projeção fora da amostra: valem como ordem de grandeza.*
