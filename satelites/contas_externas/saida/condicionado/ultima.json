@@ -3,21 +3,21 @@
  "nome": "Contas externas",
  "edicao": "2026-T3",
  "modo": "condicionado",
- "casa": "2026-12-gabriel-rega-202612170754.resultado.json",
+ "casa": "2026-12-2-gabriel-rega-202612170805.resultado.json",
  "origem": "balanço de pagamentos até 2026T3",
  "chave": {
   "tri": "2026Q3",
   "focus": "2026-12-11",
-  "casa": "2026-12-gabriel-rega-202612170754.resultado.json"
+  "casa": "2026-12-2-gabriel-rega-202612170805.resultado.json"
  },
- "gerado_em": "2026-12-17T07:56:41+00:00",
+ "gerado_em": "2026-12-17T08:07:35+00:00",
  "resumo": [
   "Transações correntes de −2,34% do PIB em 4 trimestres até 2026T3 (US$ −60,7 bi); investimento direto de 3,41% do PIB",
   "2026: transações correntes de −2,38% do PIB (US$ −62,1 bi; Focus US$ −60,0 bi)",
   "2027: transações correntes de −2,48% do PIB (US$ −63,3 bi; Focus US$ −58,4 bi)",
   "2028: transações correntes de −2,43% do PIB (US$ −64,7 bi; Focus US$ −62,5 bi)",
   "Câmbio 10% mais depreciado melhora as transações correntes de 2028 em 0,57 p.p. do PIB pelas elasticidades",
-  "Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612170754.resultado.json)."
+  "Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2026-12-2-gabriel-rega-202612170805.resultado.json)."
  ],
  "tabelas": [
   {
@@ -407,10 +407,10 @@
   "ultimo": "2026Q3",
   "coef": {
    "ax": 4.018754975162094,
-   "bx": 0.795357689700108,
-   "am": -1.41053582411469,
-   "bm": 4.399421429279539,
-   "cm": -0.18684512206994075,
+   "bx": 0.7953576897001079,
+   "am": -1.4105358241147008,
+   "bm": 4.399421429279543,
+   "cm": -0.1868451220699405,
    "r2x": 0.6268192842319359,
    "r2m": 0.6840775812981499
   },

@@ -1,6 +1,6 @@
 # Contas externas
 
-<span class='sub'>Edição 2026-T3 · condicionado (casa: 2026-12-gabriel-rega-202612170754.resultado.json) · balanço de pagamentos até 2026T3 · gerada em 2026-12-17 07:56 UTC</span>
+<span class='sub'>Edição 2026-T3 · condicionado (casa: 2026-12-2-gabriel-rega-202612170805.resultado.json) · balanço de pagamentos até 2026T3 · gerada em 2026-12-17 08:07 UTC</span>
 
 > Para onde vão a conta corrente e o investimento direto, e quanto o país precisa de financiamento externo?
 
@@ -11,7 +11,7 @@
 - 2027: transações correntes de −2,48% do PIB (US$ −63,3 bi; Focus US$ −58,4 bi)
 - 2028: transações correntes de −2,43% do PIB (US$ −64,7 bi; Focus US$ −62,5 bi)
 - Câmbio 10% mais depreciado melhora as transações correntes de 2028 em 0,57 p.p. do PIB pelas elasticidades
-- Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612170754.resultado.json).
+- Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2026-12-2-gabriel-rega-202612170805.resultado.json).
 
 ![Transações correntes em 4 trimestres](grafico-1.png)
 
