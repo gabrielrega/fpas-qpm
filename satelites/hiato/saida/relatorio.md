@@ -1,6 +1,6 @@
 # Conjunto de estimativas do hiato
 
-<span class='sub'>Edição 2026-12-17-6 · independente · vintage 2026-12-17-6 · gerada em 2026-12-17 13:24 UTC</span>
+<span class='sub'>Edição 2026-12-17-7 · independente · vintage 2026-12-17-7 · gerada em 2026-12-17 13:26 UTC</span>
 
 > O hiato do filtro do QPM está coerente com outras medidas?
 
@@ -27,7 +27,7 @@
 | Mediana | 1,05 | 0,73 | 0,20 | 0,56 | 0,95 | 0,48 |
 | Máximo | 2,50 | 2,64 | 2,16 | 2,68 | 2,64 | 1,89 |
 
-*%, com a base da vintage 2026-12-17-6. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.*
+*%, com a base da vintage 2026-12-17-7. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.*
 
 **Revisão das medidas**
 
@@ -72,7 +72,7 @@ final.
 
 ## Fontes
 
-- **Base do QPM**: vintages/2026-12-17-6/base.csv
+- **Base do QPM**: vintages/2026-12-17-7/base.csv
 
 ## Conjunto de informação
 
