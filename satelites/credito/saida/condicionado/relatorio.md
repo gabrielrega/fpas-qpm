@@ -1,6 +1,6 @@
 # Crédito e condições financeiras
 
-<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612170754.resultado.json) · crédito até 10/2026 · gerada em 2026-12-17 07:56 UTC</span>
+<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-2-gabriel-rega-202612170805.resultado.json) · crédito até 10/2026 · gerada em 2026-12-17 08:07 UTC</span>
 
 > As condições financeiras estão apertando além da Selic, e para onde vai o spread do crédito?
 
@@ -9,7 +9,7 @@
 - Spread médio de 21,2 p.p. em 2026T3; condições financeiras apertadas (ICF 1,37 d.p.; além da Selic, 0,33)
 - Inadimplência de 4,97% e concessões reais 5,8% em 4 trimestres
 - Spread projetado de 19,9 p.p. em 2027T3 e 19,7 p.p. em 2028T3, com a Selic da casa indo a 11,29%
-- Condicionado à Selic da projeção da casa (2026-12-gabriel-rega-202612170754.resultado.json).
+- Condicionado à Selic da projeção da casa (2026-12-2-gabriel-rega-202612170805.resultado.json).
 
 ![Spread médio do crédito](grafico-1.png)
 
