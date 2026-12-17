@@ -1,0 +1,47 @@
+chave = "atividade"
+nome = "Atividade de alta frequência"
+tema = "Atividade"
+pergunta = "O que os dados mensais e diários que saem antes do IBC-Br dizem da atividade?"
+frequencia = "diária: edição nova a cada indicador novo"
+horizonte = "os meses sem IBC-Br até o fim do trimestre corrente"
+agenda = "dias úteis, 9h53 de Brasília"
+modos = ["independente"]
+criterio = "passa se a ponte com diesel e veículos erra menos que o passeio aleatório (a última variação divulgada do IBC-Br) a 1 e a 2 meses, fora da amostra"
+metodo = """
+Indicadores que saem antes do IBC-Br: vendas de diesel e de gasolina C mais etanol hidratado (ANP,
+dados abertos), produção de veículos (Anfavea) e emplacamentos (Fenabrave), pelo SGS, e a carga
+de energia diária do ONS. Tudo em variação sobre o mesmo mês do ano anterior, sem ajuste sazonal,
+com a variação dos dias úteis (feriados nacionais) como controle.
+
+Nowcast do IBC-Br sem ajuste (variação sobre o mesmo mês do ano anterior) por pontes diretas, uma
+por horizonte h (meses desde o último IBC-Br): y_t = a + ρ·y_{t−h} + c·dias úteis + b'x_t, por MQO
+desde 2004 sem 2020–21. Em cada mês, usa o modelo mais completo cujos indicadores já saíram: diesel
+e veículos; veículos e emplacamentos; ou só o autorregressivo.
+
+Índice de difusão: parcela dos cinco indicadores com a média de 3 meses da variação em 12 meses
+positiva. A carga de energia é um monitor: anda com a temperatura e não melhora a ponte.
+"""
+
+[[variaveis]]
+nome = "IBC-Br sem ajuste"
+unidade = "% sobre o mesmo mês do ano anterior"
+frequencia = "mensal"
+
+[[variaveis]]
+nome = "Índice de difusão"
+unidade = "% dos indicadores em alta"
+frequencia = "mensal"
+
+[[variaveis]]
+nome = "Carga de energia"
+unidade = "% sobre a mesma semana do ano anterior, média de 4 semanas"
+frequencia = "semanal"
+
+[ponte]
+variaveis = []
+descricao = "Sem tunes: no teste, completar o IBC-Br dessazonalizado com estes indicadores não melhorou o PIB do trimestre em relação ao autorregressivo do satélite de PIB"
+
+[fontes]
+"BCB SGS" = "IBC-Br sem ajuste (24363), produção de veículos da Anfavea (1373), emplacamentos da Fenabrave (7384)"
+"ANP" = "vendas de combustíveis pelas distribuidoras (dados abertos)"
+"ONS" = "carga de energia diária por subsistema (dados abertos)"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.22.0 — 2026-12-17
+
+Fase 4 concluída: satélite de atividade de alta frequência (ADR 0050).
+
+- **Satélite de atividade** (`satelites/atividade`): nowcast mensal do IBC-Br sem ajuste (variação anual) por pontes diretas com vendas de diesel (ANP), produção de veículos (Anfavea) e emplacamentos (Fenabrave), mais os dias úteis; o mês pendente usa o modelo mais completo com dado. Índice de difusão de cinco indicadores e carga de energia semanal do ONS.
+- **Avaliação fora da amostra** desde 2012: RMSE a 1 mês de 1,21 p.p. (diesel e veículos) contra 2,28 do passeio aleatório; a 2 meses, 1,39 contra 2,20.
+- **Sem ligação com o satélite de PIB:** completar o IBC-Br dessazonalizado com estes indicadores não melhorou o trimestre em relação ao autorregressivo atual.
+- `atividade_modelo.dias_uteis`: dias úteis com os feriados nacionais (inclusive carnaval, Sexta-Feira Santa e Corpus Christi).
+
 ## 1.21.0 — 2026-12-17
 
 Fase 4: satélite de safra e PIB agro (ADR 0049).

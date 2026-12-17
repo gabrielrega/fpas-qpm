@@ -39,7 +39,7 @@ COMPONENTES = {
 }
 """Componente: rótulo, série do SGS (índice dessazonalizado) e regressores além da constante."""
 
-SATELITE_SAFRA = Path(__file__).resolve().parent.parent / "satelites" / "safra" / "saida" / "independente" / "ultima.json"
+SATELITE_SAFRA = Path(__file__).resolve().parent.parent / "satelites" / "safra" / "saida" / "ultima.json"
 """Última edição do satélite de safra."""
 
 INICIO = "2005Q1"
