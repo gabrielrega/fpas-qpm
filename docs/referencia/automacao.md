@@ -10,6 +10,9 @@ Horários em Brasília (os crons estão em UTC). Cada workflow que grava no repo
 | Satélite Copom | `satelite-copom.yml` | dias úteis, 10h47; push em `satelites/copom/` ou `fpas/`; depois de cada congelamento | edição nova a cada semana de Focus ou reunião (independente) e a cada casa nova (condicionada) |
 | Satélite trabalho | `satelite-trabalho.yml` | dias úteis, 10h57; push em `satelites/trabalho/` ou `fpas/` | edição nova a cada PNAD ou Novo Caged |
 | Satélite de contas externas | `satelite-contas-externas.yml` | dias úteis, 11h43; push em `satelites/contas_externas/`, `blocos/contas_externas.py` ou `fpas/`; depois de cada congelamento | edição nova a cada trimestre do balanço de pagamentos (independente) e a cada casa nova (condicionada) |
+| Satélite de hiato | `satelite-hiato.yml` | ao fim de cada rodada automática; push em `satelites/hiato/` ou `fpas/` | edição nova a cada vintage |
+| Satélite de recessão | `satelite-recessao.yml` | dias úteis, 11h53; push em `satelites/recessao/` ou `fpas/` | edição nova a cada dado de confiança ou PIB |
+| Satélite de economia global | `satelite-mundo.yml` | dias úteis, 11h23; push em `satelites/mundo/` ou `fpas/` | edição nova a cada WEO ou dado da área do euro |
 | Satélite de atividade | `satelite-atividade.yml` | dias úteis, 9h53; push em `satelites/atividade/` ou `fpas/` | edição nova a cada indicador novo (ANP, Anfavea, Fenabrave, ONS, IBC-Br) |
 | Satélite de safra | `satelite-safra.yml` | dias úteis, 10h13; push em `satelites/safra/` ou `fpas/` | edição nova a cada LSPA ou contas trimestrais |
 | Satélite de commodities e IGPs | `satelite-igp.yml` | dias úteis, 11h31; push em `satelites/igp/` ou `fpas/`; depois de cada congelamento | edição nova a cada IGP-M (independente) e a cada casa nova (condicionada) |

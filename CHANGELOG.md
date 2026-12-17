@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.23.0 — 2026-12-17
+
+Fase 5: satélites de hiato, recessão e economia global (ADRs 0051 a 0053).
+
+- **Conjunto de estimativas do hiato** (`satelites/hiato`): cinco medidas (QPM, multivariado, HP, NUCI, desemprego), faixa, revisão na ponta e teste na previsão do núcleo. Nenhuma bate a média histórica na previsão da variação do núcleo em 4 trimestres; a NUCI é a que menos revisa (0,99 p.p. contra 1,46 do QPM).
+- **Risco de recessão** (`satelites/recessao`): logits com as recessões do Codace; Brier fora da amostra de 0,128 contra 0,180 da frequência no trimestre seguinte e 0,224 contra 0,243 em 4 trimestres.
+- **Economia global além dos EUA** (`satelites/mundo`): WEO do FMI para China, área do euro, mundo e EUA, e dados recentes da área do euro pelo FRED; premissa.
+
 ## 1.22.0 — 2026-12-17
 
 Fase 4 concluída: satélite de atividade de alta frequência (ADR 0050).

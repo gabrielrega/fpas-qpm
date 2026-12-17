@@ -86,7 +86,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 | Câmbio | O real se moveu por risco doméstico ou pelo dólar global? Que trajetória projetar? | Feito na 1.5.0: BVAR diário de decomposição (Evans e Gomez, FMI, 2026) em Python; na 1.20.0, opções de projeção (passeio, a termo, BEER, combinação) e BEER como tendência (ADR 0048). A seguir: BEER multilateral e fundamentos projetados | PTAX, juros e demais séries públicas do modelo; Funcex, posição de investimento internacional, PNAD | `S`, `PREM`, `L_Z_BAR` | 1 |
 | Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Parte feita na 1.13.0 (`satelites/igp`): IC-Br em reais e em dólares, passeio aleatório nos preços; curvas do Banco Mundial e da EIA e termos de troca ficam para depois | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 4 |
 | Contas externas | Para onde vão conta corrente e investimento direto? | Feito na 1.14.0: razões ao PIB em dólares paradas, elasticidades a atividade, câmbio e commodities só como sensibilidade (pioraram a projeção) | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 4 |
-| Economia global além dos EUA | Como estão China e área do euro? | Premissas oficiais (FMI, BCE) e nowcast simples da China | FMI (WEO), BCE, FRED | futuro bloco global | 5 |
+| Economia global além dos EUA | Como estão China e área do euro? | Feito na 1.23.0 (`satelites/mundo`, ADR 0053): WEO do FMI e dados recentes da área do euro; nowcast da China fica para depois | FMI (WEO), FRED | futuro bloco global | 5 |
 
 ### Fiscal
 
@@ -106,8 +106,8 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Conjunto de estimativas do hiato | O hiato do filtro está coerente com outras medidas? | Função de produção, filtro multivariado (já testado), NUCI e mercado de trabalho, mostrados como faixa | IBGE, BCB (NUCI) | conferência de `L_GDP_GAP` | 5 |
-| Risco de recessão | Qual a chance de recessão em 4 trimestres? | Probit com curva de juros, crédito e indicadores antecedentes; datação do Codace como referência | Anbima, BCB, Codace | — | 5 |
+| Conjunto de estimativas do hiato | O hiato do filtro está coerente com outras medidas? | Feito na 1.23.0 (ADR 0051): QPM, multivariado, HP, NUCI e desemprego como faixa, com revisão e teste na previsão do núcleo; função de produção fica para depois | IBGE, BCB (NUCI) | conferência de `L_GDP_GAP` | 5 |
+| Risco de recessão | Qual a chance de recessão em 4 trimestres? | Feito na 1.23.0 (ADR 0052): logits com PIB e confiança do consumidor, Brier fora da amostra; a curva de juros não ajudou | BCB, Codace | — | 5 |
 
 ## Blocos centrais
 

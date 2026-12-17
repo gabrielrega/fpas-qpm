@@ -167,5 +167,8 @@ nav:
       - adr/0048-opcoes-de-projecao-do-cambio.md
       - adr/0049-satelite-de-safra.md
       - adr/0050-satelite-de-atividade.md
+      - adr/0051-satelite-de-hiato.md
+      - adr/0052-satelite-de-recessao.md
+      - adr/0053-satelite-de-economia-global.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md
