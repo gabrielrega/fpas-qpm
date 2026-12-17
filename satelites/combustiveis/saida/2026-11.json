@@ -10,7 +10,7 @@
   "steo": "03/12/2026",
   "brent": "2026-12"
  },
- "gerado_em": "2026-12-17T13:38:49+00:00",
+ "gerado_em": "2026-12-17T14:23:23+00:00",
  "resumo": [
   "Gasolina: +1,0% em 2027",
   "Óleo diesel: −7,6% em 2027",
@@ -410,10 +410,10 @@
   }
  },
  "fontes": {
-  "IPCA 1419 v63": "IBGE SIDRA 1419",
-  "IPCA 7060 v63": "IBGE SIDRA 7060",
-  "IPCA 1419 v66": "IBGE SIDRA 1419",
-  "IPCA 7060 v66": "IBGE SIDRA 7060",
+  "IPCA 1419 v63": "IBGE SIDRA 1419, cópia local até 201912 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1419/n1/all/v/63/p/all/c315/7657,7659,7482: HTTP Error 403: Forbidden)",
+  "IPCA 7060 v63": "IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63/p/all/c315/7657,7659,7482: HTTP Error 403: Forbidden)",
+  "IPCA 1419 v66": "IBGE SIDRA 1419, cópia local até 201912 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1419/n1/all/v/66/p/all/c315/7657,7659,7482: HTTP Error 403: Forbidden)",
+  "IPCA 7060 v66": "IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/66/p/all/c315/7657,7659,7482: HTTP Error 403: Forbidden)",
   "Brent": "EIA, Brent spot (RBRTE), cópia local até 15/12/2026 (download falhou: `Import python-calamine` failed.  Use pip, conda, or your preferred package management tool to install the python-calamine package.)",
   "PTAX": "BCB SGS 1, cópia local até 16/12/2026 (download falhou: SGS 1: resposta inválida em todas as tentativas)",
   "STEO": "EIA STEO, cópia local (download falhou: `Import openpyxl` failed.  Use pip, conda, or your preferred package management tool to install the openpyxl package.)"

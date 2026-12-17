@@ -1,6 +1,6 @@
 # Combustíveis no Brasil
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-17 13:38 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-17 14:23 UTC</span>
 
 > Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao gás de botijão no IPCA?
 
@@ -72,10 +72,10 @@ meses desde out/2016 (paridade de importação e regime atual), contra a média 
 
 ## Fontes
 
-- **IPCA 1419 v63**: IBGE SIDRA 1419
-- **IPCA 7060 v63**: IBGE SIDRA 7060
-- **IPCA 1419 v66**: IBGE SIDRA 1419
-- **IPCA 7060 v66**: IBGE SIDRA 7060
+- **IPCA 1419 v63**: IBGE SIDRA 1419, cópia local até 201912 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1419/n1/all/v/63/p/all/c315/7657,7659,7482: HTTP Error 403: Forbidden)
+- **IPCA 7060 v63**: IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63/p/all/c315/7657,7659,7482: HTTP Error 403: Forbidden)
+- **IPCA 1419 v66**: IBGE SIDRA 1419, cópia local até 201912 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1419/n1/all/v/66/p/all/c315/7657,7659,7482: HTTP Error 403: Forbidden)
+- **IPCA 7060 v66**: IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/66/p/all/c315/7657,7659,7482: HTTP Error 403: Forbidden)
 - **Brent**: EIA, Brent spot (RBRTE), cópia local até 15/12/2026 (download falhou: `Import python-calamine` failed.  Use pip, conda, or your preferred package management tool to install the python-calamine package.)
 - **PTAX**: BCB SGS 1, cópia local até 16/12/2026 (download falhou: SGS 1: resposta inválida em todas as tentativas)
 - **STEO**: EIA STEO, cópia local (download falhou: `Import openpyxl` failed.  Use pip, conda, or your preferred package management tool to install the openpyxl package.)

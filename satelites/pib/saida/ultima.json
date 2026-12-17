@@ -13,7 +13,7 @@
    "pmc": 1
   }
  },
- "gerado_em": "2026-12-17T13:34:08+00:00",
+ "gerado_em": "2026-12-17T13:57:55+00:00",
  "resumo": [
   "PIB do 2026T4: +0,17% contra o trimestre anterior (bridge v2), banda de 90% de -0,96 a 1,30",
   "Equivale a 1,15% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 1,00% (sem ajuste)",
@@ -364,7 +364,7 @@
   "SGS 24364": "BCB SGS 24364",
   "SGS 28503": "BCB SGS 28503",
   "SGS 28473": "BCB SGS 28473",
-  "IMFNow": "GitHub gabrielrega/imfnow-teste@resultados/rodada-bridge-48972683108"
+  "IMFNow": "cópia local de gabrielrega/imfnow-teste/rodada-bridge-48972683108 (download falhou: falha ao baixar https://api.github.com/repos/gabrielrega/imfnow-teste/git/trees/resultados?recursive=1: HTTP Error 403: rate limit exceeded)"
  },
  "avisos": [],
  "dados": {

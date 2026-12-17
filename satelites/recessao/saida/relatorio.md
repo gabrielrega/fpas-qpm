@@ -1,6 +1,6 @@
 # Risco de recessão
 
-<span class='sub'>Edição 2026Q4 · independente · dados até 2026Q4 · gerada em 2026-12-17 13:24 UTC</span>
+<span class='sub'>Edição 2026Q4 · independente · dados até 2026Q4 · gerada em 2026-12-17 14:20 UTC</span>
 
 > Qual a chance de o Brasil estar em recessão no próximo trimestre e nos próximos quatro?
 

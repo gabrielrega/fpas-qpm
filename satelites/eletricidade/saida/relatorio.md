@@ -1,6 +1,6 @@
 # Eletricidade e hidrologia
 
-<span class='sub'>Edição 2026-12-15 · independente · EAR até 15/12/2026 · gerada em 2026-12-17 13:38 UTC</span>
+<span class='sub'>Edição 2026-12-15 · independente · EAR até 15/12/2026 · gerada em 2026-12-17 14:24 UTC</span>
 
 > Como estão os reservatórios e quanto a energia elétrica deve pesar no IPCA nos próximos meses?
 
@@ -57,10 +57,10 @@ bônus de Itaipu, contas de compensação) pesa mais que a hidrologia, e o ganho
 ## Fontes
 
 - **EAR**: ONS, EAR diária por subsistema
-- **IPCA 1419 v63**: IBGE SIDRA 1419
-- **IPCA 7060 v63**: IBGE SIDRA 7060
-- **IPCA 1419 v66**: IBGE SIDRA 1419
-- **IPCA 7060 v66**: IBGE SIDRA 7060
+- **IPCA 1419 v63**: IBGE SIDRA 1419, cópia local até 201912 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1419/n1/all/v/63/p/all/c315/7485: HTTP Error 403: Forbidden)
+- **IPCA 7060 v63**: IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63/p/all/c315/7485: HTTP Error 403: Forbidden)
+- **IPCA 1419 v66**: IBGE SIDRA 1419, cópia local até 201912 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1419/n1/all/v/66/p/all/c315/7485: HTTP Error 403: Forbidden)
+- **IPCA 7060 v66**: IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/66/p/all/c315/7485: HTTP Error 403: Forbidden)
 
 ## Conjunto de informação
 
