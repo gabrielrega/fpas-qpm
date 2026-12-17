@@ -1,6 +1,6 @@
 # Copom
 
-<span class='sub'>Edição 2026-12-11 · condicionado (casa: 2026-12-gabriel-rega-202612170754.resultado.json) · meta até R8/2026; Focus de 11/12/2026 · gerada em 2026-12-17 07:57 UTC</span>
+<span class='sub'>Edição 2026-12-11 · condicionado (casa: 2026-12-2-gabriel-rega-202612170805.resultado.json) · meta até R8/2026; Focus de 11/12/2026 · gerada em 2026-12-17 08:07 UTC</span>
 
 > O que o Copom faz nas próximas reuniões, e o que isso dá de Selic média por trimestre?
 
@@ -10,7 +10,7 @@
 - Meta mediana de 11,50% depois da R8/2027 (média simulada 11,41%, faixa de 90% de 8,75 a 14,00)
 - Selic efetiva média de 13,51% em 2027T1
 - Focus para a R8/2027: 13,00%
-- Condicionado à expectativa de inflação e à atividade da projeção da casa (2026-12-gabriel-rega-202612170754.resultado.json).
+- Condicionado à expectativa de inflação e à atividade da projeção da casa (2026-12-2-gabriel-rega-202612170805.resultado.json).
 
 ![Meta Selic por reunião](grafico-1.png)
 
