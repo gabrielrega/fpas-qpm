@@ -59,6 +59,14 @@ jobs:
         run: python -m satelites.safra.rodar --forcar
       - name: Satélite de atividade
         run: python -m satelites.atividade.rodar --forcar
+      - name: Satélite de hiato
+        run: python -m satelites.hiato.rodar --forcar
+      - name: Satélite de recessão
+        run: python -m satelites.recessao.rodar --forcar
+      - name: Satélite de economia global
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -m satelites.mundo.rodar --forcar
       - name: Satélite de câmbio
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}

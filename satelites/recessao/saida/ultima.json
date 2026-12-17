@@ -1,0 +1,369 @@
+{
+ "satelite": "recessao",
+ "nome": "Risco de recessão",
+ "edicao": "2026Q4",
+ "modo": "independente",
+ "casa": null,
+ "origem": "dados até 2026Q4",
+ "chave": {
+  "ultimo": {
+   "pib": "2026Q3",
+   "confianca": "2026Q4",
+   "dselic": "2026Q4"
+  }
+ },
+ "gerado_em": "2026-12-17T09:53:03+00:00",
+ "resumo": [
+  "Chance de recessão no trimestre seguinte: 14% (frequência histórica 18%), com dados de 2026Q3",
+  "Chance de recessão em algum dos 4 trimestres seguintes: 30% (frequência histórica 33%), com dados de 2026Q4"
+ ],
+ "tabelas": [
+  {
+   "chave": "probabilidade",
+   "titulo": "Probabilidade de recessão",
+   "colunas": [
+    "Evento",
+    "Com dados de",
+    "Probabilidade (%)",
+    "Frequência histórica (%)"
+   ],
+   "linhas": [
+    [
+     "Recessão no trimestre seguinte",
+     "2026Q3",
+     14.321115392966918,
+     18.181818181818183
+    ],
+    [
+     "Recessão em algum dos 4 trimestres seguintes",
+     "2026Q4",
+     30.329341708455708,
+     32.71028037383177
+    ]
+   ],
+   "nota": "Logits estimados com as recessões do Codace desde 1999.",
+   "decimais": 0
+  },
+  {
+   "chave": "coeficientes",
+   "titulo": "Coeficientes dos logits",
+   "colunas": [
+    "Horizonte",
+    "Termo",
+    "Coeficiente"
+   ],
+   "linhas": [
+    [
+     "1 trimestre",
+     "const",
+     -1.1288547463853857
+    ],
+    [
+     "1 trimestre",
+     "pib",
+     -0.24007627580161117
+    ],
+    [
+     "1 trimestre",
+     "confianca",
+     -0.04216720847665421
+    ],
+    [
+     "4 trimestres",
+     "const",
+     -0.6609756017180326
+    ],
+    [
+     "4 trimestres",
+     "confianca",
+     -0.051047572052820095
+    ]
+   ],
+   "nota": "pib: crescimento em 4 trimestres, %; confianca: 100·Δ4 log da confiança do consumidor.",
+   "decimais": 3
+  }
+ ],
+ "graficos": [
+  {
+   "chave": "historico",
+   "titulo": "Probabilidade de recessão em 4 trimestres, na hora",
+   "x": [
+    "2012Q1",
+    "2012Q2",
+    "2012Q3",
+    "2012Q4",
+    "2013Q1",
+    "2013Q2",
+    "2013Q3",
+    "2013Q4",
+    "2014Q1",
+    "2014Q2",
+    "2014Q3",
+    "2014Q4",
+    "2015Q1",
+    "2015Q2",
+    "2015Q3",
+    "2015Q4",
+    "2016Q1",
+    "2016Q2",
+    "2016Q3",
+    "2016Q4",
+    "2017Q1",
+    "2017Q2",
+    "2017Q3",
+    "2017Q4",
+    "2018Q1",
+    "2018Q2",
+    "2018Q3",
+    "2018Q4",
+    "2019Q1",
+    "2019Q2",
+    "2019Q3",
+    "2019Q4",
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q2",
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3"
+   ],
+   "series": [
+    {
+     "nome": "probabilidade",
+     "valores": [
+      37.3,
+      35.4,
+      35.0,
+      34.1,
+      34.0,
+      34.4,
+      34.5,
+      33.8,
+      33.1,
+      40.3,
+      43.3,
+      48.2,
+      51.7,
+      55.6,
+      70.3,
+      72.4,
+      66.0,
+      45.0,
+      19.7,
+      15.2,
+      19.2,
+      25.6,
+      44.4,
+      49.7,
+      32.3,
+      36.7,
+      38.7,
+      27.8,
+      26.4,
+      32.8,
+      30.1,
+      39.5,
+      47.8,
+      59.6,
+      54.3,
+      53.3,
+      58.5,
+      40.0,
+      33.6,
+      42.7,
+      52.9,
+      43.1,
+      46.5,
+      31.9,
+      20.0,
+      20.7,
+      19.7,
+      25.5,
+      31.1,
+      34.3,
+      41.1,
+      46.7,
+      53.9,
+      55.7,
+      55.3
+     ]
+    },
+    {
+     "nome": "em recessão (Codace)",
+     "valores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      100.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "estilo": "barras",
+     "cor": "#d9dde0"
+    }
+   ],
+   "unidade": "%",
+   "nota": "Probabilidade estimada em cada origem só com o que se sabia."
+  }
+ ],
+ "avaliacao": {
+  "status": "passa",
+  "aprovado": true,
+  "criterio": "passa se o escore de Brier dos dois logits fica abaixo do da frequência histórica de recessões, fora da amostra",
+  "tabela": {
+   "titulo": "Avaliação fora da amostra",
+   "colunas": [
+    "Horizonte",
+    "Brier do modelo",
+    "Brier da frequência",
+    "Origens",
+    "Origens com recessão à frente"
+   ],
+   "linhas": [
+    [
+     "1 trimestre",
+     0.12837358780641284,
+     0.18025579776481185,
+     58,
+     13
+    ],
+    [
+     "4 trimestres",
+     0.22419754469846337,
+     0.2434161734730603,
+     55,
+     19
+    ]
+   ],
+   "nota": "Origens trimestrais desde 2012Q1; logit reestimado só com os alvos já conhecidos. Com tão poucas recessões, o ganho é modesto e incerto.",
+   "unidade": "escore de Brier"
+  }
+ },
+ "sugestoes": [],
+ "informacao": {
+  "pib": {
+   "ultimo": "2026-07-01",
+   "n": 111,
+   "hash": "a4404eba2800"
+  },
+  "confianca": {
+   "ultimo": "2026-10-01",
+   "n": 107,
+   "hash": "1f68b03827e5"
+  },
+  "dselic": {
+   "ultimo": "2026-10-01",
+   "n": 112,
+   "hash": "a6a1efed1017"
+  }
+ },
+ "fontes": {
+  "SGS 22109": "BCB SGS 22109",
+  "SGS 4393": "BCB SGS 4393",
+  "SGS 4189": "BCB SGS 4189"
+ },
+ "avisos": [],
+ "dados": {
+  "atual": {
+   "1": {
+    "trimestre": "2026Q3",
+    "prob": 0.14321115392966918,
+    "coef": {
+     "const": -1.1288547463853857,
+     "pib": -0.24007627580161117,
+     "confianca": -0.04216720847665421
+    },
+    "freq": 0.18181818181818182
+   },
+   "4": {
+    "trimestre": "2026Q4",
+    "prob": 0.3032934170845571,
+    "coef": {
+     "const": -0.6609756017180326,
+     "confianca": -0.051047572052820095
+    },
+    "freq": 0.32710280373831774
+   }
+  },
+  "avaliacao": {
+   "1": {
+    "brier": 0.12837358780641284,
+    "brier_freq": 0.18025579776481185,
+    "n": 58,
+    "recessoes": 13
+   },
+   "4": {
+    "brier": 0.22419754469846337,
+    "brier_freq": 0.2434161734730603,
+    "n": 55,
+    "recessoes": 19
+   }
+  }
+ }
+}

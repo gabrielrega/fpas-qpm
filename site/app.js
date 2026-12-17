@@ -241,7 +241,7 @@ async function carregarSatelites() {
     if (!ed.independente) ed.independente = await json(`data/satelites/${info.chave}.json`).catch(() => null); // formato antigo
     if (ed.independente || ed.condicionado) SATS.push({ chave: info.chave, info, ficha, ed });
   }));
-  const ordem = ["ipca", "pib", "atividade", "trabalho", "copom", "cambio", "credito", "curva", "igp", "safra", "contas_externas", "fiscal", "externo"];
+  const ordem = ["ipca", "pib", "atividade", "trabalho", "copom", "cambio", "credito", "curva", "igp", "safra", "contas_externas", "fiscal", "externo", "mundo", "hiato", "recessao"];
   SATS.sort((a, b) => ((ordem.indexOf(a.chave) + 1) || 99) - ((ordem.indexOf(b.chave) + 1) || 99) || a.chave.localeCompare(b.chave));
   USO_SAT = await json("data/avaliacoes/satelites.json").catch(() => ({}));
 }
@@ -727,6 +727,11 @@ function tabelaJusante() {
   tabBloco("#tabela-externas", "contas_externas", [["bc", "Balança de bens"], ["tc", "Transações correntes"], ["idp", "Investimento direto"],
     ["nfe", "Necessidade de financiamento"], ["tc_usd", "Transações correntes (US$ bi)"]]);
   tabBloco("#tabela-juros", "juros_mercado", [["pre_1a", "Prefixado 1 ano"], ["pre_2a", "Prefixado 2 anos"], ["pre_5a", "Prefixado 5 anos"]]);
+  // Cenários para clientes (blocos/cenarios.toml), só na casa congelada
+  const cen = CASA?.cenarios || {};
+  $("#cenarios-clientes").innerHTML = Object.values(cen).map((c) => `<div class="sat-sub">Cenário para clientes: ${esc(c.nome)} <span class="sutil">${esc(c.descricao)}</span></div>
+    <div class="rolagem"><table><thead><tr><th></th><th>Unidade</th>${c.anos.map((a) => `<th>${a}</th>`).join("")}</tr></thead><tbody>${
+      c.linhas.map((l) => `<tr><td>${esc(l.rotulo)}</td><td>${esc(l.unidade)}</td>${l.valores.map((v) => `<td>${ok(v) ? fmt(v, l.decimais) : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
   const ins = E.jusante_insumos || {};
   const spread = ins.pib_nominal ? `deflator = IPCA médio do ano + ${fmt(ins.pib_nominal.spread, 2)} p.p. (mediana ${ins.pib_nominal.janela.join("–")} da diferença entre deflator e IPCA médio), a partir do PIB nominal de ${ins.pib_nominal.ultimo_ano} (IBGE, via SGS)` : "";
   const sat = ins.trabalho?.satelite && Object.keys(ins.trabalho.satelite).length

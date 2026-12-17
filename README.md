@@ -95,6 +95,9 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 - **Contas externas** (`satelites/contas_externas`): balanço de pagamentos por trimestre; transações correntes, balança de bens, investimento direto e necessidade de financiamento externo até o 4º trimestre de dois anos à frente, com câmbio e PIB nominal do Focus ou da casa, e sensibilidade a câmbio, PIB e commodities. Sem tunes; alimenta o bloco a jusante de contas externas (`.github/workflows/satelite-contas-externas.yml`).
 
+- **Conjunto de estimativas do hiato** (`satelites/hiato`): QPM, QPM multivariado, HP, utilização da capacidade e desemprego, com a faixa entre eles, a revisão na ponta e o teste de cada medida na previsão do núcleo. Roda depois de cada rodada (`.github/workflows/satelite-hiato.yml`).
+- **Risco de recessão** (`satelites/recessao`): chance de recessão no trimestre seguinte e em 4 trimestres por logits com PIB e confiança do consumidor, com as recessões do Codace e escore de Brier fora da amostra (`.github/workflows/satelite-recessao.yml`).
+- **Economia global além dos EUA** (`satelites/mundo`): PIB e inflação de China, área do euro e mundo pelo WEO do FMI e dados recentes da área do euro pelo FRED; premissa, sem tunes (`.github/workflows/satelite-mundo.yml`).
 - **Atividade de alta frequência** (`satelites/atividade`): nowcast mensal do IBC-Br por vendas de diesel (ANP), produção de veículos e emplacamentos, com os dias úteis; índice de difusão e carga semanal de energia (ONS). Sem tunes (`.github/workflows/satelite-atividade.yml`).
 - **Safra e PIB agro** (`satelites/safra`): agropecuária dos quatro trimestres do ano pela estimativa mensal do LSPA (23 lavouras, pesos da PAM, calendário de colheita) e uma ponte com o valor adicionado; contribuição ao PIB. Sem tunes; alimenta a agropecuária do bloco a jusante de demanda e oferta (`.github/workflows/satelite-safra.yml`).
 - **Commodities e IGPs** (`satelites/igp`): IC-Br total e por grupo em reais e em dólares; IGP-M até dezembro do ano seguinte por uma ponte com o IC-Br em reais e o IPCA, com câmbio e IPCA do Focus ou da casa. Sem tunes (`.github/workflows/satelite-igp.yml`).
@@ -157,6 +160,10 @@ mkdocs serve
 - *Settings → Actions → General → Workflow permissions*: **Read and write**.
 - Rodar *Actions → Rodada automática → Run workflow* com "forçar" para criar a primeira vintage.
 - Recomendado: criar o secret `FRED_API_KEY` (chave gratuita em fred.stlouisfed.org). Sem ela, o pipeline usa o CSV público do FRED, que às vezes não responde a servidores do GitHub. Se a fonte falhar, a rodada usa a última cópia baixada em `dados/cache/` e registra isso nas fontes da vintage.
+
+## Cenários para clientes
+
+Desde a 1.24.0, cada rodada congelada traz tabelas anuais no formato de cada cliente (energia, varejo, crédito), montadas da casa e dos blocos a jusante e configuradas em `blocos/cenarios.toml` (ADR 0055). Aparecem no relatório da rodada e no painel.
 
 ## Limites desta versão
 

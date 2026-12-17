@@ -86,7 +86,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 | Câmbio | O real se moveu por risco doméstico ou pelo dólar global? Que trajetória projetar? | Feito na 1.5.0: BVAR diário de decomposição (Evans e Gomez, FMI, 2026) em Python; na 1.20.0, opções de projeção (passeio, a termo, BEER, combinação) e BEER como tendência (ADR 0048). A seguir: BEER multilateral e fundamentos projetados | PTAX, juros e demais séries públicas do modelo; Funcex, posição de investimento internacional, PNAD | `S`, `PREM`, `L_Z_BAR` | 1 |
 | Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Parte feita na 1.13.0 (`satelites/igp`): IC-Br em reais e em dólares, passeio aleatório nos preços; curvas do Banco Mundial e da EIA e termos de troca ficam para depois | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 4 |
 | Contas externas | Para onde vão conta corrente e investimento direto? | Feito na 1.14.0: razões ao PIB em dólares paradas, elasticidades a atividade, câmbio e commodities só como sensibilidade (pioraram a projeção) | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 4 |
-| Economia global além dos EUA | Como estão China e área do euro? | Premissas oficiais (FMI, BCE) e nowcast simples da China | FMI (WEO), BCE, FRED | futuro bloco global | 5 |
+| Economia global além dos EUA | Como estão China e área do euro? | Feito na 1.23.0 (`satelites/mundo`, ADR 0053): WEO do FMI e dados recentes da área do euro; nowcast da China fica para depois | FMI (WEO), FRED | futuro bloco global | 5 |
 
 ### Fiscal
 
@@ -106,8 +106,8 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Conjunto de estimativas do hiato | O hiato do filtro está coerente com outras medidas? | Função de produção, filtro multivariado (já testado), NUCI e mercado de trabalho, mostrados como faixa | IBGE, BCB (NUCI) | conferência de `L_GDP_GAP` | 5 |
-| Risco de recessão | Qual a chance de recessão em 4 trimestres? | Probit com curva de juros, crédito e indicadores antecedentes; datação do Codace como referência | Anbima, BCB, Codace | — | 5 |
+| Conjunto de estimativas do hiato | O hiato do filtro está coerente com outras medidas? | Feito na 1.23.0 (ADR 0051): QPM, multivariado, HP, NUCI e desemprego como faixa, com revisão e teste na previsão do núcleo; função de produção fica para depois | IBGE, BCB (NUCI) | conferência de `L_GDP_GAP` | 5 |
+| Risco de recessão | Qual a chance de recessão em 4 trimestres? | Feito na 1.23.0 (ADR 0052): logits com PIB e confiança do consumidor, Brier fora da amostra; a curva de juros não ajudou | BCB, Codace | — | 5 |
 
 ## Blocos centrais
 
@@ -122,12 +122,13 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 | Fiscal | Feito na 1.10.0: primário estrutural, impulso fiscal na IS, dívida bruta por r − g e prêmio ligado à dívida e ao primário | A política fiscal só entrava por julgamento | satélite fiscal (para os tunes do primário) | 3 |
 | Expectativas e credibilidade | Feito na 1.10.0: Focus 12 meses observado no filtro; meta percebida empurrada pela inflação acima dela | A meta percebida era exógena e quase não voltava a 3% | — | 3 |
 | Condições financeiras | Feito na 1.11.0: spread de crédito observado, ligado ao juro real e nas condições monetárias da IS | A transmissão da Selic varia com o ciclo de crédito | satélite de crédito | 4 |
-| Mercado de trabalho no filtro | Volta do bloco de Okun e NUCI ao filtro, com dados melhores ou peso calibrado | Hiato mais estável na ponta ([ADR 0012](https://gabrielrega.github.io/fpas-qpm/docs/adr/0012-filtro-univariado/)) | conjunto de estimativas do hiato | 5 |
+| Mercado de trabalho no filtro | Testado na 1.24.0 e mantido de fora (ADR 0054): piora o PIB. Volta do bloco de Okun e NUCI ao filtro, com dados melhores ou peso calibrado | Hiato mais estável na ponta ([ADR 0012](https://gabrielrega.github.io/fpas-qpm/docs/adr/0012-filtro-univariado/)) | conjunto de estimativas do hiato | 5 |
 | Estimação das variâncias | Feito na 1.9.0 (antecipado da Fase 5): máxima verossimilhança a posteriori dos desvios dos choques, com a calibração como priori; cobertura do leque perto do nominal | A divisão entre tendência e hiato era calibrada à mão | leque de incerteza | 5 |
 | Revisão geral de 16/12/2026 | Feito nas 1.15.0–1.19.0: borda irregular, cunha do Focus persistente, meta efetiva do BC, estimação conjunta com janela reservada, rodada encadeada nos satélites e motivo da vintage (ADRs 0043–0047) | O núcleo ficou para trás enquanto os satélites cresciam | — | — |
-| Primário de equilíbrio | Rever `prim_ss` (3,6% do PIB): a base embute um ajuste fiscal que ninguém projeta; até lá, tunes de `PRIM_T` pelo satélite fiscal ([ADR 0047](https://gabrielrega.github.io/fpas-qpm/docs/adr/0047-fechamento-da-revisao/)) | Coerência da base com o cenário fiscal | satélite fiscal | 5 |
-| Juro neutro e prêmio | Explicar o viés da Selic para baixo em 2023–2026 (−2,7 a −3,5 p.p. em 8 trimestres) | Selic da base baixa demais em ciclos de aperto | estimação conjunta | 5 |
-| Expectativa de mercado no juro real | Opção B da cunha do Focus ([ADR 0044](https://gabrielrega.github.io/fpas-qpm/docs/adr/0044-cunha-do-focus-persistente/)) | Canal de expectativas mais realista | âncora do BC (feita) | 5 |
+| Primário de equilíbrio | Testado na 1.24.0 e mantido (ADR 0054): `prim_ss` mais baixo prevê melhor o primário, mas a dívida da base deixa de estabilizar com o r − g do modelo. Rever `prim_ss` (3,6% do PIB): a base embute um ajuste fiscal que ninguém projeta; até lá, tunes de `PRIM_T` pelo satélite fiscal ([ADR 0047](https://gabrielrega.github.io/fpas-qpm/docs/adr/0047-fechamento-da-revisao/)) | Coerência da base com o cenário fiscal | satélite fiscal | 5 |
+| Juro neutro e prêmio | Testado na 1.24.0 (ADR 0054): prêmio mais alto só reduz o viés de 2023–26 de −3,1 para −2,6 p.p. e piora PIB e primário; fica nos tunes. Explicar o viés da Selic para baixo em 2023–2026 (−2,7 a −3,5 p.p. em 8 trimestres) | Selic da base baixa demais em ciclos de aperto | estimação conjunta | 5 |
+| Expectativa de mercado no juro real | Testado na 1.24.0 e mantido de fora (ADR 0054): quase nada muda. Opção B da cunha do Focus ([ADR 0044](https://gabrielrega.github.io/fpas-qpm/docs/adr/0044-cunha-do-focus-persistente/)) | Canal de expectativas mais realista | âncora do BC (feita) | 5 |
+| r − g do modelo | Estimar o prêmio e o crescimento potencial de longo prazo juntos com a dívida, para que o primário de equilíbrio e o juro neutro fiquem coerentes com a experiência recente (ADR 0054) | Primário de equilíbrio de 3,6% e viés da Selic vêm do mesmo r − g alto | estimação conjunta | — |
 
 ## Blocos a jusante
 
@@ -144,7 +145,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Contas fiscais | Feito na 1.10.0: juros nominais pela taxa implícita histórica em relação à Selic, resultado nominal, primário em reais e meta (primário e dívida vêm do modelo central); receita pela elasticidade ao PIB nominal fica para depois, com o RTN | PIB nominal, Selic, primário e dívida do modelo | 3 |
 | Contas externas | Feito na 1.14.0: balança de bens, transações correntes, investimento direto e necessidade de financiamento em % do PIB e em dólares | câmbio, PIB nominal e satélite de contas externas | 4 |
 | Juros de mercado | Feito na 1.12.0: prefixados de 1, 2 e 5 anos pela Selic da casa e o prêmio de prazo voltando à média | Selic e satélite de curva | 4 |
-| Cenários para clientes | Tabelas no formato de cada cliente (energia, varejo, crédito) a partir da projeção da casa | todos os anteriores | 5 |
+| Cenários para clientes | Feito na 1.24.0 (ADR 0055): tabelas no formato de cada cliente (energia, varejo, crédito) a partir da projeção da casa, configuradas em `blocos/cenarios.toml` | todos os anteriores | 5 |
 
 ## Ordem de execução
 
@@ -155,7 +156,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | blocos feitos (1.7.0 e 1.8.0); satélites adiados |
 | 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | feita (1.10.0) |
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0), safra (1.21.0) e alta frequência (1.22.0) feitos: fase concluída |
-| 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias feita (1.9.0) |
+| 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias (1.9.0), satélites de hiato, recessão e economia global (1.23.0), blocos centrais testados e cenários para clientes (1.24.0): fase concluída |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | |
 
 Os satélites de administrados, alimentos e serviços e salários foram adiados em 15/12/2026. Na avaliação inicial (fora da amostra desde 2012, com séries públicas do SGS), só alimentos, com as commodities agrícolas em reais, bateu um AR(1) (erro de 5,5 contra 5,8 p.p. em 4 trimestres); administrados com energia e IGP-M, serviços com salários, expectativas e desemprego e o núcleo inteiro perderam. Voltam com dados próprios (reajustes da Aneel e da ANS, preços da ANP, clima) ou só com o de alimentos; a base comum e a avaliação ficam no ramo `lab/fase2-satelites`.

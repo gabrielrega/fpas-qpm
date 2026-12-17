@@ -19,3 +19,5 @@ Testes do modelo contra os dados. Cada um sustenta uma decisão registrada: IS (
 ::: analises.estimacao_conjunta
 
 ::: analises.teste_estimacao
+
+::: analises.teste_fase5

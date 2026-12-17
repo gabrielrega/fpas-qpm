@@ -56,6 +56,11 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0048](0048-opcoes-de-projecao-do-cambio.md) | Opções de projeção do câmbio e BEER como tendência | 2026-12-17 | Aceita |
 | [0049](0049-satelite-de-safra.md) | Satélite de safra: do LSPA ao valor adicionado da agropecuária | 2026-12-17 | Aceita |
 | [0050](0050-satelite-de-atividade.md) | Satélite de atividade de alta frequência | 2026-12-17 | Aceita |
+| [0051](0051-satelite-de-hiato.md) | Conjunto de estimativas do hiato | 2026-12-17 | Aceita |
+| [0052](0052-satelite-de-recessao.md) | Satélite de risco de recessão | 2026-12-17 | Aceita |
+| [0053](0053-satelite-de-economia-global.md) | Satélite de economia global além dos EUA | 2026-12-17 | Aceita |
+| [0054](0054-blocos-centrais-da-fase-5.md) | Blocos centrais da Fase 5: testados e mantidos de fora | 2026-12-17 | Aceita |
+| [0055](0055-cenarios-para-clientes.md) | Cenários para clientes | 2026-12-17 | Aceita |
 
 ## Como escrever um ADR novo
 

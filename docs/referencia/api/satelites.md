@@ -32,6 +32,24 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 
 ::: satelites.contas_externas.ce_modelo
 
+## Conjunto de estimativas do hiato
+
+::: satelites.hiato.rodar
+
+::: satelites.hiato.hiato_modelo
+
+## Risco de recessão
+
+::: satelites.recessao.rodar
+
+::: satelites.recessao.recessao_modelo
+
+## Economia global além dos EUA
+
+::: satelites.mundo.rodar
+
+::: satelites.mundo.mundo_modelo
+
 ## Atividade de alta frequência
 
 ::: satelites.atividade.rodar

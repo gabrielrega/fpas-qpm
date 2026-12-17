@@ -15,6 +15,9 @@ Todos os comandos rodam na raiz do repositório.
 | `python -m satelites.copom.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--cache ARQ] [--forcar]` | Satélite Copom (`--cache` guarda ou reaproveita a coleta) |
 | `python -m satelites.trabalho.rodar [--saida DIR] [--forcar]` | Satélite de mercado de trabalho |
 | `python -m satelites.contas_externas.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--forcar]` | Satélite de contas externas |
+| `python -m satelites.hiato.rodar [--saida DIR] [--forcar]` | Conjunto de estimativas do hiato (lê a vintage mais recente) |
+| `python -m satelites.recessao.rodar [--saida DIR] [--forcar]` | Risco de recessão |
+| `python -m satelites.mundo.rodar [--saida DIR] [--forcar]` | Economia global além dos EUA |
 | `python -m satelites.atividade.rodar [--saida DIR] [--forcar]` | Satélite de atividade de alta frequência |
 | `python -m satelites.safra.rodar [--saida DIR] [--forcar]` | Satélite de safra e PIB agro |
 | `python -m satelites.igp.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--forcar]` | Satélite de commodities e IGPs |

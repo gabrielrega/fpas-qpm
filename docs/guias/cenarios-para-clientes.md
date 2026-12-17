@@ -1,0 +1,17 @@
+# Mudar os cenários para clientes
+
+As tabelas por cliente saem de `blocos/cenarios.toml` ([ADR 0055](../adr/0055-cenarios-para-clientes.md)). Para mudar uma tabela ou criar um cliente:
+
+1. Abra `blocos/cenarios.toml` e copie um bloco de cliente (`[energia]`, por exemplo) com outro nome.
+2. Em `linhas`, cada item é `[rótulo, unidade, fonte, casas decimais]`. A fonte é `bloco.chave`:
+    - `anual.pib`, `anual.ipca`, `anual.hiato_medio` (tabela anual do QPM);
+    - `mercado.ipca`, `mercado.selic_fim`, `mercado.selic_media`, `mercado.cambio_dez`, `mercado.cambio_media` (definições do Focus);
+    - `pib_nominal.nominal`, `pib_nominal.deflator`, `pib_nominal.pib_nominal`;
+    - `trabalho.media`, `trabalho.t4`;
+    - `demanda_oferta.consumo`, `governo`, `fbcf`, `exportacoes`, `importacoes`, `agro`, `industria`, `servicos`;
+    - `inflacao_grupos.alim`, `ind`, `serv`, `adm`, `livres`;
+    - `contas_fiscais.primario`, `juros`, `nominal`, `divida`, `meta_gc`, `primario_rs`;
+    - `juros_mercado.pre_1a`, `pre_2a`, `pre_5a`;
+    - `contas_externas.bc`, `tc`, `idp`, `nfe`, `tc_usd`.
+3. Rode `python -m pytest -q tests/test_cenarios.py`: o teste confere que toda fonte existe.
+4. Congele a rodada de novo (`python -m qpm.congelar rodadas/<arquivo>.json`) para ver a tabela no resultado, no relatório e no painel.

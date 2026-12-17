@@ -1,0 +1,32 @@
+chave = "recessao"
+nome = "Risco de recessão"
+tema = "Hiato, oferta e riscos"
+pergunta = "Qual a chance de o Brasil estar em recessão no próximo trimestre e nos próximos quatro?"
+frequencia = "mensal: edição nova a cada dado de confiança ou PIB"
+horizonte = "1 e 4 trimestres"
+agenda = "dias úteis, 11h53 de Brasília"
+modos = ["independente"]
+criterio = "passa se o escore de Brier dos dois logits fica abaixo do da frequência histórica de recessões, fora da amostra"
+metodo = """
+Recessões pela datação do Codace (FGV) desde 1999: 2001, 2003, 2008–09, 2014–16 e 2020. Alvos: o
+trimestre seguinte em recessão e algum dos quatro trimestres seguintes em recessão.
+
+Logits com poucos regressores, para cinco recessões: no trimestre seguinte, o crescimento do PIB em
+4 trimestres e a variação em 4 trimestres da confiança do consumidor (Fecomercio-SP); nos quatro
+trimestres, só a confiança. Avaliação fora da amostra desde 2012, com os alvos já conhecidos em
+cada origem, pelo escore de Brier contra a frequência histórica. Curva de juros, Selic, confiança
+da indústria e veículos foram testados e não ajudaram (ADR 0052).
+"""
+
+[[variaveis]]
+nome = "Probabilidade de recessão"
+unidade = "%"
+frequencia = "trimestral"
+
+[ponte]
+variaveis = []
+descricao = "Sem tunes: indicador de risco para o cenário"
+
+[fontes]
+"BCB SGS" = "PIB dessazonalizado (22109), confiança do consumidor da Fecomercio-SP (4393), Selic (4189)"
+"Codace (FGV)" = "datação dos ciclos de negócios"
