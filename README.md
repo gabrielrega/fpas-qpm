@@ -95,6 +95,7 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 
 - **Contas externas** (`satelites/contas_externas`): balanço de pagamentos por trimestre; transações correntes, balança de bens, investimento direto e necessidade de financiamento externo até o 4º trimestre de dois anos à frente, com câmbio e PIB nominal do Focus ou da casa, e sensibilidade a câmbio, PIB e commodities. Sem tunes; alimenta o bloco a jusante de contas externas (`.github/workflows/satelite-contas-externas.yml`).
 
+- **Safra e PIB agro** (`satelites/safra`): agropecuária dos quatro trimestres do ano pela estimativa mensal do LSPA (23 lavouras, pesos da PAM, calendário de colheita) e uma ponte com o valor adicionado; contribuição ao PIB. Sem tunes; alimenta a agropecuária do bloco a jusante de demanda e oferta (`.github/workflows/satelite-safra.yml`).
 - **Commodities e IGPs** (`satelites/igp`): IC-Br total e por grupo em reais e em dólares; IGP-M até dezembro do ano seguinte por uma ponte com o IC-Br em reais e o IPCA, com câmbio e IPCA do Focus ou da casa. Sem tunes (`.github/workflows/satelite-igp.yml`).
 
 - **Curva de juros** (`satelites/curva`): curvas prefixada e real do Tesouro Direto pelo Nelson-Siegel, prêmio de prazo em relação à Selic esperada no Focus e inflação implícita. Mede, não sugere tunes; o prêmio alimenta os juros de mercado a jusante (`.github/workflows/satelite-curva.yml`).

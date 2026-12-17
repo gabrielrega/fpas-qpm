@@ -73,7 +73,7 @@ Um satélite que oferece mais de uma trajetória passa `opcao` em `fs.sugestao` 
 
 ## 5. Dados
 
-Use a coleta comum (`fpas.dados`): `serie_sgs`, `serie_fred`, `serie_ipeadata`, `olinda`, `sgs_janelas` (séries diárias longas). Ela tenta de novo, guarda cópia local e devolve a fonte efetiva. Registre o conjunto de informação com `fdados.informacao`. Só dados públicos.
+Use a coleta comum (`fpas.dados`): `serie_sgs`, `serie_fred`, `serie_ipeadata`, `tabela_sidra`, `olinda`, `sgs_janelas` (séries diárias longas). Ela tenta de novo, guarda cópia local e devolve a fonte efetiva. Registre o conjunto de informação com `fdados.informacao`. Só dados públicos.
 
 ## 6. Avaliação
 

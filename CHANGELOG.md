@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.21.0 — 2026-12-17
+
+Fase 4: satélite de safra e PIB agro (ADR 0049).
+
+- **Satélite de safra** (`satelites/safra`): estimativa mensal do LSPA para 23 lavouras, pesos do valor da produção da PAM e calendário de colheita fixo, que dão a variação das lavouras em cada trimestre; ponte para o valor adicionado da agropecuária (`va = 0,48 + 0,68·lavouras`, R² de 0,62) e contribuição ao PIB.
+- **Avaliação fora da amostra** com a estimativa de cada mês do LSPA desde 2010: RMSE trimestral de 5,7 p.p. com o LSPA de janeiro e 4,7 p.p. com o de novembro, contra 7,5 p.p. da média histórica (DM com p < 0,01).
+- **Demanda e oferta:** a agropecuária dos trimestres que o satélite cobre vem da última edição dele (`demanda_oferta.ler_safra`); o resto, pela média histórica.
+- **Rodada:** o satélite entra na assinatura (`SATELITES_DA_RODADA`) e dispara a rodada ao terminar.
+- Coleta: `fpas.dados.sidra` e `tabela_sidra` (API do SIDRA, com cópia local da tabela).
+
 ## 1.20.0 — 2026-12-17
 
 Satélite de câmbio com opções de projeção (ADR 0048).

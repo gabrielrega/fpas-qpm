@@ -241,7 +241,7 @@ async function carregarSatelites() {
     if (!ed.independente) ed.independente = await json(`data/satelites/${info.chave}.json`).catch(() => null); // formato antigo
     if (ed.independente || ed.condicionado) SATS.push({ chave: info.chave, info, ficha, ed });
   }));
-  const ordem = ["ipca", "pib", "trabalho", "copom", "cambio", "credito", "curva", "igp", "contas_externas", "fiscal", "externo"];
+  const ordem = ["ipca", "pib", "trabalho", "copom", "cambio", "credito", "curva", "igp", "safra", "contas_externas", "fiscal", "externo"];
   SATS.sort((a, b) => ((ordem.indexOf(a.chave) + 1) || 99) - ((ordem.indexOf(b.chave) + 1) || 99) || a.chave.localeCompare(b.chave));
   USO_SAT = await json("data/avaliacoes/satelites.json").catch(() => ({}));
 }
@@ -734,7 +734,7 @@ function tabelaJusante() {
     : "";
   const okun = ins.trabalho ? `desemprego pelo ${sat}lei de Okun do modelo sobre o hiato ${jc ? "da casa" : "da base"}, a partir do último dado (${qlab(ins.trabalho.ultimo)}: ${fmt(ins.trabalho.unr.at(-1), 1)}%)` : "";
   const grupos = ins.inflacao_grupos ? "grupos do IPCA pela divisão do núcleo e do não-núcleo do modelo, com as diferenças entre grupos voltando à média histórica" : "";
-  const demanda = ins.demanda_oferta ? "componentes do PIB por elasticidades ao PIB, ao câmbio real e ao hiato dos EUA (não somam o PIB)" : "";
+  const demanda = ins.demanda_oferta ? `componentes do PIB por elasticidades ao PIB, ao câmbio real e ao hiato dos EUA (não somam o PIB)${ins.demanda_oferta.safra ? `, com a agropecuária de ${Object.keys(ins.demanda_oferta.safra.va).map(qlab).join(" e ")} pelo satélite de safra (edição ${ins.demanda_oferta.safra.edicao})` : ""}` : "";
   const juros = ins.juros_mercado ? `prefixados = Selic média projetada no prazo + prêmio de prazo do satélite de curva (${ins.juros_mercado.mes}), voltando à média histórica` : "";
   const externas = ins.contas_externas ? `contas externas com as razões ao PIB em dólares de ${qlab(ins.contas_externas.ultimo)} paradas, câmbio e PIB nominal da projeção` : "";
   const fiscal = ins.contas_fiscais ? `primário e dívida do modelo; juros nominais = ${fmt(ins.contas_fiscais.k, 2)} × dívida média × Selic média (razão média ${ins.contas_fiscais.janela.map(qlab).join("–")})` : "";

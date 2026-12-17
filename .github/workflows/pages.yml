@@ -7,7 +7,7 @@ on:
             "ROADMAP.md", "CHANGELOG.md", "requirements-docs.txt", ".github/workflows/pages.yml"]
   # Depois de cada rodada, satélite ou congelamento (publicar sem mudança é inofensivo)
   workflow_run:
-    workflows: ["Rodada automática", "Satélite IPCA", "Satélite PIB", "Satélite Copom", "Satélite câmbio", "Satélite trabalho", "Satélite fiscal", "Satélite de crédito", "Satélite de curva", "Satélite de commodities e IGPs", "Satélite de contas externas", "Satélite EUA", "Congelar projeção da casa"]
+    workflows: ["Rodada automática", "Satélite IPCA", "Satélite PIB", "Satélite Copom", "Satélite câmbio", "Satélite trabalho", "Satélite fiscal", "Satélite de crédito", "Satélite de curva", "Satélite de commodities e IGPs", "Satélite de contas externas", "Satélite de safra", "Satélite EUA", "Congelar projeção da casa"]
     types: [completed]
   workflow_dispatch:
 

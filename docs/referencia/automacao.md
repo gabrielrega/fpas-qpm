@@ -4,12 +4,13 @@ Horários em Brasília (os crons estão em UTC). Cada workflow que grava no repo
 
 | Workflow | Arquivo | Quando roda | O que faz |
 |---|---|---|---|
-| Rodada automática | `rodada.yml` | dias úteis, 10h17 e 18h17; push em `qpm/modelo.py`, `motor.py`, `dados.py`, `rodada.py` | `qpm.rodada`; commit da vintage se houver |
+| Rodada automática | `rodada.yml` | dias úteis, 10h17 e 18h17; ao fim dos satélites de trabalho, curva, contas externas e safra; push em `qpm/modelo.py`, `motor.py`, `dados.py`, `rodada.py` | `qpm.rodada`; commit da vintage se houver |
 | Satélite IPCA | `satelite-ipca.yml` | dias úteis, 10h07; push em `satelites/ipca/` ou `fpas/`; depois de cada congelamento | edição nova quando sai um IPCA (independente) ou muda a casa (condicionada) |
 | Satélite PIB | `satelite-pib.yml` | dias úteis, 10h37; push em `satelites/pib/` | edição nova quando muda a informação |
 | Satélite Copom | `satelite-copom.yml` | dias úteis, 10h47; push em `satelites/copom/` ou `fpas/`; depois de cada congelamento | edição nova a cada semana de Focus ou reunião (independente) e a cada casa nova (condicionada) |
 | Satélite trabalho | `satelite-trabalho.yml` | dias úteis, 10h57; push em `satelites/trabalho/` ou `fpas/` | edição nova a cada PNAD ou Novo Caged |
 | Satélite de contas externas | `satelite-contas-externas.yml` | dias úteis, 11h43; push em `satelites/contas_externas/`, `blocos/contas_externas.py` ou `fpas/`; depois de cada congelamento | edição nova a cada trimestre do balanço de pagamentos (independente) e a cada casa nova (condicionada) |
+| Satélite de safra | `satelite-safra.yml` | dias úteis, 10h13; push em `satelites/safra/` ou `fpas/` | edição nova a cada LSPA ou contas trimestrais |
 | Satélite de commodities e IGPs | `satelite-igp.yml` | dias úteis, 11h31; push em `satelites/igp/` ou `fpas/`; depois de cada congelamento | edição nova a cada IGP-M (independente) e a cada casa nova (condicionada) |
 | Satélite de curva | `satelite-curva.yml` | dias úteis, 18h07 (antes da rodada das 18h17); push em `satelites/curva/` ou `fpas/` | edição nova a cada dia com taxas novas do Tesouro Direto |
 | Satélite de crédito | `satelite-credito.yml` | dias úteis, 11h19; push em `satelites/credito/` ou `fpas/`; depois de cada congelamento | edição nova a cada dado de crédito (independente) e a cada casa nova (condicionada) |

@@ -55,6 +55,8 @@ jobs:
         run: |
           python -m satelites.igp.rodar --forcar
           python -m satelites.igp.rodar --modo condicionado --forcar
+      - name: Satélite de safra
+        run: python -m satelites.safra.rodar --forcar
       - name: Satélite de câmbio
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
