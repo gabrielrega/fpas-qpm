@@ -1,9 +1,5 @@
-Choque;Trimestre;90 dias;365 dias;No ano
-Risco doméstico;0,14;0,09;0,08;0,05
-Política monetária doméstica;-0,08;-0,09;0,19;0,21
-Política monetária dos EUA;0,06;0,09;0,24;0,22
-Notícias macro dos EUA;-0,16;-0,12;0,10;0,04
-Risco global;0,43;0,26;-0,01;-0,03
-Termos de troca;-0,06;-0,08;0,08;0,04
-Drift;0,01;0,01;0,05;0,05
-Variação observada;0,35;0,15;0,73;0,57
+Horizonte (tri);RMSE passeio aleatório;RMSE a termo;RMSE BEER;RMSE combinação;p a termo;p BEER;p combinação
+1,000;4,161;4,200;4,632;4,197;0,795;0,092;0,709
+2,000;8,646;8,663;8,767;8,463;0,977;0,722;0,481
+4,000;15,002;14,708;14,646;14,297;0,892;0,543;0,368
+8,000;23,419;20,194;20,639;19,999;0,493;0,084;0,115
