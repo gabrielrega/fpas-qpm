@@ -1,6 +1,6 @@
 # Fiscal
 
-<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612170754.resultado.json) · NFSP até 10/2026 · gerada em 2026-12-17 07:56 UTC</span>
+<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-2-gabriel-rega-202612170805.resultado.json) · NFSP até 10/2026 · gerada em 2026-12-17 08:07 UTC</span>
 
 > Qual é o impulso fiscal e para onde vão o primário e a dívida bruta?
 
@@ -9,7 +9,7 @@
 - Primário em 12 meses de −0,52% do PIB em 2026T3 (estrutural −0,36%; impulso de −0,30 p.p. em 4 trimestres)
 - 2026: primário central de −0,37% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,3%
 - 2027: primário central de −0,19% do PIB (LDO efetivo 0,09%; Focus −0,31%); dívida bruta de 86,6%
-- Condicionado ao hiato, à Selic, ao IPCA e ao PIB da projeção da casa (2026-12-gabriel-rega-202612170754.resultado.json).
+- Condicionado ao hiato, à Selic, ao IPCA e ao PIB da projeção da casa (2026-12-2-gabriel-rega-202612170805.resultado.json).
 
 ![Primário do setor público consolidado, 12 meses](grafico-1.png)
 
