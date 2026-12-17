@@ -1,6 +1,6 @@
 # Conjunto de estimativas do hiato
 
-<span class='sub'>Edição 2026-12-17-7 · independente · vintage 2026-12-17-7 · gerada em 2026-12-17 13:37 UTC</span>
+<span class='sub'>Edição 2026-12-17-7 · independente · vintage 2026-12-17-7 · gerada em 2026-12-17 13:26 UTC</span>
 
 > O hiato do filtro do QPM está coerente com outras medidas?
 
@@ -8,7 +8,7 @@
 
 - Hiato do 2026Q3: QPM +0,5%; faixa de −1,2% (Filtro HP) a +1,9% (QPM multivariado); mediana +0,5%
 - O QPM está dentro da faixa e +0,0 p.p. da mediana
-- Revisão RMS do hiato do QPM entre a hora e a amostra toda: 1,47 p.p.
+- Revisão RMS do hiato do QPM entre a hora e a amostra toda: 1,46 p.p.
 
 ![Hiato do produto: cinco medidas](grafico-1.png)
 
@@ -19,13 +19,13 @@
 | Medida | 2025Q2 | 2025Q3 | 2025Q4 | 2026Q1 | 2026Q2 | 2026Q3 |
 |---|---|---|---|---|---|---|
 | QPM | 1,45 | 1,65 | 1,21 | 1,61 | 1,38 | 0,48 |
-| QPM multivariado | 2,49 | 2,64 | 2,16 | 2,68 | 2,64 | 1,89 |
+| QPM multivariado | 2,50 | 2,64 | 2,16 | 2,68 | 2,64 | 1,89 |
 | Filtro HP | 0,48 | 0,55 | -0,05 | 0,25 | -0,14 | -1,25 |
 | Utilização da capacidade | 1,05 | 0,73 | 0,20 | 0,56 | 0,95 | 0,95 |
 | Desemprego (Okun) | 0,51 | 0,19 | -0,09 | -0,33 | -0,49 | -0,81 |
 | Mínimo | 0,48 | 0,19 | -0,09 | -0,33 | -0,49 | -1,25 |
 | Mediana | 1,05 | 0,73 | 0,20 | 0,56 | 0,95 | 0,48 |
-| Máximo | 2,49 | 2,64 | 2,16 | 2,68 | 2,64 | 1,89 |
+| Máximo | 2,50 | 2,64 | 2,16 | 2,68 | 2,64 | 1,89 |
 
 *%, com a base da vintage 2026-12-17-7. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.*
 
@@ -33,8 +33,8 @@
 
 | Medida | Revisão RMS (p.p.) | Correlação na hora × final |
 |---|---|---|
-| QPM | 1,47 | 0,75 |
-| QPM multivariado | 1,46 | 0,91 |
+| QPM | 1,46 | 0,76 |
+| QPM multivariado | 1,45 | 0,91 |
 | Filtro HP | 2,12 | 0,42 |
 | Utilização da capacidade | 0,99 | 0,86 |
 | Desemprego (Okun) | 1,78 | 0,49 |
