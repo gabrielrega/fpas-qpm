@@ -1,14 +1,14 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-15 · independente · dados até 15/12/2026 · gerada em 2026-12-15 21:24 UTC</span>
+<span class='sub'>Edição 2026-12-16 · independente · dados até 16/12/2026 · gerada em 2026-12-17 02:47 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global?
 
 ## Destaques
 
-- No trimestre, o real variou −11,06% (+ = apreciação): −7,41 p.p. de choques globais, −2,36 p.p. de domésticos e −1,29 p.p. de drift
-- Risco doméstico: −1,73 p.p. no real e +0,17 p.p. no juro de 10 anos
-- Em 365 dias: −7,05%, com −1,44 p.p. globais e +0,62 p.p. domésticos
+- No trimestre, o real variou −10,75% (+ = apreciação): −7,19 p.p. de choques globais, −2,25 p.p. de domésticos e −1,31 p.p. de drift
+- Risco doméstico: −1,59 p.p. no real e +0,14 p.p. no juro de 10 anos
+- Em 365 dias: −5,68%, com −0,49 p.p. globais e +1,02 p.p. domésticos
 
 ![Real: variação acumulada em 365 dias e contribuições](grafico-1.png)
 
@@ -18,31 +18,31 @@
 
 | Choque | Trimestre | 90 dias | 365 dias | No ano |
 |---|---|---|---|---|
-| Risco doméstico | -1,73 | -1,45 | -0,23 | 0,21 |
-| Política monetária doméstica | -0,63 | -0,87 | 0,85 | 0,98 |
-| Política monetária dos EUA | -1,44 | -2,40 | -2,11 | -1,92 |
-| Notícias macro dos EUA | -0,04 | -0,43 | -0,10 | 0,18 |
-| Risco global | -4,30 | -3,05 | 0,15 | 0,69 |
-| Termos de troca | -1,63 | -1,86 | 0,63 | 0,80 |
-| Global (soma) | -7,41 | -7,75 | -1,44 | -0,25 |
-| Doméstico (soma) | -2,36 | -2,33 | 0,62 | 1,18 |
-| Drift | -1,29 | -1,53 | -6,24 | -5,97 |
-| Variação observada | -11,06 | -11,61 | -7,05 | -5,04 |
+| Risco doméstico | -1,59 | -1,33 | 0,23 | 0,35 |
+| Política monetária doméstica | -0,66 | -0,74 | 0,79 | 0,94 |
+| Política monetária dos EUA | -1,38 | -2,55 | -1,96 | -1,87 |
+| Notícias macro dos EUA | 0,07 | -0,39 | 0,14 | 0,29 |
+| Risco global | -4,24 | -2,98 | 0,59 | 0,74 |
+| Termos de troca | -1,64 | -1,78 | 0,74 | 0,79 |
+| Global (soma) | -7,19 | -7,71 | -0,49 | -0,05 |
+| Doméstico (soma) | -2,25 | -2,07 | 1,02 | 1,29 |
+| Drift | -1,31 | -1,53 | -6,21 | -5,97 |
+| Variação observada | -10,75 | -11,31 | -5,68 | -4,73 |
 
-*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,72 a +1,77; Política monetária doméstica −3,96 a +1,59; Política monetária dos EUA −6,57 a +1,79; Notícias macro dos EUA −3,13 a +2,41; Risco global −10,39 a +0,52; Termos de troca −6,79 a +1,28.*
+*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,06 a +1,51; Política monetária doméstica −3,70 a +1,26; Política monetária dos EUA −6,01 a +1,46; Notícias macro dos EUA −2,45 a +2,16; Risco global −9,97 a +0,14; Termos de troca −6,44 a +1,13.*
 
 **Decomposição da variação do juro de 10 anos**
 
 | Choque | Trimestre | 90 dias | 365 dias | No ano |
 |---|---|---|---|---|
-| Risco doméstico | 0,17 | 0,10 | 0,15 | 0,08 |
-| Política monetária doméstica | -0,07 | -0,12 | 0,21 | 0,22 |
-| Política monetária dos EUA | 0,06 | 0,06 | 0,25 | 0,22 |
-| Notícias macro dos EUA | -0,12 | -0,13 | 0,13 | 0,07 |
-| Risco global | 0,44 | 0,26 | 0,04 | -0,02 |
-| Termos de troca | -0,05 | -0,11 | 0,08 | 0,05 |
-| Drift | 0,01 | 0,01 | 0,06 | 0,05 |
-| Variação observada | 0,45 | 0,07 | 0,91 | 0,67 |
+| Risco doméstico | 0,14 | 0,09 | 0,08 | 0,05 |
+| Política monetária doméstica | -0,08 | -0,09 | 0,19 | 0,21 |
+| Política monetária dos EUA | 0,06 | 0,09 | 0,24 | 0,22 |
+| Notícias macro dos EUA | -0,16 | -0,12 | 0,10 | 0,04 |
+| Risco global | 0,43 | 0,26 | -0,01 | -0,03 |
+| Termos de troca | -0,06 | -0,08 | 0,08 | 0,04 |
+| Drift | 0,01 | 0,01 | 0,05 | 0,05 |
+| Variação observada | 0,35 | 0,15 | 0,73 | 0,57 |
 
 *p.p. Juro prefixado de 10 anos interpolado na curva do Tesouro Direto.*
 
@@ -50,8 +50,8 @@
 
 | Teste | Correlação | t | Dias |
 |---|---|---|---|
-| Risco global × ΔVIX | 0,537 | 44,4 | 4886 |
-| Risco doméstico × Δ(VXEWZ − VIX) | 0,185 | 12,0 | 4064 |
+| Risco global × ΔVIX | 0,537 | 44,5 | 4887 |
+| Risco doméstico × Δ(VXEWZ − VIX) | 0,185 | 12,0 | 4065 |
 
 *Correlação diária entre os choques estruturais médios e as variações dos índices de volatilidade (FRED).*
 
@@ -59,8 +59,8 @@
 
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
-| S | 2026Q4 | 5,51 | 5,48 a 5,55 | 51 de 63 dias observados; resto pelo último valor |
-| RR_BAR | 2026Q4 | 7,07 | 6,32 a 7,80 | neutro de 6,90% +0,17 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
+| S | 2026Q4 | 5,51 | 5,48 a 5,54 | 52 de 63 dias observados; resto pelo último valor |
+| RR_BAR | 2026Q4 | 6,49 | 5,81 a 7,13 | neutro de 6,35% +0,14 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
 
 ## Avaliação
 
@@ -70,8 +70,8 @@
 
 | Teste | Correlação | t | Dias |
 |---|---|---|---|
-| Risco global × ΔVIX | 0,54 | 44,4 | 4886 |
-| Risco doméstico × Δ(VXEWZ − VIX) | 0,18 | 12,0 | 4064 |
+| Risco global × ΔVIX | 0,54 | 44,5 | 4887 |
+| Risco doméstico × Δ(VXEWZ − VIX) | 0,18 | 12,0 | 4065 |
 
 *Taxa de aceitação das rotações: 27,92%,*
 
@@ -116,10 +116,10 @@ da projeção da casa.
 
 | Série | Último dado | Observações |
 |---|---|---|
-| ptax | 2026-12-15 | 4800 |
-| us10y | 2026-12-14 | 16222 |
-| br10y | 2026-12-14 | 5000 |
-| sp500 | 2026-12-14 | 4808 |
-| ibov | 2026-12-14 | 4733 |
+| ptax | 2026-12-16 | 4801 |
+| us10y | 2026-12-15 | 16223 |
+| br10y | 2026-12-15 | 5001 |
+| sp500 | 2026-12-16 | 4810 |
+| ibov | 2026-12-16 | 4735 |
 
 *FPAS · satélite cambio · só dados públicos.*
