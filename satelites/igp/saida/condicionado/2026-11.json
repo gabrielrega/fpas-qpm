@@ -7,14 +7,14 @@
  "origem": "IGP-M até 11/2026",
  "chave": {
   "mes": "11/2026",
-  "focus": "2026-12-11",
+  "focus": null,
   "casa": "2026-12-gabriel-rega-202612171444.resultado.json"
  },
- "gerado_em": "2026-12-17T14:46:25+00:00",
+ "gerado_em": "2026-12-17T19:27:56+00:00",
  "resumo": [
   "IGP-M de 1,24% em 11/2026, 6,26% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares",
-  "IGP-M de 7,20% em 2026 (Focus 6,77%)",
-  "IGP-M de 3,59% em 2027 (Focus 4,70%)",
+  "IGP-M de 7,20% em 2026",
+  "IGP-M de 3,59% em 2027",
   "Condicionado ao câmbio e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612171444.resultado.json)."
  ],
  "tabelas": [
@@ -30,12 +30,12 @@
     [
      "2026",
      7.2,
-     6.7748
+     null
     ],
     [
      "2027",
      3.59,
-     4.7
+     null
     ]
    ],
    "nota": "Dezembro sobre dezembro, %.",
@@ -649,8 +649,8 @@
     ],
     [
      "Focus 12 meses",
-     4.66,
-     133
+     null,
+     0
     ]
    ],
    "nota": "Origens mensais desde 2012, sem alvos que passem por 2020–21. A ponte usa só o que se sabia na origem (IC-Br em reais parado, IPCA dos últimos 12 meses). O Focus erra menos: o valor do satélite é a coerência com o câmbio e o IPCA do cenário, não bater o consenso.",
@@ -701,21 +701,21 @@
   },
   "ptax": {
    "ultimo": "2026-11-01",
-   "n": 323,
-   "hash": "6fbdcbcadd7b"
+   "n": 287,
+   "hash": "cad992691c73"
   }
  },
  "fontes": {
-  "igpm": "BCB SGS 189",
-  "ipa": "BCB SGS 225",
-  "icbr": "BCB SGS 27574",
-  "agro": "BCB SGS 27575",
-  "metal": "BCB SGS 27576",
-  "energia": "BCB SGS 27577",
-  "icbr_usd": "BCB SGS 29042",
-  "ipca": "BCB SGS 433",
-  "ptax": "BCB SGS 3698",
-  "focus": "BCB Focus (Olinda), 2026-12-11"
+  "igpm": "BCB SGS 189, cópia local até 01/11/2026 (download falhou: SGS 189: resposta inválida em todas as tentativas)",
+  "ipa": "BCB SGS 225, cópia local até 01/11/2026 (download falhou: SGS 225: resposta inválida em todas as tentativas)",
+  "icbr": "BCB SGS 27574, cópia local até 01/11/2026 (download falhou: SGS 27574: resposta inválida em todas as tentativas)",
+  "agro": "BCB SGS 27575, cópia local até 01/11/2026 (download falhou: SGS 27575: resposta inválida em todas as tentativas)",
+  "metal": "BCB SGS 27576, cópia local até 01/11/2026 (download falhou: SGS 27576: resposta inválida em todas as tentativas)",
+  "energia": "BCB SGS 27577, cópia local até 01/11/2026 (download falhou: SGS 27577: resposta inválida em todas as tentativas)",
+  "icbr_usd": "BCB SGS 29042, cópia local até 01/11/2026 (download falhou: SGS 29042: resposta inválida em todas as tentativas)",
+  "ipca": "BCB SGS 433, cópia local até 01/11/2026 (download falhou: SGS 433: resposta inválida em todas as tentativas)",
+  "ptax": "BCB SGS 3698, cópia local até 01/11/2026 (download falhou: SGS 3698: resposta inválida em todas as tentativas)",
+  "focus": "BCB Focus indisponível (Expecting value: line 1 column 1 (char 0))"
  },
  "avisos": [],
  "dados": {
@@ -765,9 +765,9 @@
   "avaliacao": {
    "ponte": 5.47,
    "passeio": 7.6,
-   "focus": 4.66,
+   "focus": null,
    "n": 133,
-   "n_focus": 133
+   "n_focus": 0
   }
  }
 }
