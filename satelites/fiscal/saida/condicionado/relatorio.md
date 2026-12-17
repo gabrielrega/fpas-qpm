@@ -1,15 +1,15 @@
 # Fiscal
 
-<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612151248.resultado.json) · NFSP até 10/2026 · gerada em 2026-12-15 21:24 UTC</span>
+<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612170754.resultado.json) · NFSP até 10/2026 · gerada em 2026-12-17 07:56 UTC</span>
 
 > Qual é o impulso fiscal e para onde vão o primário e a dívida bruta?
 
 ## Destaques
 
 - Primário em 12 meses de −0,52% do PIB em 2026T3 (estrutural −0,36%; impulso de −0,30 p.p. em 4 trimestres)
-- 2026: primário central de −0,49% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,5%
-- 2027: primário central de −0,62% do PIB (LDO efetivo 0,09%; Focus −0,31%); dívida bruta de 88,3%
-- Condicionado ao hiato, à Selic, ao IPCA e ao PIB da projeção da casa (2026-12-gabriel-rega-202612151248.resultado.json).
+- 2026: primário central de −0,37% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,3%
+- 2027: primário central de −0,19% do PIB (LDO efetivo 0,09%; Focus −0,31%); dívida bruta de 86,6%
+- Condicionado ao hiato, à Selic, ao IPCA e ao PIB da projeção da casa (2026-12-gabriel-rega-202612170754.resultado.json).
 
 ![Primário do setor público consolidado, 12 meses](grafico-1.png)
 
@@ -29,8 +29,8 @@
 
 | Ano | Primário central | Primário inércia | Meta do governo central | LDO efetivo (consolidado) | Focus primário | Dívida central | Dívida LDO | Focus dívida |
 |---|---|---|---|---|---|---|---|---|
-| 2026 | -0,49 | -0,49 | 0,25 | -0,20 | -0,50 | 83,50 | 83,60 | 83,75 |
-| 2027 | -0,62 | -0,73 | 0,50 | 0,09 | -0,31 | 88,30 | 86,00 | 88,00 |
+| 2026 | -0,37 | -0,38 | 0,25 | -0,20 | -0,50 | 83,30 | 83,60 | 83,75 |
+| 2027 | -0,19 | -0,31 | 0,50 | 0,09 | -0,31 | 86,60 | 86,00 | 88,00 |
 
 *% do PIB. Meta com tolerância de ±0,25 p.p.; LDO: PLDO 2027, Anexo IV (metas fiscais e trajetória da dívida); meta de 2026 da LDO 2026 (2026-04-15). O primário do Focus é o do setor público consolidado.*
 
@@ -38,14 +38,14 @@
 
 | Trimestre | Inércia | Central | Metas (LDO) | Estrutural (central) | Cíclico | Hiato (%) | Dívida bruta (central) |
 |---|---|---|---|---|---|---|---|
-| 2026T4 | -0,49 | -0,49 | -0,20 | -0,23 | -0,25 | -1,08 | 83,50 |
-| 2027T1 | -0,67 | -0,65 | -0,13 | -0,22 | -0,43 | -1,31 | 84,80 |
-| 2027T2 | -0,78 | -0,73 | -0,05 | -0,19 | -0,54 | -1,19 | 86,20 |
-| 2027T3 | -0,74 | -0,66 | 0,02 | -0,16 | -0,50 | -1,14 | 87,40 |
-| 2027T4 | -0,73 | -0,62 | 0,09 | -0,12 | -0,49 | -1,08 | 88,30 |
-| 2028T1 | -0,70 | -0,53 | 0,23 | -0,07 | -0,46 | -1,00 | 89,10 |
-| 2028T2 | -0,67 | -0,44 | 0,37 | -0,01 | -0,43 | -0,92 | 89,90 |
-| 2028T3 | -0,64 | -0,33 | 0,51 | 0,07 | -0,40 | -0,84 | 90,60 |
+| 2026T4 | -0,38 | -0,37 | -0,20 | -0,23 | -0,14 | 0,02 | 83,30 |
+| 2027T1 | -0,44 | -0,42 | -0,13 | -0,22 | -0,20 | -0,22 | 84,40 |
+| 2027T2 | -0,44 | -0,40 | -0,05 | -0,19 | -0,20 | -0,18 | 85,40 |
+| 2027T3 | -0,29 | -0,22 | 0,02 | -0,16 | -0,05 | -0,13 | 86,10 |
+| 2027T4 | -0,31 | -0,19 | 0,09 | -0,12 | -0,07 | -0,11 | 86,60 |
+| 2028T1 | -0,30 | -0,13 | 0,23 | -0,07 | -0,05 | -0,10 | 87,20 |
+| 2028T2 | -0,29 | -0,05 | 0,37 | -0,01 | -0,05 | -0,10 | 87,80 |
+| 2028T3 | -0,28 | 0,03 | 0,51 | 0,07 | -0,04 | -0,11 | 88,40 |
 
 *Primário do setor público consolidado em 12 meses, % do PIB, + = superávit. Central: o estrutural fecha 15% por trimestre da distância até o resultado efetivo projetado na LDO. Dívida bruta do governo geral, % do PIB, fim do trimestre.*
 
@@ -80,14 +80,14 @@
 
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
-| PRIM_T | 2026Q4 | -0,49 | -1,34 a 0,37 | convergência parcial à LDO |
-| PRIM_T | 2027Q1 | -0,65 | -2,08 a 0,79 | convergência parcial à LDO |
-| PRIM_T | 2027Q2 | -0,73 | -2,98 a 1,51 | convergência parcial à LDO |
-| PRIM_T | 2027Q3 | -0,66 | -3,97 a 2,66 | convergência parcial à LDO |
-| PRIM_T | 2027Q4 | -0,62 | -4,81 a 3,57 | convergência parcial à LDO |
-| PRIM_T | 2028Q1 | -0,53 | -5,47 a 4,40 | convergência parcial à LDO |
-| PRIM_T | 2028Q2 | -0,44 | -5,85 a 4,97 | convergência parcial à LDO |
-| PRIM_T | 2028Q3 | -0,33 | -5,75 a 5,09 | convergência parcial à LDO |
+| PRIM_T | 2026Q4 | -0,37 | -1,22 a 0,48 | convergência parcial à LDO |
+| PRIM_T | 2027Q1 | -0,42 | -1,85 a 1,02 | convergência parcial à LDO |
+| PRIM_T | 2027Q2 | -0,40 | -2,64 a 1,85 | convergência parcial à LDO |
+| PRIM_T | 2027Q3 | -0,22 | -3,53 a 3,10 | convergência parcial à LDO |
+| PRIM_T | 2027Q4 | -0,19 | -4,38 a 4,00 | convergência parcial à LDO |
+| PRIM_T | 2028Q1 | -0,13 | -5,06 a 4,81 | convergência parcial à LDO |
+| PRIM_T | 2028Q2 | -0,05 | -5,46 a 5,36 | convergência parcial à LDO |
+| PRIM_T | 2028Q3 | 0,03 | -5,40 a 5,45 | convergência parcial à LDO |
 
 ## Avaliação
 
