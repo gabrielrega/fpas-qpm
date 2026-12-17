@@ -1,6 +1,6 @@
 """Coleta de séries públicas com novas tentativas e cópia local.
 
-Fontes: BCB (SGS e Olinda), IBGE (SIDRA) e FRED. Toda série baixada vai para
+Fontes: BCB (SGS e Olinda), IBGE (SIDRA), FRED e Ipeadata. Toda série baixada vai para
 ``dados/cache/`` e, se a fonte falhar, a última cópia é usada e a fonte
 efetiva fica registrada. Só dados públicos.
 """
@@ -284,6 +284,48 @@ def serie_sgs(codigo, inicio="01/01/2000"):
         Fonte efetiva (ver `com_copia`).
     """
     return com_copia(f"sgs_{codigo}", lambda: sgs(codigo, inicio), f"BCB SGS {codigo}")
+
+
+IPEADATA = "http://www.ipeadata.gov.br/api/odata4/"
+"""Endereço da API OData do Ipeadata."""
+
+
+def ipeadata(codigo):
+    """Série do Ipeadata pela API OData.
+
+    Parameters
+    ----------
+    codigo : str
+        Código da série (``SERCODIGO``), por exemplo ``"FUNCEX12_TTR12"``.
+
+    Returns
+    -------
+    pandas.Series
+        Valores na unidade e frequência da série, índice na data de
+        referência, sem faltantes.
+    """
+    url = IPEADATA + f"ValoresSerie(SERCODIGO='{codigo}')"
+    v = pd.DataFrame(json.loads(_get(url, timeout=90))["value"])
+    d = pd.to_datetime(v["VALDATA"].str.slice(0, 10))
+    return pd.Series(pd.to_numeric(v["VALVALOR"], errors="coerce").values, index=d, name=codigo).dropna().sort_index()
+
+
+def serie_ipeadata(codigo):
+    """Série do Ipeadata com cópia local em ``dados/cache/ipea_<código>.csv``.
+
+    Parameters
+    ----------
+    codigo : str
+        Código da série no Ipeadata.
+
+    Returns
+    -------
+    serie : pandas.Series
+        Série na unidade e frequência do Ipeadata.
+    fonte : str
+        Fonte efetiva (ver `com_copia`).
+    """
+    return com_copia(f"ipea_{codigo}", lambda: ipeadata(codigo), f"Ipeadata {codigo}")
 
 
 def yahoo(ticker, inicio="2007-01-01", ate=None):

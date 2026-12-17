@@ -1,0 +1,33 @@
+name: Laboratório — coleta do câmbio (temporário)
+
+# Só no ramo de laboratório do BEER: baixa as séries novas e grava a cópia local.
+# Sai antes do merge.
+on:
+  push:
+    branches: ["lab/cambio-beer"]
+    paths: ["satelites/cambio/coleta_projecao.py", ".github/workflows/lab-coleta-cambio.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Coletar
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -m satelites.cambio.coleta_projecao | tee coleta.log
+      - name: Gravar cópia local
+        run: |
+          git config user.name "fpas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p dados/lab && mv coleta.log dados/lab/coleta_cambio.log
+          git add dados/cache dados/lab
+          git diff --cached --quiet || { git commit -m "lab: coleta das séries do câmbio"; git push; }
