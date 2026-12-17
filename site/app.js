@@ -139,13 +139,15 @@ async function json(u) {
 }
 
 let toastTimer = null;
+// acao: {rotulo, fn} põe um botão; {duracao} (ms) só muda o tempo na tela
 function toast(msg, acao) {
   const el = $("#toast");
-  el.innerHTML = `<span>${esc(msg)}</span>` + (acao ? `<button type="button">${esc(acao.rotulo)}</button>` : "");
+  const botao = acao?.rotulo;
+  el.innerHTML = `<span>${esc(msg)}</span>` + (botao ? `<button type="button">${esc(acao.rotulo)}</button>` : "");
   el.hidden = false;
-  if (acao) $("button", el).addEventListener("click", () => { el.hidden = true; acao.fn(); });
+  if (botao) $("button", el).addEventListener("click", () => { el.hidden = true; acao.fn(); });
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, acao ? 6000 : 3200);
+  toastTimer = setTimeout(() => { el.hidden = true; }, acao?.duracao ?? (botao ? 6000 : 3200));
 }
 
 function seletor(el, opcoes, atual, aoMudar) {
@@ -1010,15 +1012,23 @@ function ligarMontar() {
     if (!podeFechar()) return;
     if (!E.repo) { toast("Repositório não identificado na vintage; use Baixar o arquivo."); return; }
     const { nome, texto } = arquivoRodada();
-    window.open(`https://github.com/${E.repo}/new/main?filename=${encodeURIComponent("rodadas/" + nome)}&value=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    const base = `https://github.com/${E.repo}/new/main?filename=${encodeURIComponent("rodadas/" + nome)}`;
+    const completo = `${base}&value=${encodeURIComponent(texto)}`;
+    if (completo.length <= LIMITE_URL) { window.open(completo, "_blank", "noopener"); return; }
+    // Rodada grande: copia o conteúdo e abre o editor só com o nome do arquivo
+    const copia = navigator.clipboard?.writeText(texto);
+    window.open(base, "_blank", "noopener");
+    (copia || Promise.reject()).then(
+      () => toast("A rodada é grande demais para ir no endereço: o conteúdo foi copiado. Cole no editor do GitHub e confirme o commit.", { duracao: 12000 }),
+      () => {
+        baixarArquivo(nome, texto);
+        toast("A rodada é grande demais para ir no endereço e não deu para copiar: o arquivo foi baixado. Envie-o em rodadas/ pelo GitHub (Add file → Upload files).", { duracao: 12000 });
+      });
   });
   $("#baixar").addEventListener("click", () => {
     if (!podeFechar()) return;
     const { nome, texto } = arquivoRodada();
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([texto], { type: "application/json" }));
-    a.download = nome; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    baixarArquivo(nome, texto);
   });
   const comps = [["base", "vs base"], ...(CASA ? [["casa", "vs casa"]] : []), ...(CASA_FOCUS ? [["focus", "Focus"]] : [])];
   if (!comps.some(([c]) => c === prefs.comp)) prefs.comp = "base";
@@ -1144,7 +1154,23 @@ function arquivoRodada() {
     tunes: tunes.map(({ var: v, trimestre, valor, motivo, origem, antecipado }) => ({ var: v, trimestre, valor: Number(valor), motivo: motivo || "",
       ...(origem ? { origem } : {}), ...(antecipado ? { antecipado: true } : {}) })),
   };
-  return { nome: `${nome}.json`, texto: JSON.stringify(conteudo, null, 1) + "\n" };
+  // Um tune por linha: arquivo curto (cabe mais no endereço do GitHub) e diff legível
+  const { tunes: ts, ...cab } = conteudo;
+  const linhas = Object.entries(cab).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
+  const lt = ts.map((t) => `  ${JSON.stringify(t)}`).join(",\n");
+  const texto = `{\n${linhas.join(",\n")},\n "tunes": [${ts.length ? `\n${lt}\n ` : ""}]\n}\n`;
+  return { nome: `${nome}.json`, texto };
+}
+
+// O GitHub recusa endereços longos (erro 414): acima disto, o conteúdo vai pela
+// área de transferência e o endereço leva só o nome do arquivo
+const LIMITE_URL = 6000;
+
+function baixarArquivo(nome, texto) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto], { type: "application/json" }));
+  a.download = nome; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 function podeFechar() {
