@@ -1,6 +1,6 @@
 # Atividade de alta frequência
 
-<span class='sub'>Edição 2026-12-15 · independente · dados até 2026-12-15 · gerada em 2026-12-17 09:28 UTC</span>
+<span class='sub'>Edição 2026-12-15 · independente · dados até 2026-12-15 · gerada em 2026-12-17 09:32 UTC</span>
 
 > O que os dados mensais e diários que saem antes do IBC-Br dizem da atividade?
 
