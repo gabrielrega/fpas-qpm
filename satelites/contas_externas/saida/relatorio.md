@@ -1,6 +1,6 @@
 # Contas externas
 
-<span class='sub'>Edição 2026-T3 · independente · balanço de pagamentos até 2026T3 · gerada em 2026-12-17 08:51 UTC</span>
+<span class='sub'>Edição 2026-T3 · independente · balanço de pagamentos até 2026T3 · gerada em 2026-12-17 09:14 UTC</span>
 
 > Para onde vão a conta corrente e o investimento direto, e quanto o país precisa de financiamento externo?
 

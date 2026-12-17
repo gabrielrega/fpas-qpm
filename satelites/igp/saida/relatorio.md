@@ -1,6 +1,6 @@
 # Commodities e IGPs
 
-<span class='sub'>Edição 2026-11 · independente · IGP-M até 11/2026 · gerada em 2026-12-17 08:51 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IGP-M até 11/2026 · gerada em 2026-12-17 09:18 UTC</span>
 
 > Para onde vão as commodities e o IGP-M, que indexa aluguéis e contratos?
 
