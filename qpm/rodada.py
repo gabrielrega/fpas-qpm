@@ -397,7 +397,7 @@ def codigo_sem_documentacao(caminho: Path) -> str:
     return ast.unparse(arv)
 
 
-SATELITES_DA_RODADA = ["trabalho", "curva", "contas_externas"]
+SATELITES_DA_RODADA = ["trabalho", "curva", "contas_externas", "safra"]
 """Satélites cuja última edição a rodada lê (blocos a jusante: desemprego,
 juros de mercado e contas externas). Uma edição nova deles também gera vintage
 (ADR 0047)."""

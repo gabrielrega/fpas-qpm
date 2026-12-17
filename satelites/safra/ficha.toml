@@ -1,0 +1,42 @@
+chave = "safra"
+nome = "Safra e PIB agro"
+tema = "Atividade"
+pergunta = "Quanto a safra soma ao PIB do ano?"
+frequencia = "mensal: edição nova a cada LSPA ou contas trimestrais"
+horizonte = "os quatro trimestres do ano da safra"
+agenda = "dias úteis, 10h13 de Brasília"
+modos = ["independente"]
+criterio = "passa se, com a estimativa de cada mês do LSPA, erra menos que a média histórica na variação do valor adicionado da agropecuária sobre o mesmo trimestre do ano anterior, fora da amostra"
+metodo = """
+LSPA (IBGE, tabela 6588): estimativa mensal da produção do ano de 23 lavouras (soja, milho de
+1ª e 2ª safra, cana, café, algodão, arroz, feijão em três safras, trigo, laranja, mandioca e
+outras). A variação de cada lavoura sobre a produção do ano anterior (estimativa de dezembro) é
+ponderada pelo valor da produção do ano anterior na Produção Agrícola Municipal (PAM, tabela
+5457), como um Laspeyres, e distribuída pelos trimestres com um calendário de colheita fixo
+(soja no 1º e 2º, milho 2ª safra e café no 2º e 3º, cana do 2º ao 4º, trigo no 3º e 4º).
+
+Ponte para o valor adicionado da agropecuária (índice de volume trimestral, tabela 1620):
+va = a + b·lavouras, por MQO desde 2008. O coeficiente b fica abaixo de 1 porque a pecuária e as
+lavouras fora do LSPA não andam com a safra. A contribuição ao PIB multiplica a variação pelo peso
+da agropecuária no PIB a preços correntes no mesmo trimestre do ano anterior (tabela 1846).
+
+Avaliação fora da amostra com a estimativa do LSPA de cada mês desde 2010 e a ponte estimada até
+o ano anterior, contra a média histórica.
+"""
+
+[[variaveis]]
+nome = "Valor adicionado da agropecuária"
+unidade = "% sobre o mesmo trimestre do ano anterior e no ano"
+frequencia = "trimestral"
+
+[[variaveis]]
+nome = "Contribuição da agropecuária ao PIB"
+unidade = "p.p."
+frequencia = "trimestral"
+
+[ponte]
+variaveis = []
+descricao = "Sem tunes no QPM (o modelo não separa a agropecuária); alimenta a agropecuária do bloco a jusante de demanda e oferta"
+
+[fontes]
+"IBGE SIDRA" = "LSPA (6588), PAM (5457), contas trimestrais: volume (1620) e valores correntes (1846)"

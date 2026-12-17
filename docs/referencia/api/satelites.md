@@ -32,6 +32,18 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 
 ::: satelites.contas_externas.ce_modelo
 
+## Atividade de alta frequência
+
+::: satelites.atividade.rodar
+
+::: satelites.atividade.atividade_modelo
+
+## Safra e PIB agro
+
+::: satelites.safra.rodar
+
+::: satelites.safra.safra_modelo
+
 ## Commodities e IGPs
 
 ::: satelites.igp.rodar

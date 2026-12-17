@@ -86,7 +86,8 @@ def insumos(base, trimestres_hist, hiato_hist, satelite=None, hist=None):
         avisos.append(f"inflação por grupo: {e}")
     if hist is not None:
         try:
-            out["demanda_oferta"] = demanda_oferta.insumos(demanda_oferta.baixar(), trimestres_hist, hist)
+            out["demanda_oferta"] = demanda_oferta.insumos(demanda_oferta.baixar(), trimestres_hist, hist,
+                                                           safra=demanda_oferta.ler_safra())
         except Exception as e:  # noqa: BLE001
             avisos.append(f"demanda e oferta: {e}")
     try:

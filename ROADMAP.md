@@ -68,8 +68,8 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 |---|---|---|---|---|---|
 | Nowcast do PIB, 2ª variante (módulo do PIB) | O nowcast melhora com fatores e com o trimestre seguinte? | Feito na 1.5.0: IMFNow como comparação e horizonte t+1; modelo de fatores próprio fica para depois | os do nowcast atual mais os do IMFNow | `DLA_GDP` | 1 |
 | Mercado de trabalho | Para onde vão desemprego, ocupação e massa salarial? | Feito na 1.5.0: projeção mensal da PNAD com o Novo Caged (seguro-desemprego fica para outra coleta) | PNAD Contínua, Caged, MTE | — (insumo do bloco a jusante de trabalho) | 1 |
-| Safra e PIB agro | Quanto o agro soma ao PIB do ano? | Mapeamento do LSPA e da Conab para o valor adicionado do agro | IBGE LSPA, Conab | `DLA_GDP` (por trimestre) | 4 |
-| Atividade de alta frequência | O que os dados diários e semanais dizem antes do IBC-Br? | Índice de difusão e nowcast semanal | ONS (carga de energia), ANP (vendas de combustíveis) | — (insumo do nowcast) | 4 |
+| Safra e PIB agro | Quanto o agro soma ao PIB do ano? | Feito na 1.21.0 (ADR 0049): LSPA com pesos da PAM e calendário de colheita, ponte para o valor adicionado; sem tunes, alimenta a agropecuária do bloco de demanda e oferta. Conab e pecuária ficam para depois | IBGE LSPA, PAM e contas trimestrais | — (insumo do bloco a jusante de demanda e oferta) | 4 |
+| Atividade de alta frequência | O que os dados diários e semanais dizem antes do IBC-Br? | Feito na 1.22.0 (ADR 0050): nowcast mensal do IBC-Br por pontes com diesel, veículos e dias úteis, índice de difusão e carga semanal; não melhorou o nowcast do PIB e ficou fora dele | ONS (carga de energia), ANP (vendas de combustíveis), Anfavea e Fenabrave (SGS) | — | 4 |
 
 ### Monetário e financeiro
 
@@ -139,7 +139,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | PIB nominal e deflator | Feito na 1.3.0 (anual): PIB nominal, deflator implícito ancorado no IPCA médio | PIB real, IPCA e termos de troca | 1 |
 | Trabalho e renda | Desemprego por Okun feito na 1.3.0, com o satélite de trabalho nos dois primeiros trimestres desde a 1.6.0; massa salarial real e rendimento ficam com o satélite | hiato, IPCA e satélite de trabalho | 1 |
 | Inflação por grupo | Feito na 1.8.0: IPCA por grupo e livres coerentes com núcleo e não-núcleo da casa | núcleo, não-núcleo e pesos do IPCA | 2 |
-| Demanda e oferta | Feito na 1.8.0: consumo, governo, investimento, exportações e importações; agro, indústria e serviços (sem fechar a identidade) | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
+| Demanda e oferta | Feito na 1.8.0: consumo, governo, investimento, exportações e importações; agro, indústria e serviços (sem fechar a identidade); agro do satélite de safra desde a 1.21.0 | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
 | Energia | Demanda de diesel, gasolina, etanol e eletricidade; inflação de energia | PIB, renda, preços de combustíveis e bandeiras | 6 |
 | Contas fiscais | Feito na 1.10.0: juros nominais pela taxa implícita histórica em relação à Selic, resultado nominal, primário em reais e meta (primário e dívida vêm do modelo central); receita pela elasticidade ao PIB nominal fica para depois, com o RTN | PIB nominal, Selic, primário e dívida do modelo | 3 |
 | Contas externas | Feito na 1.14.0: balança de bens, transações correntes, investimento direto e necessidade de financiamento em % do PIB e em dólares | câmbio, PIB nominal e satélite de contas externas | 4 |
@@ -154,7 +154,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | feita (1.3.0 a 1.5.0) |
 | 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | blocos feitos (1.7.0 e 1.8.0); satélites adiados |
 | 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | feita (1.10.0) |
-| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0) feitos; faltam safra e alta frequência |
+| 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0), safra (1.21.0) e alta frequência (1.22.0) feitos: fase concluída |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias feita (1.9.0) |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | |
 

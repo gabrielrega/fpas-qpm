@@ -10,7 +10,8 @@ equações de crescimento em 4 trimestres, estimadas de 2005 a 2025 (sem
 com ``g_PIB`` o crescimento do PIB em 4 trimestres, ``Δ4 z`` a variação do
 hiato do câmbio real em 4 trimestres (+ = depreciação, p.p.) e ``y*`` o hiato
 dos EUA (só nas exportações). A agropecuária não depende do ciclo: cresce a
-média histórica (até o satélite de safra). O câmbio real entra na demanda
+média histórica, salvo nos trimestres que o satélite de safra cobre (desde a
+1.21.0, a última edição dele; ADR 0049). O câmbio real entra na demanda
 externa e no investimento.
 
 Os componentes não somam o PIB (índices encadeados, sem estoques e sem
@@ -19,6 +20,9 @@ mas não fecha a identidade. Bloco a jusante: não volta para a projeção
 ([ADR 0032](../../adr/0032-inflacao-por-grupo-e-demanda-e-oferta.md)).
 """
 from __future__ import annotations
+
+import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -34,6 +38,9 @@ COMPONENTES = {
     "servicos": ("Serviços", 22107, ["g"]),
 }
 """Componente: rótulo, série do SGS (índice dessazonalizado) e regressores além da constante."""
+
+SATELITE_SAFRA = Path(__file__).resolve().parent.parent / "satelites" / "safra" / "saida" / "ultima.json"
+"""Última edição do satélite de safra."""
 
 INICIO = "2005Q1"
 """Início da amostra de estimação."""
@@ -56,7 +63,30 @@ def baixar():
     return df.sort_index()
 
 
-def insumos(niveis: pd.DataFrame, trimestres_hist, hist: dict):
+def ler_safra(caminho=SATELITE_SAFRA):
+    """Agropecuária dos trimestres ainda não divulgados, pela última edição do satélite de safra.
+
+    Parameters
+    ----------
+    caminho : pathlib.Path, default `SATELITE_SAFRA`
+        Arquivo da edição.
+
+    Returns
+    -------
+    dict or None
+        ``edicao`` e ``va`` (trimestre → variação sobre o mesmo trimestre do
+        ano anterior, %); ``None`` sem edição ou sem trimestre pendente.
+    """
+    p = Path(caminho)
+    if not p.exists():
+        return None
+    ed = json.loads(p.read_text())
+    d = ed.get("dados") or {}
+    va = {q: v for q, v, div in zip(d.get("trimestres", []), d.get("va", []), d.get("divulgado", [])) if not div}
+    return {"edicao": ed.get("edicao"), "va": va} if va else None
+
+
+def insumos(niveis: pd.DataFrame, trimestres_hist, hist: dict, safra=None):
     """Estima as equações e guarda os níveis recentes.
 
     Parameters
@@ -69,11 +99,15 @@ def insumos(niveis: pd.DataFrame, trimestres_hist, hist: dict):
         Histórico do QPM na unidade exibida: ``D4L_GDP`` (PIB em 4 trimestres,
         %), ``L_Z_GAP`` (hiato do câmbio real, %) e ``L_GDP_RW_GAP`` (hiato dos
         EUA, %), alinhados a `trimestres_hist`.
+    safra : dict, optional
+        Saída de `ler_safra`: a agropecuária desses trimestres vem do
+        satélite.
 
     Returns
     -------
     dict
-        ``ultimo`` (último trimestre com dado dos componentes), ``niveis``
+        ``ultimo`` (último trimestre com dado dos componentes), ``safra``
+        (a de `safra`, ou ``None``), ``niveis``
         (últimos 8 trimestres de cada índice) e, por componente, ``coef``
         (``{"const", "g", "z", "yrw"}``), ``r2`` (``None`` se a série for
         constante) e ``dp`` (desvio do resíduo, p.p.).
@@ -83,7 +117,7 @@ def insumos(niveis: pd.DataFrame, trimestres_hist, hist: dict):
                       "yrw": hist["L_GDP_RW_GAP"]}, index=q, dtype=float)
     gr = (niveis / niveis.shift(4) - 1) * 100
     ok = (gr.index >= pd.Period(INICIO, freq="Q")) & ((gr.index < pd.Period(COVID[0], freq="Q")) | (gr.index > pd.Period(COVID[1], freq="Q")))
-    out = {"ultimo": str(niveis.dropna().index[-1]),
+    out = {"ultimo": str(niveis.dropna().index[-1]), "safra": safra,
            "niveis": {"trimestres": [str(p) for p in niveis.index[-8:]],
                       **{k: [round(float(v), 4) for v in niveis[k].iloc[-8:]] for k in COMPONENTES}}}
     for k, (_, _, regs) in COMPONENTES.items():
@@ -115,7 +149,8 @@ def projetar(ins: dict, trimestres_hist, trimestres_proj, hist: dict, proj: dict
     -------
     dict
         ``trimestral`` (``trimestres`` e, por componente, crescimento em 4
-        trimestres, %) e ``anual`` (``{ano, componente: crescimento da média
+        trimestres, %; a agropecuária do satélite de safra nos trimestres que
+        ele cobre) e ``anual`` (``{ano, componente: crescimento da média
         anual, %}`` para anos completos com algum trimestre projetado).
     """
     tri = list(trimestres_hist) + list(trimestres_proj)
@@ -132,9 +167,12 @@ def projetar(ins: dict, trimestres_hist, trimestres_proj, hist: dict, proj: dict
         if p <= ult:
             continue
         qs.append(q)
+        sf = (ins.get("safra") or {}).get("va", {})
         for k in COMPONENTES:
             c = ins[k]["coef"]
             gk = c["const"] + c["g"] * float(g[q]) + c["z"] * float(dz[q]) + c["yrw"] * float(y[q])
+            if k == "agro" and q in sf:
+                gk = float(sf[q])
             trim[k].append(round(gk, 3))
             nivel[k][q] = nivel[k][str(p - 4)] * (1 + gk / 100)
     anual = []

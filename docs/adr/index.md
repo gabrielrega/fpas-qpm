@@ -54,6 +54,8 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0046](0046-estimacao-conjunta.md) | Estimação conjunta do núcleo, com janela reservada | 2026-12-16 | Aceita |
 | [0047](0047-fechamento-da-revisao.md) | Fechamento da revisão geral de 16/12/2026 | 2026-12-16 | Aceita |
 | [0048](0048-opcoes-de-projecao-do-cambio.md) | Opções de projeção do câmbio e BEER como tendência | 2026-12-17 | Aceita |
+| [0049](0049-satelite-de-safra.md) | Satélite de safra: do LSPA ao valor adicionado da agropecuária | 2026-12-17 | Aceita |
+| [0050](0050-satelite-de-atividade.md) | Satélite de atividade de alta frequência | 2026-12-17 | Aceita |
 
 ## Como escrever um ADR novo
 

@@ -1,0 +1,682 @@
+{
+ "satelite": "atividade",
+ "nome": "Atividade de alta frequência",
+ "edicao": "2026-12-15",
+ "modo": "independente",
+ "casa": null,
+ "origem": "dados até 2026-12-15",
+ "chave": {
+  "ibc": "2026-10",
+  "diesel": "2026-10",
+  "veiculos": "2026-11",
+  "emplacamentos": "2026-11",
+  "carga": "2026-12-13"
+ },
+ "gerado_em": "2026-12-17T09:28:10+00:00",
+ "resumo": [
+  "IBC-Br de 2026-11: +0,5% sobre o ano anterior (veículos e emplacamentos)",
+  "IBC-Br do 2026Q4: −0,1% sobre o mesmo trimestre do ano anterior",
+  "Difusão de 100% em 11/2026; carga de energia +8,4% na semana de 13/12"
+ ],
+ "tabelas": [
+  {
+   "chave": "nowcast",
+   "titulo": "Nowcast do IBC-Br",
+   "colunas": [
+    "Mês",
+    "Modelo",
+    "IBC-Br (%)",
+    "Faixa de 90%: de",
+    "até"
+   ],
+   "linhas": [
+    [
+     "2026-11",
+     "veículos e emplacamentos",
+     0.5153080340850995,
+     -1.7663986423606646,
+     2.7970147105308634
+    ],
+    [
+     "2026-12",
+     "autorregressivo",
+     -0.1276970312724487,
+     -3.418520504969896,
+     3.163126442424999
+    ]
+   ],
+   "nota": "Variação sobre o mesmo mês do ano anterior, sem ajuste sazonal. Último IBC-Br divulgado: 10/2026 (−0,7%). Faixa pelo desvio do resíduo da ponte.",
+   "decimais": 2
+  },
+  {
+   "chave": "indicadores",
+   "titulo": "Indicadores",
+   "colunas": [
+    "Indicador",
+    "06/2026",
+    "07/2026",
+    "08/2026",
+    "09/2026",
+    "10/2026",
+    "11/2026"
+   ],
+   "linhas": [
+    [
+     "IBC-Br sem ajuste",
+     2.630979862602345,
+     1.2019922368996738,
+     0.9949631858182872,
+     0.03823879584086143,
+     -0.7014331336871571,
+     null
+    ],
+    [
+     "Vendas de diesel (ANP)",
+     1.7069862686681647,
+     -0.3381687855287141,
+     1.9334419355856225,
+     -2.3139752837875394,
+     -0.469827557796787,
+     null
+    ],
+    [
+     "Gasolina C e etanol hidratado (ANP)",
+     6.049453677307737,
+     4.5583913993440195,
+     5.290922911154405,
+     2.4265218295824953,
+     3.950504631008589,
+     null
+    ],
+    [
+     "Produção de veículos (Anfavea)",
+     17.310303105365186,
+     5.921993653070667,
+     9.374873950257756,
+     10.220507574170167,
+     2.707753158170889,
+     4.836162112317277
+    ],
+    [
+     "Emplacamentos (Fenabrave)",
+     33.80537537084527,
+     17.0071245839408,
+     23.685769029785742,
+     21.19672672891333,
+     6.865237922266609,
+     20.662828007560098
+    ],
+    [
+     "Carga de energia (ONS)",
+     0.981275399398962,
+     2.7107493132452642,
+     7.286579308431906,
+     5.9264575060755,
+     6.586999129733595,
+     9.294660843833169
+    ],
+    [
+     "Dias úteis",
+     5.000000000000004,
+     0.0,
+     0.0,
+     -4.545454545454541,
+     -8.695652173913048,
+     0.0
+    ]
+   ],
+   "nota": "Variação sobre o mesmo mês do ano anterior, %.",
+   "decimais": 1
+  },
+  {
+   "chave": "difusao",
+   "titulo": "Índice de difusão",
+   "colunas": [
+    "Mês",
+    "Indicadores em alta (%)"
+   ],
+   "linhas": [
+    [
+     "12/2025",
+     80.0
+    ],
+    [
+     "01/2026",
+     80.0
+    ],
+    [
+     "02/2026",
+     60.0
+    ],
+    [
+     "03/2026",
+     80.0
+    ],
+    [
+     "04/2026",
+     80.0
+    ],
+    [
+     "05/2026",
+     100.0
+    ],
+    [
+     "06/2026",
+     100.0
+    ],
+    [
+     "07/2026",
+     80.0
+    ],
+    [
+     "08/2026",
+     100.0
+    ],
+    [
+     "09/2026",
+     80.0
+    ],
+    [
+     "10/2026",
+     80.0
+    ],
+    [
+     "11/2026",
+     100.0
+    ]
+   ],
+   "nota": "Parcela dos indicadores (diesel, ciclo Otto, veículos, emplacamentos e carga) com a média de 3 meses da variação em 12 meses positiva.",
+   "decimais": 0
+  }
+ ],
+ "graficos": [
+  {
+   "chave": "ibc",
+   "titulo": "IBC-Br e nowcast",
+   "x": [
+    "12/23",
+    "01/24",
+    "02/24",
+    "03/24",
+    "04/24",
+    "05/24",
+    "06/24",
+    "07/24",
+    "08/24",
+    "09/24",
+    "10/24",
+    "11/24",
+    "12/24",
+    "01/25",
+    "02/25",
+    "03/25",
+    "04/25",
+    "05/25",
+    "06/25",
+    "07/25",
+    "08/25",
+    "09/25",
+    "10/25",
+    "11/25",
+    "12/25",
+    "01/26",
+    "02/26",
+    "03/26",
+    "04/26",
+    "05/26",
+    "06/26",
+    "07/26",
+    "08/26",
+    "09/26",
+    "10/26",
+    "11/26"
+   ],
+   "series": [
+    {
+     "nome": "IBC-Br",
+     "valores": [
+      1.71,
+      4.4,
+      3.54,
+      -0.97,
+      5.0,
+      1.93,
+      3.49,
+      5.84,
+      3.76,
+      5.21,
+      7.1,
+      3.74,
+      2.43,
+      3.4,
+      4.59,
+      4.09,
+      3.1,
+      3.73,
+      1.47,
+      1.49,
+      0.25,
+      2.18,
+      0.74,
+      0.98,
+      2.87,
+      1.23,
+      0.12,
+      3.67,
+      1.46,
+      1.15,
+      2.63,
+      1.2,
+      0.99,
+      0.04,
+      -0.7,
+      null
+     ]
+    },
+    {
+     "nome": "nowcast",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      -0.7,
+      0.52
+     ],
+     "cor": "#c2571a",
+     "estilo": "tracejado"
+    },
+    {
+     "nome": "diesel",
+     "valores": [
+      6.02,
+      12.24,
+      5.51,
+      -7.74,
+      14.8,
+      0.1,
+      3.78,
+      6.17,
+      -1.63,
+      0.56,
+      8.85,
+      1.66,
+      -5.37,
+      5.46,
+      4.21,
+      5.59,
+      -2.71,
+      3.64,
+      -0.44,
+      4.99,
+      -1.15,
+      7.8,
+      2.54,
+      0.35,
+      7.32,
+      -3.27,
+      0.79,
+      10.69,
+      3.25,
+      -3.11,
+      1.71,
+      -0.34,
+      1.93,
+      -2.31,
+      -0.47,
+      null
+     ],
+     "cor": "#9aa0a3",
+     "estilo": "pontos"
+    }
+   ],
+   "unidade": "% sobre o mesmo mês do ano anterior",
+   "nota": ""
+  },
+  {
+   "chave": "carga",
+   "titulo": "Carga de energia semanal",
+   "x": [
+    "21/12/25",
+    "28/12/25",
+    "04/01/26",
+    "11/01/26",
+    "18/01/26",
+    "25/01/26",
+    "01/02/26",
+    "08/02/26",
+    "15/02/26",
+    "22/02/26",
+    "01/03/26",
+    "08/03/26",
+    "15/03/26",
+    "22/03/26",
+    "29/03/26",
+    "05/04/26",
+    "12/04/26",
+    "19/04/26",
+    "26/04/26",
+    "03/05/26",
+    "10/05/26",
+    "17/05/26",
+    "24/05/26",
+    "31/05/26",
+    "07/06/26",
+    "14/06/26",
+    "21/06/26",
+    "28/06/26",
+    "05/07/26",
+    "12/07/26",
+    "19/07/26",
+    "26/07/26",
+    "02/08/26",
+    "09/08/26",
+    "16/08/26",
+    "23/08/26",
+    "30/08/26",
+    "06/09/26",
+    "13/09/26",
+    "20/09/26",
+    "27/09/26",
+    "04/10/26",
+    "11/10/26",
+    "18/10/26",
+    "25/10/26",
+    "01/11/26",
+    "08/11/26",
+    "15/11/26",
+    "22/11/26",
+    "29/11/26",
+    "06/12/26",
+    "13/12/26"
+   ],
+   "series": [
+    {
+     "nome": "carga (ONS)",
+     "valores": [
+      -0.15,
+      2.73,
+      3.77,
+      3.79,
+      5.29,
+      1.15,
+      0.14,
+      -0.39,
+      -2.95,
+      -2.13,
+      -4.56,
+      -5.22,
+      -5.36,
+      -3.63,
+      -1.41,
+      -1.23,
+      0.93,
+      1.45,
+      1.69,
+      3.19,
+      2.45,
+      1.81,
+      1.4,
+      0.79,
+      -0.91,
+      -0.8,
+      0.18,
+      0.68,
+      2.68,
+      2.82,
+      2.01,
+      1.97,
+      2.77,
+      3.81,
+      5.79,
+      6.29,
+      7.3,
+      7.45,
+      5.76,
+      5.0,
+      5.23,
+      5.72,
+      6.99,
+      7.86,
+      8.16,
+      6.94,
+      7.5,
+      8.02,
+      7.69,
+      8.95,
+      7.79,
+      8.43
+     ]
+    }
+   ],
+   "unidade": "% sobre a mesma semana do ano anterior",
+   "nota": "Média de 4 semanas. A carga anda com a temperatura."
+  }
+ ],
+ "avaliacao": {
+  "status": "passa",
+  "aprovado": true,
+  "criterio": "passa se a ponte com diesel e veículos erra menos que o passeio aleatório (a última variação divulgada do IBC-Br) a 1 e a 2 meses, fora da amostra",
+  "tabela": {
+   "titulo": "Avaliação fora da amostra",
+   "colunas": [
+    "Horizonte",
+    "Modelo",
+    "RMSE",
+    "RMSE passeio",
+    "p (DM)",
+    "Meses"
+   ],
+   "linhas": [
+    [
+     "1 mês",
+     "diesel e veículos",
+     1.2144,
+     2.2759,
+     0.0,
+     155
+    ],
+    [
+     "1 mês",
+     "veículos e emplacamentos",
+     1.3998,
+     2.2759,
+     0.0,
+     155
+    ],
+    [
+     "1 mês",
+     "autorregressivo",
+     1.5704,
+     2.2759,
+     0.0,
+     155
+    ],
+    [
+     "2 meses",
+     "diesel e veículos",
+     1.3888,
+     2.199,
+     0.0,
+     154
+    ],
+    [
+     "2 meses",
+     "veículos e emplacamentos",
+     1.5413,
+     2.199,
+     0.0001,
+     154
+    ],
+    [
+     "2 meses",
+     "autorregressivo",
+     1.7763,
+     2.199,
+     0.0003,
+     154
+    ]
+   ],
+   "nota": "Meses de 2012 em diante, sem 2020–21, ponte estimada até o último IBC-Br de cada origem. Os indicadores usam as séries de hoje (pouco revistas).",
+   "unidade": "p.p."
+  }
+ },
+ "sugestoes": [],
+ "informacao": {
+  "ibc": {
+   "ultimo": "2026-10-01",
+   "n": 286,
+   "hash": "c1bc0d6746ef"
+  },
+  "diesel": {
+   "ultimo": "2026-10-01",
+   "n": 442,
+   "hash": "77381832acfe"
+  },
+  "otto": {
+   "ultimo": "2026-10-01",
+   "n": 442,
+   "hash": "784bb5266abb"
+  },
+  "veiculos": {
+   "ultimo": "2026-11-01",
+   "n": 299,
+   "hash": "5384f402efa4"
+  },
+  "emplacamentos": {
+   "ultimo": "2026-11-01",
+   "n": 299,
+   "hash": "3530c69d9021"
+  },
+  "carga_diaria": {
+   "ultimo": "2026-12-15",
+   "n": 9115,
+   "hash": "5e4864a0c9f3"
+  }
+ },
+ "fontes": {
+  "IBC-Br sem ajuste": "BCB SGS 24363",
+  "Produção de veículos (Anfavea)": "BCB SGS 1373",
+  "Emplacamentos (Fenabrave)": "BCB SGS 7384",
+  "Vendas de diesel (ANP)": "ANP, vendas das distribuidoras",
+  "Gasolina C e etanol hidratado (ANP)": "ANP, vendas das distribuidoras",
+  "Carga de energia (ONS)": "ONS, carga de energia diária"
+ },
+ "avisos": [],
+ "dados": {
+  "nowcast": [
+   {
+    "mes": "2026-11",
+    "h": 1,
+    "modelo": "veículos e emplacamentos",
+    "ibc": 0.5153080340850995,
+    "dp": 1.3870557303621667
+   },
+   {
+    "mes": "2026-12",
+    "h": 2,
+    "modelo": "autorregressivo",
+    "ibc": -0.1276970312724487,
+    "dp": 2.000500591913342
+   }
+  ],
+  "trimestre": {
+   "trimestre": "2026Q4",
+   "ibc": -0.11106448786987189
+  },
+  "avaliacao": [
+   [
+    1,
+    "diesel e veículos",
+    1.2144,
+    2.2759,
+    0.0,
+    155
+   ],
+   [
+    1,
+    "veículos e emplacamentos",
+    1.3998,
+    2.2759,
+    0.0,
+    155
+   ],
+   [
+    1,
+    "autorregressivo",
+    1.5704,
+    2.2759,
+    0.0,
+    155
+   ],
+   [
+    2,
+    "diesel e veículos",
+    1.3888,
+    2.199,
+    0.0,
+    154
+   ],
+   [
+    2,
+    "veículos e emplacamentos",
+    1.5413,
+    2.199,
+    0.0001,
+    154
+   ],
+   [
+    2,
+    "autorregressivo",
+    1.7763,
+    2.199,
+    0.0003,
+    154
+   ]
+  ],
+  "difusao": {
+   "2025-12": 80.0,
+   "2026-01": 80.0,
+   "2026-02": 60.0,
+   "2026-03": 80.0,
+   "2026-04": 80.0,
+   "2026-05": 100.0,
+   "2026-06": 100.0,
+   "2026-07": 80.0,
+   "2026-08": 100.0,
+   "2026-09": 80.0,
+   "2026-10": 80.0,
+   "2026-11": 100.0
+  }
+ }
+}

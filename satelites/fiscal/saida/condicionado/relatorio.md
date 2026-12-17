@@ -1,6 +1,6 @@
 # Fiscal
 
-<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-2-gabriel-rega-202612170805.resultado.json) · NFSP até 10/2026 · gerada em 2026-12-17 08:51 UTC</span>
+<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-2-gabriel-rega-202612170805.resultado.json) · NFSP até 10/2026 · gerada em 2026-12-17 09:27 UTC</span>
 
 > Qual é o impulso fiscal e para onde vão o primário e a dívida bruta?
 

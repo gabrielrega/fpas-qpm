@@ -11,7 +11,7 @@ on:
   # Depois de cada edição dos satélites que a rodada lê (blocos a jusante), em vez
   # de contar com o horário: o cron dos satélites atrasa e a ordem se perdia (ADR 0047)
   workflow_run:
-    workflows: ["Satélite trabalho", "Satélite de curva", "Satélite de contas externas"]
+    workflows: ["Satélite trabalho", "Satélite de curva", "Satélite de contas externas", "Satélite de safra"]
     types: [completed]
   workflow_dispatch:
     inputs:

@@ -290,6 +290,84 @@ IPEADATA = "http://www.ipeadata.gov.br/api/odata4/"
 """Endereço da API OData do Ipeadata."""
 
 
+SIDRA = "https://apisidra.ibge.gov.br/values/"
+"""Endereço da API de valores do SIDRA (IBGE)."""
+
+
+def sidra(tabela, variavel, classificacao=None, categorias=None, periodos="all", nivel="n1/all"):
+    """Valores de uma tabela do SIDRA, em formato longo.
+
+    Parameters
+    ----------
+    tabela : int
+        Número da tabela (por exemplo, 6588 para o LSPA).
+    variavel : int
+        Código da variável.
+    classificacao : int, optional
+        Código da classificação (por exemplo, 48 para os produtos do LSPA).
+    categorias : list of int, optional
+        Categorias da classificação; com `classificacao` e sem categorias,
+        todas.
+    periodos : str, default "all"
+        Períodos (``"all"``, ``"last 12"`` ou códigos separados por vírgula).
+    nivel : str, default "n1/all"
+        Nível territorial (Brasil).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Colunas ``periodo`` (código do SIDRA: ``AAAA``, ``AAAAMM`` ou
+        ``AAAATT``), ``categoria`` (código, ou ``None``) e ``valor`` (na
+        unidade da tabela; sem dado vira ``NaN``).
+    """
+    url = f"{SIDRA}t/{tabela}/{nivel}/v/{variavel}/p/{periodos.replace(' ', '%20')}"
+    if classificacao is not None:
+        url += f"/c{classificacao}/" + (",".join(str(c) for c in categorias) if categorias else "all")
+    linhas = json.loads(_get(url, timeout=180))
+    cab, linhas = linhas[0], linhas[1:]
+    kp = next(k for k, v in cab.items() if k.endswith("C") and k.startswith("D") and any(
+        x in v for x in ("Mês", "Trimestre", "Ano")))
+    kc = None
+    if classificacao is not None:
+        kc = [k for k, v in cab.items() if k.startswith("D") and k.endswith("C")][-1]
+    return pd.DataFrame({"periodo": [l[kp] for l in linhas],
+                         "categoria": [int(l[kc]) if kc else None for l in linhas],
+                         "valor": pd.to_numeric([l["V"] for l in linhas], errors="coerce")})
+
+
+def tabela_sidra(nome, tabela, variavel, classificacao=None, categorias=None, periodos="all"):
+    """Tabela do SIDRA com cópia local em ``dados/cache/sidra_<nome>.csv``.
+
+    Parameters
+    ----------
+    nome : str
+        Nome da cópia local.
+    tabela, variavel, classificacao, categorias, periodos
+        Ver `sidra`.
+
+    Returns
+    -------
+    tabela : pandas.DataFrame
+        Saída de `sidra` (``periodo`` como texto).
+    fonte : str
+        Fonte efetiva.
+    """
+    arq = CACHE / f"sidra_{nome}.csv"
+    desc = f"IBGE SIDRA {tabela}"
+    try:
+        t = sidra(tabela, variavel, classificacao, categorias, periodos)
+        if t.empty:
+            raise RuntimeError("tabela vazia")
+        CACHE.mkdir(parents=True, exist_ok=True)
+        t.to_csv(arq, index=False)
+        return t, desc
+    except Exception as e:  # noqa: BLE001
+        if not arq.exists():
+            raise
+        t = pd.read_csv(arq, dtype={"periodo": str})
+        return t, f"{desc}, cópia local até {t['periodo'].max()} (download falhou: {e})"
+
+
 def ipeadata(codigo):
     """Série do Ipeadata pela API OData.
 

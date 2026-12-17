@@ -165,5 +165,7 @@ nav:
       - adr/0046-estimacao-conjunta.md
       - adr/0047-fechamento-da-revisao.md
       - adr/0048-opcoes-de-projecao-do-cambio.md
+      - adr/0049-satelite-de-safra.md
+      - adr/0050-satelite-de-atividade.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

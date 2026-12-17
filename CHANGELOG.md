@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.22.0 — 2026-12-17
+
+Fase 4 concluída: satélite de atividade de alta frequência (ADR 0050).
+
+- **Satélite de atividade** (`satelites/atividade`): nowcast mensal do IBC-Br sem ajuste (variação anual) por pontes diretas com vendas de diesel (ANP), produção de veículos (Anfavea) e emplacamentos (Fenabrave), mais os dias úteis; o mês pendente usa o modelo mais completo com dado. Índice de difusão de cinco indicadores e carga de energia semanal do ONS.
+- **Avaliação fora da amostra** desde 2012: RMSE a 1 mês de 1,21 p.p. (diesel e veículos) contra 2,28 do passeio aleatório; a 2 meses, 1,39 contra 2,20.
+- **Sem ligação com o satélite de PIB:** completar o IBC-Br dessazonalizado com estes indicadores não melhorou o trimestre em relação ao autorregressivo atual.
+- `atividade_modelo.dias_uteis`: dias úteis com os feriados nacionais (inclusive carnaval, Sexta-Feira Santa e Corpus Christi).
+
+## 1.21.0 — 2026-12-17
+
+Fase 4: satélite de safra e PIB agro (ADR 0049).
+
+- **Satélite de safra** (`satelites/safra`): estimativa mensal do LSPA para 23 lavouras, pesos do valor da produção da PAM e calendário de colheita fixo, que dão a variação das lavouras em cada trimestre; ponte para o valor adicionado da agropecuária (`va = 0,48 + 0,68·lavouras`, R² de 0,62) e contribuição ao PIB.
+- **Avaliação fora da amostra** com a estimativa de cada mês do LSPA desde 2010: RMSE trimestral de 5,7 p.p. com o LSPA de janeiro e 4,7 p.p. com o de novembro, contra 7,5 p.p. da média histórica (DM com p < 0,01).
+- **Demanda e oferta:** a agropecuária dos trimestres que o satélite cobre vem da última edição dele (`demanda_oferta.ler_safra`); o resto, pela média histórica.
+- **Rodada:** o satélite entra na assinatura (`SATELITES_DA_RODADA`) e dispara a rodada ao terminar.
+- Coleta: `fpas.dados.sidra` e `tabela_sidra` (API do SIDRA, com cópia local da tabela).
+
 ## 1.20.0 — 2026-12-17
 
 Satélite de câmbio com opções de projeção (ADR 0048).
