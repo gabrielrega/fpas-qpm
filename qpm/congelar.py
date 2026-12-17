@@ -91,7 +91,7 @@ def validar(estado, rod):
             continue
         try:
             v = float(t["valor"])
-            if not np.isfinite(v) or (t["var"] == "S" and v <= 0):
+            if not np.isfinite(v) or ((t["var"] == "S" or t["var"] in M.NIVEIS_LOG) and v <= 0):
                 raise ValueError
         except (KeyError, TypeError, ValueError):
             erros.append(f"tune {i + 1}: valor inválido")

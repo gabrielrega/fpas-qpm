@@ -1,6 +1,6 @@
 # Crédito e condições financeiras
 
-<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-2-gabriel-rega-202612170805.resultado.json) · crédito até 10/2026 · gerada em 2026-12-17 09:32 UTC</span>
+<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-2-gabriel-rega-202612170805.resultado.json) · crédito até 10/2026 · gerada em 2026-12-17 13:36 UTC</span>
 
 > As condições financeiras estão apertando além da Selic, e para onde vai o spread do crédito?
 
@@ -126,7 +126,7 @@ anuais do Focus (modo independente) ou da projeção da casa (condicionado).
 | conc | 2026-10-01 | 188 |
 | inad | 2026-10-01 | 188 |
 | cred_pib | 2026-10-01 | 322 |
-| selic | 2026-12-01 | 324 |
+| selic | 2026-12-01 | 485 |
 | ipca | 2026-11-01 | 323 |
 | ibc | 2026-10-01 | 286 |
 

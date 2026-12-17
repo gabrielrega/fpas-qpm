@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import contas_externas, contas_fiscais, demanda_oferta, inflacao_grupos, juros_mercado, pib_nominal, trabalho
+from . import contas_externas, contas_fiscais, demanda_oferta, energia, inflacao_grupos, juros_mercado, pib_nominal, trabalho
 
 SATELITE_TRABALHO = Path(__file__).resolve().parent.parent / "satelites" / "trabalho" / "saida" / "ultima.json"
 """Última edição do satélite de mercado de trabalho, usada no começo da projeção do desemprego."""
@@ -64,7 +64,8 @@ def insumos(base, trimestres_hist, hiato_hist, satelite=None, hist=None):
         ``demanda_oferta`` (`demanda_oferta.insumos`), ``contas_fiscais``
         (`contas_fiscais.insumos`), ``juros_mercado`` (prêmio de prazo da
         última edição do satélite de curva) e ``contas_externas`` (ponto de
-        partida da última edição do satélite de contas externas), cada um só
+        partida da última edição do satélite de contas externas) e ``energia``
+        (`energia.insumos`), cada um só
         se os dados existirem;
         ``avisos`` com o que faltou.
     """
@@ -104,6 +105,14 @@ def insumos(base, trimestres_hist, hiato_hist, satelite=None, hist=None):
         out["contas_externas"] = ce
     else:
         avisos.append("contas externas: sem edição do satélite de contas externas")
+    try:
+        en = energia.insumos(base)
+        if en:
+            out["energia"] = en
+        else:
+            avisos.append("energia: sem as séries de vendas de combustíveis e carga")
+    except Exception as e:  # noqa: BLE001
+        avisos.append(f"energia: {e}")
     out["avisos"] = avisos
     return out
 
@@ -130,8 +139,8 @@ def calcular(ins, trimestres_hist, trimestres_proj, hist, proj, anual):
     dict
         ``pib_nominal`` (lista anual), ``trabalho``, ``inflacao_grupos`` e
         ``demanda_oferta``, ``contas_fiscais`` (trimestral e anual),
-        ``juros_mercado`` e ``contas_externas`` (anual), para os blocos com
-        insumos.
+        ``juros_mercado``, ``contas_externas`` e ``energia`` (anual), para os
+        blocos com insumos.
     """
     out = {}
     if ins.get("pib_nominal"):
@@ -155,4 +164,6 @@ def calcular(ins, trimestres_hist, trimestres_proj, hist, proj, anual):
         ce = contas_externas.projetar(ins["contas_externas"], trimestres_proj, proj)
         if ce:
             out["contas_externas"] = ce
+    if ins.get("energia"):
+        out["energia"] = energia.projetar(ins["energia"], anual)
     return out

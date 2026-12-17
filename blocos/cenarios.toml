@@ -16,6 +16,11 @@ linhas = [
   ["Câmbio médio", "R$/US$", "mercado.cambio_media", 2],
   ["Câmbio em dezembro", "R$/US$", "mercado.cambio_dez", 2],
   ["Selic no fim do ano", "% a.a.", "mercado.selic_fim", 2],
+  ["Demanda de diesel", "%", "energia.diesel", 1],
+  ["Demanda do ciclo Otto", "%", "energia.otto", 1],
+  ["Carga de energia", "%", "energia.carga", 1],
+  ["Gasolina no IPCA (dez/dez)", "%", "energia.gasolina_ipca", 1],
+  ["Diesel no IPCA (dez/dez)", "%", "energia.diesel_ipca", 1],
 ]
 
 [varejo]

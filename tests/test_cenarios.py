@@ -13,6 +13,7 @@ FONTES = {
     "contas_fiscais": {"primario", "juros", "nominal", "divida", "meta_gc", "primario_rs"},
     "juros_mercado": {"pre_1a", "pre_2a", "pre_5a"},
     "contas_externas": {"bc", "tc", "idp", "nfe", "tc_usd"},
+    "energia": {"diesel", "otto", "carga", "diesel_nivel", "otto_nivel", "carga_nivel", "gasolina_ipca", "diesel_ipca", "glp_ipca"},
 }
 
 

@@ -173,5 +173,8 @@ nav:
       - adr/0053-satelite-de-economia-global.md
       - adr/0054-blocos-centrais-da-fase-5.md
       - adr/0055-cenarios-para-clientes.md
+      - adr/0056-bloco-de-petroleo.md
+      - adr/0057-satelites-de-energia.md
+      - adr/0058-energia-a-jusante.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

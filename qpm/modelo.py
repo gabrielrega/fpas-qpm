@@ -33,6 +33,9 @@ PARAMETROS = {
     # no domicílio + administrados), com os pesos do IPCA
     "w_x": 0.586,  # peso do núcleo no IPCA
     "rho_n": 0.193, # estimado na 1.18.0, ADR 0046 (antes: 0.6); persistência do desvio do não-núcleo em relação ao núcleo (teste de 14/12/26)
+    # Petróleo (desde a 1.25.0, ADR 0056)
+    "a_oil": 0.023,  # repasse do petróleo real em reais ao não-núcleo: repasses de gasolina, diesel e GLP desde mai/2023 × pesos no IPCA ÷ peso do não-núcleo
+    "rho_oil": 0.17, # persistência da variação real do Brent (AR(1) trimestral desde 2004)
     # Regra de Taylor
     "g1": 0.80,   # suavização
     "g2": 1.50,   # resposta ao desvio da inflação esperada da meta efetiva do BC
@@ -80,6 +83,7 @@ CHOQUES = {
     "SHK_L_GDP_BAR": 0.34,   # estimado na 1.18.0, ADR 0046 (antes: 0.33); estimado na 1.10.0 (calibrado: 0.30)
     "SHK_DLA_GDP_BAR": 0.50,   # estimado na 1.18.0, ADR 0046 (antes: 0.48); estimado na 1.10.0 (calibrado: 0.30)
     "SHK_DLA_CPIX": 1.75,   # estimado na 1.18.0, ADR 0046 (antes: 1.57); estimado na 1.10.0 (calibrado: 0.80)
+    "SHK_DLA_POIL": 63.0,  # variação real anualizada do Brent, p.p. (AR(1) trimestral desde 2004, ADR 0056)
     "SHK_DLA_CPIN": 5.22,   # estimado na 1.18.0, ADR 0046 (antes: 5.74); estimado na 1.10.0 (calibrado: 4.00)
     "SHK_D4L_CPI_TAR": 0.15,   # estimado na 1.10.0 (calibrado: 0.10)
     "SHK_D4L_CPI_META": 0.10,  # mudança da meta do CMN, p.p.; calibrado (ADR 0045)
@@ -124,7 +128,12 @@ EQUACOES = [
     "DLA_CPIX = a1*D4L_CPIX{-1} + (1-a1)*DLA_CPIX{+1} + a2*RMC + a4*(D4L_CPIN{-1} - D4L_CPIX{-1}) + SHK_DLA_CPIX",
     "RMC = a3*L_GDP_GAP + (1-a3)*L_Z_GAP",
     # Não-núcleo: choque de oferta que se dissipa, voltando ao ritmo do núcleo
-    "DLA_CPIN = rho_n*DLA_CPIN{-1} + (1-rho_n)*DLA_CPIX + SHK_DLA_CPIN",
+    "DLA_CPIN = rho_n*DLA_CPIN{-1} + (1-rho_n)*DLA_CPIX + a_oil*(DLA_POIL_R + 4*(L_Z - L_Z{-1})) + SHK_DLA_CPIN",
+    # Petróleo (ADR 0056): Brent em US$ (100·log), com a variação real (descontado o
+    # CPI dos EUA) em AR(1); entra no não-núcleo em reais, pelo câmbio real
+    "DLA_POIL_R = rho_oil*DLA_POIL_R{-1} + SHK_DLA_POIL",
+    "DLA_POIL = DLA_CPI_RW + DLA_POIL_R",
+    "L_POIL = L_POIL{-1} + DLA_POIL/4",
     "DLA_CPI = w_x*DLA_CPIX + (1-w_x)*DLA_CPIN",
     "D4L_CPI = (DLA_CPI + DLA_CPI{-1} + DLA_CPI{-2} + DLA_CPI{-3})/4",
     "D4L_CPIX = (DLA_CPIX + DLA_CPIX{-1} + DLA_CPIX{-2} + DLA_CPIX{-3})/4",
@@ -183,7 +192,7 @@ EQUACOES = [
 # multivariado: analises/teste_filtro_multivariado.py (usa OBSERVAVEIS_MV).
 OBSERVAVEIS = [
     "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "D4L_CPI_META", "RS", "L_Z",
-    "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW", "PRIM_T", "DIV", "E12", "SPR",
+    "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW", "PRIM_T", "DIV", "E12", "SPR", "L_POIL",
 ]
 """Variáveis observadas no filtro de Kalman (filtro univariado do hiato)."""
 OBSERVAVEIS_MV = OBSERVAVEIS[:5] + ["UNR", "NUCI"] + OBSERVAVEIS[5:]
@@ -200,6 +209,7 @@ TUNAVEIS = {
     "DLA_GDP":      {"choque": "SHK_L_GDP_GAP",    "rotulo": "PIB tri anualizado, dessaz. (%)"},
     "L_GDP_GAP":    {"choque": "SHK_L_GDP_GAP",    "rotulo": "Hiato do produto (%)"},
     "S":            {"choque": "SHK_L_Z",          "rotulo": "Câmbio R$/US$ (média do tri)"},
+    "L_POIL":       {"choque": "SHK_DLA_POIL",     "rotulo": "Brent (US$/barril, média do tri)"},
     "L_Z_BAR":      {"choque": "SHK_L_Z_BAR",      "rotulo": "Câmbio real de equilíbrio (100·log, 2004T1 = 0)"},
     "RR_BAR":       {"choque": "SHK_PREM",         "rotulo": "Juro real neutro (% a.a.)"},
     "DLA_GDP_BAR":  {"choque": "SHK_DLA_GDP_BAR",  "rotulo": "Crescimento potencial (% a.a.)"},
@@ -231,6 +241,7 @@ ROTULOS = {
     "L_Z": "Câmbio real BRL/USD (100·log, 2004T1 = 0, + = depreciação)",
     "L_Z_BAR": "Câmbio real de equilíbrio (100·log, 2004T1 = 0)",
     "L_Z_GAP": "Hiato do câmbio real (%)",
+    "L_POIL": "Brent (US$/barril, média do tri)",
     "DLA_GDP": "PIB tri anualizado, dessaz. (%)",
     "D4L_GDP": "PIB, variação em 4 trimestres (%)",
     "DLA_GDP_BAR": "Crescimento potencial (% a.a.)",
@@ -258,6 +269,9 @@ TAXAS_LOG = [
 ]
 """Variáveis em taxa contínua (100·log(1 + r/100)); a interface mostra em % a.a. comum."""
 
+NIVEIS_LOG = ["L_S", "L_POIL"]
+"""Níveis em 100·log mostrados e tunados no nível (câmbio em R$/US$, Brent em US$/barril): exibição ``exp(x/100)`` e tune ``100·log(v)``. O tune do câmbio usa o nome ``S``."""
+
 # Pesos dos grupos do IPCA usados para montar núcleo e não-núcleo (fixos; vêm da
 # estimação de pesos do satélite de IPCA, origem ago/26). Ver qpm/dados.py.
 PESOS_GRUPOS = {"alim": 0.155, "ind": 0.221, "serv": 0.365, "adm": 0.260}
@@ -270,6 +284,7 @@ GRUPOS_CHOQUES = {
     "Demanda": ["SHK_L_GDP_GAP"],
     "Núcleo": ["SHK_DLA_CPIX"],
     "Alimentos e administrados": ["SHK_DLA_CPIN"],
+    "Petróleo": ["SHK_DLA_POIL"],
     "Política monetária": ["SHK_RS"],
     "Câmbio e prêmio de risco": ["SHK_L_Z", "SHK_PREM", "SHK_L_Z_BAR", "SHK_DLA_Z_BAR"],
     "Meta percebida": ["SHK_D4L_CPI_TAR"],

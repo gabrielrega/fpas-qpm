@@ -61,6 +61,9 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0053](0053-satelite-de-economia-global.md) | Satélite de economia global além dos EUA | 2026-12-17 | Aceita |
 | [0054](0054-blocos-centrais-da-fase-5.md) | Blocos centrais da Fase 5: testados e mantidos de fora | 2026-12-17 | Aceita |
 | [0055](0055-cenarios-para-clientes.md) | Cenários para clientes | 2026-12-17 | Aceita |
+| [0056](0056-bloco-de-petroleo.md) | Bloco de petróleo no QPM | 2026-12-17 | Aceita |
+| [0057](0057-satelites-de-energia.md) | Satélites de petróleo, combustíveis e eletricidade | 2026-12-17 | Aceita |
+| [0058](0058-energia-a-jusante.md) | Energia a jusante | 2026-12-17 | Aceita |
 
 ## Como escrever um ADR novo
 

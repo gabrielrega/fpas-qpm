@@ -40,6 +40,36 @@ SGS = {
     "dbgg": 13762,         # dívida bruta do governo geral, % do PIB (fim do mês)
     "spread": 20783,       # spread médio das operações de crédito, total, p.p. (mensal, desde 2011)
 }
+URL_BRENT = "https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls"
+"""Brent spot diário (EIA, US$/barril)."""
+
+
+def brent_diario(com_fonte=False):
+    """Brent spot diário da EIA, com cópia local em ``dados/cache/brent_eia.csv``.
+
+    Parameters
+    ----------
+    com_fonte : bool, default False
+        Devolver também a fonte efetiva.
+
+    Returns
+    -------
+    pandas.Series
+        Diária, US$/barril (e a fonte, com `com_fonte`).
+    """
+    import io
+
+    from fpas.dados import baixar as _baixar
+    from fpas.dados import com_copia
+
+    def _ler():
+        d = pd.read_excel(io.BytesIO(_baixar(URL_BRENT, timeout=120)), sheet_name="Data 1", skiprows=2)
+        d.columns = ["data", "valor"]
+        return d.dropna().set_index("data")["valor"].astype(float)
+    s, f = com_copia("brent_eia", _ler, "EIA, Brent spot (RBRTE)")
+    return (s, f) if com_fonte else s
+
+
 FRED = {
     "us_pib": "GDPC1",      # PIB real dos EUA (tri)
     "us_pot": "GDPPOT",     # PIB potencial do CBO (tri)
@@ -334,6 +364,12 @@ def baixar():
         else:
             meta["fontes"]["focus12"] = f"BCB Focus 12 meses indisponível: {e}"
 
+    # Petróleo (desde a 1.25.0, ADR 0056): Brent diário da EIA
+    try:
+        bruto["brent"], meta["fontes"]["brent"] = brent_diario(com_fonte=True)
+    except Exception as e:  # noqa: BLE001 - sem petróleo o filtro segue (observável ausente)
+        meta["fontes"]["brent"] = f"EIA Brent indisponível: {e}"
+
     # Séries externas: se a fonte falhar, usa a última cópia baixada (dados/cache)
     fred_fora = None
     for nome, cod in FRED.items():
@@ -400,7 +436,9 @@ def montar(bruto, fim=None):
           meses, % do PIB (+ = superávit), no fim do trimestre; ``DIV``: dívida
           bruta do governo geral, % do PIB, no fim do trimestre;
         - ``E12``: Focus para o IPCA dos próximos 12 meses, média do trimestre,
-          % a.a. contínua.
+          % a.a. contínua;
+        - ``BRENT``: Brent spot (EIA), média do trimestre, US$/barril;
+          ``L_POIL``: 100·log do Brent (desde a 1.25.0).
     """
     def taxa(x):  # % comum -> 100*log(1+x/100)
         return 100 * np.log1p(x / 100)
@@ -456,6 +494,14 @@ def montar(bruto, fim=None):
         base["RS_RW"] = taxa(_tri(bruto["us_ff"]))
     else:
         base["RS_RW"] = np.nan
+    # Petróleo: Brent, média do trimestre (US$/barril) e 100·log (desde a 1.25.0)
+    if "brent" in bruto:
+        bm = bruto["brent"].resample("MS").mean()
+        base["BRENT"] = _tri(bm)
+        base["L_POIL"] = 100 * np.log(base["BRENT"])
+    else:
+        base["BRENT"] = np.nan
+        base["L_POIL"] = np.nan
 
     tc = trabalho_capacidade(bruto)
     base["UNR"] = tc["UNR"]

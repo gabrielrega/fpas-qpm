@@ -1,0 +1,37 @@
+chave = "eletricidade"
+nome = "Eletricidade e hidrologia"
+tema = "Energia"
+pergunta = "Como estão os reservatórios e quanto a energia elétrica deve pesar no IPCA nos próximos meses?"
+frequencia = "diária: edição nova a cada dia com EAR nova"
+horizonte = "3 meses depois do último IPCA"
+agenda = "dias úteis, 10h11 de Brasília"
+modos = ["independente"]
+criterio = "passa se a regressão com a variação dos reservatórios erra menos que a média do mesmo mês na energia elétrica do IPCA, fora da amostra"
+metodo = """
+Reservatórios: energia armazenada (EAR) do Sistema Interligado Nacional, soma dos subsistemas do
+ONS (% da capacidade), comparada ao mesmo dia dos dez anos anteriores.
+
+Energia elétrica residencial no IPCA (SIDRA 1419 e 7060): regressão mensal em dummies de mês (os
+reajustes das distribuidoras se concentram em certos meses) e na variação da EAR no mês anterior,
+que move as bandeiras tarifárias. Projeção de 3 meses com a EAR seguindo a variação média de cada
+mês. Avaliação fora da amostra desde 2016 contra a média do mesmo mês. A política tarifária (ICMS,
+bônus de Itaipu, contas de compensação) pesa mais que a hidrologia, e o ganho é pequeno (ADR 0057).
+"""
+
+[[variaveis]]
+nome = "Energia armazenada no SIN"
+unidade = "% da capacidade"
+frequencia = "diária"
+
+[[variaveis]]
+nome = "Energia elétrica residencial no IPCA"
+unidade = "% ao mês e contribuição em p.p."
+frequencia = "mensal"
+
+[ponte]
+variaveis = []
+descricao = "Sem tunes: a energia elétrica fica no não-núcleo do QPM sem bloco próprio"
+
+[fontes]
+"ONS" = "EAR diária por subsistema (dados abertos)"
+"IBGE SIDRA" = "IPCA por item (1419 e 7060): energia elétrica residencial, variação e peso"

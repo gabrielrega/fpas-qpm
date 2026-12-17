@@ -1,5 +1,13 @@
 [
  {
+  "edicao": "2026-12-16",
+  "arquivo": "2026-12-16.json",
+  "gerado_em": "2026-12-17T13:30:26+00:00",
+  "modo": "independente",
+  "status": "passa",
+  "resumo": "Prefixado de 13,51% em 1 ano, 13,70% em 2 e 14,12% em 5 (16/12/2026)"
+ },
+ {
   "edicao": "2026-12-15",
   "arquivo": "2026-12-15.json",
   "gerado_em": "2026-12-17T09:34:08+00:00",

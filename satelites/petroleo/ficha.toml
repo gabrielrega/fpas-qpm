@@ -1,0 +1,31 @@
+chave = "petroleo"
+nome = "Petróleo"
+tema = "Energia"
+pergunta = "Qual trajetória de Brent usar?"
+frequencia = "a cada STEO da EIA (mensal) e a cada dia com Brent novo"
+horizonte = "trimestre corrente até o fim do ano seguinte"
+agenda = "dias úteis, 9h41 de Brasília"
+modos = ["independente"]
+criterio = "premissa oficial (EIA); sem avaliação fora da amostra"
+metodo = """
+Premissa: o Short-Term Energy Outlook (STEO) da EIA para o Brent spot (série BREPUUS), mês a mês
+até o fim do ano seguinte, em médias trimestrais. No trimestre corrente, a média diária já
+observada (EIA, Brent spot) e o STEO nos meses que faltam. Cenários alto e baixo: a premissa vezes
+exp(±1,645·σ·√h), com σ o desvio da variação trimestral do log do Brent desde 2004 e h os
+trimestres à frente (faixa de 90%).
+
+Para o QPM, sugere o Brent (L_POIL, US$/barril) de cada trimestre da trajetória; o bloco de
+petróleo do modelo leva a variação real do Brent em reais ao não-núcleo da inflação (ADR 0056).
+"""
+
+[[variaveis]]
+nome = "Brent"
+unidade = "US$/barril, média do trimestre"
+frequencia = "trimestral"
+
+[ponte]
+variaveis = ["L_POIL"]
+descricao = "Brent de cada trimestre (premissa do STEO), com a faixa de 90% dos cenários"
+
+[fontes]
+"EIA" = "Short-Term Energy Outlook (STEO_m.xlsx, tabela 2) e Brent spot diário (RBRTE)"

@@ -32,6 +32,24 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 
 ::: satelites.contas_externas.ce_modelo
 
+## Petróleo
+
+::: satelites.petroleo.rodar
+
+::: satelites.petroleo.petroleo_modelo
+
+## Combustíveis no Brasil
+
+::: satelites.combustiveis.rodar
+
+::: satelites.combustiveis.combustiveis_modelo
+
+## Eletricidade e hidrologia
+
+::: satelites.eletricidade.rodar
+
+::: satelites.eletricidade.eletricidade_modelo
+
 ## Conjunto de estimativas do hiato
 
 ::: satelites.hiato.rodar

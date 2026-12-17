@@ -26,14 +26,16 @@ function solve(G, b) {
   return x;
 }
 
+const niveisLog = (estado) => estado.niveis_log || ["L_S"];
+
 export function paraModelo(estado, v, valor) {
-  if (v === "S") return 100 * Math.log(valor);
+  if (v === "S" || niveisLog(estado).includes(v)) return 100 * Math.log(valor);
   if (estado.taxas_log.includes(v)) return 100 * Math.log1p(valor / 100);
   return valor;
 }
 
 export function exibir(estado, v, x) {
-  if (v === "S" || v === "L_S") return Math.exp(x / 100);
+  if (v === "S" || niveisLog(estado).includes(v)) return Math.exp(x / 100);
   if (estado.taxas_log.includes(v)) return Math.expm1(x / 100) * 100;
   return x;
 }
@@ -50,7 +52,7 @@ export function validar(estado, tunes) {
     if (!def) { erros.push(`tune ${i + 1}: variável ${t.var} não é tunável`); return; }
     if (!estado.trimestres_proj.includes(t.trimestre)) { erros.push(`tune ${i + 1}: trimestre fora do horizonte`); return; }
     const v = Number(t.valor);
-    if (!Number.isFinite(v) || (t.var === "S" && v <= 0)) { erros.push(`tune ${i + 1}: valor inválido`); return; }
+    if (!Number.isFinite(v) || ((t.var === "S" || niveisLog(estado).includes(t.var)) && v <= 0)) { erros.push(`tune ${i + 1}: valor inválido`); return; }
     const k = t.trimestre + "|" + def.choque;
     if (vistos[k]) erros.push(`tune ${i + 1}: ${t.var} e ${vistos[k]} em ${t.trimestre} usam o mesmo choque`);
     vistos[k] = t.var;
