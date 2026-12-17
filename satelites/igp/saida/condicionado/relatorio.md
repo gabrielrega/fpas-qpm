@@ -1,15 +1,15 @@
 # Commodities e IGPs
 
-<span class='sub'>Edição 2026-11 · condicionado (casa: 2026-12-gabriel-rega-202612151248.resultado.json) · IGP-M até 11/2026 · gerada em 2026-12-16 00:45 UTC</span>
+<span class='sub'>Edição 2026-11 · condicionado (casa: 2026-12-gabriel-rega-202612170754.resultado.json) · IGP-M até 11/2026 · gerada em 2026-12-17 08:12 UTC</span>
 
 > Para onde vão as commodities e o IGP-M, que indexa aluguéis e contratos?
 
 ## Destaques
 
 - IGP-M de 1,24% em 11/2026, 6,26% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares
-- IGP-M de 7,19% em 2026 (Focus 6,77%)
-- IGP-M de 3,36% em 2027 (Focus 4,70%)
-- Condicionado ao câmbio e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612151248.resultado.json).
+- IGP-M de 7,19% em 2026
+- IGP-M de 3,75% em 2027
+- Condicionado ao câmbio e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612170754.resultado.json).
 
 ![IGP-M e commodities em 12 meses](grafico-1.png)
 
@@ -25,8 +25,8 @@
 
 | Ano | Projeção | Focus |
 |---|---|---|
-| 2026 | 7,19 | 6,77 |
-| 2027 | 3,36 | 4,70 |
+| 2026 | 7,19 | – |
+| 2027 | 3,75 | – |
 
 *Dezembro sobre dezembro, %.*
 
@@ -37,17 +37,17 @@
 | 2026-12 | 0,87 | 0,28 | 5,64 |
 | 2027-01 | 0,56 | 0,47 | 5,62 |
 | 2027-02 | 0,43 | 0,47 | 5,60 |
-| 2027-03 | 0,35 | 0,47 | 5,56 |
-| 2027-04 | 0,26 | 0,40 | 5,51 |
-| 2027-05 | 0,21 | 0,40 | 5,47 |
-| 2027-06 | 0,20 | 0,40 | 5,44 |
-| 2027-07 | 0,19 | 0,36 | 5,41 |
-| 2027-08 | 0,19 | 0,36 | 5,38 |
-| 2027-09 | 0,20 | 0,36 | 5,38 |
-| 2027-10 | 0,23 | 0,36 | 5,37 |
-| 2027-11 | 0,24 | 0,36 | 5,37 |
-| 2027-12 | 0,25 | 0,36 | 5,38 |
-| 2028-01 | 0,28 | 0,36 | 5,39 |
+| 2027-03 | 0,39 | 0,47 | 5,61 |
+| 2027-04 | 0,33 | 0,34 | 5,62 |
+| 2027-05 | 0,30 | 0,34 | 5,64 |
+| 2027-06 | 0,29 | 0,34 | 5,65 |
+| 2027-07 | 0,26 | 0,30 | 5,66 |
+| 2027-08 | 0,24 | 0,30 | 5,66 |
+| 2027-09 | 0,24 | 0,30 | 5,67 |
+| 2027-10 | 0,22 | 0,29 | 5,68 |
+| 2027-11 | 0,22 | 0,29 | 5,69 |
+| 2027-12 | 0,22 | 0,29 | 5,69 |
+| 2028-01 | 0,23 | 0,31 | 5,70 |
 
 *IC-Br em dólares parado; câmbio e IPCA da casa.*
 
@@ -85,7 +85,7 @@
 |---|---|---|
 | Ponte (premissas da hora) | 5,47 | 133,00 |
 | Passeio aleatório | 7,60 | 133,00 |
-| Focus 12 meses | 4,66 | 133,00 |
+| Focus 12 meses | – | 0,00 |
 
 *Origens mensais desde 2012, sem alvos que passem por 2020–21. A ponte usa só o que se sabia na origem (IC-Br em reais parado, IPCA dos últimos 12 meses). O Focus erra menos: o valor do satélite é a coerência com o câmbio e o IPCA do cenário, não bater o consenso.*
 
@@ -101,16 +101,16 @@ independente) ou da projeção da casa (condicionado).
 
 ## Fontes
 
-- **igpm**: BCB SGS 189
-- **ipa**: BCB SGS 225
-- **icbr**: BCB SGS 27574
-- **agro**: BCB SGS 27575
-- **metal**: BCB SGS 27576
-- **energia**: BCB SGS 27577
-- **icbr_usd**: BCB SGS 29042
-- **ipca**: BCB SGS 433
-- **ptax**: BCB SGS 3698
-- **focus**: BCB Focus (Olinda), 2026-12-11
+- **igpm**: BCB SGS 189, cópia local até 01/11/2026 (download falhou: SGS 189: resposta inválida em todas as tentativas)
+- **ipa**: BCB SGS 225, cópia local até 01/11/2026 (download falhou: SGS 225: resposta inválida em todas as tentativas)
+- **icbr**: BCB SGS 27574, cópia local até 01/11/2026 (download falhou: SGS 27574: resposta inválida em todas as tentativas)
+- **agro**: BCB SGS 27575, cópia local até 01/11/2026 (download falhou: SGS 27575: resposta inválida em todas as tentativas)
+- **metal**: BCB SGS 27576, cópia local até 01/11/2026 (download falhou: SGS 27576: resposta inválida em todas as tentativas)
+- **energia**: BCB SGS 27577, cópia local até 01/11/2026 (download falhou: SGS 27577: resposta inválida em todas as tentativas)
+- **icbr_usd**: BCB SGS 29042, cópia local até 01/11/2026 (download falhou: SGS 29042: resposta inválida em todas as tentativas)
+- **ipca**: BCB SGS 433, cópia local até 01/11/2026 (download falhou: SGS 433: resposta inválida em todas as tentativas)
+- **ptax**: BCB SGS 3698, cópia local até 01/11/2026 (download falhou: SGS 3698: resposta inválida em todas as tentativas)
+- **focus**: BCB Focus indisponível (Expecting value: line 1 column 1 (char 0))
 
 ## Conjunto de informação
 

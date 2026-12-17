@@ -7,14 +7,14 @@
  "origem": "IGP-M até 11/2026",
  "chave": {
   "mes": "11/2026",
-  "focus": "2026-12-11",
+  "focus": null,
   "casa": null
  },
- "gerado_em": "2026-12-16T00:45:19+00:00",
+ "gerado_em": "2026-12-17T08:04:21+00:00",
  "resumo": [
   "IGP-M de 1,24% em 11/2026, 6,26% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares",
-  "IGP-M de 7,43% em 2026 (Focus 6,77%)",
-  "IGP-M de 4,44% em 2027 (Focus 4,70%)"
+  "IGP-M de 7,28% em 2026",
+  "IGP-M de 4,23% em 2027"
  ],
  "tabelas": [
   {
@@ -28,13 +28,13 @@
    "linhas": [
     [
      "2026",
-     7.43,
-     6.7748
+     7.28,
+     null
     ],
     [
      "2027",
-     4.44,
-     4.7
+     4.23,
+     null
     ]
    ],
    "nota": "Dezembro sobre dezembro, %.",
@@ -52,87 +52,87 @@
    "linhas": [
     [
      "2026-12",
-     1.09,
-     0.7,
-     5.6
+     0.95,
+     0.39,
+     5.66
     ],
     [
      "2027-01",
-     0.6,
-     0.43,
-     5.59
+     0.59,
+     0.39,
+     5.66
     ],
     [
      "2027-02",
-     0.44,
      0.43,
-     5.58
+     0.39,
+     5.66
     ],
     [
      "2027-03",
-     0.38,
-     0.43,
-     5.58
+     0.36,
+     0.39,
+     5.66
     ],
     [
      "2027-04",
-     0.34,
-     0.43,
-     5.57
+     0.33,
+     0.39,
+     5.66
     ],
     [
      "2027-05",
-     0.33,
-     0.43,
-     5.56
+     0.31,
+     0.39,
+     5.66
     ],
     [
      "2027-06",
-     0.33,
-     0.43,
-     5.55
+     0.31,
+     0.39,
+     5.66
     ],
     [
      "2027-07",
-     0.32,
-     0.43,
-     5.54
+     0.31,
+     0.39,
+     5.66
     ],
     [
      "2027-08",
-     0.32,
-     0.43,
-     5.53
+     0.3,
+     0.39,
+     5.66
     ],
     [
      "2027-09",
-     0.32,
-     0.43,
-     5.53
+     0.3,
+     0.39,
+     5.66
     ],
     [
      "2027-10",
-     0.32,
-     0.43,
-     5.52
+     0.3,
+     0.39,
+     5.66
     ],
     [
      "2027-11",
-     0.32,
-     0.43,
-     5.51
+     0.3,
+     0.39,
+     5.66
     ],
     [
      "2027-12",
-     0.32,
-     0.43,
-     5.5
+     0.3,
+     0.39,
+     5.66
     ],
     [
      "2028-01",
-     0.27,
-     0.33,
-     5.51
+     0.3,
+     0.39,
+     5.66
     ]
    ],
    "nota": "IC-Br em dólares parado; câmbio e IPCA das medianas do Focus.",
@@ -602,20 +602,20 @@
       null,
       null,
       6.26,
-      7.43,
-      7.63,
-      8.91,
-      8.75,
-      6.22,
-      5.69,
-      6.57,
-      8.16,
-      8.75,
-      7.42,
-      6.2,
-      5.23,
-      4.44,
-      4.09
+      7.28,
+      7.47,
+      8.73,
+      8.55,
+      6.01,
+      5.46,
+      6.32,
+      7.89,
+      8.46,
+      7.11,
+      5.88,
+      4.9,
+      4.23,
+      3.94
      ],
      "cor": "#c2571a"
     }
@@ -648,8 +648,8 @@
     ],
     [
      "Focus 12 meses",
-     4.66,
-     133
+     null,
+     0
     ]
    ],
    "nota": "Origens mensais desde 2012, sem alvos que passem por 2020–21. A ponte usa só o que se sabia na origem (IC-Br em reais parado, IPCA dos últimos 12 meses). O Focus erra menos: o valor do satélite é a coerência com o câmbio e o IPCA do cenário, não bater o consenso.",
@@ -705,18 +705,20 @@
   }
  },
  "fontes": {
-  "igpm": "BCB SGS 189",
-  "ipa": "BCB SGS 225",
-  "icbr": "BCB SGS 27574",
-  "agro": "BCB SGS 27575",
-  "metal": "BCB SGS 27576",
-  "energia": "BCB SGS 27577",
-  "icbr_usd": "BCB SGS 29042",
-  "ipca": "BCB SGS 433",
-  "ptax": "BCB SGS 3698",
-  "focus": "BCB Focus (Olinda), 2026-12-11"
+  "igpm": "BCB SGS 189, cópia local até 01/11/2026 (download falhou: SGS 189: resposta inválida em todas as tentativas)",
+  "ipa": "BCB SGS 225, cópia local até 01/11/2026 (download falhou: SGS 225: resposta inválida em todas as tentativas)",
+  "icbr": "BCB SGS 27574, cópia local até 01/11/2026 (download falhou: SGS 27574: resposta inválida em todas as tentativas)",
+  "agro": "BCB SGS 27575, cópia local até 01/11/2026 (download falhou: SGS 27575: resposta inválida em todas as tentativas)",
+  "metal": "BCB SGS 27576, cópia local até 01/11/2026 (download falhou: SGS 27576: resposta inválida em todas as tentativas)",
+  "energia": "BCB SGS 27577, cópia local até 01/11/2026 (download falhou: SGS 27577: resposta inválida em todas as tentativas)",
+  "icbr_usd": "BCB SGS 29042, cópia local até 01/11/2026 (download falhou: SGS 29042: resposta inválida em todas as tentativas)",
+  "ipca": "BCB SGS 433, cópia local até 01/11/2026 (download falhou: SGS 433: resposta inválida em todas as tentativas)",
+  "ptax": "BCB SGS 3698, cópia local até 01/11/2026 (download falhou: SGS 3698: resposta inválida em todas as tentativas)",
+  "focus": "BCB Focus indisponível (Expecting value: line 1 column 1 (char 0))"
  },
- "avisos": [],
+ "avisos": [
+  "Focus indisponível: câmbio parado e IPCA dos últimos 12 meses."
+ ],
  "dados": {
   "meses": [
    "2026-12",
@@ -735,38 +737,38 @@
    "2028-01"
   ],
   "igpm": [
-   1.087,
-   0.6,
-   0.444,
-   0.375,
-   0.345,
-   0.332,
-   0.326,
-   0.323,
-   0.322,
-   0.321,
-   0.321,
-   0.321,
-   0.321,
-   0.269
+   0.947,
+   0.588,
+   0.429,
+   0.359,
+   0.328,
+   0.315,
+   0.309,
+   0.306,
+   0.305,
+   0.304,
+   0.304,
+   0.304,
+   0.304,
+   0.304
   ],
   "anual": {
-   "2026": 7.43,
-   "2027": 4.44
+   "2026": 7.28,
+   "2027": 4.23
   },
   "ponte": {
-   "c": -0.06375038268400943,
-   "rho": 0.4414198642585042,
+   "c": -0.06375038268400957,
+   "rho": 0.44141986425850377,
    "b0": 0.034895373763316195,
-   "b1": 0.05953491990812099,
-   "gamma": 0.5934437497982253
+   "b1": 0.05953491990812097,
+   "gamma": 0.5934437497982251
   },
   "avaliacao": {
    "ponte": 5.47,
    "passeio": 7.6,
-   "focus": 4.66,
+   "focus": null,
    "n": 133,
-   "n_focus": 133
+   "n_focus": 0
   }
  }
 }
