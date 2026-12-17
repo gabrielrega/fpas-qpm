@@ -3,19 +3,19 @@
  "nome": "Crédito e condições financeiras",
  "edicao": "10-2026",
  "modo": "condicionado",
- "casa": "2026-12-gabriel-rega-202612151248.resultado.json",
+ "casa": "2026-12-gabriel-rega-202612170754.resultado.json",
  "origem": "crédito até 10/2026",
  "chave": {
   "mes": "10/2026",
   "focus": "2026-12-11",
-  "casa": "2026-12-gabriel-rega-202612151248.resultado.json"
+  "casa": "2026-12-gabriel-rega-202612170754.resultado.json"
  },
- "gerado_em": "2026-12-15T21:24:24+00:00",
+ "gerado_em": "2026-12-17T07:56:24+00:00",
  "resumo": [
   "Spread médio de 21,2 p.p. em 2026T3; condições financeiras apertadas (ICF 1,37 d.p.; além da Selic, 0,33)",
   "Inadimplência de 4,97% e concessões reais 5,8% em 4 trimestres",
-  "Spread projetado de 21,1 p.p. em 2027T3 e 20,2 p.p. em 2028T3, com a Selic da casa indo a 12,23%",
-  "Condicionado à Selic da projeção da casa (2026-12-gabriel-rega-202612151248.resultado.json)."
+  "Spread projetado de 19,9 p.p. em 2027T3 e 19,7 p.p. em 2028T3, com a Selic da casa indo a 11,29%",
+  "Condicionado à Selic da projeção da casa (2026-12-gabriel-rega-202612170754.resultado.json)."
  ],
  "tabelas": [
   {
@@ -36,45 +36,45 @@
     ],
     [
      "2027T1",
-     13.66,
-     21.03,
-     "19,0 a 23,1"
+     12.51,
+     20.34,
+     "18,3 a 22,4"
     ],
     [
      "2027T2",
-     13.72,
-     21.06,
-     "18,3 a 23,9"
+     12.09,
+     20.06,
+     "17,2 a 22,9"
     ],
     [
      "2027T3",
-     13.82,
-     21.12,
-     "17,5 a 24,7"
+     11.87,
+     19.9,
+     "16,3 a 23,5"
     ],
     [
      "2027T4",
-     13.32,
-     20.8,
-     "16,7 a 24,9"
+     11.67,
+     19.74,
+     "15,6 a 23,9"
     ],
     [
      "2028T1",
-     12.91,
-     20.54,
-     "16,1 a 25,0"
+     11.52,
+     19.66,
+     "15,2 a 24,1"
     ],
     [
      "2028T2",
-     12.55,
-     20.34,
-     "15,7 a 25,0"
+     11.39,
+     19.63,
+     "15,0 a 24,2"
     ],
     [
      "2028T3",
-     12.23,
-     20.21,
-     "15,4 a 25,0"
+     11.29,
+     19.66,
+     "14,9 a 24,4"
     ]
    ],
    "nota": "Spread médio do crédito, média do trimestre. Selic da casa; repasse de 0,63 p.p. de spread por p.p. de Selic em 4 trimestres.",
@@ -336,13 +336,13 @@
       null,
       21.21,
       21.03,
-      21.03,
-      21.06,
-      21.12,
-      20.8,
-      20.54,
       20.34,
-      20.21
+      20.06,
+      19.9,
+      19.74,
+      19.66,
+      19.63,
+      19.66
      ],
      "cor": "#c2571a",
      "inferior": [
@@ -371,13 +371,13 @@
       null,
       null,
       19.77,
-      19.0,
-      18.26,
-      17.55,
-      16.68,
-      16.12,
-      15.73,
-      15.42
+      18.3,
+      17.25,
+      16.32,
+      15.62,
+      15.23,
+      15.02,
+      14.88
      ],
      "superior": [
       null,
@@ -405,13 +405,13 @@
       null,
       null,
       22.28,
-      23.06,
-      23.87,
-      24.7,
-      24.92,
-      24.96,
-      24.96,
-      24.99
+      22.37,
+      22.86,
+      23.47,
+      23.86,
+      24.08,
+      24.25,
+      24.45
      ]
     }
    ],
@@ -595,85 +595,85 @@
   {
    "var": "SPR",
    "trimestre": "2027Q1",
-   "valor": 21.0288,
+   "valor": 20.3353,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    18.9972,
-    23.0603
+    18.3038,
+    22.3669
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2027Q2",
-   "valor": 21.0641,
+   "valor": 20.0568,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    18.256,
-    23.8721
+    17.2488,
+    22.8648
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2027Q3",
-   "valor": 21.1229,
+   "valor": 19.8962,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    17.5483,
-    24.6974
+    16.3216,
+    23.4707
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2027Q4",
-   "valor": 20.7981,
+   "valor": 19.7368,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    16.6774,
-    24.9189
+    15.6161,
+    23.8575
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2028Q1",
-   "valor": 20.5407,
+   "valor": 19.658,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    16.1173,
-    24.9641
+    15.2346,
+    24.0814
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2028Q2",
-   "valor": 20.3443,
+   "valor": 19.632,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    15.7301,
-    24.9585
+    15.0178,
+    24.2462
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2028Q3",
-   "valor": 20.2083,
+   "valor": 19.6614,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic da casa)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    15.4247,
-    24.992
+    14.8777,
+    24.445
    ]
   }
  ],
@@ -739,29 +739,29 @@
    "3": 0.6187220732073401,
    "4": 0.6307584628645082,
    "5": 0.6446806138390466,
-   "6": 0.6366309763568629,
+   "6": 0.636630976356863,
    "7": 0.6143510605510571,
    "8": 0.5810581308291901
   },
   "selic": [
    13.65,
-   13.6577,
-   13.7208,
-   13.8185,
-   13.3178,
-   12.9053,
-   12.5475,
-   12.2328
+   12.5138,
+   12.0928,
+   11.8737,
+   11.6715,
+   11.5189,
+   11.3881,
+   11.2915
   ],
   "spread": [
    21.028,
-   21.029,
-   21.064,
-   21.123,
-   20.798,
-   20.541,
-   20.344,
-   20.208
+   20.335,
+   20.057,
+   19.896,
+   19.737,
+   19.658,
+   19.632,
+   19.661
   ],
   "trimestres": [
    "2026Q4",
@@ -775,16 +775,16 @@
   ],
   "icf": {
    "pesos": {
-    "spr": 0.33502437723476886,
+    "spr": 0.3350243772347688,
     "inad": 0.25656242251425526,
     "conc": 0.14901360820583617,
-    "cred": 0.2593995920451397
+    "cred": 0.2593995920451396
    },
-   "var": 0.5098384398204486,
+   "var": 0.5098384398204485,
    "beta": {
-    "const": -1.1540356872975144,
-    "rr": 0.06069809162263631,
-    "rr1": 0.16534524261501854
+    "const": -1.1540356872975157,
+    "rr": 0.06069809162263663,
+    "rr1": 0.16534524261501848
    }
   },
   "avaliacao_spread": {
