@@ -1,6 +1,6 @@
 # Fiscal
 
-<span class='sub'>Edição 10-2026 · independente · NFSP até 10/2026 · gerada em 2026-12-17 09:31 UTC</span>
+<span class='sub'>Edição 10-2026 · independente · NFSP até 10/2026 · gerada em 2026-12-17 13:35 UTC</span>
 
 > Qual é o impulso fiscal e para onde vão o primário e a dívida bruta?
 
@@ -142,7 +142,7 @@ Focus; no condicionado, da projeção da casa.
 | nfsp_nom | 2026-10-01 | 288 |
 | dbgg | 2026-10-01 | 239 |
 | ibc | 2026-10-01 | 286 |
-| selic | 2026-12-01 | 324 |
+| selic | 2026-12-01 | 485 |
 | ipca | 2026-11-01 | 323 |
 
 *FPAS · satélite fiscal · só dados públicos.*
