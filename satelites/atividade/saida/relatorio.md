@@ -1,6 +1,6 @@
 # Atividade de alta frequência
 
-<span class='sub'>Edição 2026-12-15 · independente · dados até 2026-12-15 · gerada em 2026-12-17 09:32 UTC</span>
+<span class='sub'>Edição 2026-12-15 · independente · dados até 2026-12-15 · gerada em 2026-12-17 13:59 UTC</span>
 
 > O que os dados mensais e diários que saem antes do IBC-Br dizem da atividade?
 
@@ -97,8 +97,8 @@ positiva. A carga de energia é um monitor: anda com a temperatura e não melhor
 - **IBC-Br sem ajuste**: BCB SGS 24363
 - **Produção de veículos (Anfavea)**: BCB SGS 1373
 - **Emplacamentos (Fenabrave)**: BCB SGS 7384
-- **Vendas de diesel (ANP)**: ANP, vendas das distribuidoras
-- **Gasolina C e etanol hidratado (ANP)**: ANP, vendas das distribuidoras
+- **Vendas de diesel (ANP)**: ANP, vendas das distribuidoras, cópia local até 01/10/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/vdpb/vendas-derivados-petroleo-e-etanol/vendas-combustiveis-m3-1990-2025.csv: <urlopen error [Errno 101] Network is unreachable>)
+- **Gasolina C e etanol hidratado (ANP)**: ANP, vendas das distribuidoras, cópia local até 01/10/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/vdpb/vendas-derivados-petroleo-e-etanol/vendas-combustiveis-m3-1990-2025.csv: <urlopen error [Errno 101] Network is unreachable>)
 - **Carga de energia (ONS)**: ONS, carga de energia diária
 
 ## Conjunto de informação

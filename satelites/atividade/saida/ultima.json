@@ -12,7 +12,7 @@
   "emplacamentos": "2026-11",
   "carga": "2026-12-13"
  },
- "gerado_em": "2026-12-17T09:32:20+00:00",
+ "gerado_em": "2026-12-17T13:59:41+00:00",
  "resumo": [
   "IBC-Br de 2026-11: +0,5% sobre o ano anterior (veículos e emplacamentos)",
   "IBC-Br do 2026Q4: −0,1% sobre o mesmo trimestre do ano anterior",
@@ -33,15 +33,15 @@
     [
      "2026-11",
      "veículos e emplacamentos",
-     0.5153080340851015,
-     -1.7663986423606626,
-     2.7970147105308656
+     0.5153080340850995,
+     -1.7663986423606646,
+     2.7970147105308634
     ],
     [
      "2026-12",
      "autorregressivo",
-     -0.12769703127244802,
-     -3.4185205049698952,
+     -0.1276970312724487,
+     -3.418520504969896,
      3.163126442424999
     ]
    ],
@@ -588,8 +588,8 @@
   "IBC-Br sem ajuste": "BCB SGS 24363",
   "Produção de veículos (Anfavea)": "BCB SGS 1373",
   "Emplacamentos (Fenabrave)": "BCB SGS 7384",
-  "Vendas de diesel (ANP)": "ANP, vendas das distribuidoras",
-  "Gasolina C e etanol hidratado (ANP)": "ANP, vendas das distribuidoras",
+  "Vendas de diesel (ANP)": "ANP, vendas das distribuidoras, cópia local até 01/10/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/vdpb/vendas-derivados-petroleo-e-etanol/vendas-combustiveis-m3-1990-2025.csv: <urlopen error [Errno 101] Network is unreachable>)",
+  "Gasolina C e etanol hidratado (ANP)": "ANP, vendas das distribuidoras, cópia local até 01/10/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/vdpb/vendas-derivados-petroleo-e-etanol/vendas-combustiveis-m3-1990-2025.csv: <urlopen error [Errno 101] Network is unreachable>)",
   "Carga de energia (ONS)": "ONS, carga de energia diária"
  },
  "avisos": [],
@@ -599,15 +599,15 @@
     "mes": "2026-11",
     "h": 1,
     "modelo": "veículos e emplacamentos",
-    "ibc": 0.5153080340851015,
+    "ibc": 0.5153080340850995,
     "dp": 1.3870557303621667
    },
    {
     "mes": "2026-12",
     "h": 2,
     "modelo": "autorregressivo",
-    "ibc": -0.12769703127244802,
-    "dp": 2.0005005919133416
+    "ibc": -0.1276970312724487,
+    "dp": 2.000500591913342
    }
   ],
   "trimestre": {

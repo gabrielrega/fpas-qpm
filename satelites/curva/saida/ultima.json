@@ -8,7 +8,7 @@
  "chave": {
   "dia": "2026-12-15"
  },
- "gerado_em": "2026-12-17T09:34:08+00:00",
+ "gerado_em": "2026-12-17T13:33:00+00:00",
  "resumo": [
   "Prefixado de 13,52% em 1 ano, 13,73% em 2 e 14,15% em 5 (15/12/2026)",
   "Prêmio de prazo de 1,10 p.p. em 2 anos e 2,90 p.p. em 5 anos, contra médias de 0,82 e 1,93 desde 2010",
@@ -828,7 +828,7 @@
   }
  },
  "fontes": {
-  "tesouro_direto": "Tesouro Direto (Tesouro Transparente), taxas de compra",
+  "tesouro_direto": "Tesouro Direto (Tesouro Transparente), taxas de compra, cópia local até 15/12/2026 (download falhou: falha ao baixar https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv: <urlopen error [Errno 110] Connection timed out>)",
   "selic": "BCB SGS 432, cópia local até 17/12/2026 (download falhou: SGS 432: resposta inválida em todas as tentativas)",
   "focus": "BCB Focus (Olinda), medianas anuais da Selic e do IPCA"
  },
