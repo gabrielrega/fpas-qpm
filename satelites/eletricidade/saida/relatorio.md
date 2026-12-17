@@ -1,6 +1,6 @@
 # Eletricidade e hidrologia
 
-<span class='sub'>Edição 2026-12-15 · independente · EAR até 15/12/2026 · gerada em 2026-12-17 13:38 UTC</span>
+<span class='sub'>Edição 2026-12-15 · independente · EAR até 15/12/2026 · gerada em 2026-12-17 13:44 UTC</span>
 
 > Como estão os reservatórios e quanto a energia elétrica deve pesar no IPCA nos próximos meses?
 
