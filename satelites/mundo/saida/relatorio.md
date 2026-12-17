@@ -1,6 +1,6 @@
 # Economia global além dos EUA
 
-<span class='sub'>Edição 2026-12-16 · independente · dados até 2026-12-16 · gerada em 2026-12-17 09:53 UTC</span>
+<span class='sub'>Edição 2026-12-17 · independente · dados até 2026-12-17 · gerada em 2026-12-17 13:24 UTC</span>
 
 > Como estão e para onde vão China e área do euro?
 
@@ -44,7 +44,7 @@
 | PIB real, trimestral anualizado | 2026Q3 | 1,55 |
 | PIB real, em 4 trimestres | 2026Q3 | 1,27 |
 | HICP, 12 meses | 2026-10 | 4,01 |
-| Taxa de depósito do BCE | 2026-12-16 | 2,50 |
+| Taxa de depósito do BCE | 2026-12-17 | 2,50 |
 
 *FRED.*
 
@@ -82,6 +82,6 @@ de nuvem; sem ela, valem a última cópia local e as premissas digitadas em prem
 |---|---|---|
 | pib_ea | 2026-07-01 | 127 |
 | hicp_ea | 2026-10-01 | 359 |
-| deposito_bce | 2026-12-16 | 10212 |
+| deposito_bce | 2026-12-17 | 10213 |
 
 *FPAS · satélite mundo · só dados públicos.*
