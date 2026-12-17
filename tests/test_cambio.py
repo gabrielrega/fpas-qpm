@@ -58,3 +58,68 @@ def test_cambio_trimestre():
     assert c["media"] == pytest.approx(5.0)
     assert c["banda"][0] == pytest.approx(5.0) and c["dias_obs"] < c["dias_total"]
     assert ponte.cambio_trimestre(ptax, "2026Q3") is None
+
+
+# ------------------------------------------------------- opções de projeção
+from satelites.cambio import projecao as pj  # noqa: E402
+
+
+def _painel(n=92, seed=0):
+    """Painel sintético: câmbio real cointegrado com os fundamentos."""
+    rng = np.random.default_rng(seed)
+    idx = pd.period_range("2004Q1", periods=n, freq="Q")
+    X = pd.DataFrame({c: np.cumsum(rng.normal(0, 1, n)) for c in pj.FUNDAMENTOS}, index=idx)
+    beta = {"tot": -0.5, "prod": -2.0, "nfa": 0.3, "rdif": -1.0}
+    u = np.zeros(n)
+    for t in range(1, n):
+        u[t] = 0.7 * u[t - 1] + rng.normal(0, 1)
+    z = 3 + X @ pd.Series(beta) + u
+    F = X.assign(z=z, ls=150 + z, dpi=2.0)
+    return F, beta
+
+
+def test_beer_recupera_coeficientes_e_volta_ao_equilibrio():
+    F, beta = _painel()
+    aj = pj.ajustar_beer(F)
+    for c, b in beta.items():
+        assert aj["beta"][c] == pytest.approx(b, abs=0.25)
+    assert -1 < aj["alfa"] < 0 and aj["meia_vida"] > 0
+    z = pj.trajetoria_beer(aj, 10.0, 0.0, 0.0, 40)
+    assert abs(z[-1]) < abs(z[0]) < 10.0
+
+
+def test_a_termo_paridade_coberta():
+    assert pj.a_termo(100.0, [10.0], [10.0], [1.0])[0] == pytest.approx(100.0)
+    f = pj.a_termo(100.0, [14.0, 14.0], [4.0, 4.0], [0.5, 1.0])
+    assert f[1] - 100 == pytest.approx(100 * (np.log(1.14) - np.log(1.04)))
+    assert f[1] - 100 == pytest.approx(2 * (f[0] - 100))
+    assert pj.juro_us({0.25: 4.0, 1.0: 5.0}, [0.1, 0.625, 3.0]) == pytest.approx([4.0, 4.5, 5.0])
+
+
+def test_caminhos_consistentes():
+    F, _ = _painel()
+    aj = pj.ajustar_beer(F)
+    o = F.index[-1]
+    fat = pd.Series({"nivel": 10.0, "inclinacao": 0.0, "curvatura": 0.0})
+    d0 = o.end_time.normalize()
+    c = pj.caminhos(F, aj, o, float(F["ls"].iloc[-1]), d0, fat, {0.25: 10.0, 3.0: 10.0})
+    assert list(c["trimestres"]) == list(pd.period_range(o + 1, periods=pj.H, freq="Q"))
+    assert np.allclose(c["passeio"], F["ls"].iloc[-1]) and np.allclose(c["termo"], F["ls"].iloc[-1])
+    assert np.allclose(c["comb"], (c["passeio"] + c["termo"] + c["beer"]) / 3)
+    assert np.all(np.diff(c["tau"]) > 0)
+
+
+def test_sugestoes_das_opcoes():
+    F, _ = _painel()
+    aj = pj.ajustar_beer(F)
+    fat = pd.Series({"nivel": 12.0, "inclinacao": -1.0, "curvatura": 0.0})
+    o = F.index[-1]
+    c = pj.caminhos(F, aj, o, 160.0, o.end_time.normalize(), fat, {0.25: 4.0, 3.0: 4.0})
+    c.update({"ajuste": aj, "curva_br": "2026-12", "ultimo_tri": str(o), "beer_banda": (c["beer_nivel"] - 1, c["beer_nivel"] + 1)})
+    av = {"tabela": [[4, 10.0, 9.0, 8.0, 7.0, 0.5, 0.5, 0.5]]}
+    s = ponte.sugestoes_opcoes(c, av, "31/12/2026")
+    assert {t["opcao"] for t in s} == set(pj.OPCOES.values())
+    assert sum(t["var"] == "S" for t in s) == len(pj.OPCOES) * pj.H
+    lz = [t for t in s if t["var"] == "L_Z_BAR"]
+    assert len(lz) == 1 and lz[0]["opcao"] == "BEER" and lz[0]["trimestre"] == str(o + 1)
+    assert all(t["valor"] > 0 for t in s if t["var"] == "S")

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.20.0 — 2026-12-17
+
+Satélite de câmbio com opções de projeção (ADR 0048).
+
+- **Quatro opções** para o câmbio médio dos oito trimestres depois do corrente (`satelites/cambio/projecao.py`): passeio aleatório; a termo, pela paridade coberta com a curva prefixada do Tesouro e os Treasuries; **BEER**, câmbio real de equilíbrio por MQO dinâmico sobre termos de troca, produtividade relativa, ativos externos líquidos e diferencial de juro real, com correção de erros; e a combinação das três.
+- **Avaliação fora da amostra** na edição (origens desde 2012T4, Diebold-Mariano contra o passeio). Em 4 trimestres: passeio 15,0%, a termo 14,7%, BEER 14,6%, combinação 14,3%; nada significativo a 5%.
+- **`L_Z_BAR` tunável** (choque `SHK_L_Z_BAR`): a opção BEER sugere o câmbio real de equilíbrio no primeiro trimestre da projeção. `L_Z` e `L_Z_BAR` entram nas séries do painel.
+- **Sugestões por opção:** campo `opcao` em `fpas.satelite.sugestao`; o painel agrupa por satélite e opção.
+- Coleta: `fpas.dados.ipeadata` e `serie_ipeadata` (API OData do Ipeadata, com cópia local).
+
 ## 1.19.1 — 2026-12-17
 
 - **Correção:** com muitos tunes, **Enviar para congelar no GitHub** falhava porque o conteúdo ia no endereço (erro "URI too long"). Acima de 6.000 caracteres, o painel copia o conteúdo e abre o editor só com o nome do arquivo; se não der para copiar, baixa o arquivo para envio pelo **Upload files**. O arquivo da rodada passou a ter um tune por linha (mais curto e com diff legível).

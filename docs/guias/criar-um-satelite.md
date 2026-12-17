@@ -69,9 +69,11 @@ fs.gravar(PASTA_SAT, ed, a.forcar, a.saida)
 
 O painel monta a página do satélite a partir da ficha e da edição, sem código específico.
 
+Um satélite que oferece mais de uma trajetória passa `opcao` em `fs.sugestao` (por exemplo, `opcao="BEER"`): o painel mostra um grupo de sugestões por satélite e opção, e o analista aplica a opção inteira com **Aplicar todas** ([ADR 0048](../adr/0048-opcoes-de-projecao-do-cambio.md)).
+
 ## 5. Dados
 
-Use a coleta comum (`fpas.dados`): `serie_sgs`, `serie_fred`, `olinda`, `sgs_janelas` (séries diárias longas). Ela tenta de novo, guarda cópia local e devolve a fonte efetiva. Registre o conjunto de informação com `fdados.informacao`. Só dados públicos.
+Use a coleta comum (`fpas.dados`): `serie_sgs`, `serie_fred`, `serie_ipeadata`, `olinda`, `sgs_janelas` (séries diárias longas). Ela tenta de novo, guarda cópia local e devolve a fonte efetiva. Registre o conjunto de informação com `fdados.informacao`. Só dados públicos.
 
 ## 6. Avaliação
 

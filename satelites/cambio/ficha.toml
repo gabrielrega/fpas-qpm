@@ -1,9 +1,9 @@
 chave = "cambio"
 nome = "Câmbio: global × doméstico"
 tema = "Setor externo e câmbio"
-pergunta = "O real se moveu por risco doméstico ou pelo dólar global?"
+pergunta = "O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?"
 frequencia = "diária: edição nova a cada dia com dado novo"
-horizonte = "decomposição do histórico (trimestre corrente, 90 e 365 dias, ano); sugestões para o trimestre corrente"
+horizonte = "decomposição do histórico (trimestre corrente, 90 e 365 dias, ano); sugestões para o trimestre corrente e, por opção de projeção, para os oito trimestres seguintes"
 agenda = "dias úteis, 19h37 de Brasília"
 modos = ["independente"]
 criterio = "validação externa: os choques de risco global sobem com o VIX e os de risco doméstico com o VXEWZ além do VIX (correlação positiva, t > 2)"
@@ -17,10 +17,19 @@ monetária doméstica, política monetária dos EUA, notícias macro dos EUA, ri
 troca. A decomposição histórica soma, para cada choque, a convolução dos choques estruturais com a
 resposta ao impulso em 60 dias; o resto é o drift.
 
+Opções de projeção (ADR 0048), todas a partir da PTAX do último dia: passeio aleatório; a termo,
+pela paridade coberta com a curva prefixada do Tesouro Direto (Nelson-Siegel) e os Treasuries;
+BEER, câmbio real de equilíbrio por MQO dinâmico sobre termos de troca (Funcex), produtividade
+relativa (PIB por ocupado, Brasil sobre EUA), ativos externos líquidos (% do PIB) e diferencial de
+juro real ex ante, com correção de erros para a volta ao equilíbrio e a inflação esperada (Focus e
+Fed de Cleveland) para passar ao nominal; e a combinação, média simples dos logs das três. Cada
+opção é avaliada fora da amostra contra o passeio aleatório, com origens trimestrais desde 2012.
+
 Para o QPM, o satélite sugere o câmbio médio do trimestre corrente (PTAX observada e passeio
 aleatório no resto) e o juro real neutro do trimestre (o do último trimestre do QPM mais o efeito
 do risco doméstico sobre o juro de 10 anos desde então), um canal do prêmio de risco. Não depende
-da projeção da casa.
+da projeção da casa. Cada opção de projeção sugere o câmbio médio dos oito trimestres seguintes; o
+BEER sugere também o câmbio real de equilíbrio (L_Z_BAR) no primeiro deles.
 """
 
 [[variaveis]]
@@ -29,11 +38,15 @@ unidade = "% (log), + = apreciação"
 frequencia = "diária, acumulada em janelas"
 
 [ponte]
-variaveis = ["S", "RR_BAR"]
-descricao = "câmbio médio do trimestre corrente e juro neutro ajustado pelo risco doméstico"
+variaveis = ["S", "RR_BAR", "L_Z_BAR"]
+descricao = "câmbio médio do trimestre corrente, juro neutro ajustado pelo risco doméstico e, por opção de projeção, câmbio dos oito trimestres seguintes e câmbio real de equilíbrio pelo BEER"
 
 [fontes]
 "BCB SGS" = "PTAX (1)"
 "FRED" = "Treasury 10 anos (DGS10), VIX (VIXCLS) e VXEWZ (VXEWZCLS), para a validação"
 "Yahoo Finance" = "S&P 500 (^GSPC), Ibovespa (^BVSP) e futuros de commodities da cesta de termos de troca"
-"Tesouro Transparente" = "taxas dos títulos prefixados do Tesouro Direto (juro de 10 anos)"
+"Tesouro Transparente" = "taxas dos títulos prefixados do Tesouro Direto (juro de 10 anos e curva das opções a termo)"
+"Ipeadata" = "termos de troca da Funcex (FUNCEX12_TTR12), para o BEER"
+"BCB SGS, BEER" = "posição de investimento internacional (24011 e 24040), PIB mensal em US$ (4385) e ocupados da PNAD Contínua (24379)"
+"FRED, opções" = "Treasuries de 3 meses a 3 anos (DGS3MO a DGS3), inflação esperada em 1 ano (EXPINF1YR), PIB real (GDPC1) e emprego civil (CE16OV) dos EUA, população do Brasil (POPTOTBRA647NWDB)"
+"Base do QPM" = "câmbio real, PIB, Selic, Fed funds e Focus 12 meses da vintage mais recente"

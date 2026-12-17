@@ -21,6 +21,7 @@ from fpas import satelite as fs
 
 from . import cambio_modelo as cm
 from . import ponte
+from . import projecao as pj
 
 PASTA_SAT = Path(__file__).resolve().parent
 RAIZ = PASTA_SAT.parent.parent
@@ -88,7 +89,58 @@ def validacao(r, dados):
     return out
 
 
-def editar(r, dados, estado=None):
+def tabelas_projecao(proj):
+    """Tabelas e gráfico das opções de projeção.
+
+    Parameters
+    ----------
+    proj : dict
+        ``fundamentos``, ``avaliacao`` e ``opcoes`` (`projecao.fundamentos`,
+        `projecao.avaliar` e `projecao.opcoes`).
+
+    Returns
+    -------
+    tuple
+        Lista de tabelas (opções, avaliação fora da amostra e BEER) e o gráfico.
+    """
+    op, av, F = proj["opcoes"], proj["avaliacao"], proj["fundamentos"]
+    aj = op["ajuste"]
+    rot = list(pj.OPCOES.values())
+    lin = [[str(q)] + [float(np.exp(op[k][i] / 100)) for k in pj.OPCOES] for i, q in enumerate(op["trimestres"])]
+    t_op = fs.tabela("Opções de projeção do câmbio", ["Trimestre"] + [r.capitalize() for r in rot], lin,
+                     f"R$/US$, média do trimestre. Origem: PTAX de {op['origem']:%d/%m/%Y}; curva prefixada do Tesouro de "
+                     f"{op['curva_br']}; fundamentos do BEER até {op['ultimo_tri']}, mantidos no último valor.", 3, "opcoes")
+    t_av = fs.tabela("Opções de projeção: avaliação fora da amostra",
+                     ["Horizonte (tri)"] + [f"RMSE {r}" for r in rot] + ["p a termo", "p BEER", "p combinação"], av["tabela"],
+                     f"RMSE do log da PTAX média do trimestre (≈ %), origens trimestrais de {av['origens'][0]} a "
+                     f"{av['origens'][-1]}, BEER reestimado a cada origem; p de Diebold-Mariano (HLN) contra o passeio "
+                     "aleatório. Os fundamentos usam as séries de hoje, sem vintages.", 3, "avaliacao_opcoes")
+    lb = [[pj.FUNDAMENTOS[c], aj["beta"][c], aj["t"][c]] for c in pj.FUNDAMENTOS]
+    lb += [["Correção de erros: α (por trimestre)", aj["alfa"], aj["t_alfa"]],
+           ["Meia-vida do desvio (trimestres)", aj["meia_vida"], None],
+           ["ADF do resíduo de longo prazo", aj["adf"], None],
+           ["R² do MQO dinâmico", aj["r2"], None],
+           ["BEER no último trimestre (100·log)", float(aj["beer"].iloc[-1]), None],
+           ["Câmbio real no último trimestre (100·log)", float(F["z"].iloc[-1]), None]]
+    t_b = fs.tabela("BEER: câmbio real de equilíbrio", ["Termo", "Coeficiente", "t"], lb,
+                    f"MQO dinâmico com {pj.K_DOLS} avanço(s) e defasagem(ns) das diferenças, erros HAC, "
+                    f"{aj['n']} trimestres. Câmbio real em 100·log (+ = depreciação): coeficiente negativo é "
+                    "apreciação quando o fundamento sobe. O valor crítico do ADF para resíduos de cointegração "
+                    "com quatro regressores é perto de −4,7 a 5% e −4,4 a 10%.", 3, "beer")
+    hist = F["ls"].iloc[-8:]
+    xs = [str(q) for q in hist.index] + [str(q) for q in op["trimestres"]]
+    nan = [None] * len(op["trimestres"])
+    vals = lambda v: [round(float(np.exp(x / 100)), 4) for x in v]
+    series = [{"nome": "observado", "valores": vals(hist.values) + nan}]
+    cores = {"passeio": "#9aa0a3", "termo": "#2f6fa8", "beer": "#c2571a", "comb": "#3c8d5a"}
+    for k, r in pj.OPCOES.items():
+        series.append({"nome": r, "valores": [None] * (len(hist) - 1) + vals([hist.values[-1]]) + vals(op[k]),
+                       "cor": cores[k], **({"estilo": "tracejado"} if k == "passeio" else {})})
+    g = fs.grafico("Câmbio: opções de projeção", xs, series, "R$/US$, média do trimestre", chave="opcoes")
+    return [t_op, t_av, t_b], g
+
+
+def editar(r, dados, estado=None, proj=None):
     """Monta a edição a partir da estimação.
 
     Parameters
@@ -100,6 +152,9 @@ def editar(r, dados, estado=None):
     estado : dict, optional
         Estado da vintage mais recente do QPM (para o último trimestre e o
         juro neutro).
+    proj : dict, optional
+        Opções de projeção (ver `tabelas_projecao`); sem elas, a edição só
+        tem a decomposição.
 
     Returns
     -------
@@ -170,15 +225,83 @@ def editar(r, dados, estado=None):
         idx = list(cm.CHOQUES).index("risco_dom")
         sug = ponte.sugestoes(dados["ptax"], q, rr, None if rd is None else rd[:, idx],
                               f"{pd.Period(ut, freq='Q').end_time:%d/%m/%Y}", f"{fim:%d/%m/%Y}")
+    tabs, grafs, avisos = [tab, tab10, tab_val], [g], []
+    if proj and "opcoes" in proj:
+        tp, gp = tabelas_projecao(proj)
+        tabs, grafs = tp + tabs, [gp] + grafs
+        op, av = proj["opcoes"], proj["avaliacao"]
+        h4 = {lin[0]: lin for lin in av["tabela"]}.get(4)
+        fim_op = lambda k: f"{float(np.exp(op[k][-1] / 100)):.2f}".replace(".", ",")
+        pc = lambda v: f"{v:.1f}".replace(".", ",")
+        resumo.append(f"Opções para {op['trimestres'][-1]}: passeio aleatório {fim_op('passeio')}, a termo {fim_op('termo')}, "
+                      f"BEER {fim_op('beer')} e combinação {fim_op('comb')} R$/US$")
+        if h4:
+            resumo.append(f"RMSE fora da amostra em 4 trimestres: passeio {pc(h4[1])}%, a termo {pc(h4[2])}%, "
+                          f"BEER {pc(h4[3])}% e combinação {pc(h4[4])}%")
+        if estado:
+            sug += ponte.sugestoes_opcoes(op, av, f"{op['origem']:%d/%m/%Y}")
+    elif proj and "erro" in proj:
+        avisos.append(f"Opções de projeção indisponíveis nesta edição: {proj['erro']}")
     informacao = fdados.informacao({k: dados[k] for k in ["ptax", "us10y", "br10y", "sp500", "ibov"]})
     fontes = {k: str(v) for k, v in dados["fontes"].items()}
-    return fs.edicao(ficha, f"{fim:%Y-%m-%d}", "independente", {"ultimo": f"{fim:%Y-%m-%d}"}, resumo, [tab, tab10, tab_val], [g],
-                     avaliacao, sug, informacao, fontes, [],
+    if proj and "fontes" in proj:
+        fontes.update({k: str(v) for k, v in proj["fontes"].items()})
+    return fs.edicao(ficha, f"{fim:%Y-%m-%d}", "independente", {"ultimo": f"{fim:%Y-%m-%d}"}, resumo, tabs, grafs,
+                     avaliacao, sug, informacao, fontes, avisos,
                      {"janelas": {k: [str(jan[k][0].date()), str(jan[k][1].date())] for k in JANELAS},
                       "brl": {k: {c: round(v, 4) for c, v in res[k].items()} for k in JANELAS},
                       "br10y": {k: {c: round(v, 4) for c, v in res10[k].items()} for k in JANELAS},
-                      "aceitacao": r["aceitacao"], "validacao": val, "amostra": [str(r["datas"][0].date()), str(fim.date())]},
+                      "aceitacao": r["aceitacao"], "validacao": val, "amostra": [str(r["datas"][0].date()), str(fim.date())],
+                      **({"opcoes": dados_opcoes(proj)} if proj and "opcoes" in proj else {})},
                      origem=f"dados até {fim:%d/%m/%Y}")
+
+
+def dados_opcoes(proj):
+    """Registro das opções de projeção na edição (trajetórias, BEER e avaliação).
+
+    Parameters
+    ----------
+    proj : dict
+        Ver `tabelas_projecao`.
+
+    Returns
+    -------
+    dict
+        ``trimestres``, uma lista de R$/US$ por opção, ``beer`` (nível,
+        banda, coeficientes) e ``avaliacao`` (tabela e origens).
+    """
+    op, av, aj = proj["opcoes"], proj["avaliacao"], proj["opcoes"]["ajuste"]
+    return {"origem": f"{op['origem']:%Y-%m-%d}", "trimestres": [str(q) for q in op["trimestres"]],
+            **{k: [round(float(np.exp(v / 100)), 4) for v in op[k]] for k in pj.OPCOES},
+            "beer": {"nivel": round(op["beer_nivel"], 4), "banda": [round(float(x), 4) for x in op["beer_banda"]],
+                     "beta": {k: round(v, 4) for k, v in aj["beta"].items()}, "alfa": round(aj["alfa"], 4),
+                     "adf": round(aj["adf"], 3), "ultimo_tri": op["ultimo_tri"]},
+            "avaliacao": {"tabela": av["tabela"], "origens": [av["origens"][0], av["origens"][-1]]}}
+
+
+def projetar(dados, estado_dir):
+    """Opções de projeção a partir da base da vintage mais recente.
+
+    Parameters
+    ----------
+    dados : dict
+        Saída de `cambio_modelo.coleta` mais ``proj`` (`projecao.coleta`).
+    estado_dir : pathlib.Path
+        Pasta da vintage (com ``base.csv``).
+
+    Returns
+    -------
+    dict
+        ``fundamentos``, ``avaliacao``, ``opcoes`` e ``fontes``; ou ``erro``
+        (texto) se algo faltar.
+    """
+    try:
+        base = pd.read_csv(estado_dir / "base.csv", index_col=0)
+        F = pj.fundamentos(dados["proj"], base)
+        return {"fundamentos": F, "avaliacao": pj.avaliar(F, dados["proj"], dados["ptax"]),
+                "opcoes": pj.opcoes(F, dados["proj"], dados["ptax"]), "fontes": dados["proj"]["fontes"]}
+    except Exception as e:  # noqa: BLE001 - a decomposição sai mesmo sem as opções
+        return {"erro": f"{type(e).__name__}: {e}"}
 
 
 def main(argv=None):
@@ -210,6 +333,10 @@ def main(argv=None):
                 dados[k], dados["fontes"][k.upper()] = fdados.serie_fred(c)
             except Exception as e:  # noqa: BLE001 - só a validação depende delas
                 dados[k] = None; dados["fontes"][k.upper()] = f"indisponível ({e})"
+        try:
+            dados["proj"] = pj.coleta()
+        except Exception as e:  # noqa: BLE001 - só as opções de projeção dependem delas
+            dados["proj"] = None; dados["fontes"]["Opções de projeção"] = f"indisponível ({e})"
         if a.cache:
             Path(a.cache).write_bytes(pickle.dumps(dados))
     pn = cm.painel(dados)
@@ -218,7 +345,8 @@ def main(argv=None):
     estado = json.loads((vs[-1] / "estado.json").read_text()) if vs else None
     jan = janelas(pn.index[-1], estado["ultimo_trimestre"] if estado else None)
     r = cm.estimar(pn, draws=a.draws, janelas=jan)
-    fs.gravar(PASTA_SAT, editar(r, dados, estado), a.forcar, a.saida)
+    proj = projetar(dados, vs[-1]) if vs and dados.get("proj") else None
+    fs.gravar(PASTA_SAT, editar(r, dados, estado, proj), a.forcar, a.saida)
     return 0
 
 

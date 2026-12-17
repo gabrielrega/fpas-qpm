@@ -182,7 +182,7 @@ def grafico(titulo, x, series, unidade="", nota="", chave=""):
             "unidade": unidade, "nota": nota}
 
 
-def sugestao(var, trimestre, valor, fonte, detalhe="", banda=None):
+def sugestao(var, trimestre, valor, fonte, detalhe="", banda=None, opcao=None):
     """Sugestão de tune para o QPM.
 
     Parameters
@@ -199,15 +199,22 @@ def sugestao(var, trimestre, valor, fonte, detalhe="", banda=None):
         Detalhe curto (meses usados, modelo, premissa).
     banda : tuple of float, optional
         Intervalo de 90% do satélite para o valor, na mesma unidade.
+    opcao : str, optional
+        Opção de projeção do satélite (``"BEER"``, ``"a termo"``...), quando
+        ele oferece mais de uma trajetória; o painel agrupa as sugestões por
+        satélite e opção.
 
     Returns
     -------
     dict
         Sugestão no formato da edição.
     """
-    return {"var": var, "trimestre": trimestre, "valor": round(float(valor), 4), "fonte": fonte,
-            "meses": detalhe, "detalhe": detalhe,
-            "banda": None if banda is None else [round(float(banda[0]), 4), round(float(banda[1]), 4)]}
+    s = {"var": var, "trimestre": trimestre, "valor": round(float(valor), 4), "fonte": fonte,
+         "meses": detalhe, "detalhe": detalhe,
+         "banda": None if banda is None else [round(float(banda[0]), 4), round(float(banda[1]), 4)]}
+    if opcao:
+        s["opcao"] = opcao
+    return s
 
 
 def edicao(ficha, identificador, modo, chave, resumo=(), tabelas=(), graficos=(), avaliacao=None,
