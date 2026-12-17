@@ -1,13 +1,13 @@
 # Economia global além dos EUA
 
-<span class='sub'>Edição 2026-12-17 · independente · dados até 2026-12-17 · gerada em 2026-12-17 13:24 UTC</span>
+<span class='sub'>Edição 2026-12-17 · independente · dados até 2026-12-17 · gerada em 2026-12-17 19:06 UTC</span>
 
 > Como estão e para onde vão China e área do euro?
 
 ## Destaques
 
 - FMI: China +4,5% em 2026 e +4,0% em 2027; área do euro +1,1% e +1,2%; mundo +3,4% em 2027
-- Área do euro: PIB +1,3% em 4 trimestres (2026Q3), HICP +4,0% em 12 meses (2026-10), depósito do BCE em 2,50%
+- Área do euro: PIB +1,3% em 4 trimestres (2026Q3), HICP +3,6% em 12 meses (2026-11), depósito do BCE em 2,50%
 
 ![PIB real: FMI](grafico-1.png)
 
@@ -43,7 +43,7 @@
 |---|---|---|
 | PIB real, trimestral anualizado | 2026Q3 | 1,55 |
 | PIB real, em 4 trimestres | 2026Q3 | 1,27 |
-| HICP, 12 meses | 2026-10 | 4,01 |
+| HICP, 12 meses | 2026-11 | 3,63 |
 | Taxa de depósito do BCE | 2026-12-17 | 2,50 |
 
 *FRED.*
@@ -81,7 +81,7 @@ de nuvem; sem ela, valem a última cópia local e as premissas digitadas em prem
 | Série | Último dado | Observações |
 |---|---|---|
 | pib_ea | 2026-07-01 | 127 |
-| hicp_ea | 2026-10-01 | 359 |
+| hicp_ea | 2026-11-01 | 360 |
 | deposito_bce | 2026-12-17 | 10213 |
 
 *FPAS · satélite mundo · só dados públicos.*
