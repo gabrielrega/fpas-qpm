@@ -1,6 +1,6 @@
 # IPCA bottom-up
 
-<span class='sub'>Edição 2026-11 · condicionado (casa: 2026-12-2-gabriel-rega-202612170805.resultado.json) · IPCA até 2026-11; Focus de 2026-12-11 · gerada em 2026-12-17 13:33 UTC</span>
+<span class='sub'>Edição 2026-11 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · IPCA até 2026-11; Focus de 2026-12-11 · gerada em 2026-12-17 14:49 UTC</span>
 
 > Quanto vai ser o IPCA mês a mês até dezembro do ano seguinte, por grupo?
 
@@ -9,7 +9,7 @@
 - IPCA de 5,0% em 2026 (Focus: 5,2%)
 - IPCA de 5,0% em 2027 (Focus: 5,3%)
 - Próximo mês (2026-12): 0,49%; Focus 0,70%
-- Condicionado ao câmbio da projeção da casa (2026-12-2-gabriel-rega-202612170805.resultado.json).
+- Condicionado ao câmbio da projeção da casa (2026-12-gabriel-rega-202612171444.resultado.json).
 
 ![IPCA mensal](grafico-1.png)
 
@@ -33,10 +33,10 @@
 | 2026-12 | 0,49 | 0,71 | 1,48 | 0,26 | 0,64 | -0,11 | 0,70 |
 | 2027-01 | 0,43 | 0,50 | 1,17 | -0,05 | 0,53 | 0,23 | 0,67 |
 | 2027-02 | 0,67 | 0,70 | 0,44 | 0,10 | 1,17 | 0,59 | 0,86 |
-| 2027-03 | 0,46 | 0,43 | 0,89 | 0,14 | 0,40 | 0,55 | 0,55 |
-| 2027-04 | 0,45 | 0,45 | 0,82 | 0,30 | 0,37 | 0,47 | 0,50 |
-| 2027-05 | 0,40 | 0,34 | 0,48 | 0,32 | 0,28 | 0,59 | 0,37 |
-| 2027-06 | 0,28 | 0,27 | 0,21 | 0,03 | 0,43 | 0,33 | 0,27 |
+| 2027-03 | 0,46 | 0,43 | 0,89 | 0,15 | 0,40 | 0,55 | 0,55 |
+| 2027-04 | 0,45 | 0,45 | 0,83 | 0,30 | 0,37 | 0,47 | 0,50 |
+| 2027-05 | 0,40 | 0,34 | 0,49 | 0,32 | 0,28 | 0,59 | 0,37 |
+| 2027-06 | 0,28 | 0,27 | 0,22 | 0,03 | 0,43 | 0,33 | 0,27 |
 | 2027-07 | 0,27 | 0,23 | -0,01 | 0,01 | 0,46 | 0,38 | 0,27 |
 | 2027-08 | 0,17 | 0,18 | -0,19 | 0,23 | 0,31 | 0,15 | 0,15 |
 | 2027-09 | 0,34 | 0,29 | 0,07 | 0,22 | 0,42 | 0,48 | 0,31 |
@@ -64,7 +64,7 @@
 | DLA_CPIX | 2026Q3 | 4,76 | – | 07/26 obs, 08/26 obs, 09/26 obs |
 | DLA_CPI | 2026Q4 | 3,39 | 1,55 a 5,23 | 10/26 obs, 11/26 obs, 12/26 proj |
 | DLA_CPIX | 2026Q4 | 1,37 | – | 10/26 obs, 11/26 obs, 12/26 proj |
-| DLA_CPI | 2027Q1 | 5,78 | 2,32 a 9,23 | 01/27 proj, 02/27 proj, 03/27 proj |
+| DLA_CPI | 2027Q1 | 5,78 | 2,33 a 9,24 | 01/27 proj, 02/27 proj, 03/27 proj |
 | DLA_CPIX | 2027Q1 | 4,60 | – | 01/27 proj, 02/27 proj, 03/27 proj |
 
 ## Avaliação
