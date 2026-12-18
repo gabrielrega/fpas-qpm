@@ -8,7 +8,7 @@ O FPAS cresce em três frentes:
 
 Valem as regras do `CLAUDE.md`: só dados públicos (preços e quantidades de energia só de fontes públicas, como ANP, ONS, Aneel e EIA, sem informação interna de empresa), nada de preencher a projeção com Focus ou dados realizados, mudanças de modelo testadas antes num branch `lab/*` e documentação no mesmo commit.
 
-Revisto em 15/12/2026 (energia movida para a Fase 6; Fase 0 feita na 1.2.0). As decisões de arquitetura deste plano estão nos ADRs [0021](https://gabrielrega.github.io/fpas-qpm/docs/adr/0021-satelites-como-produtos-independentes/) (contrato de satélite) e [0022](https://gabrielrega.github.io/fpas-qpm/docs/adr/0022-blocos-a-jusante/) (blocos a jusante), aceitas.
+Revisto em 15/12/2026 (energia movida para a Fase 6; Fase 0 feita na 1.2.0) e em 17/12/2026 (Fases 4 a 6 concluídas; Fase 7 planejada, com o câmbio primeiro). As decisões de arquitetura deste plano estão nos ADRs [0021](https://gabrielrega.github.io/fpas-qpm/docs/adr/0021-satelites-como-produtos-independentes/) (contrato de satélite) e [0022](https://gabrielrega.github.io/fpas-qpm/docs/adr/0022-blocos-a-jusante/) (blocos a jusante), aceitas.
 
 ## Onde estamos
 
@@ -158,6 +158,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0), safra (1.21.0) e alta frequência (1.22.0) feitos: fase concluída |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias (1.9.0), satélites de hiato, recessão e economia global (1.23.0), blocos centrais testados e cenários para clientes (1.24.0): fase concluída |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | feita (1.25.0) |
+| 7 | Câmbio primeiro, depois o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | planejada (17/12/2026); ver abaixo |
 
 Os satélites de administrados, alimentos e serviços e salários foram adiados em 15/12/2026. Na avaliação inicial (fora da amostra desde 2012, com séries públicas do SGS), só alimentos, com as commodities agrícolas em reais, bateu um AR(1) (erro de 5,5 contra 5,8 p.p. em 4 trimestres); administrados com energia e IGP-M, serviços com salários, expectativas e desemprego e o núcleo inteiro perderam. Voltam com dados próprios (reajustes da Aneel e da ANS, preços da ANP, clima) ou só com o de alimentos; a base comum e a avaliação ficam no ramo `lab/fase2-satelites`.
 
