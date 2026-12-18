@@ -158,7 +158,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0), safra (1.21.0) e alta frequência (1.22.0) feitos: fase concluída |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias (1.9.0), satélites de hiato, recessão e economia global (1.23.0), blocos centrais testados e cenários para clientes (1.24.0): fase concluída |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | feita (1.25.0) |
-| 7 | Câmbio primeiro, depois o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | planejada (17/12/2026); ver abaixo |
+| 7 | Câmbio primeiro, depois a interface, o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | planejada (17/12/2026), com a interface (abas da base e da casa, satélites por tema, sugestões por variável); ver abaixo |
 
 Os satélites de administrados, alimentos e serviços e salários foram adiados em 15/12/2026. Na avaliação inicial (fora da amostra desde 2012, com séries públicas do SGS), só alimentos, com as commodities agrícolas em reais, bateu um AR(1) (erro de 5,5 contra 5,8 p.p. em 4 trimestres); administrados com energia e IGP-M, serviços com salários, expectativas e desemprego e o núcleo inteiro perderam. Voltam com dados próprios (reajustes da Aneel e da ANS, preços da ANP, clima) ou só com o de alimentos; a base comum e a avaliação ficam no ramo `lab/fase2-satelites`.
 
@@ -168,7 +168,7 @@ Critérios da ordem: (1) dar fonte própria às variáveis que o analista mais a
 
 ## Fase 7 — Câmbio primeiro, depois o núcleo e as pendências
 
-Planejada em 17/12/2026, ainda sem execução. A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; os demais seguem depois, na ordem da tabela.
+Planejada em 17/12/2026, ainda sem execução. A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; depois vem a revisão da interface, e os demais seguem na ordem das tabelas.
 
 ### 7A — Câmbio
 
@@ -180,26 +180,37 @@ Planejada em 17/12/2026, ainda sem execução. A ordem dá prioridade ao câmbio
 | 7.4 Risco-país no satélite | O prêmio de risco do país explica o desvio do câmbio do BEER e o prêmio do modelo? | Trazer o EMBI+ Brasil (Ipeadata) para a decomposição e para a correção de erros do BEER; comparar com o prêmio de risco doméstico do BVAR, que já sugere `RR_BAR` | Ipeadata (EMBI+), os do BVAR | `PREM` ou `RR_BAR` (sugestão) | melhora da correção de erros e do sinal do prêmio fora da amostra; ADR | 7.1 |
 | 7.5 BEER no filtro do QPM | O filtro deve ver o BEER ao separar tendência e hiato do câmbio real? | Bloco central: o BEER como medida ruidosa de `L_Z_BAR` (equação de medida com desvio estimado), em `lab/*` | o BEER de 7.1 ou 7.2 | `L_Z_BAR`, `L_Z_GAP` | pseudo-OOS de câmbio, IPCA e Selic contra o modelo atual (como em `analises/teste_fase5.py`), revisão do hiato do câmbio na ponta, paridade Python × JS; ADR | 7.1 a 7.3 |
 
-### 7B — Núcleo do modelo
+### 7B — Interface
+
+Revisão pedida em 17/12/2026: a aba principal mistura a casa, a base e os satélites, e os 21 satélites aparecem numa lista só. A interface continua só exibindo: nenhuma conta nova fora do `site/motor.js`.
+
+| Item | O que fazer | Pronto quando | Depende de |
+|---|---|---|---|
+| 7.6 Aba "Modelo base" | Tela própria para a vintage pura, sem tunes e sem sugestões: trajetórias com leque, hiatos e tendências (PIB, câmbio real, juro real), equilíbrios, decomposição histórica por choques, tabela anual e "o que mudou na vintage" | a aba abre com a vintage mais recente e com vintages antigas, sem nada da casa | — |
+| 7.7 Casa como tela principal | A aba inicial mostra só a projeção congelada vigente: indicadores, trajetórias, tabela anual, cenários para clientes e contas derivadas; a comparação com a base aparece só quando escolhida | a tela inicial não mostra a base nem satélites por padrão; rodadas antigas abrem no mesmo formato | 7.6 |
+| 7.8 Satélites por tema | Uma sub-aba por tema (preços e salários; atividade e trabalho; juros, crédito e Copom; câmbio e externo; fiscal; energia; hiato e riscos) e, dentro de cada uma, dois grupos: os que sugerem tunes ao QPM e os que monitoram ou alimentam blocos a jusante. Cartão com status da avaliação, última edição e resumo de uma linha; o clique abre o satélite. Temas padronizados na ficha; o grupo sai da ponte (sem variáveis = monitor) | todo satélite aparece em exatamente um tema e um grupo; o teste de fichas acusa tema fora da lista | — |
+| 7.9 Sugestões por variável | Na aba Montar a projeção, ao lado de cada variável da grade de tunes, as sugestões existentes para ela, de qualquer satélite e opção, com faixa e fonte; aplicar uma a uma ou o grupo (satélite e opção) inteiro. Sai a lista corrida por satélite | aplicar e desfazer por variável e por grupo, com o mesmo resultado de hoje no `motor.js` (paridade) | 7.8 |
+
+### 7C — Núcleo do modelo
 
 | Item | O que fazer | Por que | Pronto quando | Depende de |
 |---|---|---|---|---|
-| 7.6 r − g do modelo | Estimar o prêmio de longo prazo (`prem_ss`), o crescimento potencial de longo prazo e a reação do primário à dívida juntos, com a dívida observada, para que o primário de equilíbrio e o juro neutro fiquem coerentes com a experiência recente | O primário de equilíbrio de 3,6% e o viés da Selic de 2023–26 vêm do mesmo r − g alto (ADR 0054) | estado estacionário coerente (dívida estável com o primário de equilíbrio); pseudo-OOS de Selic, primário e dívida contra o modelo atual; ADR | 7.5 (para não mexer no câmbio real de equilíbrio duas vezes) |
-| 7.7 Regra de Taylor | Estimar `g1`, `g2` e `g3` com os demais parâmetros, na estimação conjunta | Na 1.18.0, a regra ficou calibrada por escolha (ADR 0046); com o r − g revisto, o teste vale de novo | **decisão do Gabriel** depois do teste: estimada ou calibrada, com os números do pseudo-OOS lado a lado | 7.6 |
+| 7.10 r − g do modelo | Estimar o prêmio de longo prazo (`prem_ss`), o crescimento potencial de longo prazo e a reação do primário à dívida juntos, com a dívida observada, para que o primário de equilíbrio e o juro neutro fiquem coerentes com a experiência recente | O primário de equilíbrio de 3,6% e o viés da Selic de 2023–26 vêm do mesmo r − g alto (ADR 0054) | estado estacionário coerente (dívida estável com o primário de equilíbrio); pseudo-OOS de Selic, primário e dívida contra o modelo atual; ADR | 7.5 (para não mexer no câmbio real de equilíbrio duas vezes) |
+| 7.11 Regra de Taylor | Estimar `g1`, `g2` e `g3` com os demais parâmetros, na estimação conjunta | Na 1.18.0, a regra ficou calibrada por escolha (ADR 0046); com o r − g revisto, o teste vale de novo | **decisão do Gabriel** depois do teste: estimada ou calibrada, com os números do pseudo-OOS lado a lado | 7.10 |
 
-### 7C — Pendências dos satélites
+### 7D — Pendências dos satélites
 
 | Item | O que fazer | Dados públicos | QPM | Depende de |
 |---|---|---|---|---|
-| 7.8 Alimentos | Satélite de alimentação no domicílio com as commodities agrícolas em reais (o único que bateu o AR(1) na Fase 2) e o LSPA do satélite de safra | IC-Br agro, LSPA, IPCA por grupo | `DLA_CPIN` (sugestão) | satélites de commodities e safra (feitos) |
-| 7.9 Administrados | Satélite com os reajustes publicados: Aneel para energia, ANS para planos de saúde, ANP e o satélite de combustíveis | Aneel, ANS, ANP, IPCA por item | `DLA_CPIN` (sugestão) | satélites de combustíveis e eletricidade (feitos) |
-| 7.10 Serviços e salários | Satélite de serviços com salários, expectativas e desemprego, com dados próprios além do SGS | PNAD, Caged, IPCA por item | `DLA_CPIX` (sugestão) | satélite de trabalho (feito) |
-| 7.11 Eletricidade | Bandeiras tarifárias da Aneel no satélite de eletricidade (a hidrologia sozinha não bateu a média do mês) | Aneel (dados abertos), ONS | — | acesso aos dados abertos da Aneel |
-| 7.12 Combustíveis | Defasagem da gasolina e do diesel contra a paridade de importação | ANP (preços de produtor), EIA | — | série pública de frete e preço de produtor |
-| 7.13 Atividade e hiato | Função de produção no conjunto do hiato; modelo de fatores próprio no nowcast do PIB; nowcast da China; IPA por estágio; receita pela elasticidade ao PIB nominal nas contas fiscais | IBGE, Ipea (estoque de capital), BCB, RTN | — | — |
-| 7.14 Fundação | Guardar as vintages completas dos dados brutos (pendência da Fase 0) | — | — | — |
+| 7.12 Alimentos | Satélite de alimentação no domicílio com as commodities agrícolas em reais (o único que bateu o AR(1) na Fase 2) e o LSPA do satélite de safra | IC-Br agro, LSPA, IPCA por grupo | `DLA_CPIN` (sugestão) | satélites de commodities e safra (feitos) |
+| 7.13 Administrados | Satélite com os reajustes publicados: Aneel para energia, ANS para planos de saúde, ANP e o satélite de combustíveis | Aneel, ANS, ANP, IPCA por item | `DLA_CPIN` (sugestão) | satélites de combustíveis e eletricidade (feitos) |
+| 7.14 Serviços e salários | Satélite de serviços com salários, expectativas e desemprego, com dados próprios além do SGS | PNAD, Caged, IPCA por item | `DLA_CPIX` (sugestão) | satélite de trabalho (feito) |
+| 7.15 Eletricidade | Bandeiras tarifárias da Aneel no satélite de eletricidade (a hidrologia sozinha não bateu a média do mês) | Aneel (dados abertos), ONS | — | acesso aos dados abertos da Aneel |
+| 7.16 Combustíveis | Defasagem da gasolina e do diesel contra a paridade de importação | ANP (preços de produtor), EIA | — | série pública de frete e preço de produtor |
+| 7.17 Atividade e hiato | Função de produção no conjunto do hiato; modelo de fatores próprio no nowcast do PIB; nowcast da China; IPA por estágio; receita pela elasticidade ao PIB nominal nas contas fiscais | IBGE, Ipea (estoque de capital), BCB, RTN | — | — |
+| 7.18 Fundação | Guardar as vintages completas dos dados brutos (pendência da Fase 0) | — | — | — |
 
-Ordem: 7.1 → 7.2 → 7.3 → 7.4 → 7.5 → 7.6 → 7.7; depois 7.8 a 7.14, conforme os dados aparecerem. Cada item segue "Como cada item fica pronto", abaixo.
+Ordem: 7.1 → 7.2 → 7.3 → 7.4 → 7.5 → 7.6 a 7.9 (interface) → 7.10 → 7.11; depois 7.12 a 7.18, conforme os dados aparecerem. Cada item segue "Como cada item fica pronto", abaixo.
 
 ## Como cada item fica pronto
 
