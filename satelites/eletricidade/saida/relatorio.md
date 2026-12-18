@@ -1,12 +1,12 @@
 # Eletricidade e hidrologia
 
-<span class='sub'>Edição 2026-12-15 · independente · EAR até 15/12/2026 · gerada em 2026-12-17 13:44 UTC</span>
+<span class='sub'>Edição 2026-12-17 · independente · EAR até 17/12/2026 · gerada em 2026-12-18 18:04 UTC</span>
 
 > Como estão os reservatórios e quanto a energia elétrica deve pesar no IPCA nos próximos meses?
 
 ## Destaques
 
-- Reservatórios do SIN em 61,8% em 15/12/2026: média de 36,2% no mesmo dia dos dez anos anteriores (percentil 90)
+- Reservatórios do SIN em 61,9% em 17/12/2026: média de 36,4% no mesmo dia dos dez anos anteriores (percentil 100)
 - Energia elétrica no IPCA: 2026-12 −0,8%; 2027-01 −1,7%; 2027-02 +0,0%
 
 ![Energia armazenada no SIN](grafico-1.png)
@@ -18,7 +18,7 @@
 | Mês | Variação (%) | Faixa de 90%: de | até | Contribuição (p.p.) | Δ EAR no mês anterior (p.p.) |
 |---|---|---|---|---|---|
 | 2026-12 | -0,84 | -7,19 | 5,51 | -0,04 | 0,71 |
-| 2027-01 | -1,67 | -8,02 | 4,68 | -0,07 | 2,82 |
+| 2027-01 | -1,69 | -8,04 | 4,66 | -0,07 | 2,92 |
 | 2027-02 | 0,04 | -6,31 | 6,40 | 0,00 | 8,57 |
 
 *Peso no IPCA de 4,18%. Coeficiente da EAR: −0,148 p.p. por p.p.; EAR adiante pela variação média do mês.*
@@ -27,7 +27,7 @@
 
 | Data | EAR (%) | Média dos 10 anos (%) | Mínimo (%) | Máximo (%) | Percentil |
 |---|---|---|---|---|---|
-| 2026-12-15 | 61,8 | 36,2 | 20,2 | 62,1 | 90,0 |
+| 2026-12-17 | 61,9 | 36,4 | 20,6 | 61,8 | 100,0 |
 
 *Mesmo dia do ano nos dez anos anteriores.*
 
@@ -66,7 +66,7 @@ bônus de Itaipu, contas de compensação) pesa mais que a hidrologia, e o ganho
 
 | Série | Último dado | Observações |
 |---|---|---|
-| ear | 2026-12-15 | 9115 |
+| ear | 2026-12-17 | 9117 |
 | energia | 2026-11-01 | 179 |
 
 *FPAS · satélite eletricidade · só dados públicos.*
