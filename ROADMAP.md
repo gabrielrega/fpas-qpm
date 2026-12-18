@@ -83,7 +83,7 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Câmbio | O real se moveu por risco doméstico ou pelo dólar global? Que trajetória projetar? | Feito na 1.5.0: BVAR diário de decomposição (Evans e Gomez, FMI, 2026) em Python; na 1.20.0, opções de projeção (passeio, a termo, BEER, combinação) e BEER como tendência (ADR 0048). A seguir: BEER multilateral e fundamentos projetados | PTAX, juros e demais séries públicas do modelo; Funcex, posição de investimento internacional, PNAD | `S`, `PREM`, `L_Z_BAR` | 1 |
+| Câmbio | O real se moveu por risco doméstico ou pelo dólar global? Que trajetória projetar? | Feito na 1.5.0: BVAR diário de decomposição (Evans e Gomez, FMI, 2026) em Python; na 1.20.0, opções de projeção (passeio, a termo, BEER, combinação) e BEER como tendência (ADR 0048). A seguir (Fase 7, itens 7.1 a 7.5): fundamentos projetados, BEER multilateral, combinação com pesos, risco-país e BEER no filtro | PTAX, juros e demais séries públicas do modelo; Funcex, posição de investimento internacional, PNAD | `S`, `PREM`, `L_Z_BAR` | 1 |
 | Commodities e termos de troca | Para onde vão os preços das exportações brasileiras? | Parte feita na 1.13.0 (`satelites/igp`): IC-Br em reais e em dólares, passeio aleatório nos preços; curvas do Banco Mundial e da EIA e termos de troca ficam para depois | Banco Mundial (Pink Sheet e Outlook), IC-Br, Ipeadata (termos de troca) | — (insumo de câmbio, alimentos e energia) | 4 |
 | Contas externas | Para onde vão conta corrente e investimento direto? | Feito na 1.14.0: razões ao PIB em dólares paradas, elasticidades a atividade, câmbio e commodities só como sensibilidade (pioraram a projeção) | BCB (balanço de pagamentos) | — (insumo do bloco a jusante externo) | 4 |
 | Economia global além dos EUA | Como estão China e área do euro? | Feito na 1.23.0 (`satelites/mundo`, ADR 0053): WEO do FMI e dados recentes da área do euro; nowcast da China fica para depois | FMI (WEO), FRED | futuro bloco global | 5 |
@@ -128,7 +128,7 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 | Primário de equilíbrio | Testado na 1.24.0 e mantido (ADR 0054): `prim_ss` mais baixo prevê melhor o primário, mas a dívida da base deixa de estabilizar com o r − g do modelo. Rever `prim_ss` (3,6% do PIB): a base embute um ajuste fiscal que ninguém projeta; até lá, tunes de `PRIM_T` pelo satélite fiscal ([ADR 0047](https://gabrielrega.github.io/fpas-qpm/docs/adr/0047-fechamento-da-revisao/)) | Coerência da base com o cenário fiscal | satélite fiscal | 5 |
 | Juro neutro e prêmio | Testado na 1.24.0 (ADR 0054): prêmio mais alto só reduz o viés de 2023–26 de −3,1 para −2,6 p.p. e piora PIB e primário; fica nos tunes. Explicar o viés da Selic para baixo em 2023–2026 (−2,7 a −3,5 p.p. em 8 trimestres) | Selic da base baixa demais em ciclos de aperto | estimação conjunta | 5 |
 | Expectativa de mercado no juro real | Testado na 1.24.0 e mantido de fora (ADR 0054): quase nada muda. Opção B da cunha do Focus ([ADR 0044](https://gabrielrega.github.io/fpas-qpm/docs/adr/0044-cunha-do-focus-persistente/)) | Canal de expectativas mais realista | âncora do BC (feita) | 5 |
-| r − g do modelo | Estimar o prêmio e o crescimento potencial de longo prazo juntos com a dívida, para que o primário de equilíbrio e o juro neutro fiquem coerentes com a experiência recente (ADR 0054) | Primário de equilíbrio de 3,6% e viés da Selic vêm do mesmo r − g alto | estimação conjunta | — |
+| r − g do modelo | Estimar o prêmio e o crescimento potencial de longo prazo juntos com a dívida, para que o primário de equilíbrio e o juro neutro fiquem coerentes com a experiência recente (ADR 0054) | Primário de equilíbrio de 3,6% e viés da Selic vêm do mesmo r − g alto | estimação conjunta | 7 |
 
 ## Blocos a jusante
 
@@ -165,6 +165,41 @@ Os satélites de administrados, alimentos e serviços e salários foram adiados 
 A energia foi para o fim por decisão de 15/12/2026: depende do contrato e dos satélites de preço e de commodities, e o restante do sistema tem prioridade.
 
 Critérios da ordem: (1) dar fonte própria às variáveis que o analista mais ajusta e que ainda não têm satélite; (2) reaproveitar o que já existe (o BVAR de câmbio, o bloco de Okun, as pipelines das skills); (3) só construir um bloco central quando houver o satélite que o alimenta; (4) entregar cedo o que muda a leitura da projeção (definições de mercado, leque, decomposição).
+
+## Fase 7 — Câmbio primeiro, depois o núcleo e as pendências
+
+Planejada em 17/12/2026, ainda sem execução. A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; os demais seguem depois, na ordem da tabela.
+
+### 7A — Câmbio
+
+| Item | Pergunta | O que fazer | Dados públicos | QPM | Pronto quando | Depende de |
+|---|---|---|---|---|---|---|
+| 7.1 Fundamentos projetados no BEER | O equilíbrio muda ao longo da projeção? | Projetar os quatro fundamentos em vez de segurá-los: diferencial de juro real pela Selic e pelo Focus da casa e pelo fed funds e a inflação esperada do satélite dos EUA; produtividade relativa pelo PIB da casa e pelo CBO; ativos externos líquidos acumulando as transações correntes do satélite de contas externas; termos de troca pelo IC-Br do satélite de commodities. Modo condicionado à casa no satélite de câmbio | os do BEER atual, mais as edições dos satélites de EUA, contas externas e commodities | `L_Z_BAR` em todos os trimestres da projeção, não só no primeiro | pseudo-OOS do BEER com os fundamentos realizados (teto do ganho) e com os projetados, contra os fundamentos parados e o passeio aleatório, em 4 e 8 trimestres; ADR | — |
+| 7.2 BEER multilateral | O câmbio efetivo real tem relação mais firme com os fundamentos que o bilateral? | Estimar o BEER no câmbio efetivo real do BCB (deflacionado pelo IPCA) e comparar a cointegração (ADF do resíduo) e o erro fora da amostra com o bilateral. Ponte para o bilateral pelo dólar global (índice do dólar, FRED), parado ou pelo satélite dos EUA | BCB SGS (câmbio efetivo real), FRED (índice do dólar), os fundamentos de 7.1 | `L_Z_BAR` (bilateral, como hoje) | ADF do resíduo e RMSE fora da amostra contra o BEER bilateral; ponte testada; ADR | 7.1 |
+| 7.3 Combinação com pesos e avaliação condicional | Dá para combinar melhor que a média simples? | Pesos pelo inverso do erro quadrático em janela móvel e pesos por horizonte; avaliar também a combinação condicionada à trajetória da casa | edições do próprio satélite | `S` | ganho sobre a média simples fora da amostra, por horizonte, com Diebold-Mariano; sem ganho, a média simples fica e o ADR registra | 7.1, 7.2 |
+| 7.4 Risco-país no satélite | O prêmio de risco do país explica o desvio do câmbio do BEER e o prêmio do modelo? | Trazer o EMBI+ Brasil (Ipeadata) para a decomposição e para a correção de erros do BEER; comparar com o prêmio de risco doméstico do BVAR, que já sugere `RR_BAR` | Ipeadata (EMBI+), os do BVAR | `PREM` ou `RR_BAR` (sugestão) | melhora da correção de erros e do sinal do prêmio fora da amostra; ADR | 7.1 |
+| 7.5 BEER no filtro do QPM | O filtro deve ver o BEER ao separar tendência e hiato do câmbio real? | Bloco central: o BEER como medida ruidosa de `L_Z_BAR` (equação de medida com desvio estimado), em `lab/*` | o BEER de 7.1 ou 7.2 | `L_Z_BAR`, `L_Z_GAP` | pseudo-OOS de câmbio, IPCA e Selic contra o modelo atual (como em `analises/teste_fase5.py`), revisão do hiato do câmbio na ponta, paridade Python × JS; ADR | 7.1 a 7.3 |
+
+### 7B — Núcleo do modelo
+
+| Item | O que fazer | Por que | Pronto quando | Depende de |
+|---|---|---|---|---|
+| 7.6 r − g do modelo | Estimar o prêmio de longo prazo (`prem_ss`), o crescimento potencial de longo prazo e a reação do primário à dívida juntos, com a dívida observada, para que o primário de equilíbrio e o juro neutro fiquem coerentes com a experiência recente | O primário de equilíbrio de 3,6% e o viés da Selic de 2023–26 vêm do mesmo r − g alto (ADR 0054) | estado estacionário coerente (dívida estável com o primário de equilíbrio); pseudo-OOS de Selic, primário e dívida contra o modelo atual; ADR | 7.5 (para não mexer no câmbio real de equilíbrio duas vezes) |
+| 7.7 Regra de Taylor | Estimar `g1`, `g2` e `g3` com os demais parâmetros, na estimação conjunta | Na 1.18.0, a regra ficou calibrada por escolha (ADR 0046); com o r − g revisto, o teste vale de novo | **decisão do Gabriel** depois do teste: estimada ou calibrada, com os números do pseudo-OOS lado a lado | 7.6 |
+
+### 7C — Pendências dos satélites
+
+| Item | O que fazer | Dados públicos | QPM | Depende de |
+|---|---|---|---|---|
+| 7.8 Alimentos | Satélite de alimentação no domicílio com as commodities agrícolas em reais (o único que bateu o AR(1) na Fase 2) e o LSPA do satélite de safra | IC-Br agro, LSPA, IPCA por grupo | `DLA_CPIN` (sugestão) | satélites de commodities e safra (feitos) |
+| 7.9 Administrados | Satélite com os reajustes publicados: Aneel para energia, ANS para planos de saúde, ANP e o satélite de combustíveis | Aneel, ANS, ANP, IPCA por item | `DLA_CPIN` (sugestão) | satélites de combustíveis e eletricidade (feitos) |
+| 7.10 Serviços e salários | Satélite de serviços com salários, expectativas e desemprego, com dados próprios além do SGS | PNAD, Caged, IPCA por item | `DLA_CPIX` (sugestão) | satélite de trabalho (feito) |
+| 7.11 Eletricidade | Bandeiras tarifárias da Aneel no satélite de eletricidade (a hidrologia sozinha não bateu a média do mês) | Aneel (dados abertos), ONS | — | acesso aos dados abertos da Aneel |
+| 7.12 Combustíveis | Defasagem da gasolina e do diesel contra a paridade de importação | ANP (preços de produtor), EIA | — | série pública de frete e preço de produtor |
+| 7.13 Atividade e hiato | Função de produção no conjunto do hiato; modelo de fatores próprio no nowcast do PIB; nowcast da China; IPA por estágio; receita pela elasticidade ao PIB nominal nas contas fiscais | IBGE, Ipea (estoque de capital), BCB, RTN | — | — |
+| 7.14 Fundação | Guardar as vintages completas dos dados brutos (pendência da Fase 0) | — | — | — |
+
+Ordem: 7.1 → 7.2 → 7.3 → 7.4 → 7.5 → 7.6 → 7.7; depois 7.8 a 7.14, conforme os dados aparecerem. Cada item segue "Como cada item fica pronto", abaixo.
 
 ## Como cada item fica pronto
 
