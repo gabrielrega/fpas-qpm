@@ -1,0 +1,763 @@
+{
+ "satelite": "copom",
+ "nome": "Copom",
+ "edicao": "2026-12-18",
+ "modo": "independente",
+ "casa": null,
+ "origem": "meta até R8/2026; Focus de 18/12/2026",
+ "chave": {
+  "reuniao": "R8/2026",
+  "semana": "2026-12-18",
+  "casa": null
+ },
+ "gerado_em": "2026-12-21T21:53:30+00:00",
+ "resumo": [
+  "Próxima reunião (R1/2027): manutenção com 70% de probabilidade",
+  "Meta mediana de 14,00% depois da R8/2027 (média simulada 13,99%, faixa de 90% de 11,50 a 16,50)",
+  "Selic efetiva média de 13,65% em 2027T1",
+  "Focus para a R8/2027: 12,75%"
+ ],
+ "tabelas": [
+  {
+   "chave": "proxima",
+   "titulo": "Próxima reunião (R1/2027, por volta de 23/01/2027)",
+   "colunas": [
+    "Decisão",
+    "Probabilidade (%)"
+   ],
+   "linhas": [
+    [
+     "−0,50 p.p.",
+     5.3
+    ],
+    [
+     "−0,25 p.p.",
+     6.9
+    ],
+    [
+     "manutenção",
+     69.7
+    ],
+    [
+     "+0,25 p.p.",
+     13.9
+    ],
+    [
+     "+0,50 p.p.",
+     4.2
+    ]
+   ],
+   "nota": "Decisão anterior: manutenção. Focus: manutenção.",
+   "decimais": 1
+  },
+  {
+   "chave": "trajetoria",
+   "titulo": "Trajetória da meta Selic",
+   "colunas": [
+    "Reunião",
+    "Data aproximada",
+    "Decisão (mediana)",
+    "Meta mediana",
+    "Meta média",
+    "Faixa de 90%",
+    "Focus"
+   ],
+   "linhas": [
+    [
+     "R1/2027",
+     "23/01/2027",
+     "manutenção",
+     13.75,
+     13.76,
+     "13,25 a 14,00",
+     13.75
+    ],
+    [
+     "R2/2027",
+     "10/03/2027",
+     "manutenção",
+     13.75,
+     13.78,
+     "13,00 a 14,50",
+     13.75
+    ],
+    [
+     "R3/2027",
+     "24/04/2027",
+     "manutenção",
+     13.75,
+     13.81,
+     "12,75 a 14,75",
+     13.75
+    ],
+    [
+     "R4/2027",
+     "09/06/2027",
+     "manutenção",
+     13.75,
+     13.84,
+     "12,25 a 15,25",
+     13.75
+    ],
+    [
+     "R5/2027",
+     "24/07/2027",
+     "manutenção",
+     13.75,
+     13.88,
+     "12,00 a 15,50",
+     13.5
+    ],
+    [
+     "R6/2027",
+     "08/09/2027",
+     "manutenção",
+     13.75,
+     13.92,
+     "11,75 a 16,00",
+     13.25
+    ],
+    [
+     "R7/2027",
+     "23/10/2027",
+     "+0,25 p.p.",
+     14.0,
+     13.96,
+     "11,75 a 16,25",
+     13.0
+    ],
+    [
+     "R8/2027",
+     "08/12/2027",
+     "manutenção",
+     14.0,
+     13.99,
+     "11,50 a 16,50",
+     12.75
+    ]
+   ],
+   "nota": "% a.a. Datas futuras espaçadas de 45,5 dias. Mediana, média e faixa de 4.000 cadeias de decisões simuladas (mediana arredondada a 0,25 p.p.). Focus: mediana mais recente.",
+   "decimais": 2
+  },
+  {
+   "chave": "trimestres",
+   "titulo": "Selic efetiva média por trimestre (para o QPM)",
+   "colunas": [
+    "Trimestre",
+    "Média (% a.a.)",
+    "Faixa de 90%"
+   ],
+   "linhas": [
+    [
+     "2026T4",
+     13.64,
+     "13,64 a 13,64"
+    ],
+    [
+     "2027T1",
+     13.65,
+     "13,21 a 13,94"
+    ],
+    [
+     "2027T2",
+     13.7,
+     "12,65 a 14,63"
+    ],
+    [
+     "2027T3",
+     13.77,
+     "12,03 a 15,39"
+    ]
+   ],
+   "nota": "Meta observada até hoje e simulada depois, menos 0,11 p.p. (diferença média entre meta e efetiva).",
+   "decimais": 2
+  },
+  {
+   "chave": "coeficientes",
+   "titulo": "Probit ordenado: coeficientes",
+   "colunas": [
+    "Regressor",
+    "Coeficiente (padronizado)",
+    "z",
+    "Valor hoje"
+   ],
+   "linhas": [
+    [
+     "exp_gap",
+     0.237,
+     2.0,
+     2.49
+    ],
+    [
+     "juro_real",
+     -0.489,
+     -4.74,
+     8.26
+    ],
+    [
+     "ativ",
+     0.193,
+     1.95,
+     1.16
+    ],
+    [
+     "dprev",
+     -0.563,
+     -4.42,
+     0.0
+    ]
+   ],
+   "nota": "168 reuniões, R1/2006 a R8/2026. Coeficiente positivo: acelera as altas (ou desacelera os cortes).",
+   "decimais": 3
+  }
+ ],
+ "graficos": [
+  {
+   "chave": "meta",
+   "titulo": "Meta Selic por reunião",
+   "x": [
+    "R8/2023",
+    "R1/2024",
+    "R2/2024",
+    "R3/2024",
+    "R4/2024",
+    "R5/2024",
+    "R6/2024",
+    "R7/2024",
+    "R8/2024",
+    "R1/2025",
+    "R2/2025",
+    "R3/2025",
+    "R4/2025",
+    "R5/2025",
+    "R6/2025",
+    "R7/2025",
+    "R8/2025",
+    "R1/2026",
+    "R2/2026",
+    "R3/2026",
+    "R4/2026",
+    "R5/2026",
+    "R6/2026",
+    "R7/2026",
+    "R8/2026",
+    "R1/2027",
+    "R2/2027",
+    "R3/2027",
+    "R4/2027",
+    "R5/2027",
+    "R6/2027",
+    "R7/2027",
+    "R8/2027"
+   ],
+   "series": [
+    {
+     "nome": "realizada",
+     "valores": [
+      11.75,
+      11.25,
+      10.75,
+      10.5,
+      10.5,
+      10.5,
+      10.75,
+      11.25,
+      12.25,
+      13.25,
+      14.25,
+      14.75,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      14.75,
+      14.5,
+      14.25,
+      14.0,
+      13.75,
+      13.75,
+      13.75,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nome": "média simulada",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      13.75,
+      13.76,
+      13.78,
+      13.81,
+      13.84,
+      13.88,
+      13.92,
+      13.96,
+      13.99
+     ],
+     "cor": "#c2571a",
+     "inferior": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      13.25,
+      13.0,
+      12.75,
+      12.25,
+      12.0,
+      11.75,
+      11.75,
+      11.5
+     ],
+     "superior": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      14.0,
+      14.5,
+      14.75,
+      15.25,
+      15.5,
+      16.0,
+      16.25,
+      16.5
+     ]
+    },
+    {
+     "nome": "mediana simulada",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      13.75,
+      13.75,
+      13.75,
+      13.75,
+      13.75,
+      13.75,
+      14.0,
+      14.0
+     ],
+     "estilo": "pontos",
+     "cor": "#7d5fb0"
+    },
+    {
+     "nome": "Focus",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      13.75,
+      13.75,
+      13.75,
+      13.75,
+      13.5,
+      13.25,
+      13.0,
+      12.75
+     ],
+     "estilo": "tracejado",
+     "cor": "#9aa0a3"
+    }
+   ],
+   "unidade": "% a.a.",
+   "nota": "Faixa de 90% das trajetórias simuladas."
+  }
+ ],
+ "avaliacao": {
+  "status": "passa",
+  "aprovado": true,
+  "criterio": "o probit erra menos que repetir a última decisão (RMSE da meta, pseudo-fora da amostra desde 2014) uma e quatro reuniões à frente",
+  "tabela": {
+   "titulo": "Avaliação fora da amostra",
+   "colunas": [
+    "Horizonte",
+    "Probit",
+    "Repete a última decisão",
+    "Manutenção",
+    "Focus"
+   ],
+   "linhas": [
+    [
+     "1 reunião",
+     0.21,
+     0.217,
+     0.536,
+     0.261
+    ],
+    [
+     "2 reuniões",
+     0.49,
+     0.514,
+     1.051,
+     0.515
+    ],
+    [
+     "3 reuniões",
+     0.853,
+     0.919,
+     1.544,
+     0.874
+    ],
+    [
+     "4 reuniões",
+     1.258,
+     1.388,
+     2.012,
+     1.244
+    ]
+   ],
+   "nota": "Pseudo-fora da amostra desde 2014, janela expansiva, 104 reuniões. Focus na data da reunião de origem. Uma reunião à frente, a decisão mais provável acerta 66% das vezes (repetir a última: 66%; Focus na véspera: 86%).",
+   "unidade": "RMSE da meta Selic, p.p."
+  }
+ },
+ "sugestoes": [
+  {
+   "var": "RS",
+   "trimestre": "2026Q4",
+   "valor": 13.64,
+   "fonte": "satélite Copom, após R8/2026",
+   "meses": "decidida",
+   "detalhe": "decidida",
+   "banda": [
+    13.64,
+    13.64
+   ]
+  },
+  {
+   "var": "RS",
+   "trimestre": "2027Q1",
+   "valor": 13.6523,
+   "fonte": "satélite Copom, após R8/2026",
+   "meses": "média de 4000 trajetórias",
+   "detalhe": "média de 4000 trajetórias",
+   "banda": [
+    13.2094,
+    13.9428
+   ]
+  },
+  {
+   "var": "RS",
+   "trimestre": "2027Q2",
+   "valor": 13.6974,
+   "fonte": "satélite Copom, após R8/2026",
+   "meses": "média de 4000 trajetórias",
+   "detalhe": "média de 4000 trajetórias",
+   "banda": [
+    12.6482,
+    14.6318
+   ]
+  },
+  {
+   "var": "RS",
+   "trimestre": "2027Q3",
+   "valor": 13.769,
+   "fonte": "satélite Copom, após R8/2026",
+   "meses": "média de 4000 trajetórias",
+   "detalhe": "média de 4000 trajetórias",
+   "banda": [
+    12.0256,
+    15.39
+   ]
+  }
+ ],
+ "informacao": {
+  "meta": {
+   "ultimo": "2026-12-21",
+   "n": 8391,
+   "hash": "f4d1873b76b8"
+  },
+  "ipca12": {
+   "ultimo": "2026-11-01",
+   "n": 287,
+   "hash": "5ad340dabdd5"
+  },
+  "ibc": {
+   "ultimo": "2026-10-01",
+   "n": 286,
+   "hash": "86b4a85270b6"
+  },
+  "focus12": {
+   "ultimo": "2026-12-18",
+   "n": 6279,
+   "hash": "a2450d0f95aa"
+  },
+  "meta_inf": {
+   "ultimo": "2026-01-01",
+   "n": 24,
+   "hash": "51a7e899d78b"
+  }
+ },
+ "fontes": {
+  "Focus": "BCB Focus (Olinda): Selic por reunião e IPCA 12 meses",
+  "meta Selic": "BCB SGS 432",
+  "ipca12": "BCB SGS 13522",
+  "meta_inf": "BCB SGS 13521",
+  "ibc": "BCB SGS 24364",
+  "ptax": "BCB SGS 3698"
+ },
+ "avisos": [],
+ "dados": {
+  "ultima_reuniao": "R8/2026",
+  "meta": 13.75,
+  "prob_proxima": {
+   "-0.5": 0.0527,
+   "-0.25": 0.0695,
+   "0.0": 0.6971,
+   "0.25": 0.1388,
+   "0.5": 0.042
+  },
+  "mediana": [
+   13.75,
+   13.75,
+   13.75,
+   13.75,
+   13.75,
+   13.75,
+   14.0,
+   14.0
+  ],
+  "media": [
+   13.76,
+   13.78,
+   13.807,
+   13.84,
+   13.88,
+   13.92,
+   13.958,
+   13.992
+  ],
+  "faixa90": [
+   [
+    13.25,
+    14.0
+   ],
+   [
+    13.0,
+    14.5
+   ],
+   [
+    12.75,
+    14.75
+   ],
+   [
+    12.25,
+    15.25
+   ],
+   [
+    12.0,
+    15.5
+   ],
+   [
+    11.75,
+    16.0
+   ],
+   [
+    11.75,
+    16.25
+   ],
+   [
+    11.5,
+    16.5
+   ]
+  ],
+  "datas": [
+   "2027-01-23",
+   "2027-03-10",
+   "2027-04-24",
+   "2027-06-09",
+   "2027-07-24",
+   "2027-09-08",
+   "2027-10-23",
+   "2027-12-08"
+  ],
+  "reunioes": [
+   "R1/2027",
+   "R2/2027",
+   "R3/2027",
+   "R4/2027",
+   "R5/2027",
+   "R6/2027",
+   "R7/2027",
+   "R8/2027"
+  ],
+  "regressores_hoje": {
+   "exp_gap": 2.487,
+   "juro_real": 8.263,
+   "ativ": 1.159,
+   "dprev": 0.0
+  },
+  "metricas_trajetoria": {
+   "1": {
+    "probit": 0.21,
+    "repete": 0.217,
+    "manutencao": 0.536,
+    "focus": 0.261
+   },
+   "2": {
+    "probit": 0.49,
+    "repete": 0.514,
+    "manutencao": 1.051,
+    "focus": 0.515
+   },
+   "3": {
+    "probit": 0.853,
+    "repete": 0.919,
+    "manutencao": 1.544,
+    "focus": 0.874
+   },
+   "4": {
+    "probit": 1.258,
+    "repete": 1.388,
+    "manutencao": 2.012,
+    "focus": 1.244
+   }
+  },
+  "metricas_1": {
+   "probit": {
+    "rmse": 0.206,
+    "acerto": 0.567,
+    "n": 104
+   },
+   "probit_modal": {
+    "rmse": 0.214,
+    "acerto": 0.663,
+    "n": 104
+   },
+   "repete": {
+    "rmse": 0.214,
+    "acerto": 0.663,
+    "n": 104
+   },
+   "manutencao": {
+    "rmse": 0.529,
+    "acerto": 0.404,
+    "n": 104
+   },
+   "focus": {
+    "rmse": 0.104,
+    "acerto": 0.856,
+    "n": 104
+   }
+  }
+ }
+}

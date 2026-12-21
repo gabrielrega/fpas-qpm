@@ -1,21 +1,21 @@
 {
  "satelite": "copom",
  "nome": "Copom",
- "edicao": "2026-12-11",
+ "edicao": "2026-12-18",
  "modo": "condicionado",
  "casa": "2026-12-gabriel-rega-202612171444.resultado.json",
- "origem": "meta até R8/2026; Focus de 11/12/2026",
+ "origem": "meta até R8/2026; Focus de 18/12/2026",
  "chave": {
   "reuniao": "R8/2026",
-  "semana": "2026-12-11",
+  "semana": "2026-12-18",
   "casa": "2026-12-gabriel-rega-202612171444.resultado.json"
  },
- "gerado_em": "2026-12-17T18:41:46+00:00",
+ "gerado_em": "2026-12-21T21:53:45+00:00",
  "resumo": [
   "Próxima reunião (R1/2027): manutenção com 59% de probabilidade",
   "Meta mediana de 11,00% depois da R8/2027 (média simulada 11,10%, faixa de 90% de 8,50 a 13,75)",
   "Selic efetiva média de 13,48% em 2027T1",
-  "Focus para a R8/2027: 13,00%",
+  "Focus para a R8/2027: 12,75%",
   "Condicionado à expectativa de inflação e à atividade da projeção da casa (2026-12-gabriel-rega-202612171444.resultado.json)."
  ],
  "tabelas": [
@@ -134,7 +134,7 @@
      11.0,
      11.1,
      "8,50 a 13,75",
-     13.0
+     12.75
     ]
    ],
    "nota": "% a.a. Datas futuras espaçadas de 45,5 dias. Mediana, média e faixa de 4.000 cadeias de decisões simuladas (mediana arredondada a 0,25 p.p.). Focus: mediana mais recente.",
@@ -187,19 +187,19 @@
      "exp_gap",
      0.237,
      2.0,
-     2.53
+     2.49
     ],
     [
      "juro_real",
      -0.489,
      -4.74,
-     8.22
+     8.26
     ],
     [
      "ativ",
      0.193,
      1.95,
-     1.34
+     1.16
     ],
     [
      "dprev",
@@ -474,7 +474,7 @@
       13.5,
       13.25,
       13.0,
-      13.0
+      12.75
      ],
      "estilo": "tracejado",
      "cor": "#9aa0a3"
@@ -583,9 +583,9 @@
  ],
  "informacao": {
   "meta": {
-   "ultimo": "2026-12-17",
-   "n": 8387,
-   "hash": "3f27a12fe7fd"
+   "ultimo": "2026-12-21",
+   "n": 8391,
+   "hash": "f4d1873b76b8"
   },
   "ipca12": {
    "ultimo": "2026-11-01",
@@ -598,9 +598,9 @@
    "hash": "86b4a85270b6"
   },
   "focus12": {
-   "ultimo": "2026-12-11",
-   "n": 6274,
-   "hash": "e38a08488159"
+   "ultimo": "2026-12-18",
+   "n": 6279,
+   "hash": "a2450d0f95aa"
   },
   "meta_inf": {
    "ultimo": "2026-01-01",
@@ -702,9 +702,9 @@
    "R8/2027"
   ],
   "regressores_hoje": {
-   "exp_gap": 2.526,
-   "juro_real": 8.224,
-   "ativ": 1.336,
+   "exp_gap": 2.487,
+   "juro_real": 8.263,
+   "ativ": 1.159,
    "dprev": 0.0
   },
   "metricas_trajetoria": {

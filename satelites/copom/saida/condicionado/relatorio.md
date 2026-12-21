@@ -1,6 +1,6 @@
 # Copom
 
-<span class='sub'>Edição 2026-12-11 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · meta até R8/2026; Focus de 11/12/2026 · gerada em 2026-12-17 18:41 UTC</span>
+<span class='sub'>Edição 2026-12-18 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · meta até R8/2026; Focus de 18/12/2026 · gerada em 2026-12-21 21:53 UTC</span>
 
 > O que o Copom faz nas próximas reuniões, e o que isso dá de Selic média por trimestre?
 
@@ -9,7 +9,7 @@
 - Próxima reunião (R1/2027): manutenção com 59% de probabilidade
 - Meta mediana de 11,00% depois da R8/2027 (média simulada 11,10%, faixa de 90% de 8,50 a 13,75)
 - Selic efetiva média de 13,48% em 2027T1
-- Focus para a R8/2027: 13,00%
+- Focus para a R8/2027: 12,75%
 - Condicionado à expectativa de inflação e à atividade da projeção da casa (2026-12-gabriel-rega-202612171444.resultado.json).
 
 ![Meta Selic por reunião](grafico-1.png)
@@ -41,7 +41,7 @@
 | R5/2027 | 24/07/2027 | −0,50 p.p. | 12,25 | 12,29 | 10,25 a 14,00 | 13,50 |
 | R6/2027 | 08/09/2027 | −0,50 p.p. | 11,75 | 11,88 | 9,75 a 13,75 | 13,25 |
 | R7/2027 | 23/10/2027 | −0,25 p.p. | 11,50 | 11,48 | 9,00 a 13,75 | 13,00 |
-| R8/2027 | 08/12/2027 | −0,50 p.p. | 11,00 | 11,10 | 8,50 a 13,75 | 13,00 |
+| R8/2027 | 08/12/2027 | −0,50 p.p. | 11,00 | 11,10 | 8,50 a 13,75 | 12,75 |
 
 *% a.a. Datas futuras espaçadas de 45,5 dias. Mediana, média e faixa de 4.000 cadeias de decisões simuladas (mediana arredondada a 0,25 p.p.). Focus: mediana mais recente.*
 
@@ -60,9 +60,9 @@
 
 | Regressor | Coeficiente (padronizado) | z | Valor hoje |
 |---|---|---|---|
-| exp_gap | 0,237 | 2,000 | 2,530 |
-| juro_real | -0,489 | -4,740 | 8,220 |
-| ativ | 0,193 | 1,950 | 1,340 |
+| exp_gap | 0,237 | 2,000 | 2,490 |
+| juro_real | -0,489 | -4,740 | 8,260 |
+| ativ | 0,193 | 1,950 | 1,160 |
 | dprev | -0,563 | -4,420 | 0,000 |
 
 *168 reuniões, R1/2006 a R8/2026. Coeficiente positivo: acelera as altas (ou desacelera os cortes).*
@@ -120,10 +120,10 @@ referência.
 
 | Série | Último dado | Observações |
 |---|---|---|
-| meta | 2026-12-17 | 8387 |
+| meta | 2026-12-21 | 8391 |
 | ipca12 | 2026-11-01 | 287 |
 | ibc | 2026-10-01 | 286 |
-| focus12 | 2026-12-11 | 6274 |
+| focus12 | 2026-12-18 | 6279 |
 | meta_inf | 2026-01-01 | 24 |
 
 *FPAS · satélite copom · só dados públicos.*
