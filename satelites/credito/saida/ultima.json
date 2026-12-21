@@ -7,14 +7,14 @@
  "origem": "crédito até 10/2026",
  "chave": {
   "mes": "10/2026",
-  "focus": "2026-12-11",
+  "focus": "2026-12-18",
   "casa": null
  },
- "gerado_em": "2026-12-17T13:36:00+00:00",
+ "gerado_em": "2026-12-21T22:07:02+00:00",
  "resumo": [
   "Spread médio de 21,2 p.p. em 2026T3; condições financeiras apertadas (ICF 1,37 d.p.; além da Selic, 0,33)",
   "Inadimplência de 4,97% e concessões reais 5,8% em 4 trimestres",
-  "Spread projetado de 20,7 p.p. em 2027T3 e 19,8 p.p. em 2028T3, com a Selic do Focus indo a 11,50%"
+  "Spread projetado de 20,6 p.p. em 2027T3 e 19,7 p.p. em 2028T3, com a Selic do Focus indo a 11,44%"
  ],
  "tabelas": [
   {
@@ -35,45 +35,45 @@
     ],
     [
      "2027T1",
-     13.49,
-     20.93,
-     "18,9 a 23,0"
+     13.43,
+     20.89,
+     "18,9 a 22,9"
     ],
     [
      "2027T2",
-     13.32,
-     20.82,
-     "18,0 a 23,6"
+     13.2,
+     20.74,
+     "17,9 a 23,5"
     ],
     [
      "2027T3",
-     13.16,
-     20.71,
-     "17,1 a 24,3"
+     12.97,
+     20.59,
+     "17,0 a 24,2"
     ],
     [
      "2027T4",
-     13.0,
-     20.59,
-     "16,5 a 24,7"
+     12.75,
+     20.43,
+     "16,3 a 24,6"
     ],
     [
      "2028T1",
-     12.5,
-     20.28,
-     "15,9 a 24,7"
+     12.31,
+     20.16,
+     "15,7 a 24,6"
     ],
     [
      "2028T2",
-     12.0,
-     20.01,
-     "15,4 a 24,6"
+     11.88,
+     19.93,
+     "15,3 a 24,5"
     ],
     [
      "2028T3",
-     11.5,
-     19.78,
-     "15,0 a 24,6"
+     11.44,
+     19.75,
+     "15,0 a 24,5"
     ]
    ],
    "nota": "Spread médio do crédito, média do trimestre. Selic das medianas do Focus; repasse de 0,63 p.p. de spread por p.p. de Selic em 4 trimestres.",
@@ -335,13 +335,13 @@
       null,
       21.21,
       21.03,
-      20.93,
-      20.82,
-      20.71,
+      20.89,
+      20.74,
       20.59,
-      20.28,
-      20.01,
-      19.78
+      20.43,
+      20.16,
+      19.93,
+      19.75
      ],
      "cor": "#c2571a",
      "inferior": [
@@ -370,13 +370,13 @@
       null,
       null,
       19.77,
-      18.89,
-      18.01,
-      17.13,
-      16.47,
-      15.86,
-      15.39,
-      15.0
+      18.86,
+      17.93,
+      17.02,
+      16.31,
+      15.74,
+      15.32,
+      14.96
      ],
      "superior": [
       null,
@@ -404,13 +404,13 @@
       null,
       null,
       22.28,
-      22.96,
-      23.63,
-      24.28,
-      24.71,
-      24.71,
-      24.62,
-      24.57
+      22.92,
+      23.55,
+      24.17,
+      24.55,
+      24.59,
+      24.55,
+      24.53
      ]
     }
    ],
@@ -594,85 +594,85 @@
   {
    "var": "SPR",
    "trimestre": "2027Q1",
-   "valor": 20.9256,
+   "valor": 20.8877,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    18.894,
-    22.9572
+    18.8561,
+    22.9193
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2027Q2",
-   "valor": 20.8192,
+   "valor": 20.7418,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    18.0112,
-    23.6272
+    17.9338,
+    23.5498
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2027Q3",
-   "valor": 20.7091,
+   "valor": 20.5908,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    17.1345,
-    24.2837
+    17.0162,
+    24.1654
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2027Q4",
-   "valor": 20.5933,
+   "valor": 20.4321,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    16.4725,
-    24.714
+    16.3114,
+    24.5528
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2028Q1",
-   "valor": 20.2826,
+   "valor": 20.1633,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    15.8592,
-    24.706
+    15.7399,
+    24.5867
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2028Q2",
-   "valor": 20.0079,
+   "valor": 19.9311,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    15.3937,
-    24.6221
+    15.3169,
+    24.5454
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2028Q3",
-   "valor": 19.7825,
+   "valor": 19.7462,
    "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    14.9989,
-    24.5662
+    14.9626,
+    24.5299
    ]
   }
  ],
@@ -704,8 +704,8 @@
   },
   "selic": {
    "ultimo": "2026-12-01",
-   "n": 485,
-   "hash": "6b3963d5c7cc"
+   "n": 324,
+   "hash": "06725a984716"
   },
   "ipca": {
    "ultimo": "2026-11-01",
@@ -727,7 +727,7 @@
   "selic": "BCB SGS 4189",
   "ipca": "BCB SGS 433",
   "ibc": "BCB SGS 24364",
-  "focus": "BCB Focus (Olinda), 2026-12-11"
+  "focus": "BCB Focus (Olinda), 2026-12-18"
  },
  "avisos": [],
  "dados": {
@@ -738,29 +738,29 @@
    "3": 0.6187220732073401,
    "4": 0.6307584628645082,
    "5": 0.6446806138390466,
-   "6": 0.636630976356863,
+   "6": 0.6366309763568629,
    "7": 0.6143510605510571,
    "8": 0.5810581308291901
   },
   "selic": [
    13.65,
-   13.4875,
-   13.325,
-   13.1625,
-   13.0,
-   12.5,
-   12.0,
-   11.5
+   13.425,
+   13.2,
+   12.975,
+   12.75,
+   12.3125,
+   11.875,
+   11.4375
   ],
   "spread": [
    21.028,
-   20.926,
-   20.819,
-   20.709,
-   20.593,
-   20.283,
-   20.008,
-   19.783
+   20.888,
+   20.742,
+   20.591,
+   20.432,
+   20.163,
+   19.931,
+   19.746
   ],
   "trimestres": [
    "2026Q4",
@@ -774,16 +774,16 @@
   ],
   "icf": {
    "pesos": {
-    "spr": 0.3350243772347688,
+    "spr": 0.33502437723476886,
     "inad": 0.25656242251425526,
     "conc": 0.14901360820583617,
-    "cred": 0.2593995920451396
+    "cred": 0.2593995920451397
    },
-   "var": 0.5098384398204485,
+   "var": 0.5098384398204486,
    "beta": {
-    "const": -1.1540356872975157,
-    "rr": 0.06069809162263663,
-    "rr1": 0.16534524261501848
+    "const": -1.1540356872975144,
+    "rr": 0.06069809162263631,
+    "rr1": 0.16534524261501854
    }
   },
   "avaliacao_spread": {

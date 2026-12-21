@@ -1,6 +1,6 @@
 # Crédito e condições financeiras
 
-<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · crédito até 10/2026 · gerada em 2026-12-17 14:46 UTC</span>
+<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · crédito até 10/2026 · gerada em 2026-12-21 22:07 UTC</span>
 
 > As condições financeiras estão apertando além da Selic, e para onde vai o spread do crédito?
 
@@ -115,7 +115,7 @@ anuais do Focus (modo independente) ou da projeção da casa (condicionado).
 - **selic**: BCB SGS 4189
 - **ipca**: BCB SGS 433
 - **ibc**: BCB SGS 24364
-- **focus**: BCB Focus (Olinda), 2026-12-11
+- **focus**: BCB Focus (Olinda), 2026-12-18
 
 ## Conjunto de informação
 

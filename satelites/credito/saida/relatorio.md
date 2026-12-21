@@ -1,6 +1,6 @@
 # Crédito e condições financeiras
 
-<span class='sub'>Edição 10-2026 · independente · crédito até 10/2026 · gerada em 2026-12-17 13:36 UTC</span>
+<span class='sub'>Edição 10-2026 · independente · crédito até 10/2026 · gerada em 2026-12-21 22:07 UTC</span>
 
 > As condições financeiras estão apertando além da Selic, e para onde vai o spread do crédito?
 
@@ -8,7 +8,7 @@
 
 - Spread médio de 21,2 p.p. em 2026T3; condições financeiras apertadas (ICF 1,37 d.p.; além da Selic, 0,33)
 - Inadimplência de 4,97% e concessões reais 5,8% em 4 trimestres
-- Spread projetado de 20,7 p.p. em 2027T3 e 19,8 p.p. em 2028T3, com a Selic do Focus indo a 11,50%
+- Spread projetado de 20,6 p.p. em 2027T3 e 19,7 p.p. em 2028T3, com a Selic do Focus indo a 11,44%
 
 ![Spread médio do crédito](grafico-1.png)
 
@@ -25,13 +25,13 @@
 | Trimestre | Selic (% a.a.) | Spread (p.p.) | Banda de 90% |
 |---|---|---|---|
 | 2026T4 | 13,65 | 21,03 | 19,8 a 22,3 |
-| 2027T1 | 13,49 | 20,93 | 18,9 a 23,0 |
-| 2027T2 | 13,32 | 20,82 | 18,0 a 23,6 |
-| 2027T3 | 13,16 | 20,71 | 17,1 a 24,3 |
-| 2027T4 | 13,00 | 20,59 | 16,5 a 24,7 |
-| 2028T1 | 12,50 | 20,28 | 15,9 a 24,7 |
-| 2028T2 | 12,00 | 20,01 | 15,4 a 24,6 |
-| 2028T3 | 11,50 | 19,78 | 15,0 a 24,6 |
+| 2027T1 | 13,43 | 20,89 | 18,9 a 22,9 |
+| 2027T2 | 13,20 | 20,74 | 17,9 a 23,5 |
+| 2027T3 | 12,97 | 20,59 | 17,0 a 24,2 |
+| 2027T4 | 12,75 | 20,43 | 16,3 a 24,6 |
+| 2028T1 | 12,31 | 20,16 | 15,7 a 24,6 |
+| 2028T2 | 11,88 | 19,93 | 15,3 a 24,5 |
+| 2028T3 | 11,44 | 19,75 | 15,0 a 24,5 |
 
 *Spread médio do crédito, média do trimestre. Selic das medianas do Focus; repasse de 0,63 p.p. de spread por p.p. de Selic em 4 trimestres.*
 
@@ -66,13 +66,13 @@
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
 | SPR | 2026Q4 | 21,03 | 19,77 a 22,28 | repasse da Selic ao spread |
-| SPR | 2027Q1 | 20,93 | 18,89 a 22,96 | repasse da Selic ao spread |
-| SPR | 2027Q2 | 20,82 | 18,01 a 23,63 | repasse da Selic ao spread |
-| SPR | 2027Q3 | 20,71 | 17,13 a 24,28 | repasse da Selic ao spread |
-| SPR | 2027Q4 | 20,59 | 16,47 a 24,71 | repasse da Selic ao spread |
-| SPR | 2028Q1 | 20,28 | 15,86 a 24,71 | repasse da Selic ao spread |
-| SPR | 2028Q2 | 20,01 | 15,39 a 24,62 | repasse da Selic ao spread |
-| SPR | 2028Q3 | 19,78 | 15,00 a 24,57 | repasse da Selic ao spread |
+| SPR | 2027Q1 | 20,89 | 18,86 a 22,92 | repasse da Selic ao spread |
+| SPR | 2027Q2 | 20,74 | 17,93 a 23,55 | repasse da Selic ao spread |
+| SPR | 2027Q3 | 20,59 | 17,02 a 24,17 | repasse da Selic ao spread |
+| SPR | 2027Q4 | 20,43 | 16,31 a 24,55 | repasse da Selic ao spread |
+| SPR | 2028Q1 | 20,16 | 15,74 a 24,59 | repasse da Selic ao spread |
+| SPR | 2028Q2 | 19,93 | 15,32 a 24,55 | repasse da Selic ao spread |
+| SPR | 2028Q3 | 19,75 | 14,96 a 24,53 | repasse da Selic ao spread |
 
 ## Avaliação
 
@@ -114,7 +114,7 @@ anuais do Focus (modo independente) ou da projeção da casa (condicionado).
 - **selic**: BCB SGS 4189
 - **ipca**: BCB SGS 433
 - **ibc**: BCB SGS 24364
-- **focus**: BCB Focus (Olinda), 2026-12-11
+- **focus**: BCB Focus (Olinda), 2026-12-18
 
 ## Conjunto de informação
 
@@ -125,7 +125,7 @@ anuais do Focus (modo independente) ou da projeção da casa (condicionado).
 | conc | 2026-10-01 | 188 |
 | inad | 2026-10-01 | 188 |
 | cred_pib | 2026-10-01 | 322 |
-| selic | 2026-12-01 | 485 |
+| selic | 2026-12-01 | 324 |
 | ipca | 2026-11-01 | 323 |
 | ibc | 2026-10-01 | 286 |
 
