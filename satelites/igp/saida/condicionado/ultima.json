@@ -7,14 +7,14 @@
  "origem": "IGP-M até 11/2026",
  "chave": {
   "mes": "11/2026",
-  "focus": "2026-12-11",
+  "focus": "2026-12-18",
   "casa": "2026-12-gabriel-rega-202612171444.resultado.json"
  },
- "gerado_em": "2026-12-18T19:11:01+00:00",
+ "gerado_em": "2026-12-21T22:11:29+00:00",
  "resumo": [
   "IGP-M de 1,24% em 11/2026, 6,26% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares",
   "IGP-M de 7,20% em 2026 (Focus 6,77%)",
-  "IGP-M de 3,59% em 2027 (Focus 4,70%)",
+  "IGP-M de 3,59% em 2027 (Focus 4,73%)",
   "Condicionado ao câmbio e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612171444.resultado.json)."
  ],
  "tabelas": [
@@ -35,7 +35,7 @@
     [
      "2027",
      3.59,
-     4.7
+     4.728
     ]
    ],
    "nota": "Dezembro sobre dezembro, %.",
@@ -715,7 +715,7 @@
   "icbr_usd": "BCB SGS 29042",
   "ipca": "BCB SGS 433",
   "ptax": "BCB SGS 3698",
-  "focus": "BCB Focus (Olinda), 2026-12-11"
+  "focus": "BCB Focus (Olinda), 2026-12-18"
  },
  "avisos": [],
  "dados": {
