@@ -1,6 +1,6 @@
 # Fiscal
 
-<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · NFSP até 10/2026 · gerada em 2026-12-17 14:46 UTC</span>
+<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · NFSP até 10/2026 · gerada em 2026-12-21 22:00 UTC</span>
 
 > Qual é o impulso fiscal e para onde vão o primário e a dívida bruta?
 
@@ -8,7 +8,7 @@
 
 - Primário em 12 meses de −0,52% do PIB em 2026T3 (estrutural −0,36%; impulso de −0,30 p.p. em 4 trimestres)
 - 2026: primário central de −0,37% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,3%
-- 2027: primário central de −0,19% do PIB (LDO efetivo 0,09%; Focus −0,31%); dívida bruta de 86,7%
+- 2027: primário central de −0,19% do PIB (LDO efetivo 0,09%; Focus −0,20%); dívida bruta de 86,7%
 - Condicionado ao hiato, à Selic, ao IPCA e ao PIB da projeção da casa (2026-12-gabriel-rega-202612171444.resultado.json).
 
 ![Primário do setor público consolidado, 12 meses](grafico-1.png)
@@ -29,8 +29,8 @@
 
 | Ano | Primário central | Primário inércia | Meta do governo central | LDO efetivo (consolidado) | Focus primário | Dívida central | Dívida LDO | Focus dívida |
 |---|---|---|---|---|---|---|---|---|
-| 2026 | -0,37 | -0,37 | 0,25 | -0,20 | -0,50 | 83,30 | 83,60 | 83,75 |
-| 2027 | -0,19 | -0,31 | 0,50 | 0,09 | -0,31 | 86,70 | 86,00 | 88,00 |
+| 2026 | -0,37 | -0,37 | 0,25 | -0,20 | -0,50 | 83,30 | 83,60 | 83,70 |
+| 2027 | -0,19 | -0,31 | 0,50 | 0,09 | -0,20 | 86,70 | 86,00 | 88,05 |
 
 *% do PIB. Meta com tolerância de ±0,25 p.p.; LDO: PLDO 2027, Anexo IV (metas fiscais e trajetória da dívida); meta de 2026 da LDO 2026 (2026-04-15). O primário do Focus é o do setor público consolidado.*
 
@@ -132,7 +132,7 @@ Focus; no condicionado, da projeção da casa.
 - **ibc**: BCB SGS 24364
 - **selic**: BCB SGS 4189
 - **ipca**: BCB SGS 433
-- **focus**: BCB Focus (Olinda), 2026-12-11
+- **focus**: BCB Focus (Olinda), 2026-12-18
 
 ## Conjunto de informação
 

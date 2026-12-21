@@ -7,14 +7,14 @@
  "origem": "NFSP até 10/2026",
  "chave": {
   "mes": "10/2026",
-  "focus": "2026-12-11",
+  "focus": "2026-12-18",
   "casa": "2026-12-gabriel-rega-202612171444.resultado.json"
  },
- "gerado_em": "2026-12-17T14:46:18+00:00",
+ "gerado_em": "2026-12-21T22:00:40+00:00",
  "resumo": [
   "Primário em 12 meses de −0,52% do PIB em 2026T3 (estrutural −0,36%; impulso de −0,30 p.p. em 4 trimestres)",
   "2026: primário central de −0,37% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,3%",
-  "2027: primário central de −0,19% do PIB (LDO efetivo 0,09%; Focus −0,31%); dívida bruta de 86,7%",
+  "2027: primário central de −0,19% do PIB (LDO efetivo 0,09%; Focus −0,20%); dívida bruta de 86,7%",
   "Condicionado ao hiato, à Selic, ao IPCA e ao PIB da projeção da casa (2026-12-gabriel-rega-202612171444.resultado.json)."
  ],
  "tabelas": [
@@ -42,7 +42,7 @@
      -0.5,
      83.3,
      83.6,
-     83.7533
+     83.7001
     ],
     [
      "2027",
@@ -50,10 +50,10 @@
      -0.31,
      0.5,
      0.09,
-     -0.3093,
+     -0.2,
      86.7,
      86.0,
-     88.0
+     88.0541
     ]
    ],
    "nota": "% do PIB. Meta com tolerância de ±0,25 p.p.; LDO: PLDO 2027, Anexo IV (metas fiscais e trajetória da dívida); meta de 2026 da LDO 2026 (2026-04-15). O primário do Focus é o do setor público consolidado.",
@@ -1152,7 +1152,7 @@
   "ibc": "BCB SGS 24364",
   "selic": "BCB SGS 4189",
   "ipca": "BCB SGS 433",
-  "focus": "BCB Focus (Olinda), 2026-12-11"
+  "focus": "BCB Focus (Olinda), 2026-12-18"
  },
  "avisos": [],
  "dados": {
