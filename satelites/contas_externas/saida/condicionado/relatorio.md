@@ -1,15 +1,15 @@
 # Contas externas
 
-<span class='sub'>Edição 2026-T3 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · balanço de pagamentos até 2026T3 · gerada em 2026-12-17 14:46 UTC</span>
+<span class='sub'>Edição 2026-T3 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · balanço de pagamentos até 2026T3 · gerada em 2026-12-21 22:15 UTC</span>
 
 > Para onde vão a conta corrente e o investimento direto, e quanto o país precisa de financiamento externo?
 
 ## Destaques
 
-- Transações correntes de −2,34% do PIB em 4 trimestres até 2026T3 (US$ −60,7 bi); investimento direto de 3,41% do PIB
-- 2026: transações correntes de −2,38% do PIB (US$ −62,1 bi; Focus US$ −60,0 bi)
-- 2027: transações correntes de −2,48% do PIB (US$ −63,2 bi; Focus US$ −58,4 bi)
-- 2028: transações correntes de −2,43% do PIB (US$ −64,4 bi; Focus US$ −62,5 bi)
+- Transações correntes de −2,35% do PIB em 4 trimestres até 2026T3 (US$ −60,7 bi); investimento direto de 3,41% do PIB
+- 2026: transações correntes de −2,38% do PIB (US$ −62,2 bi; Focus US$ −60,4 bi)
+- 2027: transações correntes de −2,48% do PIB (US$ −63,2 bi; Focus US$ −58,0 bi)
+- 2028: transações correntes de −2,43% do PIB (US$ −64,4 bi; Focus US$ −62,3 bi)
 - Câmbio 10% mais depreciado melhora as transações correntes de 2028 em 0,58 p.p. do PIB pelas elasticidades
 - Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612171444.resultado.json).
 
@@ -23,10 +23,10 @@
 
 | Período | Balança de bens (% PIB) | Transações correntes (% PIB) | Investimento direto (% PIB) | Necessidade de financiamento (% PIB) | Transações correntes (US$ bi) | Focus: conta corrente (US$ bi) | Focus: IDP (US$ bi) |
 |---|---|---|---|---|---|---|---|
-| 2026T3 (realizado) | 2,85 | -2,34 | 3,41 | -1,07 | -60,70 | – | – |
-| 2026 | 2,92 | -2,38 | 3,45 | -1,07 | -62,10 | -60,00 | 85,00 |
-| 2027 | 3,02 | -2,48 | 3,59 | -1,11 | -63,20 | -58,40 | 80,00 |
-| 2028 | 2,97 | -2,43 | 3,52 | -1,09 | -64,40 | -62,51 | 80,00 |
+| 2026T3 (realizado) | 2,84 | -2,35 | 3,41 | -1,07 | -60,70 | – | – |
+| 2026 | 2,92 | -2,38 | 3,45 | -1,07 | -62,20 | -60,40 | 88,00 |
+| 2027 | 3,01 | -2,48 | 3,59 | -1,11 | -63,20 | -58,00 | 80,00 |
+| 2028 | 2,96 | -2,43 | 3,52 | -1,08 | -64,40 | -62,30 | 80,00 |
 
 *Projeção central: cada fluxo repete a razão ao PIB em dólares do mesmo trimestre do ano anterior; o PIB em dólares segue o câmbio e o PIB nominal da casa. Necessidade de financiamento = − transações correntes − investimento direto.*
 
@@ -34,7 +34,7 @@
 
 | Choque | Transações correntes (p.p. do PIB) | Balança de bens (p.p. do PIB) |
 |---|---|---|
-| câmbio 10% mais depreciado | 0,58 | 0,57 |
+| câmbio 10% mais depreciado | 0,58 | 0,58 |
 | PIB 1 p.p. maior | -1,36 | -1,37 |
 | commodities 10% mais caras | 1,26 | 1,26 |
 
@@ -91,19 +91,19 @@ ordem de grandeza dos efeitos de câmbio, atividade e commodities.
 - **ibc**: BCB SGS 24364
 - **ptax**: BCB SGS 3698
 - **ipca**: BCB SGS 433
-- **focus**: BCB Focus (Olinda), 2026-12-11
+- **focus**: BCB Focus (Olinda), 2026-12-18
 
 ## Conjunto de informação
 
 | Série | Último dado | Observações |
 |---|---|---|
-| exp | 2026-10-01 | 322 |
-| imp | 2026-10-01 | 322 |
-| serv | 2026-10-01 | 322 |
-| renda1 | 2026-10-01 | 322 |
-| renda2 | 2026-10-01 | 322 |
-| tc | 2026-10-01 | 322 |
-| idp | 2026-10-01 | 322 |
+| exp | 2026-11-01 | 323 |
+| imp | 2026-11-01 | 323 |
+| serv | 2026-11-01 | 323 |
+| renda1 | 2026-11-01 | 323 |
+| renda2 | 2026-11-01 | 323 |
+| tc | 2026-11-01 | 323 |
+| idp | 2026-11-01 | 323 |
 | pib_brl | 2026-11-01 | 323 |
 | icbr_usd | 2026-11-01 | 323 |
 | ibc | 2026-10-01 | 286 |
