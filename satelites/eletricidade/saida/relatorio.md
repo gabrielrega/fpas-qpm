@@ -1,13 +1,13 @@
 # Eletricidade e hidrologia
 
-<span class='sub'>Edição 2026-12-20 · independente · EAR até 20/12/2026 · gerada em 2026-12-21 21:39 UTC</span>
+<span class='sub'>Edição 2026-12-21 · independente · EAR até 21/12/2026 · gerada em 2026-12-22 19:53 UTC</span>
 
 > Como estão os reservatórios e quanto a energia elétrica deve pesar no IPCA nos próximos meses?
 
 ## Destaques
 
-- Reservatórios do SIN em 61,9% em 20/12/2026: média de 36,7% no mesmo dia dos dez anos anteriores (percentil 100)
-- Energia elétrica no IPCA: 2026-12 −0,8%; 2027-01 −1,7%; 2027-02 +0,0%
+- Reservatórios do SIN em 61,7% em 21/12/2026: média de 37,1% no mesmo dia dos dez anos anteriores (percentil 100)
+- Energia elétrica no IPCA: 2026-12 −0,8%; 2027-01 −1,6%; 2027-02 +0,0%
 
 ![Energia armazenada no SIN](grafico-1.png)
 
@@ -17,17 +17,17 @@
 
 | Mês | Variação (%) | Faixa de 90%: de | até | Contribuição (p.p.) | Δ EAR no mês anterior (p.p.) |
 |---|---|---|---|---|---|
-| 2026-12 | -0,84 | -7,19 | 5,51 | -0,04 | 0,71 |
-| 2027-01 | -1,69 | -8,04 | 4,66 | -0,07 | 2,94 |
-| 2027-02 | 0,04 | -6,31 | 6,40 | 0,00 | 8,57 |
+| 2026-12 | -0,83 | -7,18 | 5,52 | -0,03 | 0,71 |
+| 2027-01 | -1,65 | -8,00 | 4,71 | -0,07 | 2,73 |
+| 2027-02 | 0,04 | -6,31 | 6,39 | 0,00 | 8,61 |
 
-*Peso no IPCA de 4,18%. Coeficiente da EAR: −0,148 p.p. por p.p.; EAR adiante pela variação média do mês.*
+*Peso no IPCA de 4,18%. Coeficiente da EAR: −0,145 p.p. por p.p.; EAR adiante pela variação média do mês.*
 
 **Reservatórios do SIN**
 
 | Data | EAR (%) | Média dos 10 anos (%) | Mínimo (%) | Máximo (%) | Percentil |
 |---|---|---|---|---|---|
-| 2026-12-20 | 61,9 | 36,7 | 20,7 | 61,0 | 100,0 |
+| 2026-12-21 | 61,7 | 37,1 | 21,0 | 61,6 | 100,0 |
 
 *Mesmo dia do ano nos dez anos anteriores.*
 
@@ -39,7 +39,7 @@
 
 | Previsão | RMSE modelo | RMSE média do mês | p (DM) | Meses |
 |---|---|---|---|---|
-| Energia elétrica, 1 mês | 3,91 | 3,94 | 0,61 | 131,00 |
+| Energia elétrica, 1 mês | 3,91 | 3,94 | 0,60 | 131,00 |
 
 *Com a EAR observada; política tarifária (ICMS, Itaipu, contas de compensação) explica boa parte do erro.*
 
@@ -66,7 +66,7 @@ bônus de Itaipu, contas de compensação) pesa mais que a hidrologia, e o ganho
 
 | Série | Último dado | Observações |
 |---|---|---|
-| ear | 2026-12-20 | 9120 |
+| ear | 2026-12-21 | 9121 |
 | energia | 2026-11-01 | 179 |
 
 *FPAS · satélite eletricidade · só dados públicos.*
