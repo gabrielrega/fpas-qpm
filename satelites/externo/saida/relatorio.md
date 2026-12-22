@@ -1,6 +1,6 @@
 # Premissas externas (EUA)
 
-<span class='sub'>Edição 2026-12-21 · independente · FOMC (SEP), atualizado em 2026-12-09 · gerada em 2026-12-21 22:04 UTC</span>
+<span class='sub'>Edição 2026-12-22 · independente · FOMC (SEP), atualizado em 2026-12-09 · gerada em 2026-12-22 20:26 UTC</span>
 
 > Que trajetórias de juros, inflação e hiato dos EUA usar no bloco externo?
 
