@@ -1,10 +1,10 @@
 {
  "satelite": "mundo",
  "nome": "Economia global além dos EUA",
- "edicao": "2026-12-21",
+ "edicao": "2026-12-22",
  "modo": "independente",
  "casa": null,
- "origem": "dados até 2026-12-21",
+ "origem": "dados até 2026-12-22",
  "chave": {
   "fmi": {
    "NGDP_RPCH": 797.4,
@@ -12,9 +12,9 @@
   },
   "pib": "2026Q3",
   "hicp": "2026-11",
-  "deposito": "2026-12-21"
+  "deposito": "2026-12-22"
  },
- "gerado_em": "2026-12-21T22:08:11+00:00",
+ "gerado_em": "2026-12-22T20:28:06+00:00",
  "resumo": [
   "FMI: China +4,5% em 2026 e +4,0% em 2027; área do euro +1,1% e +1,2%; mundo +3,4% em 2027",
   "Área do euro: PIB +1,3% em 4 trimestres (2026Q3), HICP +3,6% em 12 meses (2026-11), depósito do BCE em 2,50%"
@@ -132,7 +132,7 @@
     ],
     [
      "Taxa de depósito do BCE",
-     "2026-12-21",
+     "2026-12-22",
      2.5
     ]
    ],
@@ -264,9 +264,9 @@
    "hash": "8037d3c4bb1d"
   },
   "deposito_bce": {
-   "ultimo": "2026-12-21",
-   "n": 10217,
-   "hash": "bb54bd5d45e0"
+   "ultimo": "2026-12-22",
+   "n": 10218,
+   "hash": "f6b69da26e58"
   }
  },
  "fontes": {
@@ -343,7 +343,7 @@
     "doze_meses": 3.6340103544404645
    },
    "deposito": {
-    "data": "2026-12-21",
+    "data": "2026-12-22",
     "taxa": 2.5
    }
   }
