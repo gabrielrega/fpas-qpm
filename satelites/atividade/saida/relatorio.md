@@ -1,6 +1,6 @@
 # Atividade de alta frequência
 
-<span class='sub'>Edição 2026-12-15 · independente · dados até 2026-12-15 · gerada em 2026-12-17 13:37 UTC</span>
+<span class='sub'>Edição 2026-12-20 · independente · dados até 2026-12-20 · gerada em 2026-12-22 19:41 UTC</span>
 
 > O que os dados mensais e diários que saem antes do IBC-Br dizem da atividade?
 
@@ -8,7 +8,7 @@
 
 - IBC-Br de 2026-11: +0,5% sobre o ano anterior (veículos e emplacamentos)
 - IBC-Br do 2026Q4: −0,1% sobre o mesmo trimestre do ano anterior
-- Difusão de 100% em 11/2026; carga de energia +8,4% na semana de 13/12
+- Difusão de 100% em 11/2026; carga de energia +9,5% na semana de 20/12
 
 ![IBC-Br e nowcast](grafico-1.png)
 
@@ -110,6 +110,6 @@ positiva. A carga de energia é um monitor: anda com a temperatura e não melhor
 | otto | 2026-10-01 | 442 |
 | veiculos | 2026-11-01 | 299 |
 | emplacamentos | 2026-11-01 | 299 |
-| carga_diaria | 2026-12-15 | 9115 |
+| carga_diaria | 2026-12-20 | 9120 |
 
 *FPAS · satélite atividade · só dados públicos.*

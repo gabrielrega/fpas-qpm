@@ -1,22 +1,22 @@
 {
  "satelite": "atividade",
  "nome": "Atividade de alta frequência",
- "edicao": "2026-12-15",
+ "edicao": "2026-12-20",
  "modo": "independente",
  "casa": null,
- "origem": "dados até 2026-12-15",
+ "origem": "dados até 2026-12-20",
  "chave": {
   "ibc": "2026-10",
   "diesel": "2026-10",
   "veiculos": "2026-11",
   "emplacamentos": "2026-11",
-  "carga": "2026-12-13"
+  "carga": "2026-12-20"
  },
- "gerado_em": "2026-12-17T13:37:07+00:00",
+ "gerado_em": "2026-12-22T19:41:29+00:00",
  "resumo": [
   "IBC-Br de 2026-11: +0,5% sobre o ano anterior (veículos e emplacamentos)",
   "IBC-Br do 2026Q4: −0,1% sobre o mesmo trimestre do ano anterior",
-  "Difusão de 100% em 11/2026; carga de energia +8,4% na semana de 13/12"
+  "Difusão de 100% em 11/2026; carga de energia +9,5% na semana de 20/12"
  ],
  "tabelas": [
   {
@@ -367,7 +367,6 @@
    "chave": "carga",
    "titulo": "Carga de energia semanal",
    "x": [
-    "21/12/25",
     "28/12/25",
     "04/01/26",
     "11/01/26",
@@ -418,13 +417,13 @@
     "22/11/26",
     "29/11/26",
     "06/12/26",
-    "13/12/26"
+    "13/12/26",
+    "20/12/26"
    ],
    "series": [
     {
      "nome": "carga (ONS)",
      "valores": [
-      -0.15,
       2.73,
       3.77,
       3.79,
@@ -475,7 +474,8 @@
       7.69,
       8.95,
       7.79,
-      8.43
+      8.41,
+      9.51
      ]
     }
    ],
@@ -579,9 +579,9 @@
    "hash": "3530c69d9021"
   },
   "carga_diaria": {
-   "ultimo": "2026-12-15",
-   "n": 9115,
-   "hash": "5e4864a0c9f3"
+   "ultimo": "2026-12-20",
+   "n": 9120,
+   "hash": "b0598b1bb7ba"
   }
  },
  "fontes": {
