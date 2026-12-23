@@ -102,6 +102,7 @@ nav:
       - Formatos de arquivo: referencia/formatos-de-arquivo.md
       - Linha de comando: referencia/linha-de-comando.md
       - Automação (Actions): referencia/automacao.md
+      - Mapa de dependências: referencia/mapa-de-dependencias.md
       - API:
           - Modelo e motor: referencia/api/modelo-e-motor.md
           - Dados: referencia/api/dados.md

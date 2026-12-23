@@ -11,6 +11,7 @@ A documentação faz parte do programa ([ADR 0020](../adr/0020-documentacao-como
 | Calibração, choque ou tunável | ADR novo; descrição em `mkdocs_hooks.py` se o parâmetro ou choque for novo (as tabelas saem do código) |
 | Decisão de modelagem ou arquitetura | ADR novo em `docs/adr/`, no índice e no `nav` do `mkdocs.yml` |
 | Satélite | `docs/referencia/api/satelites.md`, `ROADMAP.md`, guia se o fluxo mudou |
+| Ponte, modo condicionado ou leitura de vintage por satélite | [Mapa de dependências](../referencia/mapa-de-dependencias.md) |
 | Formato de arquivo, comando ou workflow | Página de referência correspondente |
 | Interface | Tutorial, se o caminho do analista mudou |
 | Qualquer versão | `CHANGELOG.md` |
