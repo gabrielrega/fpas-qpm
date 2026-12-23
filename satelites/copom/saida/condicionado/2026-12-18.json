@@ -10,7 +10,7 @@
   "semana": "2026-12-18",
   "casa": "2026-12-gabriel-rega-202612171444.resultado.json"
  },
- "gerado_em": "2026-12-21T21:53:45+00:00",
+ "gerado_em": "2026-12-23T15:15:05+00:00",
  "resumo": [
   "Próxima reunião (R1/2027): manutenção com 59% de probabilidade",
   "Meta mediana de 11,00% depois da R8/2027 (média simulada 11,10%, faixa de 90% de 8,50 a 13,75)",
@@ -583,9 +583,9 @@
  ],
  "informacao": {
   "meta": {
-   "ultimo": "2026-12-21",
-   "n": 8391,
-   "hash": "f4d1873b76b8"
+   "ultimo": "2026-12-23",
+   "n": 8393,
+   "hash": "9f9babc0e4d5"
   },
   "ipca12": {
    "ultimo": "2026-11-01",

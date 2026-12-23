@@ -10,7 +10,7 @@
   "semana": "2026-12-18",
   "casa": null
  },
- "gerado_em": "2026-12-21T21:53:30+00:00",
+ "gerado_em": "2026-12-23T15:14:45+00:00",
  "resumo": [
   "Próxima reunião (R1/2027): manutenção com 70% de probabilidade",
   "Meta mediana de 14,00% depois da R8/2027 (média simulada 13,99%, faixa de 90% de 11,50 a 16,50)",
@@ -582,9 +582,9 @@
  ],
  "informacao": {
   "meta": {
-   "ultimo": "2026-12-21",
-   "n": 8391,
-   "hash": "f4d1873b76b8"
+   "ultimo": "2026-12-23",
+   "n": 8393,
+   "hash": "9f9babc0e4d5"
   },
   "ipca12": {
    "ultimo": "2026-11-01",

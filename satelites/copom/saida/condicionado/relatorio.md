@@ -1,6 +1,6 @@
 # Copom
 
-<span class='sub'>Edição 2026-12-18 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · meta até R8/2026; Focus de 18/12/2026 · gerada em 2026-12-21 21:53 UTC</span>
+<span class='sub'>Edição 2026-12-18 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · meta até R8/2026; Focus de 18/12/2026 · gerada em 2026-12-23 15:15 UTC</span>
 
 > O que o Copom faz nas próximas reuniões, e o que isso dá de Selic média por trimestre?
 
@@ -120,7 +120,7 @@ referência.
 
 | Série | Último dado | Observações |
 |---|---|---|
-| meta | 2026-12-21 | 8391 |
+| meta | 2026-12-23 | 8393 |
 | ipca12 | 2026-11-01 | 287 |
 | ibc | 2026-10-01 | 286 |
 | focus12 | 2026-12-18 | 6279 |
