@@ -177,5 +177,10 @@ nav:
       - adr/0056-bloco-de-petroleo.md
       - adr/0057-satelites-de-energia.md
       - adr/0058-energia-a-jusante.md
+      - adr/0059-fundamentos-projetados-no-beer.md
+      - adr/0060-beer-multilateral.md
+      - adr/0061-combinacao-com-media-simples.md
+      - adr/0062-risco-pais-no-cambio.md
+      - adr/0063-beer-no-filtro.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

@@ -18,6 +18,11 @@ depreciação), e o BEER sai na mesma unidade, pronto para sugerir o
 ``L_Z_BAR`` (ADR 0048). A avaliação é pseudo fora da amostra, com origens
 trimestrais desde `INICIO_OOS`, os parâmetros do BEER reestimados a cada
 origem e Diebold-Mariano contra o passeio aleatório.
+
+Os fundamentos ficam no último valor nas opções: projetá-los não melhorou o
+BEER fora da amostra (ADR 0059). `fundamentos_projetados` serve ao modo
+condicionado (`satelites.cambio.condicionado`) e ao teste
+`analises.teste_cambio_7a`.
 """
 from __future__ import annotations
 
@@ -228,8 +233,10 @@ def trajetoria_beer(aj, z0, beer, dz1, n):
         Saída de `ajustar_beer` (usa ``alfa`` e ``phi``).
     z0 : float
         Câmbio real no ponto de partida (100·log).
-    beer : float
-        Equilíbrio, mantido no último valor dos fundamentos (100·log).
+    beer : float or array_like
+        Equilíbrio (100·log): um valor, mantido em todos os trimestres, ou um
+        por trimestre, do ponto de partida em diante (o de ``t − 1`` puxa o
+        câmbio real de ``t``).
     dz1 : float
         Última variação trimestral do câmbio real.
     n : int
@@ -241,11 +248,110 @@ def trajetoria_beer(aj, z0, beer, dz1, n):
         ``z`` nos `n` trimestres seguintes (100·log).
     """
     z, out = z0, []
-    for _ in range(n):
-        dz = aj["alfa"] * (z - beer) + aj["phi"] * dz1
+    for b in np.broadcast_to(np.asarray(beer, float), (n,)):
+        dz = aj["alfa"] * (z - b) + aj["phi"] * dz1
         z, dz1 = z + dz, dz
         out.append(z)
     return np.array(out)
+
+
+def tendencias(d, o, n_ocup=20, n_prod=40):
+    """Crescimento tendencial da ocupação no Brasil e do PIB por ocupado nos EUA.
+
+    Parameters
+    ----------
+    d : dict
+        Saída de `coleta`.
+    o : pandas.Period
+        Último trimestre usado.
+    n_ocup, n_prod : int
+        Trimestres na média de cada crescimento.
+
+    Returns
+    -------
+    tuple of float
+        Ocupação (0,3 enquanto a PNAD Contínua não tem `n_ocup` trimestres) e
+        PIB por ocupado dos EUA, 100·Δlog por trimestre.
+    """
+    oc = (100 * np.log(_tri(d["ocupados"]))).loc[:o].dropna()
+    us = d["pib_us"].copy()
+    us.index = pd.PeriodIndex(pd.DatetimeIndex(us.index), freq="Q")
+    us = (100 * np.log(us / _tri(d["emprego_us"]))).loc[:o].dropna()
+    g_oc = float(oc.iloc[-1] - oc.iloc[-1 - n_ocup]) / n_ocup if len(oc) > n_ocup else 0.3
+    return g_oc, float(us.iloc[-1] - us.iloc[-1 - n_prod]) / n_prod
+
+
+def fundamentos_projetados(F, o, macro, tc_pib, g_ocup, g_prod_us, quais=("prod", "nfa", "rdif")):
+    """Fundamentos do BEER ao longo da projeção.
+
+    Partem do último valor suavizado e somam a variação projetada:
+
+    * **produtividade relativa**: PIB projetado menos a tendência da ocupação
+      e a do PIB por ocupado dos EUA (`tendencias`);
+    * **ativos externos líquidos**: o estoque dividido pelo crescimento do PIB
+      em dólares (PIB real mais inflação dos EUA, câmbio real parado) mais as
+      transações correntes, sem ganhos de capital;
+    * **diferencial de juro real**: Selic e Fed funds menos a inflação dos 4
+      trimestres seguintes, com a média móvel de `SUAVE`;
+    * **termos de troca**: parados no último valor (o satélite de commodities
+      projeta o IC-Br pelo passeio aleatório).
+
+    Parameters
+    ----------
+    F : pandas.DataFrame
+        Saída de `fundamentos`.
+    o : pandas.Period
+        Último trimestre observado.
+    macro : pandas.DataFrame
+        Projeção trimestral desde ``o + 1``, em taxa contínua, % a.a.:
+        ``RS``, ``PI12`` (IPCA esperado nos 4 trimestres seguintes),
+        ``RS_RW``, ``PI12_RW``, ``DLA_GDP`` e ``DLA_CPI_RW``.
+    tc_pib : float or array_like
+        Transações correntes em 12 meses, % do PIB (um valor ou um por trimestre).
+    g_ocup, g_prod_us : float
+        Saída de `tendencias`.
+    quais : sequence of str
+        Fundamentos projetados; os demais ficam no último valor.
+
+    Returns
+    -------
+    pandas.DataFrame
+        `FUNDAMENTOS` de ``o`` em diante (a primeira linha é a observada).
+    """
+    cols = list(FUNDAMENTOS)
+    idx = macro.index
+    X = pd.DataFrame([F.loc[o, cols]] * len(idx), index=idx).astype(float)
+    if "prod" in quais:
+        X["prod"] += np.cumsum(macro["DLA_GDP"].values / 4 - g_ocup - g_prod_us)
+    if "nfa" in quais:
+        x0 = x = float(F["nfa_bruto"].loc[:o].ffill().iloc[-1])
+        g = (macro["DLA_GDP"] + macro["DLA_CPI_RW"]).values / 400
+        for q, gi, tc in zip(idx, g, np.broadcast_to(np.asarray(tc_pib, float), (len(idx),))):
+            x = x / (1 + gi) + tc / 4
+            X.loc[q, "nfa"] += x - x0
+    if "rdif" in quais:
+        r = (macro["RS"] - macro["PI12"]) - (macro["RS_RW"] - macro["PI12_RW"])
+        s = pd.concat([F["rdif_bruto"].loc[:o].ffill(), r])
+        X["rdif"] = s.rolling(SUAVE["rdif"], min_periods=1).mean().reindex(idx)
+    return pd.concat([F.loc[[o], cols].astype(float), X])
+
+
+def beer_dos_fundamentos(aj, X):
+    """Câmbio real de equilíbrio para um painel de fundamentos.
+
+    Parameters
+    ----------
+    aj : dict
+        Saída de `ajustar_beer`.
+    X : pandas.DataFrame
+        `FUNDAMENTOS` por trimestre (`fundamentos_projetados`).
+
+    Returns
+    -------
+    pandas.Series
+        BEER, 100·log.
+    """
+    return aj["const"] + (X[list(aj["beta"])] - aj["medias"]) @ pd.Series(aj["beta"])
 
 
 # --------------------------------------------------------------------- curvas

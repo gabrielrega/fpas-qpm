@@ -64,6 +64,11 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0056](0056-bloco-de-petroleo.md) | Bloco de petróleo no QPM | 2026-12-17 | Aceita |
 | [0057](0057-satelites-de-energia.md) | Satélites de petróleo, combustíveis e eletricidade | 2026-12-17 | Aceita |
 | [0058](0058-energia-a-jusante.md) | Energia a jusante | 2026-12-17 | Aceita |
+| [0059](0059-fundamentos-projetados-no-beer.md) | Fundamentos projetados no BEER: só como conferência | 2026-12-23 | Aceita |
+| [0060](0060-beer-multilateral.md) | BEER multilateral testado e não adotado | 2026-12-23 | Aceita |
+| [0061](0061-combinacao-com-media-simples.md) | Combinação do câmbio continua a média simples | 2026-12-23 | Aceita |
+| [0062](0062-risco-pais-no-cambio.md) | Risco-país: EMBI+ testado e fora do satélite | 2026-12-23 | Aceita |
+| [0063](0063-beer-no-filtro.md) | BEER no filtro testado e mantido de fora | 2026-12-23 | Aceita |
 
 ## Como escrever um ADR novo
 

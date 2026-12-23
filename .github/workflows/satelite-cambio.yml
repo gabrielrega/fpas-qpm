@@ -7,6 +7,10 @@ on:
   push:
     branches: [main]
     paths: ["satelites/cambio/*.py", "satelites/cambio/ficha.toml", "fpas/**", ".github/workflows/satelite-cambio.yml"]
+  # Casa nova: refaz a conferência do câmbio com as premissas da casa
+  workflow_run:
+    workflows: ["Congelar projeção da casa"]
+    types: [completed]
   workflow_dispatch:
 
 concurrency:
@@ -18,6 +22,7 @@ permissions:
 
 jobs:
   satelite:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     outputs:
       mudou: ${{ steps.commit.outputs.mudou }}
@@ -35,6 +40,10 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -m satelites.cambio.rodar ${{ github.event_name == 'push' && '--forcar' || '' }}
+      - name: BEER com as premissas da casa (condicionado)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -m satelites.cambio.rodar --modo condicionado ${{ github.event_name == 'push' && '--forcar' || '' }}
       - name: Gravar edição
         id: commit
         run: |

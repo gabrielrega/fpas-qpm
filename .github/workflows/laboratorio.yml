@@ -76,7 +76,9 @@ jobs:
       - name: Satélite de câmbio
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python -m satelites.cambio.rodar --forcar
+        run: |
+          python -m satelites.cambio.rodar --forcar
+          python -m satelites.cambio.rodar --modo condicionado --forcar
       - name: Satélite EUA
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}

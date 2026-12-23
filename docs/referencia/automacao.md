@@ -24,7 +24,7 @@ O checkout desses workflows usa a ponta do branch (`ref: ${{ github.ref_name }}`
 | Satélite de curva | `satelite-curva.yml` | dias úteis, 18h07 (antes da rodada das 18h17); push em `satelites/curva/` ou `fpas/` | edição nova a cada dia com taxas novas do Tesouro Direto |
 | Satélite de crédito | `satelite-credito.yml` | dias úteis, 11h19; push em `satelites/credito/` ou `fpas/`; depois de cada congelamento | edição nova a cada dado de crédito (independente) e a cada casa nova (condicionada) |
 | Satélite fiscal | `satelite-fiscal.yml` | dias úteis, 11h07; push em `satelites/fiscal/` (inclusive `premissas.toml`) ou `fpas/`; depois de cada congelamento | edição nova a cada dado fiscal (independente) e a cada casa nova (condicionada) |
-| Satélite câmbio | `satelite-cambio.yml` | dias úteis, 19h37; push em `satelites/cambio/` ou `fpas/` | edição nova a cada dia com dado |
+| Satélite câmbio | `satelite-cambio.yml` | dias úteis, 19h37; push em `satelites/cambio/` ou `fpas/`; depois de cada congelamento | edição nova a cada dia com dado (independente) e a cada casa nova (condicionada) |
 | Satélite EUA | `satelite-externo.yml` | dias úteis, 11h17; push em `satelites/externo/` | edição nova quando as trajetórias mudam |
 | Congelar projeção da casa | `congelar.yml` | push de arquivo novo em `rodadas/`; manual | `qpm.congelar` e `qpm.relatorio` |
 | Publicar interface | `pages.yml` | push no painel, na documentação ou no código; ao fim dos workflows acima | `qpm.publicar`, `mkdocs build --strict` e deploy no Pages |

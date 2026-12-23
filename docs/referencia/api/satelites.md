@@ -124,6 +124,8 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 
 ::: satelites.cambio.projecao
 
+::: satelites.cambio.condicionado
+
 ::: satelites.cambio.cambio_modelo
 
 ## Premissas externas (EUA)

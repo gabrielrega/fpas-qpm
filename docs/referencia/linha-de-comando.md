@@ -28,7 +28,7 @@ Todos os comandos rodam na raiz do repositório.
 | `python -m satelites.curva.rodar [--saida DIR] [--forcar]` | Satélite de curva de juros (Tesouro Direto) |
 | `python -m satelites.credito.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--forcar]` | Satélite de crédito e condições financeiras |
 | `python -m satelites.fiscal.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--forcar]` | Satélite fiscal (metas da LDO em `satelites/fiscal/premissas.toml`) |
-| `python -m satelites.cambio.rodar [--saida DIR] [--cache ARQ] [--draws N] [--forcar]` | Satélite de câmbio (BVAR; `--draws` para testes rápidos) |
+| `python -m satelites.cambio.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--cache ARQ] [--draws N] [--forcar]` | Satélite de câmbio (BVAR; `--draws` para testes rápidos); condicionado: BEER com as premissas da casa, sem sugestões |
 | `python -m satelites.externo.rodar [--saida DIR] [--forcar]` | Satélite de premissas externas (`FRED_API_KEY` recomendada) |
 | `python -m analises.teste_curva_is --focus12m <csv>` | Teste da curva IS |
 | `python -m analises.teste_inflacao --focus12m <csv>` | Teste fora da amostra do IPCA e da Selic |
