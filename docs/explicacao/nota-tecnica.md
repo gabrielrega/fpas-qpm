@@ -187,7 +187,7 @@ $$
 p^{ss} = \frac{d^{ss}}{100}\,\big(r^{*ss} + dz^{ss} + prem^{ss} - g^{ss}\big)
 $$
 
-Com \(d^{ss} = 80\%\) e \(\bar r - g = 4{,}5\) p.p., \(p^{ss} = 3{,}6\%\) do PIB. A dívida volta devagar ao longo prazo (autovalor de cerca de 0,996): na prática, o primário projetado decide a trajetória da dívida no horizonte da projeção.
+Com \(d^{ss} = 80\%\) e \(\bar r - g = 4{,}5\) p.p., \(p^{ss} = 3{,}6\%\) do PIB. A dívida volta devagar ao longo prazo (autovalor de cerca de 0,996): na prática, o primário projetado decide a trajetória da dívida no horizonte da projeção. A estimação do r − g foi testada e não adotada ([ADR 0065](../adr/0065-r-menos-g-estimado.md)).
 
 ### Câmbio
 
