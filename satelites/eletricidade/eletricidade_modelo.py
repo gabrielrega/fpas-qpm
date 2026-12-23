@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import io
 import tomllib
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -60,7 +61,7 @@ def coleta(hoje=None):
     Returns
     -------
     dict
-        ``ear`` (diária, %), ``energia`` (variação mensal no IPCA, %),
+        ``bandeiras`` (saída de `bandeiras_aneel`), ``ear`` (diária, %), ``energia`` (variação mensal no IPCA, %),
         ``peso`` (peso no IPCA, %, último) e ``fontes``.
     """
     hoje = hoje or date.today()
@@ -75,16 +76,57 @@ def coleta(hoje=None):
         x = pd.concat(fr)
         ser[v] = pd.Series(x["valor"].values, index=pd.PeriodIndex([f"{str(s)[:4]}-{str(s)[4:6]}" for s in x["periodo"]], freq="M")).sort_index()
     ear.index = pd.DatetimeIndex(ear.index)
-    return {"ear": ear, "energia": ser[63], "peso": float(ser[66].dropna().iloc[-1]), "fontes": fontes}
+    aneel, fontes["Bandeiras"] = bandeiras_aneel()
+    return {"ear": ear, "bandeiras": aneel, "energia": ser[63], "peso": float(ser[66].dropna().iloc[-1]), "fontes": fontes}
 
 
-def bandeiras(caminho=PREMISSAS):
+URL_ANEEL = ("https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/"
+             "0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv")
+"""Bandeira acionada em cada mês (dados abertos da Aneel)."""
+
+CORES = ("verde", "amarela", "vermelha 1", "vermelha 2", "escassez hídrica")
+"""Bandeiras, na ordem do código guardado na cópia local."""
+
+
+def _acionamento():
+    d = pd.read_csv(io.BytesIO(fdados.baixar(URL_ANEEL, tentativas=2, timeout=60, navegador=True)), sep=";", decimal=",", encoding="utf-8")
+    nome = d["NomBandeiraAcionada"].map(lambda s: unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower().strip())
+    cod = nome.map({"verde": 0, "amarela": 1, "vermelha p1": 2, "vermelha p2": 3, "escassez hidrica": 4})
+    if cod.isna().any() or not len(d):
+        raise ValueError(f"bandeira desconhecida: {sorted(set(nome[cod.isna()]))}")
+    # código da cor × 1000 + adicional em R$/MWh
+    return pd.Series(cod.to_numpy() * 1000 + d["VlrAdicionalBandeira"].to_numpy(float), index=pd.to_datetime(d["DatCompetencia"])).sort_index()
+
+
+def bandeiras_aneel():
+    """Bandeiras publicadas pela Aneel, com cópia local.
+
+    Returns
+    -------
+    dados : pandas.DataFrame or None
+        Mensal desde 2015: ``valor`` (R$ por 100 kWh) e ``cor``; ``None`` sem
+        acesso nem cópia.
+    fonte : str
+        Fonte efetiva.
+    """
+    try:
+        s, f = fdados.com_copia("aneel_bandeiras", _acionamento, "Aneel, dados abertos (acionamento das bandeiras)")
+    except Exception as e:  # noqa: BLE001 — valem as digitadas
+        return None, f"digitadas em premissas.toml (Aneel indisponível: {e})"
+    return pd.DataFrame({"valor": ((s % 1000) / 10).to_numpy(), "cor": [CORES[int(v // 1000)] for v in s]},
+                        index=pd.DatetimeIndex(s.index).to_period("M")), f
+
+
+def bandeiras(caminho=PREMISSAS, aneel=None):
     """Adicional de bandeira tarifária por mês e meses com bônus de Itaipu.
 
     Parameters
     ----------
     caminho : pathlib.Path
         Arquivo de premissas.
+    aneel : pandas.DataFrame, optional
+        Saída de `bandeiras_aneel`: vale no lugar das digitadas, que ficam
+        para os meses que ela ainda não tem.
 
     Returns
     -------
@@ -101,6 +143,8 @@ def bandeiras(caminho=PREMISSAS):
             lin[m] = {"valor": float(b["valor"]), "cor": b["cor"]}
         ini = pd.Period(b["ate"], freq="M") + 1
     d = pd.DataFrame(lin).T
+    if aneel is not None:
+        d = aneel.combine_first(d)
     return d.assign(valor=d["valor"].astype(float)), [pd.Period(m, freq="M") for m in p["bonus_itaipu"]]
 
 

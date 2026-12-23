@@ -1,13 +1,13 @@
 # Eletricidade e hidrologia
 
-<span class='sub'>Edição 2026-12-22 · independente · EAR até 22/12/2026 · gerada em 2026-12-23 21:16 UTC</span>
+<span class='sub'>Edição 2026-12-22 · independente · EAR até 22/12/2026 · gerada em 2026-12-23 21:32 UTC</span>
 
 > Como estão os reservatórios e quanto a energia elétrica deve pesar no IPCA nos próximos meses?
 
 ## Destaques
 
 - Reservatórios do SIN em 61,8% em 22/12/2026: média de 37,3% no mesmo dia dos dez anos anteriores (percentil 100)
-- Energia elétrica no IPCA: 2026-12 +0,1%; 2027-01 −0,1%; 2027-02 −0,7%
+- Energia elétrica no IPCA: 2026-12 +0,2%; 2027-01 −0,0%; 2027-02 −0,8%
 
 ![Energia armazenada no SIN](grafico-1.png)
 
@@ -17,11 +17,11 @@
 
 | Mês | Variação (%) | Faixa de 90%: de | até | Contribuição (p.p.) | Bandeira |
 |---|---|---|---|---|---|
-| 2026-12 | 0,07 | -4,13 | 4,27 | 0,00 | verde |
-| 2027-01 | -0,12 | -4,32 | 4,08 | -0,01 | verde (hipótese) |
-| 2027-02 | -0,65 | -4,85 | 3,55 | -0,03 | verde (hipótese) |
+| 2026-12 | 0,16 | -3,84 | 4,15 | 0,01 | verde |
+| 2027-01 | -0,02 | -4,02 | 3,98 | -0,00 | verde (hipótese) |
+| 2027-02 | -0,76 | -4,76 | 3,24 | -0,03 | verde (hipótese) |
 
-*Peso no IPCA de 4,18%. Cada R$ 1 por 100 kWh de bandeira: 1,20 p.p. na conta. Sem bandeira publicada, a última fica parada.*
+*Peso no IPCA de 4,18%. Cada R$ 1 por 100 kWh de bandeira: 1,40 p.p. na conta. Sem bandeira publicada, a última fica parada.*
 
 **Reservatórios do SIN**
 
@@ -39,7 +39,7 @@
 
 | Previsão | RMSE modelo | RMSE média do mês | p (DM) | Meses |
 |---|---|---|---|---|
-| Energia elétrica, 1 mês | 3,13 | 3,94 | 0,06 | 131,00 |
+| Energia elétrica, 1 mês | 2,95 | 3,94 | 0,02 | 131,00 |
 
 *Com a bandeira do mês, que a Aneel publica antes; ICMS e contas de compensação explicam boa parte do erro.*
 
@@ -51,7 +51,8 @@ ONS (% da capacidade), comparada ao mesmo dia dos dez anos anteriores.
 Energia elétrica residencial no IPCA (SIDRA 1419 e 7060): regressão mensal em dummies de mês (os
 reajustes das distribuidoras se concentram em certos meses) e na variação do adicional de bandeira
 tarifária, que a Aneel publica antes de cada mês. O bônus de Itaipu derruba a conta num mês e a queda
-volta no seguinte. As bandeiras e os meses de bônus ficam em premissas.toml, digitados. Projeção de 3
+volta no seguinte. As bandeiras vêm dos dados abertos da Aneel; os
+meses de bônus, e a bandeira que ela ainda não publicou, de premissas.toml. Projeção de 3
 meses com a última bandeira parada. Avaliação fora da amostra desde 2016 contra a média do mesmo mês
 (ADR 0068, que substitui a regressão na hidrologia do ADR 0057).
 
@@ -62,6 +63,7 @@ meses com a última bandeira parada. Avaliação fora da amostra desde 2016 cont
 - **IPCA 7060 v63**: IBGE SIDRA 7060
 - **IPCA 1419 v66**: IBGE SIDRA 1419
 - **IPCA 7060 v66**: IBGE SIDRA 7060
+- **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras)
 
 ## Conjunto de informação
 

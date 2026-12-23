@@ -55,6 +55,10 @@ def editar(D, ficha, ano=None):
         ["PIB real, em 4 trimestres", r["pib"]["periodo"], r["pib"]["anual"]],
         ["HICP, 12 meses", r["hicp"]["periodo"], r["hicp"]["doze_meses"]],
         ["Taxa de depósito do BCE", r["deposito"]["data"], r["deposito"]["taxa"]]], "FRED.", 2, "area_euro")
+    ch = D.get("china") or {}
+    tab_c = [fs.tabela("China: dados recentes", ["Indicador", "Período", "Valor (%)", "Anterior (%)"],
+                       [[gm.CHINA[k][2], str(s.index[-1].to_period(gm.CHINA[k][0])), float(s.iloc[-1]), float(s.iloc[-2])] for k, s in ch.items()],
+                       "OCDE. Variação sobre o mesmo período do ano anterior.", 1, "china")] if ch else []
     graf = []
     resumo = []
     if "NGDP_RPCH" in D["fmi"]:
@@ -67,10 +71,14 @@ def editar(D, ficha, ano=None):
                       f"{_br(v('EURO', ano))}% e {_br(v('EURO', ano + 1))}%; mundo {_br(v('WEOWORLD', ano + 1))}% em {ano + 1}")
     resumo.append(f"Área do euro: PIB {_br(r['pib']['anual'])}% em 4 trimestres ({r['pib']['periodo']}), HICP {_br(r['hicp']['doze_meses'])}% "
                   f"em 12 meses ({r['hicp']['periodo']}), depósito do BCE em {r['deposito']['taxa']:.2f}%".replace(".", ",", 1))
+    if "pib" in ch:
+        resumo.append(f"China: PIB {_br(ch['pib'].iloc[-1])}% em 4 trimestres ({ch['pib'].index[-1].to_period('Q')}), exportações "
+                      f"{_br(ch['exportacoes'].iloc[-1])}% em 12 meses ({ch['exportacoes'].index[-1]:%Y-%m})")
     chave = {"fmi": {ind: round(float(D["fmi"][ind].fillna(0).sum().sum()), 3) for ind in D["fmi"]},
-             "pib": r["pib"]["periodo"], "hicp": r["hicp"]["periodo"], "deposito": r["deposito"]["data"]}
+             "pib": r["pib"]["periodo"], "hicp": r["hicp"]["periodo"], "deposito": r["deposito"]["data"],
+             "china": {k: str(s.index[-1].date()) for k, s in ch.items()}}
     avaliacao = fav.resumo(ficha["criterio"], "premissa", [], ["Fonte"], "—", "Premissas oficiais do FMI; dados recentes do FRED.")
-    return fs.edicao(ficha, r["deposito"]["data"], "independente", chave, resumo, tabs + [tab_r], graf, avaliacao, [],
+    return fs.edicao(ficha, r["deposito"]["data"], "independente", chave, resumo, tabs + tab_c + [tab_r], graf, avaliacao, [],
                      fdados.informacao(D["series"]), {k: str(x) for k, x in D["fontes"].items()}, D.get("avisos", []),
                      {"fmi": {ind: {gm.PAISES[p]: {str(a): (None if D["fmi"][ind].loc[a, p] != D["fmi"][ind].loc[a, p] else float(D["fmi"][ind].loc[a, p]))
                                                    for a in anos if a in D["fmi"][ind].index} for p in gm.PAISES} for ind in D["fmi"]},

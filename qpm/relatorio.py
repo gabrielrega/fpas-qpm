@@ -268,7 +268,8 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
                                        ("contas_fiscais", "Contas fiscais (4º trimestre, 12 meses, % do PIB; + = superávit)",
                                         [("primario", "Primário"), ("meta_gc", "Meta do gov. central"), ("juros", "Juros nominais"),
                                          ("nominal", "Resultado nominal"), ("divida", "Dívida bruta"), ("primario_rs", "Primário (R$ bi)"),
-                                         ("receita_rs", "Arrecadação federal (R$ bi)"), ("receita_pib", "Arrecadação federal (% do PIB)")]),
+                                         ("receita_rs", "Arrecadação federal (R$ bi)"), ("receita_pib", "Arrecadação federal (% do PIB)"),
+                                         ("liquida_rs", "Receita líquida do gov. central (R$ bi)"), ("liquida_pib", "Receita líquida (% do PIB)")]),
                                        ("juros_mercado", "Juros de mercado (fim do ano, % a.a.)",
                                         [("pre_1a", "Prefixado 1 ano"), ("pre_2a", "Prefixado 2 anos"), ("pre_5a", "Prefixado 5 anos")]),
                                        ("contas_externas", "Contas externas (4 trimestres até o 4º, % do PIB)",
@@ -289,7 +290,7 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
         L.append("*Grupos do IPCA: divisão do núcleo e do não-núcleo da casa, com as diferenças entre grupos voltando à média "
                  "histórica. Demanda e oferta: elasticidades ao PIB, ao câmbio real e ao hiato dos EUA; os componentes não somam o PIB. "
                  "Contas fiscais: primário e dívida do modelo; juros pela taxa implícita histórica em relação à Selic; arrecadação "
-                 "federal pela elasticidade ao PIB nominal, sem efeito no primário. "
+                 "federal e receita líquida pela elasticidade ao PIB nominal, sem efeito no primário. "
                  "Juros de mercado: Selic média projetada no prazo mais o prêmio de prazo do satélite de curva, voltando à média. "
                  "Contas externas: razões ao PIB em dólares paradas, com o câmbio e o PIB nominal da projeção.*")
 

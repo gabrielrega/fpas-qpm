@@ -11,11 +11,11 @@
   "produtor": "2026-12-07",
   "bandeira": "2026-12"
  },
- "gerado_em": "2026-12-23T21:23:59+00:00",
+ "gerado_em": "2026-12-23T21:36:14+00:00",
  "resumo": [
-  "Administrados: 0,5% a.a. em 2026Q4 e 5,1% na média dos três trimestres seguintes",
+  "Administrados: 0,6% a.a. em 2026Q4 e 5,0% na média dos três trimestres seguintes",
   "Administrados: +4,1% em 2026 e +5,1% em 2027",
-  "Em 2026-12: energia elétrica +0,0%, gasolina −0,7%"
+  "Em 2026-12: energia elétrica +0,1%, gasolina −0,7%"
  ],
  "tabelas": [
   {
@@ -33,38 +33,38 @@
    "linhas": [
     [
      "2026Q4",
-     0.5169199539914793,
-     -7.540114481151701,
-     8.57395438913466,
+     0.5545562656606107,
+     -7.510550969621513,
+     8.619663500942735,
      -0.45518246722847655,
-     6.927028022932984,
+     6.950607398918464,
      6.318
     ],
     [
      "2027Q1",
-     3.2890145363415835,
-     -8.025624463658417,
-     14.603653536341582,
+     3.3348665623517793,
+     -7.988655437648221,
+     14.65838856235178,
      3.457291022272657,
-     7.407573767850412,
+     7.436300338362823,
      7.513
     ],
     [
      "2027Q2",
-     6.561983374213964,
-     -5.162342875786036,
-     18.286309624213963,
+     6.571331396437063,
+     -5.165908103562936,
+     18.30857089643706,
      5.366073872735577,
-     6.380987959575169,
+     6.386844551811327,
      5.631743452624854
     ],
     [
      "2027Q3",
-     5.33431674872793,
-     -6.79969675127207,
-     17.46833024872793,
+     5.206554982115086,
+     -6.944402017884914,
+     17.357511982115085,
      5.086650967637096,
-     5.8698551031735,
+     5.789811586741357,
      5.714690999357557
     ]
    ],
@@ -96,7 +96,7 @@
     [
      "Óleo diesel",
      0.2623,
-     -0.5527971495451187,
+     -0.5527971495451183,
      0.3,
      0.3,
      16.77617777137481,
@@ -114,11 +114,11 @@
     [
      "Energia elétrica",
      4.1756,
-     0.02053995327023856,
-     -0.19479737260831625,
-     -0.4881857788169217,
-     5.007531823229883,
-     5.037323098658142
+     0.07906667825289525,
+     -0.11942701008866048,
+     -0.5680837685019788,
+     5.068976671847936,
+     5.073938235566011
     ],
     [
      "Produtos farmacêuticos",
@@ -132,7 +132,7 @@
     [
      "Gasolina",
      5.1133,
-     -0.6556419306822209,
+     -0.6556419306822207,
      0.3,
      0.3,
      3.590017814526103,
@@ -178,19 +178,19 @@
      "Demais administrados",
      1.658999999999999,
      1.304422491338817,
-     1.1925149277695455,
-     0.5009908134126969,
+     1.1925149277695444,
+     0.5009908134126976,
      4.171678756745711,
-     6.950702992088176
+     6.950702992088198
     ],
     [
      "Administrados",
      26.0,
-     0.13769509867396998,
-     0.47170884446563033,
-     0.3132876392855279,
-     4.060870689651841,
-     5.125078628734192
+     0.14709449070618466,
+     0.483813324686287,
+     0.30045602214210776,
+     4.070638329279075,
+     5.129581678511874
     ]
    ],
    "nota": "Variação no mês e dezembro sobre dezembro, com o realizado e a projeção.",
@@ -300,10 +300,10 @@
       null,
       null,
       3.32,
-      0.52,
-      3.29,
-      6.56,
-      5.33
+      0.55,
+      3.33,
+      6.57,
+      5.21
      ],
      "inferior": [
       null,
@@ -322,10 +322,10 @@
       null,
       null,
       null,
-      -7.54,
-      -8.03,
-      -5.16,
-      -6.8
+      -7.51,
+      -7.99,
+      -5.17,
+      -6.94
      ],
      "superior": [
       null,
@@ -344,10 +344,10 @@
       null,
       null,
       null,
-      8.57,
-      14.6,
-      18.29,
-      17.47
+      8.62,
+      14.66,
+      18.31,
+      17.36
      ]
     },
     {
@@ -528,16 +528,16 @@
       null,
       null,
       3.69,
-      4.06,
-      4.0,
-      4.15,
-      3.44,
-      2.99,
-      3.38,
-      3.4,
-      3.62,
-      5.22,
-      3.9,
+      4.07,
+      4.02,
+      4.16,
+      3.46,
+      3.1,
+      3.41,
+      3.42,
+      3.63,
+      5.23,
+      3.89,
       4.63,
       4.92,
       5.13
@@ -567,29 +567,29 @@
    "linhas": [
     [
      "1",
-     8.4834,
+     8.4919,
      8.8306,
      9.8555,
-     0.5432,
-     0.1,
+     0.5569,
+     0.1029,
      "39"
     ],
     [
      "2",
-     6.8782,
+     6.8836,
      7.424,
      7.7408,
-     0.3452,
-     0.0903,
+     0.3489,
+     0.0916,
      "38"
     ],
     [
      "4",
-     7.3763,
+     7.3866,
      7.4041,
      7.7045,
-     0.9182,
-     0.4226,
+     0.9487,
+     0.4385,
      "36"
     ]
    ],
@@ -601,49 +601,49 @@
   {
    "var": "DLA_CPIN",
    "trimestre": "2026Q4",
-   "valor": 6.927,
+   "valor": 6.9506,
    "fonte": "satélite de administrados, dados até 11/2026",
-   "meses": "administrados a 0,5%; o outro grupo do satélite de IPCA",
-   "detalhe": "administrados a 0,5%; o outro grupo do satélite de IPCA",
+   "meses": "administrados a 0,6%; o outro grupo do satélite de IPCA",
+   "detalhe": "administrados a 0,6%; o outro grupo do satélite de IPCA",
    "banda": [
-    1.8792,
-    11.9748
+    1.8978,
+    12.0034
    ]
   },
   {
    "var": "DLA_CPIN",
    "trimestre": "2027Q1",
-   "valor": 7.4076,
+   "valor": 7.4363,
    "fonte": "satélite de administrados, dados até 11/2026",
    "meses": "administrados a 3,3%; o outro grupo do satélite de IPCA",
    "detalhe": "administrados a 3,3%; o outro grupo do satélite de IPCA",
    "banda": [
-    0.3189,
-    14.4963
+    0.342,
+    14.5306
    ]
   },
   {
    "var": "DLA_CPIN",
    "trimestre": "2027Q2",
-   "valor": 6.381,
+   "valor": 6.3868,
    "fonte": "satélite de administrados, dados até 11/2026",
    "meses": "administrados a 6,6%; o outro grupo do satélite de IPCA",
    "detalhe": "administrados a 6,6%; o outro grupo do satélite de IPCA",
    "banda": [
-    -0.9644,
-    13.7263
+    -0.9666,
+    13.7403
    ]
   },
   {
    "var": "DLA_CPIN",
    "trimestre": "2027Q3",
-   "valor": 5.8699,
+   "valor": 5.7898,
    "fonte": "satélite de administrados, dados até 11/2026",
-   "meses": "administrados a 5,3%; o outro grupo do satélite de IPCA",
-   "detalhe": "administrados a 5,3%; o outro grupo do satélite de IPCA",
+   "meses": "administrados a 5,2%; o outro grupo do satélite de IPCA",
+   "detalhe": "administrados a 5,2%; o outro grupo do satélite de IPCA",
    "banda": [
-    -1.7322,
-    13.4719
+    -1.8228,
+    13.4025
    ]
   }
  ],
@@ -724,15 +724,16 @@
   "IPCA bens industriais": "BCB SGS 27863",
   "IPCA serviços": "BCB SGS 10844",
   "IPCA administrados": "BCB SGS 4449",
-  "IPCA 2938 v63": "IBGE SIDRA 2938, cópia local até 201112 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/2938/n1/all/v/63/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
-  "IPCA 1419 v63": "IBGE SIDRA 1419, cópia local até 201912 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1419/n1/all/v/63/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
-  "IPCA 7060 v63": "IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
-  "IPCA 2938 v66": "IBGE SIDRA 2938, cópia local até 201112 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/2938/n1/all/v/66/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
-  "IPCA 1419 v66": "IBGE SIDRA 1419, cópia local até 201912 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1419/n1/all/v/66/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
-  "IPCA 7060 v66": "IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/66/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
+  "IPCA 2938 v63": "IBGE SIDRA 2938",
+  "IPCA 1419 v63": "IBGE SIDRA 1419",
+  "IPCA 7060 v63": "IBGE SIDRA 7060",
+  "IPCA 2938 v66": "IBGE SIDRA 2938",
+  "IPCA 1419 v66": "IBGE SIDRA 1419",
+  "IPCA 7060 v66": "IBGE SIDRA 7060",
   "EAR": "ONS, EAR diária por subsistema",
-  "Preço de produtor, gasolina": "ANP, preços médios ponderados de produtores e importadores, cópia local até 07/12/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/ppidp/precos-medios-ponderados-semanais-2013.xls: <urlopen error [Errno 101] Network is unreachable>)",
-  "Preço de produtor, diesel": "ANP, preços médios ponderados de produtores e importadores, cópia local até 07/12/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/ppidp/precos-medios-ponderados-semanais-2013.xls: <urlopen error [Errno 101] Network is unreachable>)"
+  "Bandeiras": "Aneel, dados abertos (acionamento das bandeiras)",
+  "Preço de produtor, gasolina": "ANP, preços médios ponderados de produtores e importadores",
+  "Preço de produtor, diesel": "ANP, preços médios ponderados de produtores e importadores"
  },
  "avisos": [],
  "dados": {
@@ -743,34 +744,34 @@
    "2027Q3"
   ],
   "grupo": [
-   0.517,
-   3.289,
-   6.562,
-   5.334
+   0.555,
+   3.335,
+   6.571,
+   5.207
   ],
   "avaliacao": {
    "1": {
-    "modelo": 8.4834,
+    "modelo": 8.4919,
     "ar1": 8.8306,
     "ipca": 9.8555,
-    "p_ar1": 0.5432,
-    "p_ipca": 0.1,
+    "p_ar1": 0.5569,
+    "p_ipca": 0.1029,
     "n": 39
    },
    "2": {
-    "modelo": 6.8782,
+    "modelo": 6.8836,
     "ar1": 7.424,
     "ipca": 7.7408,
-    "p_ar1": 0.3452,
-    "p_ipca": 0.0903,
+    "p_ar1": 0.3489,
+    "p_ipca": 0.0916,
     "n": 38
    },
    "4": {
-    "modelo": 7.3763,
+    "modelo": 7.3866,
     "ar1": 7.4041,
     "ipca": 7.7045,
-    "p_ar1": 0.9182,
-    "p_ipca": 0.4226,
+    "p_ar1": 0.9487,
+    "p_ipca": 0.4385,
     "n": 36
    }
   },
@@ -821,19 +822,19 @@
     0.714
    ],
    "energia": [
-    0.021,
-    -0.195,
-    -0.488,
-    1.278,
-    -0.476,
-    1.991,
-    0.053,
-    1.314,
-    0.199,
-    0.312,
-    0.306,
-    0.642,
-    0.021
+    0.079,
+    -0.119,
+    -0.568,
+    1.352,
+    0.031,
+    1.549,
+    0.004,
+    1.223,
+    0.181,
+    0.232,
+    0.335,
+    0.685,
+    0.079
    ],
    "farmaceuticos": [
     0.217,
@@ -957,22 +958,22 @@
    "2027-12"
   ],
   "administrados": [
-   0.138,
+   0.147,
+   0.484,
+   0.3,
+   0.546,
+   0.64,
+   0.748,
+   0.298,
    0.472,
-   0.313,
-   0.534,
-   0.559,
-   0.819,
-   0.306,
-   0.487,
-   0.277,
-   0.316,
-   0.261,
-   0.332,
-   0.334
+   0.274,
+   0.303,
+   0.266,
+   0.339,
+   0.344
   ],
   "anual": {
-   "2026": 4.06,
+   "2026": 4.07,
    "2027": 5.13
   }
  }

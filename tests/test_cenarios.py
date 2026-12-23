@@ -10,7 +10,7 @@ FONTES = {
     "trabalho": {"media", "t4"},
     "demanda_oferta": {"consumo", "governo", "fbcf", "exportacoes", "importacoes", "agro", "industria", "servicos"},
     "inflacao_grupos": {"alim", "ind", "serv", "adm", "livres"},
-    "contas_fiscais": {"primario", "juros", "nominal", "divida", "meta_gc", "primario_rs", "receita_rs", "receita_var", "receita_pib"},
+    "contas_fiscais": {"primario", "juros", "nominal", "divida", "meta_gc", "primario_rs", "receita_rs", "receita_var", "receita_pib", "liquida_rs", "liquida_var", "liquida_pib"},
     "juros_mercado": {"pre_1a", "pre_2a", "pre_5a"},
     "contas_externas": {"bc", "tc", "idp", "nfe", "tc_usd"},
     "energia": {"diesel", "otto", "carga", "diesel_nivel", "otto_nivel", "carga_nivel", "gasolina_ipca", "diesel_ipca", "glp_ipca"},

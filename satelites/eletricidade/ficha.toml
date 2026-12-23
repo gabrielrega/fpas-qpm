@@ -14,7 +14,8 @@ ONS (% da capacidade), comparada ao mesmo dia dos dez anos anteriores.
 Energia elétrica residencial no IPCA (SIDRA 1419 e 7060): regressão mensal em dummies de mês (os
 reajustes das distribuidoras se concentram em certos meses) e na variação do adicional de bandeira
 tarifária, que a Aneel publica antes de cada mês. O bônus de Itaipu derruba a conta num mês e a queda
-volta no seguinte. As bandeiras e os meses de bônus ficam em premissas.toml, digitados. Projeção de 3
+volta no seguinte. As bandeiras vêm dos dados abertos da Aneel; os
+meses de bônus, e a bandeira que ela ainda não publicou, de premissas.toml. Projeção de 3
 meses com a última bandeira parada. Avaliação fora da amostra desde 2016 contra a média do mesmo mês
 (ADR 0068, que substitui a regressão na hidrologia do ADR 0057).
 """
@@ -36,4 +37,4 @@ descricao = "Sem tunes: a energia elétrica fica no não-núcleo do QPM sem bloc
 [fontes]
 "ONS" = "EAR diária por subsistema (dados abertos)"
 "IBGE SIDRA" = "IPCA por item (1419 e 7060): energia elétrica residencial, variação e peso"
-"Aneel" = "bandeiras tarifárias e bônus de Itaipu, digitados em premissas.toml"
+"Aneel" = "acionamento das bandeiras tarifárias (dados abertos); bônus de Itaipu digitado em premissas.toml"

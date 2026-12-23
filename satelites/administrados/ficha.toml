@@ -33,4 +33,4 @@ descricao = "Não-núcleo com estes administrados e a alimentação no domicíli
 "IBGE SIDRA" = "IPCA por item (2938, 1419 e 7060): variação e peso"
 "BCB SGS" = "administrados (4449) e demais grupos do IPCA"
 "ANP" = "preços médios ponderados de produtores e importadores, semanais"
-"Aneel e ANS" = "bandeiras tarifárias (satelites/eletricidade/premissas.toml) e teto dos planos individuais, digitados"
+"Aneel e ANS" = "bandeiras tarifárias (dados abertos) e teto dos planos individuais (digitado)"

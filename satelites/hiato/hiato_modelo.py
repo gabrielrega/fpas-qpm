@@ -18,7 +18,8 @@ recente do QPM:
   .. math:: Y = A\,(K\,NUCI)^{\alpha}\,[PEA\,(1-u)]^{1-\alpha}
 
   O potencial usa a NUCI média, a desocupação, a força de trabalho e a
-  produtividade nas tendências HP. O capital acumula a FBCF em volume.
+  produtividade nas tendências HP. O capital é o estoque líquido
+  do Ipea, prolongado pela FBCF em volume (ADR 0073).
 
 A avaliação mede, para cada medida calculada só com os dados até cada origem
 (na hora), o erro ao prever a variação do núcleo da inflação nos 4 trimestres
@@ -39,6 +40,9 @@ LAMBDA = 1600
 
 ALFA = 0.4
 """Participação do capital na função de produção."""
+
+IPEA_CAPITAL = "DIMAC12_CF_ELC_TOT12"
+"""Ipeadata: estoque líquido de capital fixo, total, mensal, R$ constantes."""
 
 DEPRECIACAO = 0.05
 """Depreciação do capital, ao ano."""
@@ -98,13 +102,37 @@ def capital(fbcf, pib):
     return pd.Series(out, index=fbcf.index)
 
 
+def estoque_ipea(mensal, inventario):
+    """Estoque de capital do Ipea por trimestre, prolongado pelo inventário.
+
+    Parameters
+    ----------
+    mensal : pandas.Series
+        Estoque líquido de capital fixo, total, R$ constantes, mensal.
+    inventario : pandas.Series
+        Saída de `capital`: dá o crescimento dos trimestres que o Ipea ainda
+        não publicou.
+
+    Returns
+    -------
+    pandas.Series
+        Trimestral, na unidade de `mensal`.
+    """
+    g = mensal.groupby(pd.DatetimeIndex(mensal.index).to_period("Q")).agg(["last", "count"])
+    k = g["last"][g["count"] == 3]
+    u = k.index[-1]
+    dep = inventario.index[inventario.index > u]
+    return pd.concat([k, k[u] * inventario[dep] / inventario[u]])
+
+
 def fatores():
     """Capital e pessoas ocupadas, com cópia local.
 
     Returns
     -------
     dados : pandas.DataFrame
-        Trimestral: ``K`` (saída de `capital`) e ``OCUP`` (ocupados da PNAD
+        Trimestral: ``K`` (estoque do Ipea, `estoque_ipea`; sem ele, saída
+        de `capital`) e ``OCUP`` (ocupados da PNAD
         Contínua, mil pessoas, dessazonalizados, desde 2012).
     fontes : dict
         Fonte efetiva de cada série.
@@ -121,7 +149,13 @@ def fatores():
     g = o.groupby(pd.DatetimeIndex(o.index).to_period("Q")).agg(["last", "count"])
     lo = np.log(g["last"][g["count"] == 3].astype(float))      # o trimestre móvel que fecha no trimestre
     lo = lo - STL(lo.to_numpy(), period=4, robust=True).fit().seasonal
-    return pd.DataFrame({"K": capital(q(i), q(y)), "OCUP": np.exp(lo)}), {"FBCF": f1, "PIB": f2, "Ocupados": f3}
+    k = capital(q(i), q(y))
+    try:
+        ip, f4 = D.serie_ipeadata(IPEA_CAPITAL)
+        k = estoque_ipea(ip, k)
+    except Exception as e:  # noqa: BLE001
+        f4 = f"inventário perpétuo da FBCF (Ipeadata indisponível: {e})"
+    return pd.DataFrame({"K": k, "OCUP": np.exp(lo)}), {"FBCF": f1, "PIB": f2, "Ocupados": f3, "Capital": f4}
 
 
 def funcao_producao(d, alfa=ALFA):

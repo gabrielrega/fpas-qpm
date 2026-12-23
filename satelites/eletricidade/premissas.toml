@@ -1,5 +1,6 @@
-# Bandeiras tarifárias (Aneel) e bônus de Itaipu. Atualize a bandeira no fim de cada mês: a Aneel
-# publica a do mês seguinte. "ate" é o último mês da faixa; "valor" em R$ por 100 kWh.
+# Bandeiras tarifárias (Aneel) e bônus de Itaipu. Desde a 1.31.0, as bandeiras vêm dos dados abertos da
+# Aneel, e estas só valem sem acesso a eles ou para um mês que eles ainda não tenham. O bônus de Itaipu
+# continua digitado. "ate" é o último mês da faixa; "valor" em R$ por 100 kWh.
 # Fontes: resoluções homologatórias e notícias da Aneel (gov.br/aneel); 2026 conferido em 23/12/2026.
 # Suspensão de maio a novembro de 2020 (pandemia): bandeira verde. De setembro de 2021 a abril de
 # 2022, bandeira de escassez hídrica (encerrada em 16/04/2022).

@@ -388,7 +388,7 @@ R_a = R_{a-1}\left(\frac{Y_a}{Y_{a-1}}\right)^{\varepsilon}, \qquad
 R_a = R^{ac}_{a,m} + \big(R_{a-1} - R^{ac}_{a-1,m}\big)\left(\frac{Y_a}{Y_{a-1}}\right)^{\varepsilon}.
 $$
 
-O primário do modelo não muda com ela.
+A receita líquida do governo central (Resultado do Tesouro Nacional) usa a mesma conta, com elasticidade própria ([ADR 0073](../adr/0073-fontes-oficiais-aneel-rtn-ipea.md)). O primário do modelo não muda com elas.
 
 ## Contas externas a jusante
 

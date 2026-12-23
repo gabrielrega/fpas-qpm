@@ -73,9 +73,10 @@ def coleta():
         tab[nome] = p.sort_index()
     ear, f["EAR"] = D.com_copia("ons_ear_sin", lambda: em._ear(range(2002, pd.Timestamp.today().year + 1)), "ONS, EAR diária por subsistema")
     ear.index = pd.DatetimeIndex(ear.index)
+    aneel, f["Bandeiras"] = em.bandeiras_aneel()
     anp = cm.coleta_anp()
     f.update({k: v for k, v in anp["fontes"].items() if "produtor" in k})
-    return {"grupos": g, **tab, "energia": em.painel(ear, tab["var"]["energia"], *em.bandeiras()), "produtor": anp["produtor"], "fontes": f}
+    return {"grupos": g, **tab, "energia": em.painel(ear, tab["var"]["energia"], *em.bandeiras(aneel=aneel)), "produtor": anp["produtor"], "fontes": f}
 
 
 def itens_completos(d):
