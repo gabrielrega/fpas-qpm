@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "fpas-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add satelites/hiato/saida
+          git add satelites/hiato/saida dados/cache
           if git diff --cached --quiet; then
             echo "sem edição nova"
           else

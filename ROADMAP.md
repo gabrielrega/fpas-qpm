@@ -26,7 +26,7 @@ Desde a 1.2.0, os três seguem o contrato comum (ficha, edição padrão, relat�
 
 ## Fase 0 — Fundação: o contrato de satélite
 
-**Feita na 1.2.0.** Falta só guardar as vintages completas dos dados brutos (hoje cada edição registra o último dado e um hash de cada série, mas não a série inteira).
+**Feita na 1.2.0.** As vintages completas dos dados brutos vieram na 1.30.0, pelo histórico do git (ADR 0072).
 
 Pré-requisito de tudo o que vem depois. Transforma cada satélite num produto que se usa sozinho ([ADR 0021](https://gabrielrega.github.io/fpas-qpm/docs/adr/0021-satelites-como-produtos-independentes/)).
 
@@ -99,14 +99,14 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
 | Petróleo | Qual trajetória de Brent usar? | Feito na 1.25.0 (ADR 0057): STEO da EIA com cenários pela volatilidade histórica | EIA (STEO e Brent spot) | `L_POIL` (bloco de petróleo) | 6 |
-| Combustíveis no Brasil | Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao GLP? | Feito na 1.25.0 (ADR 0057): repasse do Brent em reais aos itens do IPCA no regime atual da Petrobras; a defasagem contra a paridade de importação fica para depois | IBGE (IPCA por item), EIA, PTAX | — (energia a jusante; o QPM usa o bloco de petróleo) | 6 |
-| Eletricidade e hidrologia | Que bandeira vem e quanto ela pesa no IPCA? | Feito na 1.25.0 (ADR 0057): reservatórios do SIN e energia elétrica no IPCA por mês e variação da EAR; não bate a média do mês (a política tarifária domina); bandeiras da Aneel ficam para depois | ONS, IBGE | — | 6 |
+| Combustíveis no Brasil | Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao GLP? | Feito na 1.25.0 (ADR 0057): repasse do Brent em reais aos itens do IPCA no regime atual da Petrobras; defasagem contra a paridade de importação e mês em curso pelo preço de produtor na 1.29.0 (ADR 0068) | IBGE (IPCA por item), EIA, PTAX | — (energia a jusante; o QPM usa o bloco de petróleo) | 6 |
+| Eletricidade e hidrologia | Que bandeira vem e quanto ela pesa no IPCA? | Feito na 1.25.0 (ADR 0057): reservatórios do SIN e energia elétrica no IPCA por mês e variação da EAR; bandeiras da Aneel no lugar da EAR na 1.29.0 (ADR 0068), com erro menor que a média do mês | ONS, IBGE | — | 6 |
 
 ### Hiato, oferta e riscos
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Conjunto de estimativas do hiato | O hiato do filtro está coerente com outras medidas? | Feito na 1.23.0 (ADR 0051): QPM, multivariado, HP, NUCI e desemprego como faixa, com revisão e teste na previsão do núcleo; função de produção fica para depois | IBGE, BCB (NUCI) | conferência de `L_GDP_GAP` | 5 |
+| Conjunto de estimativas do hiato | O hiato do filtro está coerente com outras medidas? | Feito na 1.23.0 (ADR 0051): QPM, multivariado, HP, NUCI e desemprego como faixa, com revisão e teste na previsão do núcleo; função de produção na 1.30.0 (ADR 0069) | IBGE, BCB (NUCI) | conferência de `L_GDP_GAP` | 5 |
 | Risco de recessão | Qual a chance de recessão em 4 trimestres? | Feito na 1.23.0 (ADR 0052): logits com PIB e confiança do consumidor, Brier fora da amostra; a curva de juros não ajudou | BCB, Codace | — | 5 |
 
 ## Blocos centrais
@@ -158,7 +158,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0), safra (1.21.0) e alta frequência (1.22.0) feitos: fase concluída |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias (1.9.0), satélites de hiato, recessão e economia global (1.23.0), blocos centrais testados e cenários para clientes (1.24.0): fase concluída |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | feita (1.25.0) |
-| 7 | Câmbio primeiro, depois a interface, o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | 7A (1.26.0), 7B (1.27.0) e 7C (1.28.0) feitas; 7D planejada (17/12/2026), com a interface (abas da base e da casa, satélites por tema, sugestões por variável); ver abaixo |
+| 7 | Câmbio primeiro, depois a interface, o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | 7A (1.26.0), 7B (1.27.0) e 7C (1.28.0) e 7D (1.29.0 e 1.30.0) feitas, menos o nowcast da China, com a interface (abas da base e da casa, satélites por tema, sugestões por variável); ver abaixo |
 
 Os satélites de administrados, alimentos e serviços e salários foram adiados em 15/12/2026. Na avaliação inicial (fora da amostra desde 2012, com séries públicas do SGS), só alimentos, com as commodities agrícolas em reais, bateu um AR(1) (erro de 5,5 contra 5,8 p.p. em 4 trimestres); administrados com energia e IGP-M, serviços com salários, expectativas e desemprego e o núcleo inteiro perderam. Voltam com dados próprios (reajustes da Aneel e da ANS, preços da ANP, clima) ou só com o de alimentos; a base comum e a avaliação ficam no ramo `lab/fase2-satelites`.
 
@@ -168,7 +168,7 @@ Critérios da ordem: (1) dar fonte própria às variáveis que o analista mais a
 
 ## Fase 7 — Câmbio primeiro, depois o núcleo e as pendências
 
-Planejada em 17/12/2026. **7A (1.26.0), 7B (1.27.0) e 7C (1.28.0) concluídas em 23/12/2026; 7D sem execução.** A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; depois vem a revisão da interface, e os demais seguem na ordem das tabelas.
+Planejada em 17/12/2026. **7A (1.26.0), 7B (1.27.0) e 7C (1.28.0) e 7D (1.29.0 e 1.30.0) concluídas em 23/12/2026, menos o nowcast da China.** A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; depois vem a revisão da interface, e os demais seguem na ordem das tabelas.
 
 ### 7A — Câmbio
 
@@ -219,6 +219,19 @@ Revisão pedida em 17/12/2026: a aba principal mistura a casa, a base e os saté
 
 ### 7D — Pendências dos satélites
 
+**Feita na 1.29.0 e na 1.30.0**, menos o nowcast da China:
+
+| Item | Resultado | ADR |
+|---|---|---|
+| 7.13 a 7.15 | Satélites de alimentos, administrados e serviços, com sugestões para `DLA_CPIN` e `DLA_CPIX`. Passam no critério; nos administrados, sem diferença significativa | [0067](https://gabrielrega.github.io/fpas-qpm/docs/adr/0067-satelites-de-precos-por-grupo/) |
+| 7.16 e 7.17 | Bandeira tarifária na energia elétrica, preço de produtor no mês em curso e defasagem contra a paridade de importação | [0068](https://gabrielrega.github.io/fpas-qpm/docs/adr/0068-bandeiras-e-preco-de-produtor/) |
+| 7.18 | Função de produção no hiato, modelo de fatores no nowcast do PIB, arrecadação pela elasticidade e IPP no lugar do IPA por estágio | [0069](https://gabrielrega.github.io/fpas-qpm/docs/adr/0069-funcao-de-producao-no-hiato/), [0070](https://gabrielrega.github.io/fpas-qpm/docs/adr/0070-modelo-de-fatores-no-nowcast/), [0071](https://gabrielrega.github.io/fpas-qpm/docs/adr/0071-arrecadacao-e-precos-ao-produtor/) |
+| 7.19 | Dados brutos de cada vintage recuperáveis pelo histórico do git | [0072](https://gabrielrega.github.io/fpas-qpm/docs/adr/0072-vintages-dos-dados-brutos/) |
+
+**Pendente:** nowcast da China. Falta uma série mensal pública de atividade: as fontes tentadas (NBS, Banco Mundial, FMI e DBnomics) não eram acessíveis no ambiente de trabalho.
+
+O plano original, para registro:
+
 | Item | O que fazer | Dados públicos | QPM | Depende de |
 |---|---|---|---|---|
 | 7.13 Alimentos | Satélite de alimentação no domicílio com as commodities agrícolas em reais (o único que bateu o AR(1) na Fase 2) e o LSPA do satélite de safra | IC-Br agro, LSPA, IPCA por grupo | `DLA_CPIN` (sugestão) | satélites de commodities e safra (feitos) |
@@ -229,7 +242,7 @@ Revisão pedida em 17/12/2026: a aba principal mistura a casa, a base e os saté
 | 7.18 Atividade e hiato | Função de produção no conjunto do hiato; modelo de fatores próprio no nowcast do PIB; nowcast da China; IPA por estágio; receita pela elasticidade ao PIB nominal nas contas fiscais | IBGE, Ipea (estoque de capital), BCB, RTN | — | — |
 | 7.19 Fundação | Guardar as vintages completas dos dados brutos (pendência da Fase 0) | — | — | — |
 
-Ordem: ~~7.1 a 7.12~~ (feitos) → 7.13 a 7.19, conforme os dados aparecerem. Cada item segue "Como cada item fica pronto", abaixo.
+Ordem: ~~7.1 a 7.19~~ (feitos, menos o nowcast da China). Cada item segue "Como cada item fica pronto", abaixo.
 
 ## Como cada item fica pronto
 

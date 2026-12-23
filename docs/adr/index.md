@@ -74,6 +74,10 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0066](0066-regra-de-taylor-calibrada.md) | Regra de Taylor: estimada no teste, calibrada no modelo | 2026-12-23 | Aceita |
 | [0067](0067-satelites-de-precos-por-grupo.md) | Satélites de preços por grupo do IPCA: alimentos, administrados e serviços | 2026-12-23 | Aceita |
 | [0068](0068-bandeiras-e-preco-de-produtor.md) | Bandeiras tarifárias e preço de produtor nos satélites de energia (substitui em parte o 0057) | 2026-12-23 | Aceita |
+| [0069](0069-funcao-de-producao-no-hiato.md) | Função de produção no conjunto do hiato | 2026-12-23 | Aceita |
+| [0070](0070-modelo-de-fatores-no-nowcast.md) | Modelo de fatores no nowcast do PIB | 2026-12-23 | Aceita |
+| [0071](0071-arrecadacao-e-precos-ao-produtor.md) | Arrecadação pela elasticidade ao PIB nominal e IPP por categoria | 2026-12-23 | Aceita |
+| [0072](0072-vintages-dos-dados-brutos.md) | Vintages dos dados brutos pelo histórico do git | 2026-12-23 | Aceita |
 
 ## Como escrever um ADR novo
 

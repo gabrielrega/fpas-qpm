@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.30.0 — 2026-12-23
+
+Fase 7D concluída, menos o nowcast da China (itens 7.18 e 7.19). O modelo e a base não mudam.
+
+- **Hiato** (ADR 0069): função de produção como sexta medida, com capital por inventário perpétuo.
+- **Nowcast do PIB** (ADR 0070): modelo de fatores de frequência mista, que concorre à preferência. Com 1 mês de informação, RMSE de 0,64 contra 0,69 da melhor bridge; passa a ser o preferido no 2026T4.
+- **Contas fiscais** (ADR 0071): arrecadação federal pela elasticidade ao PIB nominal (1,11), em R$ bilhões e % do PIB, sem efeito no primário.
+- **Commodities e IGPs** (ADR 0071): preços ao produtor do IBGE por categoria, no lugar do IPA por estágio.
+- **Dados brutos** (ADR 0072): `brutos.json` em cada vintage e `python -m fpas.brutos` para recuperar as séries como eram.
+
 ## 1.29.0 — 2026-12-23
 
 Fase 7D, preços e energia (itens 7.13 a 7.17). O modelo e a base não mudam.

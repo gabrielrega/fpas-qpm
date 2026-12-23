@@ -44,7 +44,7 @@ def vintage_recente(raiz=RAIZ):
     return vs[-1]
 
 
-def editar(F, av, vint, ficha):
+def editar(F, av, vint, ficha, fontes=None, avisos=None):
     """Monta a edição.
 
     Parameters
@@ -57,6 +57,10 @@ def editar(F, av, vint, ficha):
         Nome da vintage.
     ficha : dict
         Ficha do satélite.
+    fontes : dict, optional
+        Fontes do capital e da ocupação.
+    avisos : list of str, optional
+        Avisos da edição.
 
     Returns
     -------
@@ -65,7 +69,7 @@ def editar(F, av, vint, ficha):
     """
     ult = F.index[-1]
     ul = F.iloc[-6:]
-    lin = [[hm.MEDIDAS[k]] + [float(ul[k][q]) for q in ul.index] for k in hm.MEDIDAS]
+    lin = [[hm.MEDIDAS[k]] + [float(ul[k][q]) for q in ul.index] for k in F]
     lin += [["Mínimo"] + [float(ul.loc[q].min()) for q in ul.index], ["Mediana"] + [float(ul.loc[q].median()) for q in ul.index],
             ["Máximo"] + [float(ul.loc[q].max()) for q in ul.index]]
     tab = fs.tabela("Hiato do produto por medida", ["Medida"] + [str(q) for q in ul.index], lin,
@@ -82,12 +86,12 @@ def editar(F, av, vint, ficha):
                            "na hora com os alvos já conhecidos em cada origem; sem origens ou alvos em 2020–21.")
     h = F.loc[F.index >= pd.Period("2015Q1", freq="Q")]
     xs = [str(x) for x in h.index]
-    cores = {"qpm": "#1f3a5f", "qpm_mv": "#2f6fa8", "hp": "#9aa0a3", "nuci": "#c2571a", "desemprego": "#3c8d5a"}
+    cores = {"qpm": "#1f3a5f", "qpm_mv": "#2f6fa8", "hp": "#9aa0a3", "nuci": "#c2571a", "desemprego": "#3c8d5a", "funcao": "#7d5fb0"}
     series = [{"nome": hm.MEDIDAS[k], "valores": [round(float(v), 2) for v in h[k]], "cor": cores[k],
-               **({} if k == "qpm" else {"estilo": "tracejado"})} for k in hm.MEDIDAS]
+               **({} if k == "qpm" else {"estilo": "tracejado"})} for k in F]
     series.append({"nome": "faixa", "valores": [None] * len(h), "inferior": [round(float(v), 2) for v in h.min(axis=1)],
                    "superior": [round(float(v), 2) for v in h.max(axis=1)], "cor": "#d9dde0"})
-    g = fs.grafico("Hiato do produto: cinco medidas", xs, series, "%", chave="medidas")
+    g = fs.grafico("Hiato do produto por medida", xs, series, "%", chave="medidas")
     u = F.loc[ult]
     resumo = [f"Hiato do {ult}: QPM {_br(u['qpm'])}%; faixa de {_br(u.min())}% ({hm.MEDIDAS[u.idxmin()]}) a {_br(u.max())}% "
               f"({hm.MEDIDAS[u.idxmax()]}); mediana {_br(u.median())}%",
@@ -95,8 +99,8 @@ def editar(F, av, vint, ficha):
               f"{_br(u['qpm'] - u.median())} p.p. da mediana",
               f"Revisão RMS do hiato do QPM entre a hora e a amostra toda: {_br(q[4], 2, False)} p.p."]
     return fs.edicao(ficha, vint, "independente", {"vintage": vint}, resumo, [tab, tab_r], [g], avaliacao, [],
-                     {"vintage": {"ultimo": str(ult), "n": len(F), "hash": vint}}, {"Base do QPM": f"vintages/{vint}/base.csv"}, [],
-                     {"ultimo": str(ult), "medidas": {k: [round(float(v), 3) for v in F[k].iloc[-12:]] for k in hm.MEDIDAS},
+                     {"vintage": {"ultimo": str(ult), "n": len(F), "hash": vint}}, {"Base do QPM": f"vintages/{vint}/base.csv", **(fontes or {})}, avisos or [],
+                     {"ultimo": str(ult), "medidas": {k: [round(float(v), 3) for v in F[k].iloc[-12:]] for k in F},
                       "trimestres": [str(x) for x in F.index[-12:]], "avaliacao": av["tabela"]},
                      origem=f"vintage {vint}")
 
@@ -120,7 +124,13 @@ def main(argv=None):
     v = vintage_recente()
     b = hm.ler_base(v / "base.csv")
     sol = motor.resolver(motor.ler_modelo())
-    fs.gravar(PASTA_SAT, editar(hm.medidas(b, sol), hm.avaliar(b, sol), v.name, ficha), a.forcar, a.saida)
+    fontes, avisos = {}, []
+    try:
+        fp, fontes = hm.fatores()
+        b = b.join(fp)
+    except Exception as e:  # noqa: BLE001 — as outras medidas só dependem da vintage
+        avisos.append(f"Função de produção de fora: dados indisponíveis ({e}).")
+    fs.gravar(PASTA_SAT, editar(hm.medidas(b, sol), hm.avaliar(b, sol), v.name, ficha, fontes, avisos), a.forcar, a.saida)
     return 0
 
 

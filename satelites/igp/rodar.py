@@ -107,6 +107,10 @@ def editar(R, D, ficha, modo, casa_nome=None):
                       round(100 * (usd.iloc[-1] / usd.iloc[-13] - 1), 1), round(100 * (usd.iloc[-1] / usd.iloc[-4] - 1), 1)])
     tab_c = fs.tabela("Commodities (IC-Br)", ["Índice", "Nível (reais)", "12 meses em reais (%)", "12 meses em dólares (%)", "3 meses em dólares (%)"],
                       lin_c, "Em dólares: índice em reais dividido pela PTAX média do mês.", 1, "commodities")
+    pp = D.get("ipp")
+    tab_i = [fs.tabela("Preços ao produtor por categoria (IPP)", ["Categoria", f"{pp.index[-1]} (%)", "3 meses (%)", "12 meses (%)"], im.tabela_ipp(pp),
+                       "IBGE, porta da fábrica, sem impostos e fretes; não dessazonalizado. Acompanhamento: não melhora a previsão dos bens industriais do IPCA.",
+                       2, "ipp")] if pp is not None else []
     av = R["aval"]
     status = "passa" if av["ponte"] is not None and av["ponte"] < av["passeio"] else "nao_passa"
     avaliacao = fav.resumo(ficha["criterio"], status,
@@ -145,7 +149,7 @@ def editar(R, D, ficha, modo, casa_nome=None):
         avisos.append("Focus indisponível: câmbio parado e IPCA dos últimos 12 meses.")
     chave = {"mes": origem, "focus": str(foc["Data"].max()) if len(foc) else None, "casa": casa_nome}
     return fs.edicao(
-        ficha, f"{o.year}-{o.month:02d}", modo, chave, resumo, [tab_a, tab_m, tab_c, tab_p], [g1, g2], avaliacao, [],
+        ficha, f"{o.year}-{o.month:02d}", modo, chave, resumo, [tab_a, tab_m, tab_c, *tab_i, tab_p], [g1, g2], avaliacao, [],
         fdados.informacao(D["series"]), {k: str(v) for k, v in D["fontes"].items()}, avisos,
         {"meses": [str(m) for m in meses], "igpm": [round(float(v), 3) for v in pr], "anual": {str(a): v for a, v, _ in lin_a},
          "ponte": R["p"], "avaliacao": av},

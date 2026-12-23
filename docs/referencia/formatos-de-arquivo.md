@@ -10,6 +10,7 @@
 | `borda.csv` | Desde a 1.15.0, quando há: borda irregular, os trimestres depois do último com PIB com o que já saiu deles (`qpm.dados.borda`), nas unidades do modelo, 6 casas |
 | `hash.txt` | Assinatura: base, borda, satélites lidos pela rodada (desde a 1.19.0) e código do modelo sem documentação (`qpm.rodada.assinatura`) |
 | `assinaturas.json` | Desde a 1.19.0: hash de cada componente da assinatura, `dados`, `satelites` e `codigo` (`qpm.rodada.partes_da_assinatura`) |
+| `brutos.json` | Desde a 1.30.0: identificador git de cada arquivo de `dados/cache` na hora da vintage; `python -m fpas.brutos <vintage> --saida DIR` devolve os dados (`fpas.brutos`) |
 | `estado.json` | Tudo o que o painel e o congelamento usam (abaixo) |
 
 Campos principais de `estado.json`:

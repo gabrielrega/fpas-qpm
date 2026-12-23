@@ -15,6 +15,9 @@ IGP-M: ponte mensal por MQO desde 2005 (sem 2020–21) com o IGP-M do mês anter
 IC-Br em reais no mês e no anterior e o IPCA do mês. Projeção com o IC-Br em dólares parado
 (passeio aleatório nos preços das commodities) e o câmbio e o IPCA das medianas do Focus (modo
 independente) ou da projeção da casa (condicionado).
+
+Preços ao produtor: IPP do IBGE por categoria econômica (bens intermediários, de capital e de consumo),
+no lugar do IPA por estágio, que a FGV não publica em série aberta. É acompanhamento (ADR 0071).
 """
 
 [[variaveis]]
@@ -37,4 +40,5 @@ descricao = "câmbio e IPCA da projeção da casa no lugar das medianas do Focus
 
 [fontes]
 "BCB SGS" = "IGP-M (189), IPA-DI (225), IC-Br em reais (27574 a 27577) e em dólares (29042), IPCA (433), PTAX (3698)"
+"IBGE SIDRA" = "IPP por grandes categorias econômicas (6904)"
 "BCB Focus" = "medianas anuais de IGP-M, IPCA e câmbio de fim de ano; IGP-M esperado em 12 meses (comparação)"

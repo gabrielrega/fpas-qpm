@@ -1,16 +1,16 @@
 # Conjunto de estimativas do hiato
 
-<span class='sub'>Edição 2026-12-23-5 · independente · vintage 2026-12-23-5 · gerada em 2026-12-23 19:37 UTC</span>
+<span class='sub'>Edição 2026-12-23-5 · independente · vintage 2026-12-23-5 · gerada em 2026-12-23 21:00 UTC</span>
 
 > O hiato do filtro do QPM está coerente com outras medidas?
 
 ## Destaques
 
-- Hiato do 2026Q3: QPM +0,5%; faixa de −1,2% (Filtro HP) a +1,9% (QPM multivariado); mediana +0,5%
+- Hiato do 2026Q3: QPM +0,5%; faixa de −1,2% (Filtro HP) a +1,9% (QPM multivariado); mediana +0,4%
 - O QPM está dentro da faixa e +0,0 p.p. da mediana
 - Revisão RMS do hiato do QPM entre a hora e a amostra toda: 1,47 p.p.
 
-![Hiato do produto: cinco medidas](grafico-1.png)
+![Hiato do produto por medida](grafico-1.png)
 
 ## Resultados
 
@@ -23,8 +23,9 @@
 | Filtro HP | 0,48 | 0,55 | -0,05 | 0,25 | -0,14 | -1,25 |
 | Utilização da capacidade | 1,05 | 0,73 | 0,20 | 0,56 | 0,95 | 0,95 |
 | Desemprego (Okun) | 0,51 | 0,19 | -0,09 | -0,33 | -0,49 | -0,81 |
+| Função de produção | 1,57 | 1,74 | 1,26 | 1,67 | 1,39 | 0,39 |
 | Mínimo | 0,48 | 0,19 | -0,09 | -0,33 | -0,49 | -1,25 |
-| Mediana | 1,05 | 0,73 | 0,20 | 0,56 | 0,95 | 0,48 |
+| Mediana | 1,25 | 1,19 | 0,70 | 1,09 | 1,16 | 0,44 |
 | Máximo | 2,49 | 2,64 | 2,16 | 2,68 | 2,64 | 1,89 |
 
 *%, com a base da vintage 2026-12-23-5. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.*
@@ -38,6 +39,7 @@
 | Filtro HP | 2,12 | 0,42 |
 | Utilização da capacidade | 0,99 | 0,86 |
 | Desemprego (Okun) | 1,78 | 0,49 |
+| Função de produção | 2,08 | 0,72 |
 
 *Medida calculada só com os dados até cada origem desde 2010Q4 contra a calculada com a amostra toda.*
 
@@ -54,16 +56,20 @@
 | Filtro HP | 2,00 | 1,84 | 0,41 | 45,00 |
 | Utilização da capacidade | 1,85 | 1,84 | 0,92 | 45,00 |
 | Desemprego (Okun) | 2,26 | 1,84 | 0,26 | 45,00 |
+| Função de produção | 2,04 | 1,84 | 0,52 | 45,00 |
 
 *Núcleo em 12 meses aproximado pela média de 4 trimestres da variação anualizada; regressão do alvo no hiato na hora com os alvos já conhecidos em cada origem; sem origens ou alvos em 2020–21.*
 
 ## Método
 
-Cinco medidas do hiato do produto (%), com a base da vintage mais recente do QPM: o filtro do QPM
+Seis medidas do hiato do produto (%), com a base da vintage mais recente do QPM: o filtro do QPM
 (observáveis de produção); o mesmo filtro com desemprego e utilização da capacidade observados
 (multivariado, ADR 0012); o filtro HP (λ = 1.600) no log do PIB; a utilização da capacidade (NUCI
 da FGV) menos a média; e a desocupação menos a tendência HP (Okun). As duas últimas vão para a
-escala do hiato pela regressão no hiato HP. O painel mostra a faixa entre a menor e a maior.
+escala do hiato pela regressão no hiato HP. A sexta é a função de produção (ADR 0069): capital por
+inventário perpétuo da FBCF em volume (depreciação de 5% ao ano, participação de 0,4), utilização da
+capacidade, força de trabalho e desocupação, com a produtividade, a força de trabalho e a desocupação
+em tendências HP e a utilização na média. O painel mostra a faixa entre a menor e a maior.
 
 Avaliação: em cada origem desde 2010T4, cada medida é calculada só com os dados até ali (na hora)
 e prevê a variação do núcleo da inflação nos 4 trimestres seguintes por uma regressão estimada com
@@ -73,6 +79,9 @@ final.
 ## Fontes
 
 - **Base do QPM**: vintages/2026-12-23-5/base.csv
+- **FBCF**: BCB SGS 22113
+- **PIB**: BCB SGS 22109
+- **Ocupados**: BCB SGS 24379
 
 ## Conjunto de informação
 
