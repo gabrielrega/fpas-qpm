@@ -8,7 +8,7 @@
  "chave": {
   "ultimo": "2026-12-23"
  },
- "gerado_em": "2026-12-23T21:57:22+00:00",
+ "gerado_em": "2026-12-23T22:15:58+00:00",
  "resumo": [
   "No trimestre, o real variou −8,79% (+ = apreciação): −5,46 p.p. de choques globais, −1,91 p.p. de domésticos e −1,41 p.p. de drift",
   "Risco doméstico: −1,33 p.p. no real e +0,11 p.p. no juro de 10 anos",
@@ -2263,7 +2263,7 @@
  "fontes": {
   "PTAX": "BCB SGS 1",
   "Treasury 10 anos": "FRED DGS10 (API)",
-  "Juro 10 anos Brasil": "Tesouro Direto (prefixados), cópia local até 22/12/2026 (download falhou: <urlopen error [Errno 110] Connection timed out>)",
+  "Juro 10 anos Brasil": "Tesouro Direto (prefixados)",
   "S&P 500": "Yahoo Finance ^GSPC",
   "Ibovespa": "Yahoo Finance ^BVSP",
   "BZ=F": "Yahoo Finance BZ=F",
@@ -2292,8 +2292,8 @@
   "FRED DGS1": "FRED DGS1 (API)",
   "FRED DGS2": "FRED DGS2 (API)",
   "FRED DGS3": "FRED DGS3 (API)",
-  "Ipeadata FUNCEX12_TTR12": "Ipeadata FUNCEX12_TTR12, cópia local até 01/09/2026 (download falhou: falha ao baixar https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='FUNCEX12_TTR12'): <urlopen error timed out>)",
-  "Tesouro Direto": "Tesouro Direto (Tesouro Transparente), taxas de compra, cópia local até 22/12/2026 (download falhou: falha ao baixar https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv: <urlopen error [Errno 110] Connection timed out>)"
+  "Ipeadata FUNCEX12_TTR12": "Ipeadata FUNCEX12_TTR12",
+  "Tesouro Direto": "Tesouro Direto (Tesouro Transparente), taxas de compra"
  },
  "avisos": [],
  "dados": {
@@ -2399,7 +2399,7 @@
     "total": 0.2504
    }
   },
-  "vintage": "2026-12-23-8",
+  "vintage": "2026-12-23-11",
   "aceitacao": 0.28192839018889204,
   "validacao": [
    [

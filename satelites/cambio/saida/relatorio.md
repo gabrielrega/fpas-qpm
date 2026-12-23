@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-23 21:57 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-23 22:15 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
@@ -188,7 +188,7 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 
 - **PTAX**: BCB SGS 1
 - **Treasury 10 anos**: FRED DGS10 (API)
-- **Juro 10 anos Brasil**: Tesouro Direto (prefixados), cópia local até 22/12/2026 (download falhou: <urlopen error [Errno 110] Connection timed out>)
+- **Juro 10 anos Brasil**: Tesouro Direto (prefixados)
 - **S&P 500**: Yahoo Finance ^GSPC
 - **Ibovespa**: Yahoo Finance ^BVSP
 - **BZ=F**: Yahoo Finance BZ=F
@@ -217,8 +217,8 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 - **FRED DGS1**: FRED DGS1 (API)
 - **FRED DGS2**: FRED DGS2 (API)
 - **FRED DGS3**: FRED DGS3 (API)
-- **Ipeadata FUNCEX12_TTR12**: Ipeadata FUNCEX12_TTR12, cópia local até 01/09/2026 (download falhou: falha ao baixar https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='FUNCEX12_TTR12'): <urlopen error timed out>)
-- **Tesouro Direto**: Tesouro Direto (Tesouro Transparente), taxas de compra, cópia local até 22/12/2026 (download falhou: falha ao baixar https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv: <urlopen error [Errno 110] Connection timed out>)
+- **Ipeadata FUNCEX12_TTR12**: Ipeadata FUNCEX12_TTR12
+- **Tesouro Direto**: Tesouro Direto (Tesouro Transparente), taxas de compra
 
 ## Conjunto de informação
 
