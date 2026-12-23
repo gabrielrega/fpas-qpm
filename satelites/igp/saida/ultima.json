@@ -10,7 +10,7 @@
   "focus": "2026-12-18",
   "casa": null
  },
- "gerado_em": "2026-12-23T21:38:56+00:00",
+ "gerado_em": "2026-12-23T21:52:53+00:00",
  "resumo": [
   "IGP-M de 1,24% em 11/2026, 6,26% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares",
   "IGP-M de 7,48% em 2026 (Focus 6,77%)",
@@ -759,7 +759,7 @@
   "ipca": "BCB SGS 433",
   "ptax": "BCB SGS 3698",
   "focus": "BCB Focus (Olinda), 2026-12-18",
-  "IPP por categoria": "IBGE SIDRA 6904"
+  "IPP por categoria": "IBGE SIDRA 6904, cópia local até 202610 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/6904/n1/all/v/10008/p/all/c543/33586,33585,33583,33580,33579: HTTP Error 403: Forbidden)"
  },
  "avisos": [],
  "dados": {

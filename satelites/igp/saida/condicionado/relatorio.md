@@ -1,6 +1,6 @@
 # Commodities e IGPs
 
-<span class='sub'>Edição 2026-11 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · IGP-M até 11/2026 · gerada em 2026-12-23 21:39 UTC</span>
+<span class='sub'>Edição 2026-11 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · IGP-M até 11/2026 · gerada em 2026-12-23 21:53 UTC</span>
 
 > Para onde vão as commodities e o IGP-M, que indexa aluguéis e contratos?
 
@@ -126,7 +126,7 @@ no lugar do IPA por estágio, que a FGV não publica em série aberta. É acompa
 - **ipca**: BCB SGS 433
 - **ptax**: BCB SGS 3698
 - **focus**: BCB Focus (Olinda), 2026-12-18
-- **IPP por categoria**: IBGE SIDRA 6904
+- **IPP por categoria**: IBGE SIDRA 6904, cópia local até 202610 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/6904/n1/all/v/10008/p/all/c543/33586,33585,33583,33580,33579: HTTP Error 403: Forbidden)
 
 ## Conjunto de informação
 
