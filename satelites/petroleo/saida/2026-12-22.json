@@ -1,0 +1,301 @@
+{
+ "satelite": "petroleo",
+ "nome": "Petróleo",
+ "edicao": "2026-12-22",
+ "modo": "independente",
+ "casa": null,
+ "origem": "Brent até 22/12/2026",
+ "chave": {
+  "steo": "03/12/2026",
+  "brent": "2026-12-22"
+ },
+ "gerado_em": "2026-12-23T19:16:30+00:00",
+ "resumo": [
+  "Brent de 93,05 US$/barril em 22/12/2026; média de 104,4 no 2026Q4",
+  "STEO de 03/12/2026: 77,0 US$/barril no 2027Q4 (faixa de 90% de 44,8 a 132,2)"
+ ],
+ "tabelas": [
+  {
+   "chave": "brent",
+   "titulo": "Brent: premissa e cenários",
+   "colunas": [
+    "Trimestre",
+    "Baixo",
+    "Base (STEO)",
+    "Alto",
+    "Composição"
+   ],
+   "linhas": [
+    [
+     "2026Q4",
+     89.27840941076568,
+     104.35582658887006,
+     121.97953138861732,
+     "59 dias observados, 1 meses do STEO"
+    ],
+    [
+     "2027Q1",
+     70.21118402768131,
+     92.0,
+     120.55059485484536,
+     "0 dias observados, 3 meses do STEO"
+    ],
+    [
+     "2027Q2",
+     60.50034199909629,
+     88.66666666666667,
+     129.9460055596911,
+     "0 dias observados, 3 meses do STEO"
+    ],
+    [
+     "2027Q3",
+     51.97174726840564,
+     83.0,
+     132.55278804505232,
+     "0 dias observados, 3 meses do STEO"
+    ],
+    [
+     "2027Q4",
+     44.84640807157464,
+     77.0,
+     132.2067977113651,
+     "0 dias observados, 3 meses do STEO"
+    ]
+   ],
+   "nota": "US$/barril, média do trimestre. STEO de 03/12/2026. Faixa de 90% com σ = 16,4% por trimestre.",
+   "decimais": 1
+  }
+ ],
+ "graficos": [
+  {
+   "chave": "brent",
+   "titulo": "Brent: histórico e premissa",
+   "x": [
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3",
+    "2026Q4",
+    "2027Q1",
+    "2027Q2",
+    "2027Q3",
+    "2027Q4"
+   ],
+   "series": [
+    {
+     "nome": "observado",
+     "valores": [
+      84.01,
+      82.92,
+      84.68,
+      80.01,
+      74.66,
+      75.87,
+      68.07,
+      69.03,
+      63.65,
+      80.72,
+      102.63,
+      96.3,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nome": "STEO",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      96.3,
+      104.36,
+      92.0,
+      88.67,
+      83.0,
+      77.0
+     ],
+     "cor": "#c2571a",
+     "inferior": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      89.28,
+      70.21,
+      60.5,
+      51.97,
+      44.85
+     ],
+     "superior": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      121.98,
+      120.55,
+      129.95,
+      132.55,
+      132.21
+     ]
+    }
+   ],
+   "unidade": "US$/barril",
+   "nota": "Faixa de 90%."
+  }
+ ],
+ "avaliacao": {
+  "status": "premissa",
+  "aprovado": null,
+  "criterio": "premissa oficial (EIA); sem avaliação fora da amostra",
+  "tabela": {
+   "titulo": "Avaliação fora da amostra",
+   "colunas": [
+    "Fonte"
+   ],
+   "linhas": [],
+   "nota": "Premissa da EIA; cenários pela volatilidade histórica.",
+   "unidade": "—"
+  }
+ },
+ "sugestoes": [
+  {
+   "var": "L_POIL",
+   "trimestre": "2026Q4",
+   "valor": 104.3558,
+   "fonte": "satélite de petróleo, STEO de 03/12/2026",
+   "meses": "59 dias observados e 1 meses do STEO",
+   "detalhe": "59 dias observados e 1 meses do STEO",
+   "banda": [
+    89.2784,
+    121.9795
+   ]
+  },
+  {
+   "var": "L_POIL",
+   "trimestre": "2027Q1",
+   "valor": 92.0,
+   "fonte": "satélite de petróleo, STEO de 03/12/2026",
+   "meses": "0 dias observados e 3 meses do STEO",
+   "detalhe": "0 dias observados e 3 meses do STEO",
+   "banda": [
+    70.2112,
+    120.5506
+   ]
+  },
+  {
+   "var": "L_POIL",
+   "trimestre": "2027Q2",
+   "valor": 88.6667,
+   "fonte": "satélite de petróleo, STEO de 03/12/2026",
+   "meses": "0 dias observados e 3 meses do STEO",
+   "detalhe": "0 dias observados e 3 meses do STEO",
+   "banda": [
+    60.5003,
+    129.946
+   ]
+  },
+  {
+   "var": "L_POIL",
+   "trimestre": "2027Q3",
+   "valor": 83.0,
+   "fonte": "satélite de petróleo, STEO de 03/12/2026",
+   "meses": "0 dias observados e 3 meses do STEO",
+   "detalhe": "0 dias observados e 3 meses do STEO",
+   "banda": [
+    51.9717,
+    132.5528
+   ]
+  },
+  {
+   "var": "L_POIL",
+   "trimestre": "2027Q4",
+   "valor": 77.0,
+   "fonte": "satélite de petróleo, STEO de 03/12/2026",
+   "meses": "0 dias observados e 3 meses do STEO",
+   "detalhe": "0 dias observados e 3 meses do STEO",
+   "banda": [
+    44.8464,
+    132.2068
+   ]
+  }
+ ],
+ "informacao": {
+  "brent_diario": {
+   "ultimo": "2026-12-22",
+   "n": 9157,
+   "hash": "b8b889d0af70"
+  }
+ },
+ "fontes": {
+  "STEO": "EIA, Short-Term Energy Outlook",
+  "Brent diário": "EIA, Brent spot (RBRTE)"
+ },
+ "avisos": [],
+ "dados": {
+  "steo": "03/12/2026",
+  "trimestres": [
+   "2026Q4",
+   "2027Q1",
+   "2027Q2",
+   "2027Q3",
+   "2027Q4"
+  ],
+  "baixo": [
+   89.278,
+   70.211,
+   60.5,
+   51.972,
+   44.846
+  ],
+  "base": [
+   104.356,
+   92.0,
+   88.667,
+   83.0,
+   77.0
+  ],
+  "alto": [
+   121.98,
+   120.551,
+   129.946,
+   132.553,
+   132.207
+  ],
+  "sigma": 0.1643
+ }
+}

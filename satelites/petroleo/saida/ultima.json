@@ -1,17 +1,17 @@
 {
  "satelite": "petroleo",
  "nome": "Petróleo",
- "edicao": "2026-12-15",
+ "edicao": "2026-12-22",
  "modo": "independente",
  "casa": null,
- "origem": "Brent até 15/12/2026",
+ "origem": "Brent até 22/12/2026",
  "chave": {
   "steo": "03/12/2026",
-  "brent": "2026-12-15"
+  "brent": "2026-12-22"
  },
- "gerado_em": "2026-12-23T15:59:12+00:00",
+ "gerado_em": "2026-12-23T19:16:30+00:00",
  "resumo": [
-  "Brent de 83,33 US$/barril em 15/12/2026; média de 104,7 no 2026Q4",
+  "Brent de 93,05 US$/barril em 22/12/2026; média de 104,4 no 2026Q4",
   "STEO de 03/12/2026: 77,0 US$/barril no 2027Q4 (faixa de 90% de 44,8 a 132,2)"
  ],
  "tabelas": [
@@ -28,37 +28,37 @@
    "linhas": [
     [
      "2026Q4",
-     89.53977537053024,
-     104.66843528452223,
-     122.3532368667963,
-     "54 dias observados, 1 meses do STEO"
+     89.27840941076568,
+     104.35582658887006,
+     121.97953138861732,
+     "59 dias observados, 1 meses do STEO"
     ],
     [
      "2027Q1",
-     70.20293156721782,
+     70.21118402768131,
      92.0,
-     120.56476575904667,
+     120.55059485484536,
      "0 dias observados, 3 meses do STEO"
     ],
     [
      "2027Q2",
-     60.49028567154605,
+     60.50034199909629,
      88.66666666666667,
-     129.96760869118975,
+     129.9460055596911,
      "0 dias observados, 3 meses do STEO"
     ],
     [
      "2027Q3",
-     51.96116725017821,
+     51.97174726840564,
      83.0,
-     132.5797776410878,
+     132.55278804505232,
      "0 dias observados, 3 meses do STEO"
     ],
     [
      "2027Q4",
-     44.83586640461048,
+     44.84640807157464,
      77.0,
-     132.2378817550924,
+     132.2067977113651,
      "0 dias observados, 3 meses do STEO"
     ]
    ],
@@ -127,7 +127,7 @@
       null,
       null,
       96.3,
-      104.67,
+      104.36,
       92.0,
       88.67,
       83.0,
@@ -147,11 +147,11 @@
       null,
       null,
       null,
-      89.54,
-      70.2,
-      60.49,
-      51.96,
-      44.84
+      89.28,
+      70.21,
+      60.5,
+      51.97,
+      44.85
      ],
      "superior": [
       null,
@@ -166,11 +166,11 @@
       null,
       null,
       null,
-      122.35,
-      120.56,
-      129.97,
-      132.58,
-      132.24
+      121.98,
+      120.55,
+      129.95,
+      132.55,
+      132.21
      ]
     }
    ],
@@ -196,13 +196,13 @@
   {
    "var": "L_POIL",
    "trimestre": "2026Q4",
-   "valor": 104.6684,
+   "valor": 104.3558,
    "fonte": "satélite de petróleo, STEO de 03/12/2026",
-   "meses": "54 dias observados e 1 meses do STEO",
-   "detalhe": "54 dias observados e 1 meses do STEO",
+   "meses": "59 dias observados e 1 meses do STEO",
+   "detalhe": "59 dias observados e 1 meses do STEO",
    "banda": [
-    89.5398,
-    122.3532
+    89.2784,
+    121.9795
    ]
   },
   {
@@ -213,8 +213,8 @@
    "meses": "0 dias observados e 3 meses do STEO",
    "detalhe": "0 dias observados e 3 meses do STEO",
    "banda": [
-    70.2029,
-    120.5648
+    70.2112,
+    120.5506
    ]
   },
   {
@@ -225,8 +225,8 @@
    "meses": "0 dias observados e 3 meses do STEO",
    "detalhe": "0 dias observados e 3 meses do STEO",
    "banda": [
-    60.4903,
-    129.9676
+    60.5003,
+    129.946
    ]
   },
   {
@@ -237,8 +237,8 @@
    "meses": "0 dias observados e 3 meses do STEO",
    "detalhe": "0 dias observados e 3 meses do STEO",
    "banda": [
-    51.9612,
-    132.5798
+    51.9717,
+    132.5528
    ]
   },
   {
@@ -249,16 +249,16 @@
    "meses": "0 dias observados e 3 meses do STEO",
    "detalhe": "0 dias observados e 3 meses do STEO",
    "banda": [
-    44.8359,
-    132.2379
+    44.8464,
+    132.2068
    ]
   }
  ],
  "informacao": {
   "brent_diario": {
-   "ultimo": "2026-12-15",
-   "n": 9152,
-   "hash": "1e6cf53e624a"
+   "ultimo": "2026-12-22",
+   "n": 9157,
+   "hash": "b8b889d0af70"
   }
  },
  "fontes": {
@@ -276,26 +276,26 @@
    "2027Q4"
   ],
   "baixo": [
-   89.54,
-   70.203,
-   60.49,
-   51.961,
-   44.836
+   89.278,
+   70.211,
+   60.5,
+   51.972,
+   44.846
   ],
   "base": [
-   104.668,
+   104.356,
    92.0,
    88.667,
    83.0,
    77.0
   ],
   "alto": [
-   122.353,
-   120.565,
-   129.968,
-   132.58,
-   132.238
+   121.98,
+   120.551,
+   129.946,
+   132.553,
+   132.207
   ],
-  "sigma": 0.1644
+  "sigma": 0.1643
  }
 }
