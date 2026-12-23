@@ -1,5 +1,13 @@
 [
  {
+  "edicao": "2026-12-23-13",
+  "arquivo": "2026-12-23-13.json",
+  "gerado_em": "2026-12-23T22:51:53+00:00",
+  "modo": "independente",
+  "status": "nao_passa",
+  "resumo": "Hiato do 2026Q3: QPM +0,5%; faixa de −1,2% (Filtro HP) a +1,9% (QPM multivariado); mediana +0,3%"
+ },
+ {
   "edicao": "2026-12-23-12",
   "arquivo": "2026-12-23-12.json",
   "gerado_em": "2026-12-23T22:34:10+00:00",
