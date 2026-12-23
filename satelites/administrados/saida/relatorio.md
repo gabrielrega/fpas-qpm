@@ -1,6 +1,6 @@
 # Administrados
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 21:33 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 21:36 UTC</span>
 
 > O que os reajustes já publicados dizem dos preços administrados?
 

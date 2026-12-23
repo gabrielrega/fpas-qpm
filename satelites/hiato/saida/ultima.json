@@ -1,14 +1,14 @@
 {
  "satelite": "hiato",
  "nome": "Conjunto de estimativas do hiato",
- "edicao": "2026-12-23-7",
+ "edicao": "2026-12-23-8",
  "modo": "independente",
  "casa": null,
- "origem": "vintage 2026-12-23-7",
+ "origem": "vintage 2026-12-23-8",
  "chave": {
-  "vintage": "2026-12-23-7"
+  "vintage": "2026-12-23-8"
  },
- "gerado_em": "2026-12-23T21:32:16+00:00",
+ "gerado_em": "2026-12-23T21:35:31+00:00",
  "resumo": [
   "Hiato do 2026Q3: QPM +0,5%; faixa de −1,2% (Filtro HP) a +1,9% (QPM multivariado); mediana +0,3%",
   "O QPM está dentro da faixa e +0,1 p.p. da mediana",
@@ -110,7 +110,7 @@
      1.8935553427761114
     ]
    ],
-   "nota": "%, com a base da vintage 2026-12-23-7. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.",
+   "nota": "%, com a base da vintage 2026-12-23-8. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.",
    "decimais": 2
   },
   {
@@ -756,11 +756,11 @@
   "vintage": {
    "ultimo": "2026Q3",
    "n": 91,
-   "hash": "2026-12-23-7"
+   "hash": "2026-12-23-8"
   }
  },
  "fontes": {
-  "Base do QPM": "vintages/2026-12-23-7/base.csv",
+  "Base do QPM": "vintages/2026-12-23-8/base.csv",
   "FBCF": "BCB SGS 22113",
   "PIB": "BCB SGS 22109",
   "Ocupados": "BCB SGS 24379",
