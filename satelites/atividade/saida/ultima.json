@@ -1,10 +1,10 @@
 {
  "satelite": "atividade",
  "nome": "Atividade de alta frequência",
- "edicao": "2026-12-20",
+ "edicao": "2026-12-21",
  "modo": "independente",
  "casa": null,
- "origem": "dados até 2026-12-20",
+ "origem": "dados até 2026-12-21",
  "chave": {
   "ibc": "2026-10",
   "diesel": "2026-10",
@@ -12,7 +12,7 @@
   "emplacamentos": "2026-11",
   "carga": "2026-12-20"
  },
- "gerado_em": "2026-12-22T19:41:29+00:00",
+ "gerado_em": "2026-12-23T15:14:31+00:00",
  "resumo": [
   "IBC-Br de 2026-11: +0,5% sobre o ano anterior (veículos e emplacamentos)",
   "IBC-Br do 2026Q4: −0,1% sobre o mesmo trimestre do ano anterior",
@@ -33,15 +33,15 @@
     [
      "2026-11",
      "veículos e emplacamentos",
-     0.5153080340850995,
-     -1.7663986423606646,
-     2.7970147105308634
+     0.5153080340851015,
+     -1.7663986423606626,
+     2.7970147105308656
     ],
     [
      "2026-12",
      "autorregressivo",
-     -0.1276970312724487,
-     -3.418520504969896,
+     -0.12769703127244802,
+     -3.4185205049698952,
      3.163126442424999
     ]
    ],
@@ -475,7 +475,7 @@
       8.95,
       7.79,
       8.41,
-      9.51
+      9.5
      ]
     }
    ],
@@ -579,9 +579,9 @@
    "hash": "3530c69d9021"
   },
   "carga_diaria": {
-   "ultimo": "2026-12-20",
-   "n": 9120,
-   "hash": "b0598b1bb7ba"
+   "ultimo": "2026-12-21",
+   "n": 9121,
+   "hash": "aabd840bc5ac"
   }
  },
  "fontes": {
@@ -599,15 +599,15 @@
     "mes": "2026-11",
     "h": 1,
     "modelo": "veículos e emplacamentos",
-    "ibc": 0.5153080340850995,
+    "ibc": 0.5153080340851015,
     "dp": 1.3870557303621667
    },
    {
     "mes": "2026-12",
     "h": 2,
     "modelo": "autorregressivo",
-    "ibc": -0.1276970312724487,
-    "dp": 2.000500591913342
+    "ibc": -0.12769703127244802,
+    "dp": 2.0005005919133416
    }
   ],
   "trimestre": {
