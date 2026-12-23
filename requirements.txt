@@ -7,3 +7,4 @@ statsmodels>=0.14
 markdown>=3.5
 matplotlib>=3.8
 yfinance>=0.2.50
+python-calamine>=0.3

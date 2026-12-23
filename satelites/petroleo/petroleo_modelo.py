@@ -39,7 +39,8 @@ def steo():
     """
     arq = fdados.CACHE / "steo_brent.csv"
     try:
-        d = pd.read_excel(io.BytesIO(fdados.baixar(URL_STEO, timeout=180)), sheet_name="2tab", header=None)
+        d = pd.read_excel(io.BytesIO(fdados.baixar(URL_STEO, timeout=180)), sheet_name="2tab", header=None,
+                          engine="calamine")
         anos = d.iloc[2, 2:].ffill()
         meses = d.iloc[3, 2:]
         lin = d[d.iloc[:, 0].astype(str).str.strip() == SERIE].iloc[0, 2:]

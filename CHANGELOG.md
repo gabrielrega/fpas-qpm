@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.27.1 — 2026-12-23
+
+Correção da leitura dos arquivos Excel da EIA no Actions.
+
+- Faltava no `requirements.txt` um leitor de Excel: o Brent diário (`RBRTEd.xls`) e o STEO (`STEO_m.xlsx`, satélite de petróleo) caíam sempre na cópia local. Entra o `python-calamine`, que lê os dois formatos, agora pedido explicitamente nas duas leituras.
+- `tests/test_leitura_excel.py`: o leitor está instalado e declarado, e toda leitura de Excel o usa.
+
 ## 1.27.0 — 2026-12-23
 
 Fase 7B concluída: interface por telas (ADR 0064). O modelo e as projeções não mudam.
