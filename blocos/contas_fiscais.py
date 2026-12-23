@@ -57,10 +57,12 @@ def _baixar_receita(tabela, hoje=None):
     for k in range(1, 5):       # o anexo sai cerca de um mês depois
         p = m - k
         try:
-            b = fdados.baixar(URL_RFB.format(ano=p.year, mes=MESES[p.month - 1]), tentativas=2, timeout=90, navegador=True)
+            b = fdados.baixar(URL_RFB.format(ano=p.year, mes=MESES[p.month - 1]), tentativas=2, timeout=60, navegador=True)
         except Exception as e:  # noqa: BLE001
             erro = e
-            continue
+            if getattr(e.__cause__, "code", None) == 404:       # mês ainda não publicado: tenta o anterior
+                continue
+            break
         x = _tabela_rfb(pd.read_excel(io.BytesIO(b), sheet_name=tabela, header=None, engine="calamine"))
         if tabela == "Tabela IV":       # ano calendário: o corrente só entra completo
             return pd.Series({pd.Timestamp(a, 12, 1): v / 1e3 for a, v in x.items() if a < p.year or p.month == 12})
