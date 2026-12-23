@@ -63,7 +63,8 @@ def brent_diario(com_fonte=False):
     from fpas.dados import com_copia
 
     def _ler():
-        d = pd.read_excel(io.BytesIO(_baixar(URL_BRENT, timeout=120)), sheet_name="Data 1", skiprows=2)
+        d = pd.read_excel(io.BytesIO(_baixar(URL_BRENT, timeout=120)), sheet_name="Data 1", skiprows=2,
+                          engine="calamine")
         d.columns = ["data", "valor"]
         return d.dropna().set_index("data")["valor"].astype(float)
     s, f = com_copia("brent_eia", _ler, "EIA, Brent spot (RBRTE)")
