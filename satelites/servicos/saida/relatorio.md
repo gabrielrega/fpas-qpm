@@ -1,6 +1,6 @@
 # Serviços e salários
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 20:39 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 20:48 UTC</span>
 
 > Quanto o mercado de trabalho, os salários e a inércia sustentam a inflação de serviços?
 

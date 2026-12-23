@@ -1,6 +1,6 @@
 # Combustíveis no Brasil
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 20:44 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 20:49 UTC</span>
 
 > Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao gás de botijão no IPCA?
 
