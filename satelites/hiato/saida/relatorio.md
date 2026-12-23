@@ -1,6 +1,6 @@
 # Conjunto de estimativas do hiato
 
-<span class='sub'>Edição 2026-12-23-10 · independente · vintage 2026-12-23-10 · gerada em 2026-12-23 21:58 UTC</span>
+<span class='sub'>Edição 2026-12-23-12 · independente · vintage 2026-12-23-12 · gerada em 2026-12-23 22:22 UTC</span>
 
 > O hiato do filtro do QPM está coerente com outras medidas?
 
@@ -28,7 +28,7 @@
 | Mediana | 1,25 | 1,19 | 0,70 | 1,09 | 1,12 | 0,35 |
 | Máximo | 2,49 | 2,64 | 2,16 | 2,68 | 2,64 | 1,89 |
 
-*%, com a base da vintage 2026-12-23-10. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.*
+*%, com a base da vintage 2026-12-23-12. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.*
 
 **Revisão das medidas**
 
@@ -78,11 +78,11 @@ final.
 
 ## Fontes
 
-- **Base do QPM**: vintages/2026-12-23-10/base.csv
+- **Base do QPM**: vintages/2026-12-23-12/base.csv
 - **FBCF**: BCB SGS 22113
 - **PIB**: BCB SGS 22109
 - **Ocupados**: BCB SGS 24379
-- **Capital**: Ipeadata DIMAC12_CF_ELC_TOT12, cópia local até 01/03/2026 (download falhou: falha ao baixar https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='DIMAC12_CF_ELC_TOT12'): <urlopen error timed out>)
+- **Capital**: Ipeadata DIMAC12_CF_ELC_TOT12
 
 ## Conjunto de informação
 
