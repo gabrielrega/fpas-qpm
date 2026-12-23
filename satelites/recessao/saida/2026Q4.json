@@ -12,7 +12,7 @@
    "dselic": "2026Q4"
   }
  },
- "gerado_em": "2026-12-23T21:52:49+00:00",
+ "gerado_em": "2026-12-23T22:34:07+00:00",
  "resumo": [
   "Chance de recessão no trimestre seguinte: 14% (frequência histórica 18%), com dados de 2026Q3",
   "Chance de recessão em algum dos 4 trimestres seguintes: 30% (frequência histórica 33%), com dados de 2026Q4"
@@ -288,7 +288,7 @@
    "linhas": [
     [
      "1 trimestre",
-     0.1283735878064128,
+     0.12837358780641284,
      0.18025579776481185,
      58,
      13
@@ -353,7 +353,7 @@
   },
   "avaliacao": {
    "1": {
-    "brier": 0.1283735878064128,
+    "brier": 0.12837358780641284,
     "brier_freq": 0.18025579776481185,
     "n": 58,
     "recessoes": 13
