@@ -10,9 +10,9 @@
   "ipca": "2026-11",
   "bandeira": "2026-12"
  },
- "gerado_em": "2026-12-23T21:52:41+00:00",
+ "gerado_em": "2026-12-23T22:34:22+00:00",
  "resumo": [
-  "Reservatórios do SIN em 61,8% em 22/12/2026: média de 37,3% no mesmo dia dos dez anos anteriores (percentil 100)",
+  "Reservatórios do SIN em 61,7% em 22/12/2026: média de 37,3% no mesmo dia dos dez anos anteriores (percentil 100)",
   "Energia elétrica no IPCA: 2026-12 +0,2%; 2027-01 −0,0%; 2027-02 −0,8%"
  ],
  "tabelas": [
@@ -70,7 +70,7 @@
    "linhas": [
     [
      "2026-12-22",
-     61.7560041454881,
+     61.74181432122711,
      37.25857270643628,
      21.163517218703763,
      61.39757628130695,
@@ -295,7 +295,7 @@
   "ear": {
    "ultimo": "2026-12-22",
    "n": 9122,
-   "hash": "4633e2eeb20f"
+   "hash": "2dca6ceed40f"
   },
   "energia": {
    "ultimo": "2026-11-01",
@@ -339,7 +339,7 @@
   },
   "ear": {
    "data": "2026-12-22",
-   "ear": 61.7560041454881,
+   "ear": 61.74181432122711,
    "media": 37.25857270643628,
    "minimo": 21.163517218703763,
    "maximo": 61.39757628130695,
