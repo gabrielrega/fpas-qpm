@@ -8,7 +8,7 @@
  "chave": {
   "vintage": "2026-12-23-10"
  },
- "gerado_em": "2026-12-23T21:44:15+00:00",
+ "gerado_em": "2026-12-23T21:58:58+00:00",
  "resumo": [
   "Hiato do 2026Q3: QPM +0,5%; faixa de −1,2% (Filtro HP) a +1,9% (QPM multivariado); mediana +0,3%",
   "O QPM está dentro da faixa e +0,1 p.p. da mediana",
@@ -764,7 +764,7 @@
   "FBCF": "BCB SGS 22113",
   "PIB": "BCB SGS 22109",
   "Ocupados": "BCB SGS 24379",
-  "Capital": "Ipeadata DIMAC12_CF_ELC_TOT12"
+  "Capital": "Ipeadata DIMAC12_CF_ELC_TOT12, cópia local até 01/03/2026 (download falhou: falha ao baixar https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='DIMAC12_CF_ELC_TOT12'): <urlopen error timed out>)"
  },
  "avisos": [],
  "dados": {

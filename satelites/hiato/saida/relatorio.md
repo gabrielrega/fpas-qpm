@@ -1,6 +1,6 @@
 # Conjunto de estimativas do hiato
 
-<span class='sub'>Edição 2026-12-23-10 · independente · vintage 2026-12-23-10 · gerada em 2026-12-23 21:44 UTC</span>
+<span class='sub'>Edição 2026-12-23-10 · independente · vintage 2026-12-23-10 · gerada em 2026-12-23 21:58 UTC</span>
 
 > O hiato do filtro do QPM está coerente com outras medidas?
 
@@ -82,7 +82,7 @@ final.
 - **FBCF**: BCB SGS 22113
 - **PIB**: BCB SGS 22109
 - **Ocupados**: BCB SGS 24379
-- **Capital**: Ipeadata DIMAC12_CF_ELC_TOT12
+- **Capital**: Ipeadata DIMAC12_CF_ELC_TOT12, cópia local até 01/03/2026 (download falhou: falha ao baixar https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='DIMAC12_CF_ELC_TOT12'): <urlopen error timed out>)
 
 ## Conjunto de informação
 
