@@ -20,7 +20,7 @@ def test_medidas_do_hiato_com_a_base_da_vintage():
     vs = sorted(Path(__file__).resolve().parent.parent.glob("vintages/*/base.csv"))
     b = hm.ler_base(vs[-1])
     F = hm.medidas(b)
-    assert list(F.columns) == list(hm.MEDIDAS)
+    assert list(F.columns) == [k for k in hm.MEDIDAS if k != "funcao"]      # sem capital e ocupação
     assert F.iloc[-1].notna().all() and F.abs().max().max() < 15
     assert np.corrcoef(F["hp"].dropna(), F.loc[F["hp"].notna(), "qpm"])[0, 1] > 0.3
 

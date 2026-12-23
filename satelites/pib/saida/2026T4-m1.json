@@ -13,12 +13,12 @@
    "pmc": 1
   }
  },
- "gerado_em": "2026-12-23T15:14:27+00:00",
+ "gerado_em": "2026-12-23T20:59:01+00:00",
  "resumo": [
-  "PIB do 2026T4: +0,17% contra o trimestre anterior (bridge v2), banda de 90% de -0,96 a 1,30",
-  "Equivale a 1,15% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 0,99% (sem ajuste)",
+  "PIB do 2026T4: +0,20% contra o trimestre anterior (Fatores), banda de 90% de -0,85 a 1,25",
+  "Equivale a 1,18% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 0,99% (sem ajuste)",
   "Informação: 1 de 3 meses do trimestre",
-  "Trimestre seguinte (2027T1): +0,31% (AR(1) a partir do nowcast)",
+  "Trimestre seguinte (2027T1): +0,32% (AR(1) a partir do nowcast)",
   "IMFNow: +0,57% no 2026T4"
  ],
  "tabelas": [
@@ -51,10 +51,16 @@
      0.696
     ],
     [
-     "bridge v2 ★",
+     "bridge v2",
      0.17,
      "-0,96 a 1,30",
      0.686
+    ],
+    [
+     "Fatores ★",
+     0.2,
+     "-0,85 a 1,25",
+     0.638
     ],
     [
      "IMFNow (normalized_Cubist)",
@@ -79,13 +85,13 @@
    "linhas": [
     [
      "2027T1",
-     0.31,
-     "-1,14 a 1,75",
-     0.876,
+     0.32,
+     "-1,10 a 1,73",
+     0.86,
      0.871
     ]
    ],
-   "nota": "AR(1) do PIB alimentado pelo nowcast (bridge v2); pseudo-OOS desde 2012, ex-COVID, 48 trimestres. Ainda não bate o AR(1) em dois passos: use com cautela.",
+   "nota": "AR(1) do PIB alimentado pelo nowcast (Fatores); pseudo-OOS desde 2012, ex-COVID, 48 trimestres.",
    "decimais": 2
   },
   {
@@ -120,7 +126,7 @@
  "graficos": [
   {
    "chave": "pseudo-oos",
-   "titulo": "PIB QoQ: realizado e previsto (bridge v2, m = 1)",
+   "titulo": "PIB QoQ: realizado e previsto (Fatores, m = 1)",
    "x": [
     "2021T4",
     "2022T1",
@@ -174,26 +180,26 @@
     {
      "nome": "previsto (pseudo-OOS)",
      "valores": [
-      0.63,
-      -0.24,
-      1.0,
-      1.62,
-      0.57,
-      -0.12,
-      1.49,
-      0.31,
-      0.6,
+      0.44,
+      -0.18,
+      1.02,
+      1.38,
+      0.58,
+      -0.01,
+      1.33,
+      0.37,
+      0.56,
       0.87,
-      0.33,
-      1.47,
-      1.04,
-      0.36,
-      0.78,
-      0.06,
-      0.54,
+      0.32,
+      1.41,
+      1.06,
+      0.29,
+      0.8,
+      0.2,
+      0.52,
       0.95,
-      0.86,
-      -0.32,
+      0.69,
+      -0.21,
       null
      ],
      "estilo": "tracejado",
@@ -222,7 +228,7 @@
       null,
       null,
       null,
-      0.17
+      0.2
      ],
      "estilo": "pontos",
      "cor": "#c2571a",
@@ -247,7 +253,7 @@
       null,
       null,
       null,
-      -0.96
+      -0.85
      ],
      "superior": [
       null,
@@ -270,7 +276,7 @@
       null,
       null,
       null,
-      1.3
+      1.25
      ]
     }
    ],
@@ -314,11 +320,18 @@
      0.0648
     ],
     [
-     "bridge v2 (preferido)",
+     "bridge v2",
      0.686,
      0.471,
      -1.994,
      0.0507
+    ],
+    [
+     "Fatores (preferido)",
+     0.638,
+     0.456,
+     -2.34,
+     0.0226
     ],
     [
      "IMFNow (normalized_Cubist)",
@@ -328,7 +341,7 @@
      0.0401
     ]
    ],
-   "nota": "Pseudo-OOS por meses de informação, ex-COVID. DM negativo: melhor que o AR(1). IMFNow nos 61 trimestres em comum, com hiperparâmetros calibrados na amostra completa (favorece o IMFNow).",
+   "nota": "Pseudo-OOS por meses de informação, ex-COVID. DM negativo: melhor que o AR(1). Fatores contra as bridges, p com m = 1: IBC-Br 0,05; bridge v1 0,00; bridge v2 0,00. IMFNow nos 61 trimestres em comum, com hiperparâmetros calibrados na amostra completa (favorece o IMFNow).",
    "unidade": "p.p. de QoQ"
   }
  },
@@ -336,25 +349,25 @@
   {
    "var": "DLA_GDP",
    "trimestre": "2026Q4",
-   "valor": 0.6817,
-   "fonte": "satélite PIB (bridge v2), 2026T4",
-   "meses": "QoQ +0.17%; IBC 1/3, PIM 1/3, PMC 1/3",
-   "detalhe": "QoQ +0.17%; IBC 1/3, PIM 1/3, PMC 1/3",
+   "valor": 0.8024,
+   "fonte": "satélite PIB (Fatores), 2026T4",
+   "meses": "QoQ +0.20%; IBC 1/3, PIM 1/3, PMC 1/3",
+   "detalhe": "QoQ +0.20%; IBC 1/3, PIM 1/3, PMC 1/3",
    "banda": [
-    -3.7851,
-    5.3023
+    -3.3569,
+    5.0945
    ]
   },
   {
    "var": "DLA_GDP",
    "trimestre": "2027Q1",
-   "valor": 1.2458,
-   "fonte": "satélite PIB, t+1 (AR(1) sobre o nowcast bridge v2)",
-   "meses": "QoQ +0.31%; RMSE 0.88",
-   "detalhe": "QoQ +0.31%; RMSE 0.88",
+   "valor": 1.2862,
+   "fonte": "satélite PIB, t+1 (AR(1) sobre o nowcast Fatores)",
+   "meses": "QoQ +0.32%; RMSE 0.86",
+   "detalhe": "QoQ +0.32%; RMSE 0.86",
    "banda": [
-    -4.4826,
-    7.1859
+    -4.3279,
+    7.1017
    ]
   }
  ],
@@ -364,7 +377,7 @@
   "SGS 24364": "BCB SGS 24364",
   "SGS 28503": "BCB SGS 28503",
   "SGS 28473": "BCB SGS 28473",
-  "IMFNow": "GitHub gabrielrega/imfnow-teste@resultados/rodada-bridge-48972683108"
+  "IMFNow": "cópia local de gabrielrega/imfnow-teste/rodada-bridge-48972683108 (download falhou: falha ao baixar https://api.github.com/repos/gabrielrega/imfnow-teste/git/trees/resultados?recursive=1: HTTP Error 403: Forbidden)"
  },
  "avisos": [],
  "dados": {
@@ -403,10 +416,16 @@
     "ic90_lo": -0.96,
     "ic90_hi": 1.3,
     "rmse_oos_exCOVID": 0.686
+   },
+   "Fatores": {
+    "pib_qoq": 0.2,
+    "ic90_lo": -0.85,
+    "ic90_hi": 1.25,
+    "rmse_oos_exCOVID": 0.638
    }
   },
-  "modelo_preferido": "bridge v2",
-  "nowcast_yoy_sa": 1.15,
+  "modelo_preferido": "Fatores",
+  "nowcast_yoy_sa": 1.18,
   "focus": {
    "data_boletim": "2026-12-18",
    "mediana_yoy": 0.99,
@@ -533,10 +552,10 @@
   },
   "t_mais_1": {
    "trimestre": "2027T1",
-   "pib_qoq": 0.31,
-   "ic90_lo": -1.14,
-   "ic90_hi": 1.75,
-   "rmse": 0.876,
+   "pib_qoq": 0.32,
+   "ic90_lo": -1.1,
+   "ic90_hi": 1.73,
+   "rmse": 0.86,
    "rmse_ar2": 0.871,
    "n": 48,
    "ar1": {

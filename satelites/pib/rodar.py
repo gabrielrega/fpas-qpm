@@ -1,5 +1,5 @@
 """Satélite de PIB do FPAS: nowcast do PIB do primeiro trimestre sem PIB
-divulgado, por bridge equations (pipeline da skill nowcast-pib-trimestral), no
+divulgado, por bridge equations (pipeline da skill nowcast-pib-trimestral) e modelo de fatores, no
 contrato comum dos satélites (`fpas.satelite`).
 
 Uso: ``python -m satelites.pib.rodar [--saida DIR] [--forcar]``
@@ -16,11 +16,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+import pandas as pd
+
 from fpas import avaliacao as fav
 from fpas import satelite as fs
 
 from . import pib_modelo as pm
-from . import ponte, variante
+from . import fatores, ponte, variante
 
 PASTA_SAT = Path(__file__).resolve().parent
 
@@ -47,8 +49,6 @@ def editar(R, pasta_tmp, imf=None):
     dict
         Edição no formato comum (`fpas.satelite.edicao`).
     """
-    import pandas as pd
-
     ficha = fs.ler_ficha(PASTA_SAT)
     pref = R["modelo_preferido"]
     m_ref = max(R["m_atual"], 1)
@@ -68,6 +68,9 @@ def editar(R, pasta_tmp, imf=None):
     avaliacao = fav.resumo(ficha["criterio"], "passa" if passa else "nao_passa", linhas,
                            ["Modelo", f"RMSE m = {m_ref}", "RMSE m = 3", "DM vs AR(1)", "p"], "p.p. de QoQ",
                            "Pseudo-OOS por meses de informação, ex-COVID. DM negativo: melhor que o AR(1)."
+                           + (f" Fatores contra as bridges, p com m = {m_ref}: "
+                              + "; ".join(f"{k} {v:.2f}".replace(".", ",") for k, v in R["fatores_vs_bridges"][str(m_ref)].items()) + "."
+                              if "fatores_vs_bridges" in R else "")
                            + (f" IMFNow nos {av_imf[m_ref]['n']} trimestres em comum, com hiperparâmetros calibrados na amostra completa "
                               "(favorece o IMFNow)." if m_ref in av_imf else ""))
     linhas_now = [[k + (" ★" if k == pref else ""), v["pib_qoq"], f"{v['ic90_lo']:.2f} a {v['ic90_hi']:.2f}".replace(".", ","), v["rmse_oos_exCOVID"]]
@@ -139,6 +142,8 @@ def main(argv=None):
     sys.argv = ["pib_modelo", "--saida", str(tmp)]
     pm.main()
     R = json.loads((tmp / "resultados.json").read_text())
+    R, oos = fatores.incluir(R, pd.read_csv(tmp / R["csv"]), {k: pm.sgs(c) for k, c in pm.CODIGOS_MENSAIS.items()}, pm.sgs(pm.CODIGO_PIB))
+    oos.to_csv(tmp / R["csv"], index=False)
     fs.gravar(PASTA_SAT, editar(R, tmp, variante.resultados()), a.forcar, a.saida)
     return 0
 

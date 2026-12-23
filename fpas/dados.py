@@ -27,13 +27,33 @@ OLINDA = "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/
 """Endereço da API de expectativas do BCB (Focus)."""
 
 
+LIMITE = 3
+"""Tempo total de um download, em múltiplos do tempo máximo de espera por dados."""
+
+
+def _corpo(r, limite):
+    # o timeout do urllib vale por leitura: um servidor lento, que manda aos poucos, nunca o atinge
+    fim, partes = time.monotonic() + limite, []
+    while True:
+        b = r.read1(1 << 16)
+        if not b:
+            break
+        partes.append(b)
+        if time.monotonic() > fim:
+            raise TimeoutError(f"download passou de {limite:.0f} s")
+    corpo = b"".join(partes)
+    if r.length:        # faltou parte do que o servidor anunciou
+        raise OSError(f"download incompleto: faltam {r.length} bytes")
+    return corpo
+
+
 def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
     erro = None
     for i in range(tentativas):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+                return _corpo(r, LIMITE * timeout)
         except Exception as e:  # noqa: BLE001
             erro = e
             time.sleep(2 * (i + 1))

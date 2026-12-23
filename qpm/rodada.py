@@ -17,6 +17,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from fpas import brutos
+
 from . import chave_vintage, dados, decomposicao, leque, motor
 from . import modelo as M
 
@@ -558,6 +560,7 @@ def main(argv=None):
     (pasta / "hash.txt").write_text(h + "\n")
     (pasta / "assinaturas.json").write_text(json.dumps(partes) + "\n")
     (pasta / "estado.json").write_text(json.dumps(estado, ensure_ascii=False))
+    (pasta / brutos.ARQUIVO).write_text(json.dumps(brutos.manifesto(), indent=0) + "\n")
     print(f"vintage {vintage} gravada (último trimestre {estado['ultimo_trimestre']}; motivo: {', '.join(estado['motivo']) or '-'})")
     return 0
 

@@ -24,6 +24,10 @@ SERIES = {
 }
 """Séries do SGS usadas pelo satélite (código e conceito)."""
 
+IPP = {33586: "Indústria geral", 33585: "Bens intermediários", 33583: "Bens de capital", 33580: "Bens de consumo duráveis",
+       33579: "Bens de consumo semi e não duráveis"}
+"""Categorias econômicas do Índice de Preços ao Produtor do IBGE (tabela 6904, classificação 543)."""
+
 INICIO = "2005-01"
 """Início da amostra da ponte."""
 
@@ -40,7 +44,7 @@ def coleta():
         ``series`` (pandas.Series mensais do SGS), ``focus`` (medianas anuais de
         IGP-M, IPCA e câmbio de fim de ano, última coleta), ``focus12``
         (IGP-M esperado para os próximos 12 meses, média mensal da série
-        suavizada, %) e ``fontes``.
+        suavizada, %), ``ipp`` (saída de `ipp`, ou ``None``) e ``fontes``.
     """
     series, fontes = {}, {}
     for nome, cod in SERIES.items():
@@ -63,7 +67,48 @@ def coleta():
         f12 = g.groupby(g["Data"].dt.to_period("M"))["Mediana"].mean()
     except Exception:  # noqa: BLE001 — o Focus 12 meses só entra na comparação
         f12 = pd.Series(dtype=float)
-    return {"series": series, "focus": f, "focus12": f12, "fontes": fontes}
+    try:
+        pp, fontes["IPP por categoria"] = ipp()
+    except Exception as e:  # noqa: BLE001 — só acompanhamento
+        pp, fontes["IPP por categoria"] = None, f"IBGE SIDRA indisponível ({e})"
+    return {"series": series, "focus": f, "focus12": f12, "ipp": pp, "fontes": fontes}
+
+
+def ipp():
+    """Índice de Preços ao Produtor por categoria econômica, com cópia local.
+
+    Substitui o IPA por estágio de processamento, que a FGV não publica em
+    série aberta (ADR 0071).
+
+    Returns
+    -------
+    dados : pandas.DataFrame
+        Mensal desde dez/2013, número-índice (dez/2018 = 100), uma coluna por
+        código de `IPP`.
+    fonte : str
+        Fonte efetiva.
+    """
+    x, f = fdados.tabela_sidra("ipp_categorias", 6904, 10008, 543, list(IPP))
+    p = x.assign(categoria=x["categoria"].astype(int)).pivot_table(index="periodo", columns="categoria", values="valor")
+    p.index = pd.PeriodIndex([f"{str(s)[:4]}-{str(s)[4:6]}" for s in p.index], freq="M")
+    return p[list(IPP)], f
+
+
+def tabela_ipp(p):
+    """Variações do IPP por categoria no último mês.
+
+    Parameters
+    ----------
+    p : pandas.DataFrame
+        Saída de `ipp`.
+
+    Returns
+    -------
+    list of list
+        Categoria e variação no mês, em 3 e em 12 meses, %.
+    """
+    v = lambda c, k: round(100 * float(p[c].iloc[-1] / p[c].iloc[-1 - k] - 1), 2)  # noqa: E731
+    return [[IPP[c], v(c, 1), v(c, 3), v(c, 12)] for c in p]
 
 
 def mensal(series):

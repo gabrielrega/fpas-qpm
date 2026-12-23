@@ -538,7 +538,8 @@ const BLOCOS_J = [
   ["demanda_oferta", "Demanda e oferta (crescimento da média anual, %)", [["consumo", "Consumo das famílias"], ["governo", "Consumo do governo"], ["fbcf", "Investimento"],
     ["exportacoes", "Exportações"], ["importacoes", "Importações"], ["agro", "Agropecuária"], ["industria", "Indústria"], ["servicos", "Serviços"]]],
   ["contas_fiscais", "Contas fiscais (4º trimestre, 12 meses, % do PIB; + = superávit)", [["primario", "Primário"], ["meta_gc", "Meta do governo central"], ["juros", "Juros nominais"],
-    ["nominal", "Resultado nominal"], ["divida", "Dívida bruta"], ["primario_rs", "Primário (R$ bi)"]]],
+    ["nominal", "Resultado nominal"], ["divida", "Dívida bruta"], ["primario_rs", "Primário (R$ bi)"],
+    ["receita_rs", "Arrecadação federal (R$ bi)"], ["receita_pib", "Arrecadação federal (% do PIB)"]]],
   ["juros_mercado", "Juros de mercado (fim do ano, % a.a.)", [["pre_1a", "Prefixado 1 ano"], ["pre_2a", "Prefixado 2 anos"], ["pre_5a", "Prefixado 5 anos"]]],
   ["contas_externas", "Contas externas (4 trimestres até o 4º, % do PIB)", [["bc", "Balança de bens"], ["tc", "Transações correntes"], ["idp", "Investimento direto"],
     ["nfe", "Necessidade de financiamento"], ["tc_usd", "Transações correntes (US$ bi)"]]],
@@ -570,7 +571,7 @@ function notaJusante(est, casa) {
   const demanda = ins.demanda_oferta ? `componentes do PIB por elasticidades ao PIB, ao câmbio real e ao hiato dos EUA (não somam o PIB)${ins.demanda_oferta.safra ? `, com a agropecuária de ${Object.keys(ins.demanda_oferta.safra.va).map(qlab).join(" e ")} pelo satélite de safra (edição ${ins.demanda_oferta.safra.edicao})` : ""}` : "";
   const juros = ins.juros_mercado ? `prefixados = Selic média projetada no prazo + prêmio de prazo do satélite de curva (${ins.juros_mercado.mes}), voltando à média histórica` : "";
   const externas = ins.contas_externas ? `contas externas com as razões ao PIB em dólares de ${qlab(ins.contas_externas.ultimo)} paradas, câmbio e PIB nominal da projeção` : "";
-  const fiscal = ins.contas_fiscais ? `primário e dívida do modelo; juros nominais = ${fmt(ins.contas_fiscais.k, 2)} × dívida média × Selic média (razão média ${ins.contas_fiscais.janela.map(qlab).join("–")})` : "";
+  const fiscal = ins.contas_fiscais ? `primário e dívida do modelo; juros nominais = ${fmt(ins.contas_fiscais.k, 2)} × dívida média × Selic média (razão média ${ins.contas_fiscais.janela.map(qlab).join("–")})${ins.contas_fiscais.receita ? `; arrecadação federal com elasticidade de ${fmt(ins.contas_fiscais.receita.elasticidade, 2)} ao PIB nominal, sem efeito no primário` : ""}` : "";
   const energia = ins.energia ? `demanda de diesel, ciclo Otto e carga de energia pelas elasticidades ao PIB${ins.energia.precos_edicao ? `, preços de combustíveis do satélite (IPCA de ${ins.energia.precos_edicao})` : ""}` : "";
   const ps = [spread, okun, grupos, demanda, fiscal, juros, externas, energia].filter(Boolean);
   return `Blocos a jusante, que não voltam para o modelo${ps.length ? `: ${ps.join("; ")}` : ""}.`;

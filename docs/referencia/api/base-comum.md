@@ -9,3 +9,5 @@ Coleta de dados públicos, contrato dos satélites, avaliação fora da amostra 
 ::: fpas.avaliacao
 
 ::: fpas.relatorio
+
+::: fpas.brutos

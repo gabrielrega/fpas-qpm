@@ -1,6 +1,6 @@
 # Commodities e IGPs
 
-<span class='sub'>Edição 2026-11 · independente · IGP-M até 11/2026 · gerada em 2026-12-23 15:14 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IGP-M até 11/2026 · gerada em 2026-12-23 20:59 UTC</span>
 
 > Para onde vão as commodities e o IGP-M, que indexa aluguéis e contratos?
 
@@ -61,6 +61,18 @@
 
 *Em dólares: índice em reais dividido pela PTAX média do mês.*
 
+**Preços ao produtor por categoria (IPP)**
+
+| Categoria | 2026-10 (%) | 3 meses (%) | 12 meses (%) |
+|---|---|---|---|
+| Indústria geral | 0,98 | 2,87 | 5,84 |
+| Bens intermediários | 0,95 | 2,84 | 6,49 |
+| Bens de capital | 0,28 | 0,68 | 3,98 |
+| Bens de consumo duráveis | 0,04 | 0,25 | 1,25 |
+| Bens de consumo semi e não duráveis | 1,38 | 3,99 | 6,11 |
+
+*IBGE, porta da fábrica, sem impostos e fretes; não dessazonalizado. Acompanhamento: não melhora a previsão dos bens industriais do IPCA.*
+
 **Ponte do IGP-M**
 
 | Coeficiente | Valor |
@@ -98,6 +110,9 @@ IC-Br em reais no mês e no anterior e o IPCA do mês. Projeção com o IC-Br em
 (passeio aleatório nos preços das commodities) e o câmbio e o IPCA das medianas do Focus (modo
 independente) ou da projeção da casa (condicionado).
 
+Preços ao produtor: IPP do IBGE por categoria econômica (bens intermediários, de capital e de consumo),
+no lugar do IPA por estágio, que a FGV não publica em série aberta. É acompanhamento (ADR 0071).
+
 ## Fontes
 
 - **igpm**: BCB SGS 189
@@ -110,6 +125,7 @@ independente) ou da projeção da casa (condicionado).
 - **ipca**: BCB SGS 433
 - **ptax**: BCB SGS 3698
 - **focus**: BCB Focus (Olinda), 2026-12-18
+- **IPP por categoria**: IBGE SIDRA 6904
 
 ## Conjunto de informação
 

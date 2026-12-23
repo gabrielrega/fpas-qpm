@@ -10,7 +10,7 @@
   "focus": "2026-12-18",
   "casa": "2026-12-gabriel-rega-202612171444.resultado.json"
  },
- "gerado_em": "2026-12-23T15:14:18+00:00",
+ "gerado_em": "2026-12-23T20:59:26+00:00",
  "resumo": [
   "IGP-M de 1,24% em 11/2026, 6,26% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares",
   "IGP-M de 7,20% em 2026 (Focus 6,77%)",
@@ -181,6 +181,50 @@
    ],
    "nota": "Em dólares: índice em reais dividido pela PTAX média do mês.",
    "decimais": 1
+  },
+  {
+   "chave": "ipp",
+   "titulo": "Preços ao produtor por categoria (IPP)",
+   "colunas": [
+    "Categoria",
+    "2026-10 (%)",
+    "3 meses (%)",
+    "12 meses (%)"
+   ],
+   "linhas": [
+    [
+     "Indústria geral",
+     0.98,
+     2.87,
+     5.84
+    ],
+    [
+     "Bens intermediários",
+     0.95,
+     2.84,
+     6.49
+    ],
+    [
+     "Bens de capital",
+     0.28,
+     0.68,
+     3.98
+    ],
+    [
+     "Bens de consumo duráveis",
+     0.04,
+     0.25,
+     1.25
+    ],
+    [
+     "Bens de consumo semi e não duráveis",
+     1.38,
+     3.99,
+     6.11
+    ]
+   ],
+   "nota": "IBGE, porta da fábrica, sem impostos e fretes; não dessazonalizado. Acompanhamento: não melhora a previsão dos bens industriais do IPCA.",
+   "decimais": 2
   },
   {
    "chave": "ponte",
@@ -715,7 +759,8 @@
   "icbr_usd": "BCB SGS 29042",
   "ipca": "BCB SGS 433",
   "ptax": "BCB SGS 3698",
-  "focus": "BCB Focus (Olinda), 2026-12-18"
+  "focus": "BCB Focus (Olinda), 2026-12-18",
+  "IPP por categoria": "IBGE SIDRA 6904"
  },
  "avisos": [],
  "dados": {
@@ -756,11 +801,11 @@
    "2027": 3.59
   },
   "ponte": {
-   "c": -0.06375038268400957,
-   "rho": 0.44141986425850377,
+   "c": -0.06375038268400943,
+   "rho": 0.4414198642585042,
    "b0": 0.034895373763316195,
-   "b1": 0.05953491990812097,
-   "gamma": 0.5934437497982251
+   "b1": 0.05953491990812099,
+   "gamma": 0.5934437497982253
   },
   "avaliacao": {
    "ponte": 5.47,

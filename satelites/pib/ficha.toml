@@ -14,8 +14,13 @@ variação das médias trimestrais. Os meses que faltam no trimestre-alvo (ragge
 completados por um AR(p) mensal, com p ≤ 4 escolhido por AIC e sem os meses da COVID. Quatro
 modelos: AR(1), IBC-Br, bridge v1 (três indicadores) e bridge v2 (com o PIB defasado e dummies de
 COVID). Avaliação pseudo-fora da amostra por meses de informação (1, 2 ou 3 meses do trimestre) e
-teste de Diebold-Mariano contra o AR(1). O preferido é o de menor RMSE ex-COVID no conjunto de
-informação atual. Não depende da projeção da casa; não tem modo condicionado.
+teste de Diebold-Mariano contra o AR(1). 
+
+Modelo de fatores: um fator mensal comum aos três indicadores e ao PIB trimestral (frequência mista,
+Mariano e Murasawa), que trata os meses ausentes pelo filtro de Kalman, reestimado uma vez por ano na
+avaliação (ADR 0070).
+
+O preferido é o de menor RMSE ex-COVID no conjunto de informação atual, entre os cinco. Não depende da projeção da casa; não tem modo condicionado.
 
 Segunda variante: o IMFNow (FMI, WP/26/240), um conjunto de modelos de aprendizado de máquina e
 fatores calibrado com os mesmos indicadores no repositório público gabrielrega/imfnow-teste, entra

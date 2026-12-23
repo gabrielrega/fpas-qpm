@@ -8,11 +8,14 @@ agenda = "depois de cada rodada automática"
 modos = ["independente"]
 criterio = "passa se, na hora, o hiato do QPM prevê a variação do núcleo da inflação em 4 trimestres melhor que a média histórica, fora da amostra"
 metodo = """
-Cinco medidas do hiato do produto (%), com a base da vintage mais recente do QPM: o filtro do QPM
+Seis medidas do hiato do produto (%), com a base da vintage mais recente do QPM: o filtro do QPM
 (observáveis de produção); o mesmo filtro com desemprego e utilização da capacidade observados
 (multivariado, ADR 0012); o filtro HP (λ = 1.600) no log do PIB; a utilização da capacidade (NUCI
 da FGV) menos a média; e a desocupação menos a tendência HP (Okun). As duas últimas vão para a
-escala do hiato pela regressão no hiato HP. O painel mostra a faixa entre a menor e a maior.
+escala do hiato pela regressão no hiato HP. A sexta é a função de produção (ADR 0069): capital por
+inventário perpétuo da FBCF em volume (depreciação de 5% ao ano, participação de 0,4), utilização da
+capacidade, força de trabalho e desocupação, com a produtividade, a força de trabalho e a desocupação
+em tendências HP e a utilização na média. O painel mostra a faixa entre a menor e a maior.
 
 Avaliação: em cada origem desde 2010T4, cada medida é calculada só com os dados até ali (na hora)
 e prevê a variação do núcleo da inflação nos 4 trimestres seguintes por uma regressão estimada com
@@ -31,3 +34,4 @@ descricao = "Sem tunes: conferência do hiato do QPM (L_GDP_GAP)"
 
 [fontes]
 "Base do QPM" = "PIB, desocupação, NUCI, núcleo da inflação e demais observáveis da vintage mais recente (IBGE, FGV via BCB, BCB)"
+"BCB SGS" = "FBCF e PIB dessazonalizados (22113 e 22109) e ocupados da PNAD Contínua (24379)"

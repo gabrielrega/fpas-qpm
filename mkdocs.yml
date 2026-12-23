@@ -187,5 +187,9 @@ nav:
       - adr/0066-regra-de-taylor-calibrada.md
       - adr/0067-satelites-de-precos-por-grupo.md
       - adr/0068-bandeiras-e-preco-de-produtor.md
+      - adr/0069-funcao-de-producao-no-hiato.md
+      - adr/0070-modelo-de-fatores-no-nowcast.md
+      - adr/0071-arrecadacao-e-precos-ao-produtor.md
+      - adr/0072-vintages-dos-dados-brutos.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

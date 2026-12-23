@@ -1,6 +1,6 @@
-"""Modelo do satélite de conjunto de estimativas do hiato do produto.
+r"""Modelo do satélite de conjunto de estimativas do hiato do produto.
 
-Cinco medidas do hiato (%), todas a partir da base trimestral da vintage mais
+Seis medidas do hiato (%), todas a partir da base trimestral da vintage mais
 recente do QPM:
 
 * **QPM**: o filtro do modelo com as observáveis de produção
@@ -11,7 +11,14 @@ recente do QPM:
 * **Utilização da capacidade**: desvio da NUCI (FGV) da média, na escala do
   hiato pela regressão no hiato HP;
 * **Desemprego**: desvio da desocupação da tendência HP, na escala do hiato
-  pela regressão no hiato HP (Okun).
+  pela regressão no hiato HP (Okun);
+* **Função de produção**: PIB contra o produto com os fatores no uso normal
+  (ADR 0069), com :math:`\alpha = 0{,}4`:
+
+  .. math:: Y = A\,(K\,NUCI)^{\alpha}\,[PEA\,(1-u)]^{1-\alpha}
+
+  O potencial usa a NUCI média, a desocupação, a força de trabalho e a
+  produtividade nas tendências HP. O capital acumula a FBCF em volume.
 
 A avaliação mede, para cada medida calculada só com os dados até cada origem
 (na hora), o erro ao prever a variação do núcleo da inflação nos 4 trimestres
@@ -24,11 +31,23 @@ import numpy as np
 import pandas as pd
 
 MEDIDAS = {"qpm": "QPM", "qpm_mv": "QPM multivariado", "hp": "Filtro HP", "nuci": "Utilização da capacidade",
-           "desemprego": "Desemprego (Okun)"}
+           "desemprego": "Desemprego (Okun)", "funcao": "Função de produção"}
 """Medidas: chave → nome."""
 
 LAMBDA = 1600
 """Suavização do filtro HP (trimestral)."""
+
+ALFA = 0.4
+"""Participação do capital na função de produção."""
+
+DEPRECIACAO = 0.05
+"""Depreciação do capital, ao ano."""
+
+CAPITAL_PIB = 2.7
+"""Capital inicial (1996T1), em PIBs anuais."""
+
+FBCF_PIB = 0.203
+"""Investimento como fração do PIB no ano-base dos índices (1995)."""
 
 INICIO_OOS = "2010Q4"
 """Primeira origem da avaliação."""
@@ -57,6 +76,87 @@ def ler_base(arq):
     return b
 
 
+def capital(fbcf, pib):
+    """Estoque de capital por inventário perpétuo.
+
+    Parameters
+    ----------
+    fbcf, pib : pandas.Series
+        Índices trimestrais dessazonalizados (média de 1995 = 100), desde
+        1996T1.
+
+    Returns
+    -------
+    pandas.Series
+        Capital no fim do trimestre, em PIBs anuais de 1995.
+    """
+    dq = 1 - (1 - DEPRECIACAO) ** 0.25
+    k, out = CAPITAL_PIB * float(pib.iloc[0]) / 100, []
+    for i in fbcf:
+        k = (1 - dq) * k + FBCF_PIB * float(i) / 400
+        out.append(k)
+    return pd.Series(out, index=fbcf.index)
+
+
+def fatores():
+    """Capital e pessoas ocupadas, com cópia local.
+
+    Returns
+    -------
+    dados : pandas.DataFrame
+        Trimestral: ``K`` (saída de `capital`) e ``OCUP`` (ocupados da PNAD
+        Contínua, mil pessoas, dessazonalizados, desde 2012).
+    fontes : dict
+        Fonte efetiva de cada série.
+    """
+    from statsmodels.tsa.seasonal import STL
+
+    from fpas import dados as D
+
+    q = lambda s: s.set_axis(pd.DatetimeIndex(s.index).to_period("Q"))  # noqa: E731
+    # cópias próprias: as dos outros blocos começam depois de 1996
+    i, f1 = D.com_copia("capital_fbcf", lambda: D.sgs(22113, "01/01/1996"), "BCB SGS 22113")
+    y, f2 = D.com_copia("capital_pib", lambda: D.sgs(22109, "01/01/1996"), "BCB SGS 22109")
+    o, f3 = D.serie_sgs(24379, "01/01/2012")
+    g = o.groupby(pd.DatetimeIndex(o.index).to_period("Q")).agg(["last", "count"])
+    lo = np.log(g["last"][g["count"] == 3].astype(float))      # o trimestre móvel que fecha no trimestre
+    lo = lo - STL(lo.to_numpy(), period=4, robust=True).fit().seasonal
+    return pd.DataFrame({"K": capital(q(i), q(y)), "OCUP": np.exp(lo)}), {"FBCF": f1, "PIB": f2, "Ocupados": f3}
+
+
+def funcao_producao(d, alfa=ALFA):
+    """Hiato pela função de produção.
+
+    Antes de 2012 não há ocupação nacional: a força de trabalho recua pelo
+    crescimento médio dos trimestres observados. Só a tendência da
+    produtividade depende dela, e a escolha quase não muda o hiato.
+
+    Parameters
+    ----------
+    d : pandas.DataFrame
+        ``L_GDP`` (100·log), ``UNR`` e ``NUCI`` (%), ``K`` e ``OCUP``
+        (`fatores`).
+    alfa : float, default `ALFA`
+        Participação do capital.
+
+    Returns
+    -------
+    pandas.Series
+        %.
+    """
+    d = d.dropna(subset=["L_GDP", "UNR", "NUCI", "K"])
+    u = d["UNR"] / 100
+    pea = np.log(d["OCUP"].astype(float)) - np.log(1 - u)
+    ob = pea.dropna()
+    g = (ob.iloc[-1] - ob.iloc[0]) / (len(ob) - 1) if len(ob) >= 8 else 0.003
+    ref, i0 = (ob.iloc[0], d.index.get_loc(ob.index[0])) if len(ob) else (0.0, 0)
+    pea = pea.where(pea.notna(), ref + g * (np.arange(len(d)) - i0))
+    y, k, nu = d["L_GDP"] / 100, np.log(d["K"]), np.log(d["NUCI"] / 100)
+    a = y - alfa * (k + nu) - (1 - alfa) * (pea + np.log(1 - u))
+    pot = hp(a) + alfa * (k + np.log(d["NUCI"].mean() / 100)) + (1 - alfa) * (hp(pea) + np.log(1 - hp(u)))
+    return 100 * (y - pot)
+
+
 def hp(y, lam=LAMBDA):
     """Tendência do filtro HP (bilateral).
 
@@ -81,12 +181,13 @@ def hp(y, lam=LAMBDA):
 
 
 def medidas(b, sol=None, ate=None):
-    """As cinco medidas do hiato com os dados até `ate`.
+    """As medidas do hiato com os dados até `ate`.
 
     Parameters
     ----------
     b : pandas.DataFrame
-        Saída de `ler_base`.
+        Saída de `ler_base`; com ``K`` e ``OCUP`` (`fatores`), inclui a
+        função de produção.
     sol : qpm.motor.Solucao, optional
         Solução do QPM (resolvida se não vier).
     ate : pandas.Period, optional
@@ -117,7 +218,9 @@ def medidas(b, sol=None, ate=None):
     ug = pd.Series(u.values - hp(u.values), index=u.index).reindex(out.index)
     ok = ug.notna() & out["hp"].notna()
     out["desemprego"] = ug * float(np.polyfit(ug[ok], out["hp"][ok], 1)[0])
-    return out[list(MEDIDAS)]
+    if "K" in d:
+        out["funcao"] = funcao_producao(d)
+    return out[[k for k in MEDIDAS if k in out]]
 
 
 def _covid(q):
@@ -160,7 +263,7 @@ def avaliar(b, sol=None, inicio=INICIO_OOS):
     origens = [o for o in pd.period_range(pd.Period(inicio, freq="Q") - 12, ult, freq="Q") if not _covid(o)]
     hora = pd.DataFrame({o: medidas(b, sol, o).loc[o] for o in origens}).T
     lin = []
-    for k in MEDIDAS:
+    for k in final:
         E, R, rev = [], [], []
         for t in hora.index:
             if t < pd.Period(inicio, freq="Q"):

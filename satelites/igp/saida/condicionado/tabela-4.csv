@@ -1,7 +1,6 @@
-Coeficiente;Valor
-Constante;-0,064
-IGP-M do mês anterior;0,441
-IC-Br em reais no mês;0,035
-IC-Br em reais no mês anterior;0,060
-IPCA do mês;0,593
-Repasse de longo prazo do IC-Br;0,169
+Categoria;2026-10 (%);3 meses (%);12 meses (%)
+Indústria geral;0,98;2,87;5,84
+Bens intermediários;0,95;2,84;6,49
+Bens de capital;0,28;0,68;3,98
+Bens de consumo duráveis;0,04;0,25;1,25
+Bens de consumo semi e não duráveis;1,38;3,99;6,11

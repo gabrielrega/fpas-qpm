@@ -381,6 +381,15 @@ $$
 
 com \(\bar d\) e \(\bar i\) médias de quatro trimestres da dívida bruta e da Selic. O primário em reais usa o PIB nominal do bloco de PIB nominal.
 
+Desde a 1.30.0 ([ADR 0071](../adr/0071-arrecadacao-e-precos-ao-produtor.md)), a arrecadação federal \(R\) cresce com o PIB nominal \(Y\), com elasticidade \(\varepsilon\) estimada por ano desde 2001. No ano em curso, com o acumulado \(R^{ac}\) divulgado até o mês \(m\):
+
+$$
+R_a = R_{a-1}\left(\frac{Y_a}{Y_{a-1}}\right)^{\varepsilon}, \qquad
+R_a = R^{ac}_{a,m} + \big(R_{a-1} - R^{ac}_{a-1,m}\big)\left(\frac{Y_a}{Y_{a-1}}\right)^{\varepsilon}.
+$$
+
+O primário do modelo não muda com ela.
+
 ## Contas externas a jusante
 
 Desde a 1.14.0 ([ADR 0042](../adr/0042-contas-externas.md)), cada fluxo do balanço de pagamentos \(f\) (exportações, importações, serviços, rendas, investimento direto) repete a razão ao PIB de 12 meses em dólares do mesmo trimestre do ano anterior:

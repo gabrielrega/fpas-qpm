@@ -42,6 +42,8 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 
 ::: satelites.pib.variante
 
+::: satelites.pib.fatores
+
 ## Mercado de trabalho
 
 ::: satelites.trabalho.rodar
