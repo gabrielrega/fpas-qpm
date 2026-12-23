@@ -84,7 +84,12 @@ def coleta_anp():
 
     def arq(nome):
         if nome not in memo:
-            memo[nome] = fdados.baixar(URL_ANP + nome, timeout=120, navegador=True)
+            try:
+                memo[nome] = fdados.baixar(URL_ANP + nome, tentativas=2, timeout=60, navegador=True)
+            except Exception as e:  # noqa: BLE001 — a falha vale para os dois produtos do arquivo
+                memo[nome] = e
+        if isinstance(memo[nome], Exception):
+            raise memo[nome]
         return memo[nome]
     out = {"produtor": {}, "paridade": {}, "fontes": {}}
     for k in PRODUTOR:
