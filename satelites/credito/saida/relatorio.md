@@ -1,6 +1,6 @@
 # Crédito e condições financeiras
 
-<span class='sub'>Edição 10-2026 · independente · crédito até 10/2026 · gerada em 2026-12-21 22:07 UTC</span>
+<span class='sub'>Edição 10-2026 · independente · crédito até 10/2026 · gerada em 2026-12-23 15:14 UTC</span>
 
 > As condições financeiras estão apertando além da Selic, e para onde vai o spread do crédito?
 
