@@ -9,7 +9,7 @@
   "steo": "03/12/2026",
   "brent": "2026-12-15"
  },
- "gerado_em": "2026-12-23T15:14:12+00:00",
+ "gerado_em": "2026-12-23T15:59:12+00:00",
  "resumo": [
   "Brent de 83,33 US$/barril em 15/12/2026; média de 104,7 no 2026Q4",
   "STEO de 03/12/2026: 77,0 US$/barril no 2027Q4 (faixa de 90% de 44,8 a 132,2)"
@@ -42,7 +42,7 @@
     ],
     [
      "2027Q2",
-     60.49028567154604,
+     60.49028567154605,
      88.66666666666667,
      129.96760869118975,
      "0 dias observados, 3 meses do STEO"
@@ -262,8 +262,8 @@
   }
  },
  "fontes": {
-  "STEO": "EIA STEO, cópia local (download falhou: `Import openpyxl` failed.  Use pip, conda, or your preferred package management tool to install the openpyxl package.)",
-  "Brent diário": "EIA, Brent spot (RBRTE), cópia local até 15/12/2026 (download falhou: `Import python-calamine` failed.  Use pip, conda, or your preferred package management tool to install the python-calamine package.)"
+  "STEO": "EIA, Short-Term Energy Outlook",
+  "Brent diário": "EIA, Brent spot (RBRTE)"
  },
  "avisos": [],
  "dados": {
