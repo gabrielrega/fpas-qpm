@@ -1,6 +1,6 @@
 # Curva de juros
 
-<span class='sub'>Edição 2026-12-22 · independente · Tesouro Direto em 22/12/2026 · gerada em 2026-12-23 21:18 UTC</span>
+<span class='sub'>Edição 2026-12-22 · independente · Tesouro Direto em 22/12/2026 · gerada em 2026-12-23 21:50 UTC</span>
 
 > Quanto da curva de juros é expectativa de Selic e quanto é prêmio?
 
@@ -99,7 +99,7 @@ taxa interna de retorno, aproximação que achata um pouco a ponta longa.
 
 ## Fontes
 
-- **tesouro_direto**: Tesouro Direto (Tesouro Transparente), taxas de compra
+- **tesouro_direto**: Tesouro Direto (Tesouro Transparente), taxas de compra, cópia local até 22/12/2026 (download falhou: falha ao baixar https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv: <urlopen error [Errno 110] Connection timed out>)
 - **selic**: BCB SGS 432, cópia local até 23/12/2026 (download falhou: SGS 432: resposta inválida em todas as tentativas)
 - **focus**: BCB Focus (Olinda), medianas anuais da Selic e do IPCA
 
