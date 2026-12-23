@@ -1,13 +1,13 @@
 # Premissas externas (EUA)
 
-<span class='sub'>Edição 2026-12-22 · independente · FOMC (SEP), atualizado em 2026-12-09 · gerada em 2026-12-22 20:26 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · FOMC (SEP), atualizado em 2026-12-09 · gerada em 2026-12-23 15:14 UTC</span>
 
 > Que trajetórias de juros, inflação e hiato dos EUA usar no bloco externo?
 
 ## Destaques
 
 - Fed funds de 3,67% (2026Q3) para 3,40% no longo prazo
-- Hiato dos EUA em 1,90% (2026Q3)
+- Hiato dos EUA em 1,89% (2026Q3)
 - Diferença CPI − PCE usada: 0,44 p.p.
 
 ![Bloco externo](grafico-1.png)
@@ -18,7 +18,7 @@
 
 | Trimestre | Fed funds (% a.a.) | CPI tri anualizado (%) | Hiato dos EUA (%) |
 |---|---|---|---|
-| 2026T4 | 4,10 | 3,94 | 2,02 |
+| 2026T4 | 4,10 | 3,88 | 2,02 |
 | 2027T1 | 4,22 | 2,84 | 2,10 |
 | 2027T2 | 4,35 | 2,84 | 2,19 |
 | 2027T3 | 4,47 | 2,84 | 2,28 |
@@ -52,7 +52,7 @@
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
 | RS_RW | 2026Q4 | 4,10 | – | Fed funds |
-| DLA_CPI_RW | 2026Q4 | 3,94 | – | CPI |
+| DLA_CPI_RW | 2026Q4 | 3,88 | – | CPI |
 | L_GDP_RW_GAP | 2026Q4 | 2,02 | – | hiato |
 | RS_RW | 2027Q1 | 4,22 | – | Fed funds |
 | DLA_CPI_RW | 2027Q1 | 2,84 | – | CPI |
