@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-22 · independente · dados até 22/12/2026 · gerada em 2026-12-23 13:38 UTC</span>
+<span class='sub'>Edição 2026-12-22 · independente · dados até 22/12/2026 · gerada em 2026-12-23 15:15 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
@@ -24,10 +24,10 @@
 |---|---|---|---|---|
 | 2027Q1 | 5,663 | 5,734 | 5,704 | 5,700 |
 | 2027Q2 | 5,663 | 5,852 | 5,722 | 5,745 |
-| 2027Q3 | 5,663 | 5,968 | 5,728 | 5,785 |
+| 2027Q3 | 5,663 | 5,968 | 5,727 | 5,785 |
 | 2027Q4 | 5,663 | 6,087 | 5,732 | 5,825 |
 | 2028Q1 | 5,663 | 6,209 | 5,740 | 5,866 |
-| 2028Q2 | 5,663 | 6,333 | 5,751 | 5,909 |
+| 2028Q2 | 5,663 | 6,333 | 5,751 | 5,908 |
 | 2028Q3 | 5,663 | 6,459 | 5,766 | 5,953 |
 | 2028Q4 | 5,663 | 6,589 | 5,785 | 5,999 |
 
@@ -54,9 +54,9 @@
 | Diferencial de juro real ex ante (p.p.) | -2,673 | -2,963 |
 | Correção de erros: α (por trimestre) | -0,158 | -2,394 |
 | Meia-vida do desvio (trimestres) | 4,026 | – |
-| ADF do resíduo de longo prazo | -4,178 | – |
+| ADF do resíduo de longo prazo | -4,179 | – |
 | R² do MQO dinâmico | 0,913 | – |
-| BEER no último trimestre (100·log) | 1,071 | – |
+| BEER no último trimestre (100·log) | 1,064 | – |
 | Câmbio real no último trimestre (100·log) | -6,522 | – |
 
 *MQO dinâmico com 1 avanço(s) e defasagem(ns) das diferenças, erros HAC, 87 trimestres. Câmbio real em 100·log (+ = depreciação): coeficiente negativo é apreciação quando o fundamento sobe. O valor crítico do ADF para resíduos de cointegração com quatro regressores é perto de −4,7 a 5% e −4,4 a 10%.*
@@ -140,7 +140,7 @@
 | S | 2028Q2 | 5,91 | – | média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%) |
 | S | 2028Q3 | 5,95 | – | média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%) |
 | S | 2028Q4 | 6,00 | – | média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%) |
-| L_Z_BAR | 2026Q4 | 1,07 | -6,22 a 8,36 | câmbio real de equilíbrio pelos termos de troca, produtividade relativa, ativos externos líquidos e diferencial de juro real (100·log, 2004T1 = 0) |
+| L_Z_BAR | 2026Q4 | 1,06 | -6,22 a 8,35 | câmbio real de equilíbrio pelos termos de troca, produtividade relativa, ativos externos líquidos e diferencial de juro real (100·log, 2004T1 = 0) |
 
 ## Avaliação
 

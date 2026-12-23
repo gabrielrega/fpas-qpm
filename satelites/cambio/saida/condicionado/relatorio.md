@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-22 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · casa 2026-12-gabriel-rega-202612171444.resultado.json; PTAX até 22/12/2026 · gerada em 2026-12-23 13:39 UTC</span>
+<span class='sub'>Edição 2026-12-22 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · casa 2026-12-gabriel-rega-202612171444.resultado.json; PTAX até 22/12/2026 · gerada em 2026-12-23 15:15 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
@@ -8,7 +8,7 @@
 
 - No 2028Q4, câmbio de 5,79 R$/US$ na casa e de 6,08 no BEER com as premissas dela (5,78 com os fundamentos parados)
 - O equilíbrio vai de 1,1 para 7,0 (100·log, + = depreciação); o que mais move: juro real (6,2)
-- Sensibilidade: com a produtividade projetada também, o câmbio implícito iria a 7,15
+- Sensibilidade: com a produtividade projetada também, o câmbio implícito iria a 7,14
 - Conferência de coerência, sem sugestão de tune: projetar os fundamentos não melhorou o BEER fora da amostra
 
 ![Câmbio da casa e BEER com as premissas dela](grafico-1.png)
@@ -19,29 +19,29 @@
 
 | Trimestre | BEER | Juro real | Ativos externos | Termos de troca | Produtividade (fora do BEER) |
 |---|---|---|---|---|---|
-| 2027Q1 | 3,86 | 2,92 | -0,13 | -0,00 | 8,00 |
-| 2027Q2 | 5,60 | 4,67 | -0,14 | -0,00 | 10,53 |
+| 2027Q1 | 3,85 | 2,92 | -0,13 | -0,00 | 8,00 |
+| 2027Q2 | 5,59 | 4,67 | -0,14 | -0,00 | 10,52 |
 | 2027Q3 | 6,36 | 5,45 | -0,16 | -0,00 | 13,00 |
-| 2027Q4 | 6,54 | 5,64 | -0,18 | -0,00 | 15,58 |
-| 2028Q1 | 6,82 | 5,95 | -0,20 | -0,00 | 18,23 |
-| 2028Q2 | 6,98 | 6,13 | -0,22 | -0,00 | 20,93 |
-| 2028Q3 | 7,04 | 6,22 | -0,25 | -0,00 | 23,64 |
-| 2028Q4 | 6,99 | 6,19 | -0,27 | -0,00 | 26,37 |
+| 2027Q4 | 6,53 | 5,64 | -0,18 | -0,00 | 15,58 |
+| 2028Q1 | 6,81 | 5,95 | -0,20 | -0,00 | 18,23 |
+| 2028Q2 | 6,97 | 6,13 | -0,22 | -0,00 | 20,92 |
+| 2028Q3 | 7,03 | 6,22 | -0,25 | -0,00 | 23,64 |
+| 2028Q4 | 6,98 | 6,19 | -0,27 | -0,00 | 26,37 |
 
-*100·log, + = depreciação. As colunas de fundamentos são a contribuição de cada um à variação do BEER desde 2026Q3 (1,07). Selic, inflação, PIB e EUA da casa; transações correntes da edição independente de contas externas; termos de troca parados. A produtividade projetada piorou o BEER fora da amostra e não entra na coluna BEER.*
+*100·log, + = depreciação. As colunas de fundamentos são a contribuição de cada um à variação do BEER desde 2026Q3 (1,06). Selic, inflação, PIB e EUA da casa; transações correntes da edição independente de contas externas; termos de troca parados. A produtividade projetada piorou o BEER fora da amostra e não entra na coluna BEER.*
 
 **Câmbio da casa e câmbio implícito no BEER**
 
 | Trimestre | Casa | BEER com premissas da casa | BEER parado | Com produtividade projetada |
 |---|---|---|---|---|
 | 2027Q1 | 5,610 | 5,717 | 5,704 | 5,756 |
-| 2027Q2 | 5,652 | 5,764 | 5,722 | 5,886 |
-| 2027Q3 | 5,679 | 5,816 | 5,728 | 6,053 |
-| 2027Q4 | 5,700 | 5,873 | 5,732 | 6,247 |
-| 2028Q1 | 5,725 | 5,930 | 5,740 | 6,457 |
-| 2028Q2 | 5,748 | 5,985 | 5,751 | 6,678 |
-| 2028Q3 | 5,771 | 6,036 | 5,766 | 6,908 |
-| 2028Q4 | 5,793 | 6,083 | 5,785 | 7,145 |
+| 2027Q2 | 5,652 | 5,763 | 5,722 | 5,886 |
+| 2027Q3 | 5,679 | 5,815 | 5,727 | 6,052 |
+| 2027Q4 | 5,700 | 5,873 | 5,732 | 6,246 |
+| 2028Q1 | 5,725 | 5,930 | 5,740 | 6,456 |
+| 2028Q2 | 5,748 | 5,985 | 5,751 | 6,677 |
+| 2028Q3 | 5,771 | 6,036 | 5,766 | 6,907 |
+| 2028Q4 | 5,793 | 6,083 | 5,785 | 7,144 |
 
 *R$/US$, média do trimestre, a partir da PTAX de 22/12/2026. Só conferência: não gera sugestão de tune.*
 

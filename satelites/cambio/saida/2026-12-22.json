@@ -8,7 +8,7 @@
  "chave": {
   "ultimo": "2026-12-22"
  },
- "gerado_em": "2026-12-23T13:38:36+00:00",
+ "gerado_em": "2026-12-23T15:15:20+00:00",
  "resumo": [
   "No trimestre, o real variou −8,91% (+ = apreciação): −5,53 p.p. de choques globais, −1,98 p.p. de domésticos e −1,39 p.p. de drift",
   "Risco doméstico: −1,39 p.p. no real e +0,11 p.p. no juro de 10 anos",
@@ -32,57 +32,57 @@
      "2027Q1",
      5.6635,
      5.734047959821202,
-     5.703942253568865,
-     5.700423415313184
+     5.703878496873102,
+     5.700402176112915
     ],
     [
      "2027Q2",
      5.6635,
      5.851534242464454,
-     5.7216905154575,
-     5.745039331690868
+     5.721547317448471,
+     5.744991403836032
     ],
     [
      "2027Q3",
      5.6635,
      5.967756679530396,
-     5.727643151259538,
-     5.784830721115585
+     5.727426946213213,
+     5.784757932285551
     ],
     [
      "2027Q4",
      5.6635,
      6.087423715041841,
-     5.7323649038723286,
-     5.82484117964192
+     5.732089704381655,
+     5.824747965119023
     ],
     [
      "2028Q1",
      5.6635,
      6.209454727486732,
-     5.739861034054318,
-     5.866061105401499
+     5.739541501960251,
+     5.865952250874604
     ],
     [
      "2028Q2",
      5.6635,
      6.333096450310931,
-     5.751104776477232,
-     5.908593272272661
+     5.750753463017825,
+     5.9084729585421245
     ],
     [
      "2028Q3",
      5.6635,
      6.459218290227086,
-     5.766253670233568,
-     5.9527759497761155
+     5.765880270615643,
+     5.952647454316545
     ],
     [
      "2028Q4",
      5.6635,
      6.58938093422938,
-     5.784948679111613,
-     5.998965211507817
+     5.7845602106747,
+     5.998830928507019
     ]
    ],
    "nota": "R$/US$, média do trimestre. Origem: PTAX de 22/12/2026; curva prefixada do Tesouro de 2026-12; fundamentos do BEER até 2026Q3, mantidos no último valor.",
@@ -157,47 +157,47 @@
    "linhas": [
     [
      "Termos de troca (100·log, Funcex)",
-     -0.17334741762642447,
-     -0.590396791625231
+     -0.17335685021934863,
+     -0.590435190691521
     ],
     [
      "Produtividade relativa Brasil/EUA (100·log do PIB por ocupado)",
-     -4.422669893177515,
-     -10.240312145385113
+     -4.422635314021857,
+     -10.240324863547672
     ],
     [
      "Ativos externos líquidos (% do PIB)",
-     0.43434120742124616,
-     0.866124695896844
+     0.43425819614753036,
+     0.8659828137961663
     ],
     [
      "Diferencial de juro real ex ante (p.p.)",
-     -2.673200844827198,
-     -2.9626194104777235
+     -2.6731886428802363,
+     -2.9625403730418123
     ],
     [
      "Correção de erros: α (por trimestre)",
-     -0.15817082874718696,
-     -2.394396112454112
+     -0.15817449954930163,
+     -2.3944512062796024
     ],
     [
      "Meia-vida do desvio (trimestres)",
-     4.025755304975878,
+     4.025653352861441,
      null
     ],
     [
      "ADF do resíduo de longo prazo",
-     -4.178408741396749,
+     -4.178501944665592,
      null
     ],
     [
      "R² do MQO dinâmico",
-     0.9128949114485676,
+     0.9128975721041385,
      null
     ],
     [
      "BEER no último trimestre (100·log)",
-     1.0711897714751117,
+     1.0641207142115299,
      null
     ],
     [
@@ -222,66 +222,66 @@
    "linhas": [
     [
      "Risco doméstico",
-     -1.3890440799590458,
-     -1.1874648831404366,
-     0.9238319555827615,
-     0.6804949592905228
+     -1.3890440799590444,
+     -1.1874648831404357,
+     0.9238319555827622,
+     0.6804949592905238
     ],
     [
      "Política monetária doméstica",
      -0.5904538764319162,
-     -0.8207101949289154,
-     1.0784512584417412,
-     1.064975786976448
+     -0.8207101949289152,
+     1.0784512584417414,
+     1.0649757869764467
     ],
     [
      "Política monetária dos EUA",
-     -1.1005863490575991,
-     -2.0300180062423543,
-     -1.8618240256028227,
-     -1.9308055899931804
+     -1.1005863490575998,
+     -2.030018006242355,
+     -1.8618240256028205,
+     -1.930805589993179
     ],
     [
      "Notícias macro dos EUA",
-     -0.3082526368514719,
-     -0.44874043704851346,
-     0.14375452458763427,
-     -0.017265169432465588
+     -0.30825263685147336,
+     -0.4487404370485152,
+     0.14375452458763394,
+     -0.017265169432466365
     ],
     [
      "Risco global",
-     -2.6634715814315486,
-     -2.0063089426118363,
-     2.589422646797575,
-     2.3995924816575123
+     -2.6634715814315495,
+     -2.0063089426118372,
+     2.589422646797574,
+     2.3995924816575096
     ],
     [
      "Termos de troca",
-     -1.461063614930454,
-     -1.664841132403049,
-     1.0521785610582528,
+     -1.4610636149304534,
+     -1.6648411324030485,
+     1.0521785610582541,
      0.9235153105773186
     ],
     [
      "Global (soma)",
-     -5.533374182271073,
-     -6.149908518305753,
-     1.9235317068406395,
-     1.375037032809185
+     -5.533374182271076,
+     -6.1499085183057565,
+     1.9235317068406417,
+     1.3750370328091828
     ],
     [
      "Doméstico (soma)",
-     -1.9794979563909618,
-     -2.008175078069352,
-     2.002283214024503,
-     1.745470746266971
+     -1.9794979563909605,
+     -2.008175078069351,
+     2.0022832140245037,
+     1.7454707462669705
     ],
     [
      "Drift",
-     -1.3934567918818455,
-     -1.5135823773889023,
-     -6.150429977961267,
-     -6.0062792753528
+     -1.393456791881845,
+     -1.5135823773889017,
+     -6.150429977961268,
+     -6.006279275352801
     ],
     [
      "Variação observada",
@@ -307,52 +307,52 @@
    "linhas": [
     [
      "Risco doméstico",
-     0.11155157679495947,
-     0.06702828264421037,
-     -0.037606153747178045,
-     -0.00579282634714906
+     0.11155157679495974,
+     0.0670282826442107,
+     -0.03760615374717777,
+     -0.0057928263471487
     ],
     [
      "Política monetária doméstica",
-     -0.0969948904419411,
-     -0.12150230668292972,
-     0.2123325314847423,
-     0.21584281200998398
+     -0.09699489044194125,
+     -0.12150230668292984,
+     0.21233253148474227,
+     0.21584281200998395
     ],
     [
      "Política monetária dos EUA",
-     -0.007986352616044134,
-     0.04993812511043276,
-     0.1712870774569854,
-     0.17261583171109315
+     -0.007986352616044107,
+     0.049938125110432746,
+     0.17128707745698518,
+     0.17261583171109282
     ],
     [
      "Notícias macro dos EUA",
-     -0.12035637808323085,
-     -0.11420688426517706,
-     0.08454394716651395,
-     0.08366629903164922
+     -0.12035637808323087,
+     -0.11420688426517701,
+     0.08454394716651364,
+     0.08366629903164903
     ],
     [
      "Risco global",
-     0.23787698890721645,
-     0.14869415611136685,
+     0.23787698890721623,
+     0.14869415611136674,
      -0.2674027601755824,
      -0.25458449193346244
     ],
     [
      "Termos de troca",
-     -0.10879402823323278,
-     -0.12316593757564985,
-     0.007414576501841463,
-     -0.010009772241072107
+     -0.10879402823323273,
+     -0.12316593757564975,
+     0.00741457650184138,
+     -0.010009772241072273
     ],
     [
      "Drift",
-     0.011296790922615286,
-     0.012270652209047689,
-     0.04986169786534481,
-     0.04869306432162569
+     0.011296790922615227,
+     0.012270652209047649,
+     0.04986169786534511,
+     0.048693064321625984
     ],
     [
      "Variação observada",
@@ -493,13 +493,13 @@
       null,
       5.1373,
       5.7039,
-      5.7217,
-      5.7276,
-      5.7324,
-      5.7399,
-      5.7511,
-      5.7663,
-      5.7849
+      5.7215,
+      5.7274,
+      5.7321,
+      5.7395,
+      5.7508,
+      5.7659,
+      5.7846
      ],
      "cor": "#c2571a"
     },
@@ -517,11 +517,11 @@
       5.7004,
       5.745,
       5.7848,
-      5.8248,
-      5.8661,
-      5.9086,
-      5.9528,
-      5.999
+      5.8247,
+      5.866,
+      5.9085,
+      5.9526,
+      5.9988
      ],
      "cor": "#3c8d5a"
     }
@@ -2072,7 +2072,7 @@
   {
    "var": "S",
    "trimestre": "2027Q2",
-   "valor": 5.7217,
+   "valor": 5.7215,
    "fonte": "satélite câmbio, opção BEER, PTAX até 22/12/2026",
    "meses": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
    "detalhe": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
@@ -2082,7 +2082,7 @@
   {
    "var": "S",
    "trimestre": "2027Q3",
-   "valor": 5.7276,
+   "valor": 5.7274,
    "fonte": "satélite câmbio, opção BEER, PTAX até 22/12/2026",
    "meses": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
    "detalhe": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
@@ -2092,7 +2092,7 @@
   {
    "var": "S",
    "trimestre": "2027Q4",
-   "valor": 5.7324,
+   "valor": 5.7321,
    "fonte": "satélite câmbio, opção BEER, PTAX até 22/12/2026",
    "meses": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
    "detalhe": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
@@ -2102,7 +2102,7 @@
   {
    "var": "S",
    "trimestre": "2028Q1",
-   "valor": 5.7399,
+   "valor": 5.7395,
    "fonte": "satélite câmbio, opção BEER, PTAX até 22/12/2026",
    "meses": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
    "detalhe": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
@@ -2112,7 +2112,7 @@
   {
    "var": "S",
    "trimestre": "2028Q2",
-   "valor": 5.7511,
+   "valor": 5.7508,
    "fonte": "satélite câmbio, opção BEER, PTAX até 22/12/2026",
    "meses": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
    "detalhe": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
@@ -2122,7 +2122,7 @@
   {
    "var": "S",
    "trimestre": "2028Q3",
-   "valor": 5.7663,
+   "valor": 5.7659,
    "fonte": "satélite câmbio, opção BEER, PTAX até 22/12/2026",
    "meses": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
    "detalhe": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
@@ -2132,7 +2132,7 @@
   {
    "var": "S",
    "trimestre": "2028Q4",
-   "valor": 5.7849,
+   "valor": 5.7846,
    "fonte": "satélite câmbio, opção BEER, PTAX até 22/12/2026",
    "meses": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
    "detalhe": "volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%)",
@@ -2172,7 +2172,7 @@
   {
    "var": "S",
    "trimestre": "2027Q4",
-   "valor": 5.8248,
+   "valor": 5.8247,
    "fonte": "satélite câmbio, opção combinação, PTAX até 22/12/2026",
    "meses": "média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%)",
    "detalhe": "média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%)",
@@ -2182,7 +2182,7 @@
   {
    "var": "S",
    "trimestre": "2028Q1",
-   "valor": 5.8661,
+   "valor": 5.866,
    "fonte": "satélite câmbio, opção combinação, PTAX até 22/12/2026",
    "meses": "média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%)",
    "detalhe": "média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%)",
@@ -2192,7 +2192,7 @@
   {
    "var": "S",
    "trimestre": "2028Q2",
-   "valor": 5.9086,
+   "valor": 5.9085,
    "fonte": "satélite câmbio, opção combinação, PTAX até 22/12/2026",
    "meses": "média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%)",
    "detalhe": "média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%)",
@@ -2202,7 +2202,7 @@
   {
    "var": "S",
    "trimestre": "2028Q3",
-   "valor": 5.9528,
+   "valor": 5.9526,
    "fonte": "satélite câmbio, opção combinação, PTAX até 22/12/2026",
    "meses": "média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%)",
    "detalhe": "média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%)",
@@ -2212,7 +2212,7 @@
   {
    "var": "S",
    "trimestre": "2028Q4",
-   "valor": 5.999,
+   "valor": 5.9988,
    "fonte": "satélite câmbio, opção combinação, PTAX até 22/12/2026",
    "meses": "média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%)",
    "detalhe": "média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%)",
@@ -2222,13 +2222,13 @@
   {
    "var": "L_Z_BAR",
    "trimestre": "2026Q4",
-   "valor": 1.0712,
+   "valor": 1.0641,
    "fonte": "satélite câmbio, BEER com fundamentos até 2026Q3",
    "meses": "câmbio real de equilíbrio pelos termos de troca, produtividade relativa, ativos externos líquidos e diferencial de juro real (100·log, 2004T1 = 0)",
    "detalhe": "câmbio real de equilíbrio pelos termos de troca, produtividade relativa, ativos externos líquidos e diferencial de juro real (100·log, 2004T1 = 0)",
    "banda": [
-    -6.2165,
-    8.3589
+    -6.2233,
+    8.3515
    ],
    "opcao": "BEER"
   }
@@ -2452,30 +2452,30 @@
     6.5894
    ],
    "beer": {
-    "nivel": 1.0712,
+    "nivel": 1.0641,
     "banda": [
-     -6.2165,
-     8.3589
+     -6.2233,
+     8.3515
     ],
     "beta": {
-     "tot": -0.1733,
-     "prod": -4.4227,
+     "tot": -0.1734,
+     "prod": -4.4226,
      "nfa": 0.4343,
      "rdif": -2.6732
     },
     "alfa": -0.1582,
-    "adf": -4.178,
+    "adf": -4.179,
     "ultimo_tri": "2026Q3"
    },
    "comb": [
     5.7004,
     5.745,
     5.7848,
-    5.8248,
-    5.8661,
-    5.9086,
-    5.9528,
-    5.999
+    5.8247,
+    5.866,
+    5.9085,
+    5.9526,
+    5.9988
    ],
    "avaliacao": {
     "tabela": [
