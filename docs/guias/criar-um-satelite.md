@@ -83,7 +83,7 @@ Depois que a casa usa uma sugestão e sai o dado, a avaliação ex post compara 
 
 ## 7. Workflow
 
-Copie um dos `satelite-*.yml`: agenda nos dias úteis, `concurrency: commits`, commit só quando `saida/` mudar. Se houver modo condicionado, rode os dois modos e acrescente o gatilho `workflow_run` do *Congelar projeção da casa*. Inclua o nome do workflow no `workflow_run` de `pages.yml`.
+Copie um dos `satelite-*.yml`: agenda nos dias úteis, `concurrency: commits-${{ github.workflow }}`, checkout com `ref: ${{ github.ref_name }}` (a ponta do branch), commit só quando `saida/` mudar. Se houver modo condicionado, rode os dois modos e acrescente o gatilho `workflow_run` do *Congelar projeção da casa*. Inclua o nome do workflow no `workflow_run` de `pages.yml`.
 
 ## 8. Documente
 

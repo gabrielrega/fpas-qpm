@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.25.1 — 2026-12-23
+
+- **Correção na automação:** rodada, satélites e congelamento fazem checkout da ponta do branch, e não do commit do disparo. Quando dois gatilhos vinham juntos (satélite e agenda), a segunda execução não via a vintage da primeira, gravava outra com o mesmo nome e o push falhava por conflito. O modelo não muda.
+
 ## 1.25.0 — 2026-12-17
 
 Fase 6 concluída: energia no QPM, nos satélites e a jusante (ADRs 0056 a 0058). Com ela, o roadmap original está completo.

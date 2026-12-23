@@ -23,6 +23,9 @@ jobs:
       mudou: ${{ steps.commit.outputs.mudou }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Ponta do branch, não o commit do disparo: quem esperou na fila precisa ver o que a execução anterior gravou
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

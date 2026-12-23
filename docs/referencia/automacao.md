@@ -2,6 +2,8 @@
 
 Horários em Brasília (os crons estão em UTC). Cada workflow que grava no repositório tem o próprio grupo de concorrência (`commits-<workflow>`), para que um não cancele a fila do outro; o commit é feito com `git pull --rebase --autostash` e até três tentativas de push, e as cópias locais dos dados (`dados/cache`) entram no commit.
 
+O checkout desses workflows usa a ponta do branch (`ref: ${{ github.ref_name }}`), e não o commit do disparo, que é o padrão do `actions/checkout`. Sem isso, uma execução que esperou na fila não vê a vintage ou a edição gravada pela anterior, grava outra com o mesmo nome e o push falha por conflito.
+
 | Workflow | Arquivo | Quando roda | O que faz |
 |---|---|---|---|
 | Rodada automática | `rodada.yml` | dias úteis, 10h17 e 18h17; ao fim dos satélites de trabalho, curva, contas externas, safra e combustíveis; push em `qpm/modelo.py`, `motor.py`, `dados.py`, `rodada.py` | `qpm.rodada`; commit da vintage se houver |
