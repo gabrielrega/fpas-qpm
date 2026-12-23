@@ -1,6 +1,6 @@
 # Administrados
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 21:36 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 22:34 UTC</span>
 
 > O que os reajustes já publicados dizem dos preços administrados?
 
@@ -102,11 +102,11 @@ tributos federais, como em 2022, não são previstas.
 - **IPCA bens industriais**: BCB SGS 27863
 - **IPCA serviços**: BCB SGS 10844
 - **IPCA administrados**: BCB SGS 4449
-- **IPCA 2938 v63**: IBGE SIDRA 2938
-- **IPCA 1419 v63**: IBGE SIDRA 1419
+- **IPCA 2938 v63**: IBGE SIDRA 2938 (tabela encerrada)
+- **IPCA 1419 v63**: IBGE SIDRA 1419 (tabela encerrada)
 - **IPCA 7060 v63**: IBGE SIDRA 7060
-- **IPCA 2938 v66**: IBGE SIDRA 2938
-- **IPCA 1419 v66**: IBGE SIDRA 1419
+- **IPCA 2938 v66**: IBGE SIDRA 2938 (tabela encerrada)
+- **IPCA 1419 v66**: IBGE SIDRA 1419 (tabela encerrada)
 - **IPCA 7060 v66**: IBGE SIDRA 7060
 - **EAR**: ONS, EAR diária por subsistema
 - **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras)

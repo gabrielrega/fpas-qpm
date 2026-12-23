@@ -11,7 +11,7 @@
   "produtor": "2026-12-07",
   "bandeira": "2026-12"
  },
- "gerado_em": "2026-12-23T21:36:14+00:00",
+ "gerado_em": "2026-12-23T22:34:43+00:00",
  "resumo": [
   "Administrados: 0,6% a.a. em 2026Q4 e 5,0% na média dos três trimestres seguintes",
   "Administrados: +4,1% em 2026 e +5,1% em 2027",
@@ -96,7 +96,7 @@
     [
      "Óleo diesel",
      0.2623,
-     -0.5527971495451183,
+     -0.5527971495451187,
      0.3,
      0.3,
      16.77617777137481,
@@ -114,11 +114,11 @@
     [
      "Energia elétrica",
      4.1756,
-     0.07906667825289525,
-     -0.11942701008866048,
-     -0.5680837685019788,
+     0.07906667825289544,
+     -0.11942701008866073,
+     -0.5680837685019791,
      5.068976671847936,
-     5.073938235566011
+     5.073938235566033
     ],
     [
      "Produtos farmacêuticos",
@@ -132,7 +132,7 @@
     [
      "Gasolina",
      5.1133,
-     -0.6556419306822207,
+     -0.6556419306822209,
      0.3,
      0.3,
      3.590017814526103,
@@ -178,17 +178,17 @@
      "Demais administrados",
      1.658999999999999,
      1.304422491338817,
-     1.1925149277695444,
-     0.5009908134126976,
+     1.1925149277695455,
+     0.5009908134126969,
      4.171678756745711,
-     6.950702992088198
+     6.950702992088176
     ],
     [
      "Administrados",
      26.0,
-     0.14709449070618466,
-     0.483813324686287,
-     0.30045602214210776,
+     0.1470944907061847,
+     0.48381332468628696,
+     0.3004560221421077,
      4.070638329279075,
      5.129581678511874
     ]
@@ -724,11 +724,11 @@
   "IPCA bens industriais": "BCB SGS 27863",
   "IPCA serviços": "BCB SGS 10844",
   "IPCA administrados": "BCB SGS 4449",
-  "IPCA 2938 v63": "IBGE SIDRA 2938",
-  "IPCA 1419 v63": "IBGE SIDRA 1419",
+  "IPCA 2938 v63": "IBGE SIDRA 2938 (tabela encerrada)",
+  "IPCA 1419 v63": "IBGE SIDRA 1419 (tabela encerrada)",
   "IPCA 7060 v63": "IBGE SIDRA 7060",
-  "IPCA 2938 v66": "IBGE SIDRA 2938",
-  "IPCA 1419 v66": "IBGE SIDRA 1419",
+  "IPCA 2938 v66": "IBGE SIDRA 2938 (tabela encerrada)",
+  "IPCA 1419 v66": "IBGE SIDRA 1419 (tabela encerrada)",
   "IPCA 7060 v66": "IBGE SIDRA 7060",
   "EAR": "ONS, EAR diária por subsistema",
   "Bandeiras": "Aneel, dados abertos (acionamento das bandeiras)",
