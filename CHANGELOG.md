@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.25.3 — 2026-12-23
+
+- **Correção na automação:** o workflow do satélite de trabalho executava o satélite de PIB desde a 1.5.0, e a edição de trabalho só mudava quando gravada fora da agenda. Agora executa `satelites.trabalho.rodar`. Um teste novo confere que cada workflow de satélite roda o satélite cuja saída grava. O modelo não muda.
+
 ## 1.25.2 — 2026-12-23
 
 - **Documentação:** mapa de dependências entre satélites e QPM (`docs/referencia/mapa-de-dependencias.md`): insumos da rodada, tunes, variáveis da casa lidas no modo condicionado, ligações de código e calibração, e ciclos possíveis (IPCA, Copom, crédito e fiscal, sempre pela casa). O modelo não muda.
