@@ -1,18 +1,18 @@
 {
  "satelite": "curva",
  "nome": "Curva de juros",
- "edicao": "2026-12-18",
+ "edicao": "2026-12-21",
  "modo": "independente",
  "casa": null,
- "origem": "Tesouro Direto em 18/12/2026",
+ "origem": "Tesouro Direto em 21/12/2026",
  "chave": {
-  "dia": "2026-12-18"
+  "dia": "2026-12-21"
  },
- "gerado_em": "2026-12-22T02:42:06+00:00",
+ "gerado_em": "2026-12-23T01:19:57+00:00",
  "resumo": [
-  "Prefixado de 13,47% em 1 ano, 13,60% em 2 e 13,95% em 5 (18/12/2026)",
-  "Prêmio de prazo de 1,10 p.p. em 2 anos e 2,75 p.p. em 5 anos, contra médias de 0,82 e 1,93 desde 2010",
-  "Inflação implícita de 6,08% em 5 anos, contra 4,27% no Focus; juro real de 7,42% em 5 anos"
+  "Prefixado de 13,50% em 1 ano, 13,59% em 2 e 13,92% em 5 (21/12/2026)",
+  "Prêmio de prazo de 1,09 p.p. em 2 anos e 2,72 p.p. em 5 anos, contra médias de 0,82 e 1,93 desde 2010",
+  "Inflação implícita de 6,04% em 5 anos, contra 4,27% no Focus; juro real de 7,43% em 5 anos"
  ],
  "tabelas": [
   {
@@ -28,34 +28,34 @@
    "linhas": [
     [
      "1 ano",
-     13.47,
+     13.5,
      13.21,
-     0.26,
+     0.29,
      0.25
     ],
     [
      "2 anos",
-     13.6,
+     13.59,
      12.51,
-     1.1,
+     1.09,
      0.82
     ],
     [
      "3 anos",
-     13.73,
+     13.71,
      11.91,
-     1.82,
+     1.8,
      1.29
     ],
     [
      "5 anos",
-     13.95,
+     13.92,
      11.19,
-     2.75,
+     2.72,
      1.93
     ]
    ],
-   "nota": "Nelson-Siegel nos prefixados do Tesouro Direto (LTN e NTN-F) em 18/12/2026. Selic esperada: meta atual e medianas de fim de ano do Focus, interpoladas por mês. Prêmio = taxa − Selic esperada (aproximação aritmética).",
+   "nota": "Nelson-Siegel nos prefixados do Tesouro Direto (LTN e NTN-F) em 21/12/2026. Selic esperada: meta atual e medianas de fim de ano do Focus, interpoladas por mês. Prêmio = taxa − Selic esperada (aproximação aritmética).",
    "decimais": 2
   },
   {
@@ -68,15 +68,15 @@
    "linhas": [
     [
      "2 anos",
-     6.75
+     6.79
     ],
     [
      "5 anos",
-     7.42
+     7.43
     ],
     [
      "10 anos",
-     7.29
+     7.33
     ]
    ],
    "nota": "Nelson-Siegel nas NTN-B e NTN-B Principal do Tesouro Direto.",
@@ -95,16 +95,16 @@
    "linhas": [
     [
      "2 anos",
-     13.6,
-     6.75,
-     6.42,
+     13.59,
+     6.79,
+     6.37,
      4.72
     ],
     [
      "5 anos",
-     13.95,
-     7.42,
-     6.08,
+     13.92,
+     7.43,
+     6.04,
      4.27
     ]
    ],
@@ -292,7 +292,7 @@
       13.53,
       14.11,
       13.58,
-      13.47
+      13.5
      ]
     },
     {
@@ -333,7 +333,7 @@
       13.68,
       14.81,
       13.7,
-      13.6
+      13.59
      ]
     },
     {
@@ -374,7 +374,7 @@
       13.79,
       15.13,
       13.83,
-      13.73
+      13.71
      ]
     },
     {
@@ -415,7 +415,7 @@
       13.94,
       15.33,
       14.03,
-      13.95
+      13.92
      ]
     }
    ],
@@ -550,7 +550,7 @@
       0.48,
       0.98,
       0.17,
-      0.26
+      0.29
      ]
     },
     {
@@ -615,7 +615,7 @@
       1.37,
       2.28,
       0.9,
-      1.1
+      1.09
      ]
     },
     {
@@ -680,7 +680,7 @@
       2.94,
       4.14,
       2.68,
-      2.75
+      2.72
      ]
     }
    ],
@@ -766,26 +766,26 @@
     {
      "nome": "2026-12",
      "valores": [
-      13.43,
-      13.47,
-      13.53,
-      13.6,
-      13.67,
-      13.73,
-      13.8,
-      13.85,
-      13.9,
-      13.95,
-      13.99,
+      13.48,
+      13.5,
+      13.54,
+      13.59,
+      13.65,
+      13.71,
+      13.77,
+      13.82,
+      13.87,
+      13.92,
+      13.96,
+      14.0,
       14.03,
       14.06,
-      14.09,
+      14.08,
       14.11,
-      14.14,
+      14.13,
+      14.15,
       14.16,
-      14.18,
-      14.2,
-      14.21
+      14.18
      ]
     }
    ],
@@ -807,12 +807,12 @@
    "linhas": [
     [
      "Prefixada",
-     0.063,
+     0.064,
      9
     ],
     [
      "Real",
-     0.083,
+     0.082,
      15
     ]
    ],
@@ -823,34 +823,34 @@
  "sugestoes": [],
  "informacao": {
   "tesouro_direto": {
-   "ultimo": "2026-12-18",
+   "ultimo": "2026-12-21",
    "n": 5781
   }
  },
  "fontes": {
   "tesouro_direto": "Tesouro Direto (Tesouro Transparente), taxas de compra",
-  "selic": "BCB SGS 432, cópia local até 21/12/2026 (download falhou: SGS 432: resposta inválida em todas as tentativas)",
+  "selic": "BCB SGS 432, cópia local até 22/12/2026 (download falhou: SGS 432: resposta inválida em todas as tentativas)",
   "focus": "BCB Focus (Olinda), medianas anuais da Selic e do IPCA"
  },
  "avisos": [],
  "dados": {
   "mes": "2026-12",
   "taxas_pre": {
-   "1a": 13.471,
-   "2a": 13.6,
-   "3a": 13.734,
-   "5a": 13.948
+   "1a": 13.498,
+   "2a": 13.595,
+   "3a": 13.714,
+   "5a": 13.918
   },
   "taxas_real": {
-   "2a": 6.748,
-   "5a": 7.417,
-   "10a": 7.288
+   "2a": 6.793,
+   "5a": 7.426,
+   "10a": 7.334
   },
   "premio": {
-   "1a": 0.263,
-   "2a": 1.095,
-   "3a": 1.821,
-   "5a": 2.754
+   "1a": 0.29,
+   "2a": 1.09,
+   "3a": 1.801,
+   "5a": 2.725
   },
   "premio_medio": {
    "1a": 0.253,
@@ -859,9 +859,9 @@
    "5a": 1.925
   },
   "fatores": {
-   "nivel": 14.519,
-   "inclinacao": -1.1089,
-   "curvatura": -1.1443
+   "nivel": 14.4904,
+   "inclinacao": -0.9864,
+   "curvatura": -1.2843
   },
   "avaliacao": {
    "3": {
