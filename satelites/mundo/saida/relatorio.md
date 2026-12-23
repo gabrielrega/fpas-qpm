@@ -1,6 +1,6 @@
 # Economia global além dos EUA
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 2026-12-23 · gerada em 2026-12-23 21:31 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 2026-12-23 · gerada em 2026-12-23 21:39 UTC</span>
 
 > Como estão e para onde vão China e área do euro?
 
@@ -83,11 +83,11 @@ de nuvem; sem ela, valem a última cópia local e as premissas digitadas em prem
 
 ## Fontes
 
-- **FMI NGDP_RPCH**: FMI, cópia local (download falhou: falha ao baixar https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/CHN/EURO/WEOWORLD/USA: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **FMI PCPIPCH**: FMI, cópia local (download falhou: falha ao baixar https://www.imf.org/external/datamapper/api/v1/PCPIPCH/CHN/EURO/WEOWORLD/USA: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>)
-- **FRED CLVMNACSCAB1GQEA19**: FRED CLVMNACSCAB1GQEA19, cópia local até 01/07/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=CLVMNACSCAB1GQEA19: Remote end closed connection without response)
-- **FRED CP0000EZ19M086NEST**: FRED CP0000EZ19M086NEST, cópia local até 01/11/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=CP0000EZ19M086NEST: Remote end closed connection without response)
-- **FRED ECBDFR**: FRED ECBDFR, cópia local até 23/12/2026 (download falhou: falha ao baixar https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR: Remote end closed connection without response)
+- **FMI NGDP_RPCH**: FMI, World Economic Outlook (DataMapper)
+- **FMI PCPIPCH**: FMI, World Economic Outlook (DataMapper)
+- **FRED CLVMNACSCAB1GQEA19**: FRED CLVMNACSCAB1GQEA19 (API)
+- **FRED CP0000EZ19M086NEST**: FRED CP0000EZ19M086NEST (API)
+- **FRED ECBDFR**: FRED ECBDFR (API)
 - **China, PIB real, em 4 trimestres**: OCDE, Key Economic Indicators
 - **China, Exportações em dólares, 12 meses**: OCDE, Key Economic Indicators
 - **China, Importações em dólares, 12 meses**: OCDE, Key Economic Indicators
