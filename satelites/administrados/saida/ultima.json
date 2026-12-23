@@ -11,7 +11,7 @@
   "produtor": "2026-12-07",
   "bandeira": "2026-12"
  },
- "gerado_em": "2026-12-23T20:45:27+00:00",
+ "gerado_em": "2026-12-23T21:23:59+00:00",
  "resumo": [
   "Administrados: 0,5% a.a. em 2026Q4 e 5,1% na média dos três trimestres seguintes",
   "Administrados: +4,1% em 2026 e +5,1% em 2027",
@@ -96,7 +96,7 @@
     [
      "Óleo diesel",
      0.2623,
-     -0.5527971495451183,
+     -0.5527971495451187,
      0.3,
      0.3,
      16.77617777137481,
@@ -114,9 +114,9 @@
     [
      "Energia elétrica",
      4.1756,
-     0.02053995327023823,
-     -0.19479737260831617,
-     -0.4881857788169211,
+     0.02053995327023856,
+     -0.19479737260831625,
+     -0.4881857788169217,
      5.007531823229883,
      5.037323098658142
     ],
@@ -132,7 +132,7 @@
     [
      "Gasolina",
      5.1133,
-     -0.6556419306822207,
+     -0.6556419306822209,
      0.3,
      0.3,
      3.590017814526103,
@@ -178,17 +178,17 @@
      "Demais administrados",
      1.658999999999999,
      1.304422491338817,
-     1.1925149277695444,
-     0.5009908134126976,
+     1.1925149277695455,
+     0.5009908134126969,
      4.171678756745711,
-     6.950702992088198
+     6.950702992088176
     ],
     [
      "Administrados",
      26.0,
-     0.13769509867396995,
-     0.4717088444656303,
-     0.31328763928552805,
+     0.13769509867396998,
+     0.47170884446563033,
+     0.3132876392855279,
      4.060870689651841,
      5.125078628734192
     ]
@@ -724,15 +724,15 @@
   "IPCA bens industriais": "BCB SGS 27863",
   "IPCA serviços": "BCB SGS 10844",
   "IPCA administrados": "BCB SGS 4449",
-  "IPCA 2938 v63": "IBGE SIDRA 2938",
-  "IPCA 1419 v63": "IBGE SIDRA 1419",
-  "IPCA 7060 v63": "IBGE SIDRA 7060",
-  "IPCA 2938 v66": "IBGE SIDRA 2938",
-  "IPCA 1419 v66": "IBGE SIDRA 1419",
-  "IPCA 7060 v66": "IBGE SIDRA 7060",
+  "IPCA 2938 v63": "IBGE SIDRA 2938, cópia local até 201112 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/2938/n1/all/v/63/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
+  "IPCA 1419 v63": "IBGE SIDRA 1419, cópia local até 201912 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1419/n1/all/v/63/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
+  "IPCA 7060 v63": "IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
+  "IPCA 2938 v66": "IBGE SIDRA 2938, cópia local até 201112 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/2938/n1/all/v/66/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
+  "IPCA 1419 v66": "IBGE SIDRA 1419, cópia local até 201912 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1419/n1/all/v/66/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
+  "IPCA 7060 v66": "IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/66/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)",
   "EAR": "ONS, EAR diária por subsistema",
-  "Preço de produtor, gasolina": "ANP, preços médios ponderados de produtores e importadores",
-  "Preço de produtor, diesel": "ANP, preços médios ponderados de produtores e importadores"
+  "Preço de produtor, gasolina": "ANP, preços médios ponderados de produtores e importadores, cópia local até 07/12/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/ppidp/precos-medios-ponderados-semanais-2013.xls: <urlopen error [Errno 101] Network is unreachable>)",
+  "Preço de produtor, diesel": "ANP, preços médios ponderados de produtores e importadores, cópia local até 07/12/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/ppidp/precos-medios-ponderados-semanais-2013.xls: <urlopen error [Errno 101] Network is unreachable>)"
  },
  "avisos": [],
  "dados": {
