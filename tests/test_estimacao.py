@@ -43,3 +43,35 @@ def test_diebold_mariano():
     s, p = TE.diebold_mariano(0.3 * e, e, 2)
     assert s < 0 and p < 0.01
     assert np.isnan(TE.diebold_mariano(e[:3], e[:3], 1)[0])
+
+
+def test_rapido_igual_a_producao():
+    """Redução cíclica e filtro reduzido dão os números de `qpm.motor` e da verossimilhança original."""
+    from analises import estimar_variancias as EV
+    from analises import rapido
+    rng = np.random.default_rng(1)
+    Y = rng.standard_normal((30, len(M.OBSERVAVEIS))) * 3
+    Y[:10, 3] = np.nan
+    for troca in ({}, {"g2": 3.2, "prem_ss": 4.0, "f_div": 0.05}):
+        m = motor.ler_modelo(troca)
+        a, b = motor.resolver(m), rapido.resolver(m)
+        for k in ("P", "Q", "c", "J"):
+            assert np.allclose(getattr(a, k), getattr(b, k), atol=1e-9), k
+        la = EV.verossimilhanca(a, Y, M.OBSERVAVEIS, M.CHOQUES)
+        assert rapido.verossimilhanca(b, Y, M.OBSERVAVEIS, M.CHOQUES) == pytest.approx(la, abs=1e-5)
+
+
+def test_primario_de_equilibrio_derivado():
+    """Com o prêmio livre, o primário de equilíbrio anda junto e a dívida fica em div_ss no longo prazo."""
+    from analises import teste_nucleo_7c as N
+    P0, eqs = dict(M.PARAMETROS), list(M.EQUACOES)
+    with N.com_ajuste():
+        c = EC.Construtor(["prem_ss", "g_ss", "aj_div"])
+        m = c.modelo([4.5, 1.8, -0.5])
+        assert m.params["prim_ss"] == pytest.approx(0.8 * (0.75 + 4.5 - 1.8) - 0.5)
+        b = motor.ler_modelo(m.params)
+        assert np.allclose(m.k, b.k) and np.allclose(m.B, b.B)
+        s = motor.resolver(m)
+        x = motor.projetar(s, np.zeros(len(m.variaveis)), 8000)[0][-1]
+        assert x[m.idx("DIV")] == pytest.approx(M.PARAMETROS["div_ss"], abs=1e-3)
+    assert M.PARAMETROS == P0 and M.EQUACOES == eqs

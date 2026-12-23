@@ -183,5 +183,7 @@ nav:
       - adr/0062-risco-pais-no-cambio.md
       - adr/0063-beer-no-filtro.md
       - adr/0064-interface-por-telas.md
+      - adr/0065-r-menos-g-estimado.md
+      - adr/0066-regra-de-taylor-calibrada.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

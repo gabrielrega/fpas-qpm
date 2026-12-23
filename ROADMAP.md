@@ -128,7 +128,7 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 | Primário de equilíbrio | Testado na 1.24.0 e mantido (ADR 0054): `prim_ss` mais baixo prevê melhor o primário, mas a dívida da base deixa de estabilizar com o r − g do modelo. Rever `prim_ss` (3,6% do PIB): a base embute um ajuste fiscal que ninguém projeta; até lá, tunes de `PRIM_T` pelo satélite fiscal ([ADR 0047](https://gabrielrega.github.io/fpas-qpm/docs/adr/0047-fechamento-da-revisao/)) | Coerência da base com o cenário fiscal | satélite fiscal | 5 |
 | Juro neutro e prêmio | Testado na 1.24.0 (ADR 0054): prêmio mais alto só reduz o viés de 2023–26 de −3,1 para −2,6 p.p. e piora PIB e primário; fica nos tunes. Explicar o viés da Selic para baixo em 2023–2026 (−2,7 a −3,5 p.p. em 8 trimestres) | Selic da base baixa demais em ciclos de aperto | estimação conjunta | 5 |
 | Expectativa de mercado no juro real | Testado na 1.24.0 e mantido de fora (ADR 0054): quase nada muda. Opção B da cunha do Focus ([ADR 0044](https://gabrielrega.github.io/fpas-qpm/docs/adr/0044-cunha-do-focus-persistente/)) | Canal de expectativas mais realista | âncora do BC (feita) | 5 |
-| r − g do modelo | Estimar o prêmio e o crescimento potencial de longo prazo juntos com a dívida, para que o primário de equilíbrio e o juro neutro fiquem coerentes com a experiência recente (ADR 0054) | Primário de equilíbrio de 3,6% e viés da Selic vêm do mesmo r − g alto | estimação conjunta | 7 |
+| r − g do modelo | Testado na 1.28.0 e mantido calibrado (ADR 0065). Plano original: estimar o prêmio e o crescimento potencial de longo prazo juntos com a dívida, para que o primário de equilíbrio e o juro neutro fiquem coerentes com a experiência recente (ADR 0054) | Primário de equilíbrio de 3,6% e viés da Selic vêm do mesmo r − g alto | estimação conjunta | 7 |
 
 ## Blocos a jusante
 
@@ -158,7 +158,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0), safra (1.21.0) e alta frequência (1.22.0) feitos: fase concluída |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias (1.9.0), satélites de hiato, recessão e economia global (1.23.0), blocos centrais testados e cenários para clientes (1.24.0): fase concluída |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | feita (1.25.0) |
-| 7 | Câmbio primeiro, depois a interface, o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | 7A (1.26.0) e 7B (1.27.0) feitas; 7C e 7D planejadas (17/12/2026), com a interface (abas da base e da casa, satélites por tema, sugestões por variável); ver abaixo |
+| 7 | Câmbio primeiro, depois a interface, o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | 7A (1.26.0), 7B (1.27.0) e 7C (1.28.0) feitas; 7D planejada (17/12/2026), com a interface (abas da base e da casa, satélites por tema, sugestões por variável); ver abaixo |
 
 Os satélites de administrados, alimentos e serviços e salários foram adiados em 15/12/2026. Na avaliação inicial (fora da amostra desde 2012, com séries públicas do SGS), só alimentos, com as commodities agrícolas em reais, bateu um AR(1) (erro de 5,5 contra 5,8 p.p. em 4 trimestres); administrados com energia e IGP-M, serviços com salários, expectativas e desemprego e o núcleo inteiro perderam. Voltam com dados próprios (reajustes da Aneel e da ANS, preços da ANP, clima) ou só com o de alimentos; a base comum e a avaliação ficam no ramo `lab/fase2-satelites`.
 
@@ -168,7 +168,7 @@ Critérios da ordem: (1) dar fonte própria às variáveis que o analista mais a
 
 ## Fase 7 — Câmbio primeiro, depois o núcleo e as pendências
 
-Planejada em 17/12/2026. **7A (1.26.0) e 7B (1.27.0) concluídas em 23/12/2026; 7C e 7D sem execução.** A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; depois vem a revisão da interface, e os demais seguem na ordem das tabelas.
+Planejada em 17/12/2026. **7A (1.26.0), 7B (1.27.0) e 7C (1.28.0) concluídas em 23/12/2026; 7D sem execução.** A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; depois vem a revisão da interface, e os demais seguem na ordem das tabelas.
 
 ### 7A — Câmbio
 
@@ -210,6 +210,8 @@ Revisão pedida em 17/12/2026: a aba principal mistura a casa, a base e os saté
 
 ### 7C — Núcleo do modelo
 
+**Feita na 1.28.0**, sem mudança no modelo: r − g ([ADR 0065](https://gabrielrega.github.io/fpas-qpm/docs/adr/0065-r-menos-g-estimado/)) e regra de Taylor ([ADR 0066](https://gabrielrega.github.io/fpas-qpm/docs/adr/0066-regra-de-taylor-calibrada/)) seguem calibrados por decisão do Gabriel. O plano original, para registro:
+
 | Item | O que fazer | Por que | Pronto quando | Depende de |
 |---|---|---|---|---|
 | 7.11 r − g do modelo | Estimar o prêmio de longo prazo (`prem_ss`), o crescimento potencial de longo prazo e a reação do primário à dívida juntos, com a dívida observada, para que o primário de equilíbrio e o juro neutro fiquem coerentes com a experiência recente | O primário de equilíbrio de 3,6% e o viés da Selic de 2023–26 vêm do mesmo r − g alto (ADR 0054) | estado estacionário coerente (dívida estável com o primário de equilíbrio); pseudo-OOS de Selic, primário e dívida contra o modelo atual; ADR | — (o 7.5 não mudou o câmbio real de equilíbrio) |
@@ -227,7 +229,7 @@ Revisão pedida em 17/12/2026: a aba principal mistura a casa, a base e os saté
 | 7.18 Atividade e hiato | Função de produção no conjunto do hiato; modelo de fatores próprio no nowcast do PIB; nowcast da China; IPA por estágio; receita pela elasticidade ao PIB nominal nas contas fiscais | IBGE, Ipea (estoque de capital), BCB, RTN | — | — |
 | 7.19 Fundação | Guardar as vintages completas dos dados brutos (pendência da Fase 0) | — | — | — |
 
-Ordem: ~~7.1 a 7.10~~ (feitos) → 7.11 → 7.12; depois 7.13 a 7.19, conforme os dados aparecerem. Cada item segue "Como cada item fica pronto", abaixo.
+Ordem: ~~7.1 a 7.12~~ (feitos) → 7.13 a 7.19, conforme os dados aparecerem. Cada item segue "Como cada item fica pronto", abaixo.
 
 ## Como cada item fica pronto
 

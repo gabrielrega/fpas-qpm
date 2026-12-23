@@ -24,4 +24,8 @@ Testes do modelo contra os dados. Cada um sustenta uma decisão registrada: IS (
 
 ::: analises.teste_energia
 
+::: analises.rapido
+
+::: analises.teste_nucleo_7c
+
 ::: analises.teste_cambio_7a

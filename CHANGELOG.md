@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.28.0 — 2026-12-23
+
+Fase 7C concluída: r − g e regra de Taylor testados e mantidos calibrados. O modelo e a base não mudam.
+
+- **r − g** (ADR 0065): prêmio e crescimento de longo prazo e reação do primário à dívida estimados juntos. Os dados quase não os identificam; o primário melhora, a Selic piora. Testado também um ajuste médio da dívida, que não se distingue de zero.
+- **Regra de Taylor** (ADR 0066): a estimada descreve melhor o passado, mas não prevê melhor.
+- `analises/teste_nucleo_7c.py`: avaliação recursiva, com reestimação a cada dois anos.
+- `analises/rapido.py`: solução e verossimilhança cerca de seis vezes mais rápidas, só para as estimações, com teste de igualdade com a produção.
+- `analises/estimacao_conjunta.py`: aceita estados estacionários e parâmetros derivados e calcula a incerteza. As prioris voltam a ser centradas na calibração anterior à 1.18.0: rodar de novo o teste contava os dados duas vezes. Os parâmetros em uso não são afetados.
+
 ## 1.27.1 — 2026-12-23
 
 Correção da leitura dos arquivos Excel da EIA no Actions.
