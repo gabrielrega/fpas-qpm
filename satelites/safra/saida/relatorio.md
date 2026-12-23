@@ -1,6 +1,6 @@
 # Safra e PIB agro
 
-<span class='sub'>Edição 2026-11 · independente · LSPA de 2026-11 · gerada em 2026-12-17 13:36 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · LSPA de 2026-11 · gerada em 2026-12-23 15:15 UTC</span>
 
 > Quanto a safra soma ao PIB do ano?
 
@@ -111,10 +111,10 @@ o ano anterior, contra a média histórica.
 
 ## Fontes
 
-- **LSPA**: IBGE SIDRA 6588
-- **PAM**: IBGE SIDRA 5457
-- **Contas trimestrais (volume)**: IBGE SIDRA 1620
-- **Contas trimestrais (correntes)**: IBGE SIDRA 1846
+- **LSPA**: IBGE SIDRA 6588, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/6588/n1/all/v/35/p/all/c48/39443,39441,39442,39456,39454,39455,39429,39432,39436,39437,39438,39445,39463,39467,39449,39470,39460,39453,39450,39451,39452,39444,39471: HTTP Error 403: Forbidden)
+- **PAM**: IBGE SIDRA 5457, cópia local até 2025 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/5457/n1/all/v/215/p/all/c782/40124,40122,40106,40139,40099,40102,40112,40127,40151,40119,40136,40126,40113,40138,40105,40125,40274: HTTP Error 403: Forbidden)
+- **Contas trimestrais (volume)**: IBGE SIDRA 1620, cópia local até 202603 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1620/n1/all/v/583/p/all/c11255/90687,90707: HTTP Error 403: Forbidden)
+- **Contas trimestrais (correntes)**: IBGE SIDRA 1846, cópia local até 202603 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/1846/n1/all/v/585/p/all/c11255/90687,90707: HTTP Error 403: Forbidden)
 
 ## Conjunto de informação
 
