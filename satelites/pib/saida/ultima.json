@@ -13,7 +13,7 @@
    "pmc": 1
   }
  },
- "gerado_em": "2026-12-23T21:17:35+00:00",
+ "gerado_em": "2026-12-23T21:39:00+00:00",
  "resumo": [
   "PIB do 2026T4: +0,20% contra o trimestre anterior (Fatores), banda de 90% de -0,85 a 1,25",
   "Equivale a 1,18% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 0,99% (sem ajuste)",
@@ -60,7 +60,7 @@
      "Fatores ★",
      0.2,
      "-0,85 a 1,25",
-     0.638
+     0.637
     ],
     [
      "IMFNow (normalized_Cubist)",
@@ -87,7 +87,7 @@
      "2027T1",
      0.32,
      "-1,10 a 1,73",
-     0.86,
+     0.861,
      0.871
     ]
    ],
@@ -189,10 +189,10 @@
       1.33,
       0.37,
       0.56,
-      0.87,
-      0.32,
-      1.41,
-      1.06,
+      0.82,
+      0.35,
+      1.44,
+      1.0,
       0.29,
       0.8,
       0.2,
@@ -328,10 +328,10 @@
     ],
     [
      "Fatores (preferido)",
-     0.638,
-     0.456,
-     -2.34,
-     0.0226
+     0.637,
+     0.457,
+     -2.355,
+     0.0218
     ],
     [
      "IMFNow (normalized_Cubist)",
@@ -421,7 +421,7 @@
     "pib_qoq": 0.2,
     "ic90_lo": -0.85,
     "ic90_hi": 1.25,
-    "rmse_oos_exCOVID": 0.638
+    "rmse_oos_exCOVID": 0.637
    }
   },
   "modelo_preferido": "Fatores",
@@ -555,7 +555,7 @@
    "pib_qoq": 0.32,
    "ic90_lo": -1.1,
    "ic90_hi": 1.73,
-   "rmse": 0.86,
+   "rmse": 0.861,
    "rmse_ar2": 0.871,
    "n": 48,
    "ar1": {

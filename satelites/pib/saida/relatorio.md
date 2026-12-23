@@ -1,6 +1,6 @@
 # Nowcast do PIB
 
-<span class='sub'>Edição 2026T4-m1 · independente · 2026T4, 1/3 meses · gerada em 2026-12-23 21:17 UTC</span>
+<span class='sub'>Edição 2026T4-m1 · independente · 2026T4, 1/3 meses · gerada em 2026-12-23 21:39 UTC</span>
 
 > Quanto o PIB cresce no trimestre ainda não divulgado, com os indicadores mensais já disponíveis?
 
@@ -66,7 +66,7 @@
 | IBC-Br | 0,71 | 0,47 | -1,51 | 0,14 |
 | bridge v1 | 0,70 | 0,48 | -1,88 | 0,06 |
 | bridge v2 | 0,69 | 0,47 | -1,99 | 0,05 |
-| Fatores (preferido) | 0,64 | 0,46 | -2,34 | 0,02 |
+| Fatores (preferido) | 0,64 | 0,46 | -2,35 | 0,02 |
 | IMFNow (normalized_Cubist) | 0,67 | 0,45 | -2,10 | 0,04 |
 
 *Pseudo-OOS por meses de informação, ex-COVID. DM negativo: melhor que o AR(1). Fatores contra as bridges, p com m = 1: IBC-Br 0,05; bridge v1 0,00; bridge v2 0,00. IMFNow nos 61 trimestres em comum, com hiperparâmetros calibrados na amostra completa (favorece o IMFNow).*
