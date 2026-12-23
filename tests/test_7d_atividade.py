@@ -108,3 +108,47 @@ def test_dados_brutos_de_uma_vintage(tmp_path):
     assert brutos.restaurar("v2", tmp_path / "r", tmp_path) == (1, []) and (tmp_path / "r/s.csv").read_text().endswith("2.0\n")
     with pytest.raises(LookupError):
         brutos.arquivos("nada", tmp_path)
+
+
+def test_receita_liquida_do_rtn():
+    m = pd.date_range("2023-01-01", "2025-10-01", freq="MS")
+    v = pd.DataFrame([["Tabela 1.1", *[None] * len(m)], ["Discriminação", *m], ["1. RECEITA TOTAL 1/", *[2000.0] * len(m)],
+                      ["3. RECEITA LÍQUIDA  (1-2)", *[1000.0] * len(m)]])
+    a, c = cf.por_ano(cf._tabela_rtn(v))
+    assert a.to_dict() == {pd.Timestamp("2023-12-01"): 12.0, pd.Timestamp("2024-12-01"): 12.0}
+    assert (c == 10.0).all() and c.index[-1] == pd.Timestamp("2025-10-01")
+
+
+def test_estoque_do_ipea_prolongado():
+    m = pd.date_range("2020-01-01", "2021-05-01", freq="MS")
+    q = pd.period_range("2019Q1", "2021Q4", freq="Q")
+    inv = pd.Series(1.02 ** np.arange(len(q)), index=q)
+    k = hm.estoque_ipea(pd.Series(np.arange(17.0) + 100, index=m), inv)
+    assert k.index[0] == pd.Period("2020Q1") and k["2021Q1"] == 114.0      # o 2021Q2 está incompleto
+    assert k["2021Q3"] == pytest.approx(114 * 1.02 ** 2) and k.index[-1] == q[-1]
+
+
+def test_bandeiras_da_aneel_valem_no_lugar_das_digitadas(monkeypatch):
+    from satelites.eletricidade import eletricidade_modelo as em
+    csv = ("DatGeracaoConjuntoDados;DatCompetencia;NomBandeiraAcionada;VlrAdicionalBandeira\n2026-12-14;2022-04-01;Escassez Hídrica;71,00\n"
+           "2026-12-14;2026-08-01;Amarela;18,85\n")
+    monkeypatch.setattr(em.fdados, "baixar", lambda *a, **k: csv.encode())
+    monkeypatch.setattr(em.fdados, "salvar_cache", lambda *a: None)
+    a, _ = em.bandeiras_aneel()
+    assert a["cor"].tolist() == ["escassez hídrica", "amarela"] and a["valor"].tolist() == pytest.approx([7.1, 1.885])
+    b, _ = em.bandeiras(aneel=a)
+    d, _ = em.bandeiras()
+    assert b.loc["2022-04", "valor"] == pytest.approx(7.1) and d.loc["2022-04", "valor"] == 14.2
+    assert len(b) == len(d) and b.loc["2022-03", "valor"] == d.loc["2022-03", "valor"]
+
+
+def test_china_da_ocde(monkeypatch):
+    from satelites.mundo import mundo_modelo as mm
+    cab = "FREQ,MEASURE,UNIT_MEASURE,TRANSFORMATION,TIME_PERIOD,OBS_VALUE\n"
+    csv = cab + "Q,B1GQ_Q,GR,GY,2026-Q2,4.3\nQ,B1GQ_Q,GR,GY,2026-Q3,4.5\nQ,B1GQ_Q,GR,G1,2026-Q3,1.1\n" + "".join(
+        f"M,{m},GR,GY,2026-10,{v}\nM,{m},GR,GY,2026-11,{v + 1}\n" for m, v in (("EX", 10), ("IM", 5), ("CP", 0)))
+    monkeypatch.setattr(mm.fdados, "baixar", lambda *a, **k: csv.encode())
+    monkeypatch.setattr(mm.fdados, "salvar_cache", lambda *a: None)
+    s, f = mm.china()
+    assert set(s) == set(mm.CHINA) and s["pib"].tolist() == [4.3, 4.5] and s["pib"].index[-1] == pd.Timestamp("2026-07-01")
+    assert s["exportacoes"].iloc[-1] == 11

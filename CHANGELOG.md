@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.31.0 — 2026-12-23
+
+Fase 7 concluída, com as fontes liberadas depois da 1.30.0. O modelo e a base não mudam.
+
+- **Bandeiras** (ADR 0073): dados abertos da Aneel no lugar da tabela digitada. RMSE da energia elétrica de 2,95 p.p., contra 3,13.
+- **Receita líquida do governo central** (ADR 0073): Resultado do Tesouro Nacional, ao lado da arrecadação federal, nas contas fiscais.
+- **Função de produção** (ADR 0073): estoque de capital do Ipea.
+- **China** (ADR 0074): nowcast do PIB testado e não adotado; dados recentes da OCDE no satélite de economia global.
+- **Ipeadata** por https.
+- **Workflows**: seis tentativas de push, com espera aleatória. Com muitos satélites gravando juntos, três não bastavam.
+
 ## 1.30.0 — 2026-12-23
 
 Fase 7D concluída, menos o nowcast da China (itens 7.18 e 7.19). O modelo e a base não mudam.

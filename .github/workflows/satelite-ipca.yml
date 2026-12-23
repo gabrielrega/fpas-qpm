@@ -51,7 +51,7 @@ jobs:
             echo "mudou=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "satélite IPCA: nova edição"
-            ok=0; for i in 1 2 3; do git pull --rebase --autostash && git push && { ok=1; break; }; sleep $((i * 10)); done; [ "$ok" = 1 ]
+            ok=0; for i in 1 2 3 4 5 6; do git pull --rebase --autostash && git push && { ok=1; break; }; sleep $((i * 5 + RANDOM % 20)); done; [ "$ok" = 1 ]
             echo "mudou=true" >> "$GITHUB_OUTPUT"
           fi
 

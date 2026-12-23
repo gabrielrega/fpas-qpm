@@ -306,7 +306,7 @@ def serie_sgs(codigo, inicio="01/01/2000"):
     return com_copia(f"sgs_{codigo}", lambda: sgs(codigo, inicio), f"BCB SGS {codigo}")
 
 
-IPEADATA = "http://www.ipeadata.gov.br/api/odata4/"
+IPEADATA = "https://www.ipeadata.gov.br/api/odata4/"
 """Endereço da API OData do Ipeadata."""
 
 

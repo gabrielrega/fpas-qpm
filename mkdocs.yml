@@ -191,5 +191,7 @@ nav:
       - adr/0070-modelo-de-fatores-no-nowcast.md
       - adr/0071-arrecadacao-e-precos-ao-produtor.md
       - adr/0072-vintages-dos-dados-brutos.md
+      - adr/0073-fontes-oficiais-aneel-rtn-ipea.md
+      - adr/0074-nowcast-da-china-nao-adotado.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

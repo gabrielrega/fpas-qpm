@@ -8,8 +8,9 @@ a projeção.
 
 Desde a 1.30.0, projeta também a arrecadação das receitas federais (Receita
 Federal) pela elasticidade ao PIB nominal (ADR 0071): o acumulado do ano já
-divulgado mais o resto do ano anterior corrigido pela elasticidade. O primário
-do modelo não muda com ela.
+divulgado mais o resto do ano anterior corrigido pela elasticidade. Desde a
+1.31.0, também a receita líquida do governo central (ADR 0073). O primário do
+modelo não muda com elas.
 """
 from __future__ import annotations
 
@@ -33,6 +34,9 @@ URL_RFB = "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicac
 
 MESES = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
 """Abreviação dos meses no nome do anexo."""
+
+URL_RTN = "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=resultado-do-tesouro-nacional"
+"""Conjunto do Resultado do Tesouro Nacional: a planilha muda de nome a cada mês."""
 
 INICIO_RECEITA = 2001
 """Primeiro ano da elasticidade."""
@@ -82,6 +86,57 @@ def receita():
     return a, c, f
 
 
+def _baixar_rtn():
+    import io
+    import json
+    p = json.loads(fdados.baixar(URL_RTN, tentativas=2, timeout=60, navegador=True))["result"]["resources"]
+    url = next(x["url"] for x in p if "rie Hist" in x["name"] and x["url"].lower().endswith(".xlsx"))
+    v = pd.read_excel(io.BytesIO(fdados.baixar(url, tentativas=2, timeout=120, navegador=True)), sheet_name="1.1", header=None, engine="calamine")
+    return _tabela_rtn(v)
+
+
+def _tabela_rtn(v):
+    rot = v[0].astype(str).str.strip()
+    cab = v.index[rot == "Discriminação"][0]
+    lin = v[rot.str.startswith("3. RECEITA LÍQUIDA")].iloc[0]
+    return pd.Series(lin[1:].to_numpy(float) / 1e3, index=pd.to_datetime(v.loc[cab, 1:].to_numpy())).dropna()
+
+
+def receita_liquida():
+    """Receita líquida do governo central (Resultado do Tesouro Nacional), com cópia local.
+
+    Returns
+    -------
+    anual, acumulado : pandas.Series
+        Como em `receita`.
+    fonte : str
+        Fonte efetiva.
+    """
+    s, f = fdados.com_copia("rtn_receita_liquida", _baixar_rtn, "Tesouro Nacional, Resultado do Tesouro Nacional, tabela 1.1")
+    return (*por_ano(s), f)
+
+
+def por_ano(s):
+    """Total dos anos completos e acumulado até o último mês, em cada ano.
+
+    Parameters
+    ----------
+    s : pandas.Series
+        Fluxo mensal, com índice de datas.
+
+    Returns
+    -------
+    anual, acumulado : pandas.Series
+        Na unidade de `s`.
+    """
+    i = pd.DatetimeIndex(s.index)
+    m = i[-1].month
+    g = s.groupby(i.year)
+    a = g.sum()[g.count() == 12]
+    c = s[i.month <= m].groupby(i.year[i.month <= m]).sum()
+    return a.set_axis(pd.to_datetime([f"{x}-12-01" for x in a.index])), c.set_axis(pd.to_datetime([f"{x}-{m:02d}-01" for x in c.index]))
+
+
 def insumos_receita(anual, acumulado, pib_nominal, fonte=""):
     """Elasticidade da arrecadação ao PIB nominal e o ano em curso.
 
@@ -118,7 +173,7 @@ def insumos_receita(anual, acumulado, pib_nominal, fonte=""):
             "ano": u.year, "mes": u.month, "acumulado": round(float(c.iloc[-1]), 1), "acumulado_ant": round(float(c.iloc[-2]), 1), "fonte": fonte}
 
 
-def projetar_receita(ins, pib_nominal):
+def projetar_receita(ins, pib_nominal, nome="receita"):
     """Arrecadação anual com o PIB nominal da projeção.
 
     Parameters
@@ -128,6 +183,8 @@ def projetar_receita(ins, pib_nominal):
     pib_nominal : list of dict
         Saída do bloco `blocos.pib_nominal`: ``ano``, ``pib_nominal`` (R$
         bilhões) e ``nominal`` (crescimento, %).
+    nome : str, default "receita"
+        Prefixo dos campos.
 
     Returns
     -------
@@ -149,7 +206,7 @@ def projetar_receita(ins, pib_nominal):
             v = ins["acumulado"] + (ant - ins["acumulado_ant"]) * fator
         else:
             v = ant * fator
-        out[a] = {"receita_rs": round(v, 1), "receita_var": round(100 * (v / ant - 1), 2), "receita_pib": round(100 * v / l["pib_nominal"], 2)}
+        out[a] = {f"{nome}_rs": round(v, 1), f"{nome}_var": round(100 * (v / ant - 1), 2), f"{nome}_pib": round(100 * v / l["pib_nominal"], 2)}
         ant = v
     return out
 
@@ -220,12 +277,13 @@ def insumos():
     if PREMISSAS.exists():
         metas = {int(a): float(v) for a, v in tomllib.loads(PREMISSAS.read_text())["ldo"]["meta_gc"].items()}
     ins = montar_insumos(s["nfsp_nom"], s["nfsp_prim"], s["dbgg"], s["selic"], metas, f)
-    try:
-        a, c, fr = receita()
-        pn, _ = fdados.serie_sgs(1207)      # PIB nominal anual, R$
-        ins["receita"] = insumos_receita(a, c, pn / 1e9, fr)
-    except Exception as e:  # noqa: BLE001 — sem a arrecadação, o resto do bloco continua
-        print(f"contas fiscais: arrecadação indisponível ({e})")
+    for nome, fonte in (("receita", receita), ("liquida", receita_liquida)):
+        try:
+            a, c, fr = fonte()
+            pn, _ = fdados.serie_sgs(1207)      # PIB nominal anual, R$
+            ins[nome] = insumos_receita(a, c, pn / 1e9, fr)
+        except Exception as e:  # noqa: BLE001 — sem a receita, o resto do bloco continua
+            print(f"contas fiscais: {nome} indisponível ({e})")
     return ins
 
 
@@ -251,7 +309,8 @@ def projetar(ins, trimestres_hist, trimestres_proj, hist, proj, pib_nominal=None
         ``trimestral`` (``trimestres``, ``primario``, ``juros``, ``nominal`` e
         ``divida``, % do PIB; resultado nominal com + = superávit) e ``anual``
         (4º trimestre de cada ano: as mesmas contas, ``meta_gc``,
-        ``primario_rs``, R$ bilhões, e a arrecadação de `projetar_receita`), ou ``{}`` sem ``PRIM_T``/``DIV``.
+        ``primario_rs``, R$ bilhões, e a arrecadação federal e a receita líquida do
+        governo central, de `projetar_receita`), ou ``{}`` sem ``PRIM_T``/``DIV``.
     """
     if "PRIM_T" not in proj or "DIV" not in proj:
         return {}
@@ -266,7 +325,10 @@ def projetar(ins, trimestres_hist, trimestres_proj, hist, proj, pib_nominal=None
     nominal = pp - juros
     r = lambda a: [round(float(x), 3) for x in a]  # noqa: E731
     pn = {l["ano"]: l.get("pib_nominal") for l in (pib_nominal or [])}
-    rec = projetar_receita(ins["receita"], pib_nominal or []) if ins.get("receita") else {}
+    rec = {}
+    for nome in ("receita", "liquida"):
+        for a, x in (projetar_receita(ins[nome], pib_nominal or [], nome) if ins.get(nome) else {}).items():
+            rec.setdefault(a, {}).update(x)
     anual = []
     for k, q in enumerate(trimestres_proj):
         if q.endswith("Q4"):

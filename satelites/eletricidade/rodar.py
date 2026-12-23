@@ -38,7 +38,7 @@ def editar(D, ficha):
     dict
         Edição no formato comum (`fpas.satelite.edicao`).
     """
-    band, bonus = em.bandeiras()
+    band, bonus = em.bandeiras(aneel=D.get("bandeiras"))
     d = em.painel(D["ear"], D["energia"], band, bonus)
     p = em.projetar(d)
     pos = em.posicao(D["ear"])

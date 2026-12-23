@@ -1,14 +1,14 @@
 # Administrados
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 20:45 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 21:33 UTC</span>
 
 > O que os reajustes já publicados dizem dos preços administrados?
 
 ## Destaques
 
-- Administrados: 0,5% a.a. em 2026Q4 e 5,1% na média dos três trimestres seguintes
+- Administrados: 0,6% a.a. em 2026Q4 e 5,0% na média dos três trimestres seguintes
 - Administrados: +4,1% em 2026 e +5,1% em 2027
-- Em 2026-12: energia elétrica +0,0%, gasolina −0,7%
+- Em 2026-12: energia elétrica +0,1%, gasolina −0,7%
 
 ![Administrados, tri anualizado e dessazonalizado](grafico-1.png)
 
@@ -22,10 +22,10 @@
 
 | Trimestre | Projeção | Faixa de 90%: de | até | Satélite de IPCA | Não-núcleo com este grupo | Não-núcleo no satélite de IPCA |
 |---|---|---|---|---|---|---|
-| 2026Q4 | 0,5 | -7,5 | 8,6 | -0,5 | 6,9 | 6,3 |
-| 2027Q1 | 3,3 | -8,0 | 14,6 | 3,5 | 7,4 | 7,5 |
+| 2026Q4 | 0,6 | -7,5 | 8,6 | -0,5 | 7,0 | 6,3 |
+| 2027Q1 | 3,3 | -8,0 | 14,7 | 3,5 | 7,4 | 7,5 |
 | 2027Q2 | 6,6 | -5,2 | 18,3 | 5,4 | 6,4 | 5,6 |
-| 2027Q3 | 5,3 | -6,8 | 17,5 | 5,1 | 5,9 | 5,7 |
+| 2027Q3 | 5,2 | -6,9 | 17,4 | 5,1 | 5,8 | 5,7 |
 
 *Tri anualizado e dessazonalizado, %. 2026Q4 com 2 de 3 meses divulgados. Soma dos itens com reajuste conhecido.*
 
@@ -36,7 +36,7 @@
 | Água e esgoto | 1,85 | 0,73 | 1,19 | 0,52 | 3,85 | 6,53 |
 | Óleo diesel | 0,26 | -0,55 | 0,30 | 0,30 | 16,78 | 3,66 |
 | Emplacamento e licença | 2,56 | 0,71 | 0,65 | 0,65 | -0,10 | 8,42 |
-| Energia elétrica | 4,18 | 0,02 | -0,19 | -0,49 | 5,01 | 5,04 |
+| Energia elétrica | 4,18 | 0,08 | -0,12 | -0,57 | 5,07 | 5,07 |
 | Produtos farmacêuticos | 3,45 | 0,22 | 0,38 | 0,37 | 3,16 | 4,76 |
 | Gasolina | 5,11 | -0,66 | 0,30 | 0,30 | 3,59 | 3,66 |
 | Gás de botijão | 1,25 | -0,07 | -0,23 | 0,07 | 4,70 | 2,81 |
@@ -44,7 +44,7 @@
 | Ônibus urbano | 1,10 | -0,78 | 1,84 | 1,39 | 6,76 | 2,91 |
 | Plano de saúde | 4,16 | 0,42 | 0,42 | 0,42 | 5,45 | 5,16 |
 | Demais administrados | 1,66 | 1,30 | 1,19 | 0,50 | 4,17 | 6,95 |
-| Administrados | 26,00 | 0,14 | 0,47 | 0,31 | 4,06 | 5,13 |
+| Administrados | 26,00 | 0,15 | 0,48 | 0,30 | 4,07 | 5,13 |
 
 *Variação no mês e dezembro sobre dezembro, com o realizado e a projeção.*
 
@@ -64,10 +64,10 @@
 
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
-| DLA_CPIN | 2026Q4 | 6,93 | 1,88 a 11,97 | administrados a 0,5%; o outro grupo do satélite de IPCA |
-| DLA_CPIN | 2027Q1 | 7,41 | 0,32 a 14,50 | administrados a 3,3%; o outro grupo do satélite de IPCA |
-| DLA_CPIN | 2027Q2 | 6,38 | -0,96 a 13,73 | administrados a 6,6%; o outro grupo do satélite de IPCA |
-| DLA_CPIN | 2027Q3 | 5,87 | -1,73 a 13,47 | administrados a 5,3%; o outro grupo do satélite de IPCA |
+| DLA_CPIN | 2026Q4 | 6,95 | 1,90 a 12,00 | administrados a 0,6%; o outro grupo do satélite de IPCA |
+| DLA_CPIN | 2027Q1 | 7,44 | 0,34 a 14,53 | administrados a 3,3%; o outro grupo do satélite de IPCA |
+| DLA_CPIN | 2027Q2 | 6,39 | -0,97 a 13,74 | administrados a 6,6%; o outro grupo do satélite de IPCA |
+| DLA_CPIN | 2027Q3 | 5,79 | -1,82 a 13,40 | administrados a 5,2%; o outro grupo do satélite de IPCA |
 
 ## Avaliação
 
@@ -77,9 +77,9 @@
 
 | Trimestres à frente | RMSE modelo | RMSE AR(1) | RMSE satélite de IPCA | p contra o AR(1) | p contra o de IPCA | Origens |
 |---|---|---|---|---|---|---|
-| 1 | 8,48 | 8,83 | 9,86 | 0,54 | 0,10 | 39 |
+| 1 | 8,49 | 8,83 | 9,86 | 0,56 | 0,10 | 39 |
 | 2 | 6,88 | 7,42 | 7,74 | 0,35 | 0,09 | 38 |
-| 4 | 7,38 | 7,40 | 7,70 | 0,92 | 0,42 | 36 |
+| 4 | 7,39 | 7,40 | 7,70 | 0,95 | 0,44 | 36 |
 
 *Tri anualizado e dessazonalizado; origens no fim de cada trimestre, sem alvos em 2020–21, com os dados finais. Origens desde 2014T4, com o que se sabia de bandeira e preço de produtor.*
 
@@ -109,6 +109,7 @@ tributos federais, como em 2022, não são previstas.
 - **IPCA 1419 v66**: IBGE SIDRA 1419
 - **IPCA 7060 v66**: IBGE SIDRA 7060
 - **EAR**: ONS, EAR diária por subsistema
+- **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras)
 - **Preço de produtor, gasolina**: ANP, preços médios ponderados de produtores e importadores
 - **Preço de produtor, diesel**: ANP, preços médios ponderados de produtores e importadores
 
