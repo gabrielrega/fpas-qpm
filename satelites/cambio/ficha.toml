@@ -5,7 +5,7 @@ pergunta = "O real se moveu por risco doméstico ou pelo dólar global? E que tr
 frequencia = "diária: edição nova a cada dia com dado novo"
 horizonte = "decomposição do histórico (trimestre corrente, 90 e 365 dias, ano); sugestões para o trimestre corrente e, por opção de projeção, para os oito trimestres seguintes"
 agenda = "dias úteis, 19h37 de Brasília"
-modos = ["independente"]
+modos = ["independente", "condicionado"]
 criterio = "validação externa: os choques de risco global sobem com o VIX e os de risco doméstico com o VXEWZ além do VIX (correlação positiva, t > 2)"
 metodo = """
 Reprodução em Python do brl-decomp (Evans e Gomez, 2026, FMI WP/26/249). BVAR diário desde 2008
@@ -27,9 +27,13 @@ opção é avaliada fora da amostra contra o passeio aleatório, com origens tri
 
 Para o QPM, o satélite sugere o câmbio médio do trimestre corrente (PTAX observada e passeio
 aleatório no resto) e o juro real neutro do trimestre (o do último trimestre do QPM mais o efeito
-do risco doméstico sobre o juro de 10 anos desde então), um canal do prêmio de risco. Não depende
-da projeção da casa. Cada opção de projeção sugere o câmbio médio dos oito trimestres seguintes; o
+do risco doméstico sobre o juro de 10 anos desde então), um canal do prêmio de risco. As sugestões
+não dependem da projeção da casa. Cada opção de projeção sugere o câmbio médio dos oito trimestres seguintes; o
 BEER sugere também o câmbio real de equilíbrio (L_Z_BAR) no primeiro deles.
+
+O modo condicionado projeta os fundamentos do BEER com a Selic, a inflação, o PIB e os EUA da casa e
+compara o câmbio que ele implica com o da casa. É conferência de coerência, sem sugestões de tune:
+projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 """
 
 [[variaveis]]
@@ -40,6 +44,10 @@ frequencia = "diária, acumulada em janelas"
 [ponte]
 variaveis = ["S", "RR_BAR", "L_Z_BAR"]
 descricao = "câmbio médio do trimestre corrente, juro neutro ajustado pelo risco doméstico e, por opção de projeção, câmbio dos oito trimestres seguintes e câmbio real de equilíbrio pelo BEER"
+
+[condicionado]
+usa = ["RS", "D4L_CPI", "DLA_GDP", "RS_RW", "DLA_CPI_RW", "S"]
+descricao = "Selic, IPCA, PIB e EUA da casa nos fundamentos do BEER; o câmbio da casa só para comparar. Sem sugestões de tune"
 
 [fontes]
 "BCB SGS" = "PTAX (1)"

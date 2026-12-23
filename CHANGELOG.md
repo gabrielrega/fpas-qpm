@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.26.0 — 2026-12-23
+
+Fase 7A concluída: câmbio (ADRs 0059 a 0063). Cinco testes fora da amostra; nenhum muda as sugestões nem o modelo.
+
+- **Modo condicionado no satélite de câmbio** (`satelites/cambio/condicionado.py`): câmbio real de equilíbrio (BEER) com a Selic, a inflação, o PIB e os EUA da casa, contribuição de cada fundamento e comparação com o câmbio da casa. É conferência, sem sugestão de tune. Roda depois de cada congelamento.
+- **Fundamentos projetados** (ADR 0059): não melhoram o BEER fora da amostra; a produtividade projetada piora (RMSE de 15,7% contra 14,6% em 4 trimestres).
+- **BEER multilateral** (ADR 0060): cointegração mais fraca (ADF −3,95 contra −4,18) e erro sem diferença significativa.
+- **Combinação com pesos** (ADR 0061): não bate a média simples (p de 0,12 ou mais).
+- **Risco-país** (ADR 0062): o EMBI+ acabou em jul/2024; explica o câmbio no mesmo trimestre, mas não ajuda a prever.
+- **BEER no filtro** (ADR 0063): piora a revisão do hiato do câmbio e o PIB de 1 trimestre.
+- `analises/teste_cambio_7a.py`: os cinco testes, reproduzíveis. A edição diária do câmbio registra a vintage usada (`dados.vintage`).
+
 ## 1.25.3 — 2026-12-23
 
 - **Correção na automação:** o workflow do satélite de trabalho executava o satélite de PIB desde a 1.5.0, e a edição de trabalho só mudava quando gravada fora da agenda. Agora executa `satelites.trabalho.rodar`. Um teste novo confere que cada workflow de satélite roda o satélite cuja saída grava. O modelo não muda.

@@ -1,6 +1,6 @@
 # Mapa de dependências entre satélites e QPM
 
-Quem alimenta quem no FPAS, inclusive por tune. Levantado do código na 1.25.1; mude esta página junto com qualquer `ponte.py`, campo `[condicionado]` de ficha ou leitura de `vintages/` e `rodadas/`.
+Quem alimenta quem no FPAS, inclusive por tune. Levantado do código na 1.25.1 e atualizado na 1.26.0; mude esta página junto com qualquer `ponte.py`, campo `[condicionado]` de ficha ou leitura de `vintages/` e `rodadas/`.
 
 **Em resumo:** a rodada automática não lê a casa nem a saída de um satélite que leia a vintage, então a base do modelo não tem ciclo. Os ciclos possíveis passam pela projeção da casa e envolvem quatro satélites: IPCA, Copom, crédito e fiscal. Nenhum fecha sozinho, porque os tunes são aplicados pelo analista ([ADR 0015](../adr/0015-satelites-so-sugerem.md)).
 
@@ -41,6 +41,7 @@ flowchart LR
   casa -->|L_GDP_GAP, RS, D4L_CPI, D4L_GDP| fis
   casa -->|D4L_GDP, D4L_CPI, S| cex[Contas externas]
   casa -->|S, DLA_CPI| igp[IGP]
+  casa -->|RS, D4L_CPI, DLA_GDP, RS_RW, DLA_CPI_RW, S| camc[Câmbio condicionado<br/>sem tunes]
   classDef ciclo stroke:#d85a30,stroke-width:3px
   class ipca,copom,cred,fis ciclo
 ```
@@ -60,6 +61,8 @@ Nenhum satélite sugere a variável que recebe ([ADR 0021](../adr/0021-satelites
 
 Há também ciclos cruzados, como IPCA → Copom → crédito e fiscal → casa. A edição condicionada lê a casa já congelada: o ciclo aparece como iteração entre rodadas, e não como simultaneidade.
 
+O câmbio condicionado também lê a casa, mas não sugere tunes, e por isso não fecha ciclo. Ele lê as transações correntes da edição **independente** de contas externas: a condicionada usa o câmbio da casa ([ADR 0059](../adr/0059-fundamentos-projetados-no-beer.md)).
+
 ## Código, cache e calibração
 
 | Origem | O que passa | Destino |
@@ -78,4 +81,4 @@ Eletricidade, economia global e recessão.
 
 ## O que criaria um ciclo na base
 
-Pôr na rodada a saída de câmbio, petróleo ou hiato, que leem a vintage. O BEER no filtro, previsto na Fase 7 do [roadmap](../roadmap.md), é esse caso: precisa de uma regra de defasagem ou de fundamentos que não venham da vintage.
+Pôr na rodada a saída de câmbio, petróleo ou hiato, que leem a vintage. O BEER no filtro seria esse caso; foi testado e ficou de fora ([ADR 0063](../adr/0063-beer-no-filtro.md)).

@@ -23,3 +23,5 @@ Testes do modelo contra os dados. Cada um sustenta uma decisão registrada: IS (
 ::: analises.teste_fase5
 
 ::: analises.teste_energia
+
+::: analises.teste_cambio_7a

@@ -2,9 +2,10 @@
 globais e quanto de domésticos, no contrato comum dos satélites
 (`fpas.satelite`).
 
-Uso: ``python -m satelites.cambio.rodar [--saida DIR] [--cache ARQ] [--draws N] [--forcar]``
+Uso: ``python -m satelites.cambio.rodar [--modo independente|condicionado] [--casa ARQ] [--saida DIR] [--cache ARQ] [--draws N] [--forcar]``
 
-Edição nova a cada dia com dado novo, salvo com ``--forcar``.
+Edição nova a cada dia com dado novo (ou, no modo condicionado, a cada casa
+nova; ver `satelites.cambio.condicionado`), salvo com ``--forcar``.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from fpas import dados as fdados
 from fpas import satelite as fs
 
 from . import cambio_modelo as cm
+from . import condicionado as cd
 from . import ponte
 from . import projecao as pj
 
@@ -251,7 +253,7 @@ def editar(r, dados, estado=None, proj=None):
                      {"janelas": {k: [str(jan[k][0].date()), str(jan[k][1].date())] for k in JANELAS},
                       "brl": {k: {c: round(v, 4) for c, v in res[k].items()} for k in JANELAS},
                       "br10y": {k: {c: round(v, 4) for c, v in res10[k].items()} for k in JANELAS},
-                      "aceitacao": r["aceitacao"], "validacao": val, "amostra": [str(r["datas"][0].date()), str(fim.date())],
+                      "vintage": estado["vintage"] if estado else None, "aceitacao": r["aceitacao"], "validacao": val, "amostra": [str(r["datas"][0].date()), str(fim.date())],
                       **({"opcoes": dados_opcoes(proj)} if proj and "opcoes" in proj else {})},
                      origem=f"dados até {fim:%d/%m/%Y}")
 
@@ -324,6 +326,15 @@ def main(argv=None):
     ap.add_argument("--cache", default="")
     ap.add_argument("--draws", type=int, default=cm.DRAWS)
     a = ap.parse_args(argv)
+    from qpm import chave_vintage
+    vs = sorted((p for p in (RAIZ / "vintages").glob("*") if (p / "estado.json").exists()), key=lambda p: chave_vintage(p.name))
+    if a.modo == "condicionado":
+        casa, casa_nome = fs.casa_vigente(a.casa)
+        d = pj.coleta()
+        ptax, _ = fdados.com_copia("sgs_1", lambda: fdados.sgs_janelas(1, "2007-11-02"), "BCB SGS 1")
+        F = pj.fundamentos(d, pd.read_csv(vs[-1] / "base.csv", index_col=0))
+        fs.gravar(PASTA_SAT, cd.editar(cd.calcular(F, d, ptax, casa), ficha, casa_nome, vs[-1].name), a.forcar, a.saida)
+        return 0
     if a.cache and Path(a.cache).exists():
         dados = pickle.loads(Path(a.cache).read_bytes())
     else:
@@ -340,8 +351,6 @@ def main(argv=None):
         if a.cache:
             Path(a.cache).write_bytes(pickle.dumps(dados))
     pn = cm.painel(dados)
-    from qpm import chave_vintage
-    vs = sorted((p for p in (RAIZ / "vintages").glob("*") if (p / "estado.json").exists()), key=lambda p: chave_vintage(p.name))
     estado = json.loads((vs[-1] / "estado.json").read_text()) if vs else None
     jan = janelas(pn.index[-1], estado["ultimo_trimestre"] if estado else None)
     r = cm.estimar(pn, draws=a.draws, janelas=jan)
