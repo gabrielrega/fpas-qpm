@@ -19,6 +19,7 @@ def test_ficha_valida(pasta):
     from qpm import modelo as M
     f = fs.ler_ficha(pasta)
     assert f["chave"] == pasta.name
+    assert f["tema"] in fs.TEMAS, f"{pasta.name}: tema {f['tema']!r} fora de fpas.satelite.TEMAS"
     for v in f.get("ponte", {}).get("variaveis", []):
         assert v in M.TUNAVEIS, f"{pasta.name}: {v} não é tunável"
     for v in f.get("condicionado", {}).get("usa", []):

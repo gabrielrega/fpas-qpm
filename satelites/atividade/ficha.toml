@@ -1,6 +1,6 @@
 chave = "atividade"
 nome = "Atividade de alta frequência"
-tema = "Atividade"
+tema = "Atividade e trabalho"
 pergunta = "O que os dados mensais e diários que saem antes do IBC-Br dizem da atividade?"
 frequencia = "diária: edição nova a cada indicador novo"
 horizonte = "os meses sem IBC-Br até o fim do trimestre corrente"

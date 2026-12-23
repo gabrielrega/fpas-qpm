@@ -1,6 +1,6 @@
 chave = "recessao"
 nome = "Risco de recessão"
-tema = "Hiato, oferta e riscos"
+tema = "Hiato e riscos"
 pergunta = "Qual a chance de o Brasil estar em recessão no próximo trimestre e nos próximos quatro?"
 frequencia = "mensal: edição nova a cada dado de confiança ou PIB"
 horizonte = "1 e 4 trimestres"

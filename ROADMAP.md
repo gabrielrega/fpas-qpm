@@ -158,7 +158,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0), safra (1.21.0) e alta frequência (1.22.0) feitos: fase concluída |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias (1.9.0), satélites de hiato, recessão e economia global (1.23.0), blocos centrais testados e cenários para clientes (1.24.0): fase concluída |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | feita (1.25.0) |
-| 7 | Câmbio primeiro, depois a interface, o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | 7A feita (1.26.0); 7B a 7D planejadas (17/12/2026), com a interface (abas da base e da casa, satélites por tema, sugestões por variável); ver abaixo |
+| 7 | Câmbio primeiro, depois a interface, o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | 7A (1.26.0) e 7B (1.27.0) feitas; 7C e 7D planejadas (17/12/2026), com a interface (abas da base e da casa, satélites por tema, sugestões por variável); ver abaixo |
 
 Os satélites de administrados, alimentos e serviços e salários foram adiados em 15/12/2026. Na avaliação inicial (fora da amostra desde 2012, com séries públicas do SGS), só alimentos, com as commodities agrícolas em reais, bateu um AR(1) (erro de 5,5 contra 5,8 p.p. em 4 trimestres); administrados com energia e IGP-M, serviços com salários, expectativas e desemprego e o núcleo inteiro perderam. Voltam com dados próprios (reajustes da Aneel e da ANS, preços da ANP, clima) ou só com o de alimentos; a base comum e a avaliação ficam no ramo `lab/fase2-satelites`.
 
@@ -168,7 +168,7 @@ Critérios da ordem: (1) dar fonte própria às variáveis que o analista mais a
 
 ## Fase 7 — Câmbio primeiro, depois o núcleo e as pendências
 
-Planejada em 17/12/2026. **7A concluída em 23/12/2026 (1.26.0); 7B a 7D sem execução.** A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; depois vem a revisão da interface, e os demais seguem na ordem das tabelas.
+Planejada em 17/12/2026. **7A (1.26.0) e 7B (1.27.0) concluídas em 23/12/2026; 7C e 7D sem execução.** A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; depois vem a revisão da interface, e os demais seguem na ordem das tabelas.
 
 ### 7A — Câmbio
 
@@ -195,6 +195,8 @@ O plano original, para registro:
 | 7.5 BEER no filtro do QPM | O filtro deve ver o BEER ao separar tendência e hiato do câmbio real? | Bloco central: o BEER como medida ruidosa de `L_Z_BAR` (equação de medida com desvio estimado), em `lab/*` | o BEER de 7.1 ou 7.2 | `L_Z_BAR`, `L_Z_GAP` | pseudo-OOS de câmbio, IPCA e Selic contra o modelo atual (como em `analises/teste_fase5.py`), revisão do hiato do câmbio na ponta, paridade Python × JS; ADR | 7.1 a 7.3 |
 
 ### 7B — Interface
+
+**Feita na 1.27.0** ([ADR 0064](https://gabrielrega.github.io/fpas-qpm/docs/adr/0064-interface-por-telas/)), itens 7.6 a 7.10. O plano original, para registro:
 
 Revisão pedida em 17/12/2026: a aba principal mistura a casa, a base e os satélites, e os 21 satélites aparecem numa lista só. A interface continua só exibindo: nenhuma conta nova fora do `site/motor.js`.
 
@@ -225,7 +227,7 @@ Revisão pedida em 17/12/2026: a aba principal mistura a casa, a base e os saté
 | 7.18 Atividade e hiato | Função de produção no conjunto do hiato; modelo de fatores próprio no nowcast do PIB; nowcast da China; IPA por estágio; receita pela elasticidade ao PIB nominal nas contas fiscais | IBGE, Ipea (estoque de capital), BCB, RTN | — | — |
 | 7.19 Fundação | Guardar as vintages completas dos dados brutos (pendência da Fase 0) | — | — | — |
 
-Ordem: ~~7.1 a 7.5~~ (feitos) → 7.6 a 7.10 (interface) → 7.11 → 7.12; depois 7.13 a 7.19, conforme os dados aparecerem. Cada item segue "Como cada item fica pronto", abaixo.
+Ordem: ~~7.1 a 7.10~~ (feitos) → 7.11 → 7.12; depois 7.13 a 7.19, conforme os dados aparecerem. Cada item segue "Como cada item fica pronto", abaixo.
 
 ## Como cada item fica pronto
 

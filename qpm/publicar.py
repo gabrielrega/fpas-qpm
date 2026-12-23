@@ -9,7 +9,7 @@ import json
 import shutil
 from pathlib import Path
 
-from fpas.satelite import ler_ficha
+from fpas.satelite import TEMAS, ler_ficha
 
 from . import chave_vintage
 
@@ -92,7 +92,7 @@ def main():
     except Exception as e:  # noqa: BLE001  (a avaliação não pode derrubar a publicação)
         print(f"avaliação ex post falhou: {e}")
 
-    indice = {"vintages": vintages, "satelites": satelites, "ultima_vintage": vintages[-1] if vintages else None,
+    indice = {"vintages": vintages, "satelites": satelites, "temas": list(TEMAS), "ultima_vintage": vintages[-1] if vintages else None,
               "rodadas": rodadas, "casa": rodadas[-1]["arquivo"] if rodadas else None}
     (destino / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
     print(f"site/data: {len(vintages)} vintages, {len(rodadas)} rodadas")

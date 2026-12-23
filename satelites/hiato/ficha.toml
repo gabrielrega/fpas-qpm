@@ -1,6 +1,6 @@
 chave = "hiato"
 nome = "Conjunto de estimativas do hiato"
-tema = "Hiato, oferta e riscos"
+tema = "Hiato e riscos"
 pergunta = "O hiato do filtro do QPM está coerente com outras medidas?"
 frequencia = "a cada vintage nova do QPM"
 horizonte = "histórico até o último trimestre com PIB"

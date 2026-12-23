@@ -20,8 +20,9 @@
     </div>
   </div>
   <nav class="abas" role="tablist" aria-label="Seções">
-    <button role="tab" data-aba="visao" id="tab-visao" aria-controls="visao">Visão geral</button>
+    <button role="tab" data-aba="visao" id="tab-visao" aria-controls="visao">Projeção da casa</button>
     <button role="tab" data-aba="montar" id="tab-montar" aria-controls="montar">Montar a projeção <span class="contador" id="cont-tunes" hidden></span></button>
+    <button role="tab" data-aba="base" id="tab-base" aria-controls="base">Modelo base</button>
     <button role="tab" data-aba="satelites" id="tab-satelites" aria-controls="satelites">Satélites</button>
     <button role="tab" data-aba="rodadas" id="tab-rodadas" aria-controls="rodadas">Rodadas</button>
     <button role="tab" data-aba="metodo" id="tab-metodo" aria-controls="metodo">Método e fontes</button>
@@ -31,7 +32,7 @@
 <main id="conteudo">
   <div id="avisos"></div>
 
-  <!-- ===================== VISÃO GERAL ===================== -->
+  <!-- ===================== PROJEÇÃO DA CASA ===================== -->
   <section id="visao" class="aba" role="tabpanel" aria-labelledby="tab-visao">
     <div class="cabeca-secao">
       <div>
@@ -39,17 +40,17 @@
         <p class="sub" id="sub-visao"></p>
       </div>
       <div class="controles-graf">
-        <div class="seletor pequeno" data-def role="radiogroup" aria-label="Definição"></div>
-        <div class="seletor" id="sel-ano" role="radiogroup" aria-label="Ano"></div>
+        <label class="campo-sel">Rodada <select id="sel-rodada"></select></label>
+        <div class="seletor pequeno" id="sel-comp-casa" role="radiogroup" aria-label="Comparar com"></div>
       </div>
+    </div>
+    <div id="casa-corpo">
+    <div class="linha-controles">
+      <div class="seletor" id="sel-ano" role="radiogroup" aria-label="Ano"></div>
+      <div class="seletor pequeno" data-def role="radiogroup" aria-label="Definição"></div>
     </div>
     <div class="kpis" id="kpis"></div>
     <div id="alerta-revisao"></div>
-
-    <div class="grade2">
-      <article class="cartao" id="mudou"><h3>O que mudou na última vintage</h3><div class="corpo"></div></article>
-      <article class="cartao" id="parcial"><h3>Trimestre corrente: já divulgado</h3><div class="corpo"></div></article>
-    </div>
 
     <div class="cabeca-graf">
       <h3>Trajetórias</h3>
@@ -76,32 +77,15 @@
     <article class="cartao">
       <div class="cabeca-cartao">
         <h3>Tabela anual</h3>
-        <div class="controles-graf">
-          <div class="seletor pequeno" data-def role="radiogroup" aria-label="Definição"></div>
-          <div class="seletor pequeno" id="sel-tabela" role="radiogroup" aria-label="Conteúdo da tabela"></div>
-        </div>
+        <div class="seletor pequeno" data-def role="radiogroup" aria-label="Definição"></div>
       </div>
       <div class="rolagem" id="tabela-visao"></div>
       <p class="nota" id="nota-tabela-visao"></p>
     </article>
 
-    <article class="cartao" id="jusante" hidden>
-      <h3>Contas derivadas</h3>
-      <div class="rolagem" id="tabela-jusante"></div>
-      <div class="sat-sub">Inflação por grupo (dezembro sobre dezembro, %)</div>
-      <div class="rolagem" id="tabela-grupos"></div>
-      <div class="sat-sub">Demanda e oferta (crescimento da média anual, %)</div>
-      <div class="rolagem" id="tabela-demanda"></div>
-      <div class="sat-sub">Contas fiscais (4º trimestre, 12 meses, % do PIB; + = superávit)</div>
-      <div class="rolagem" id="tabela-fiscal"></div>
-      <div class="sat-sub">Juros de mercado (fim do ano, % a.a.)</div>
-      <div class="rolagem" id="tabela-juros"></div>
-      <div class="sat-sub">Contas externas (4 trimestres até o 4º, % do PIB)</div>
-      <div class="rolagem" id="tabela-externas"></div>
-      <div class="rolagem" id="tabela-energia"></div>
-      <div id="cenarios-clientes"></div>
-      <p class="nota" id="nota-jusante"></p>
-    </article>
+    <div id="cenarios-clientes"></div>
+    <article class="cartao" id="jusante"></article>
+    </div>
   </section>
 
   <!-- ===================== MONTAR ===================== -->
@@ -119,24 +103,23 @@
     <article class="cartao">
       <div class="cabeca-cartao">
         <h3>Grade de tunes</h3>
-        <label class="chave"><input type="checkbox" id="so-tunadas"> só linhas com tune</label>
+        <div class="controles-graf">
+          <label class="chave"><input type="checkbox" id="todas-sug"> mostrar todas as sugestões</label>
+          <label class="chave"><input type="checkbox" id="so-tunadas"> só linhas com tune</label>
+        </div>
       </div>
-      <p class="nota">Clique numa célula e digite o valor para fixar a variável naquele trimestre; Enter confirma, Esc cancela, célula vazia remove o tune. O modelo escolhe o choque que leva até lá e refaz o resto. <span class="marca-tune">Laranja</span> = tune; <span class="marca-efeito">sombreado</span> = difere da base por efeito dos tunes.</p>
+      <p class="nota">Clique numa célula e digite o valor para fixar a variável naquele trimestre; Enter confirma, Esc cancela, célula vazia remove o tune. O modelo escolhe o choque que leva até lá e refaz o resto. <span class="marca-tune">Laranja</span> = tune; <span class="marca-efeito">sombreado</span> = difere da base por efeito dos tunes. O botão <span class="marca-sug">sugestões</span> ao lado da variável abre o que cada satélite sugere para ela: clique no valor para aplicar um trimestre, ou aplique a linha ou o grupo inteiro. Nada entra sozinho.</p>
       <div class="rolagem grade-wrap"><table class="grade" id="grade"></table></div>
       <div id="erros" class="erros" role="alert"></div>
     </article>
 
-    <div class="grade2 larga-esq">
-      <article class="cartao">
-        <h3>Tunes ativos <span class="sutil" id="n-tunes"></span></h3>
-        <div class="rolagem" id="lista-tunes"></div>
-        <p class="nota">Choque em desvios-padrão. Acima de 2 dp, o modelo acha o tune pouco provável: vale justificar no motivo.</p>
-      </article>
-      <article class="cartao">
-        <h3>Sugestões dos satélites</h3>
-        <div id="sug"></div>
-      </article>
-    </div>
+    <article class="cartao">
+      <h3>Tunes ativos <span class="sutil" id="n-tunes"></span></h3>
+      <div class="rolagem" id="lista-tunes"></div>
+      <p class="nota">Choque em desvios-padrão. Acima de 2 dp, o modelo acha o tune pouco provável: vale justificar no motivo.</p>
+    </article>
+
+    <article class="cartao" id="parcial"><h3>Trimestre corrente: já divulgado</h3><div class="corpo"></div></article>
 
     <div class="cabeca-graf">
       <h3>Sua versão</h3>
@@ -192,6 +175,59 @@
     </article>
   </section>
 
+  <!-- ===================== MODELO BASE ===================== -->
+  <section id="base" class="aba" role="tabpanel" aria-labelledby="tab-base">
+    <div class="cabeca-secao">
+      <div>
+        <h2>Modelo base</h2>
+        <p class="sub" id="sub-base"></p>
+      </div>
+      <label class="campo-sel">Vintage <select id="sel-vintage"></select></label>
+    </div>
+    <div class="linha-controles">
+      <div class="seletor" id="sel-ano-base" role="radiogroup" aria-label="Ano"></div>
+      <div class="seletor pequeno" data-def role="radiogroup" aria-label="Definição"></div>
+    </div>
+    <div class="kpis" id="kpis-base"></div>
+    <div class="grade2">
+      <article class="cartao" id="mudou"><h3>O que mudou nesta vintage</h3><div class="corpo"></div></article>
+      <article class="cartao"><h3>Equilíbrios do modelo</h3><div class="rolagem" id="equilibrios"></div>
+        <p class="nota">Longo prazo: o valor para o qual o modelo converge, quando é um parâmetro (ver <a href="#metodo">Método e fontes</a>).</p></article>
+    </div>
+    <div class="cabeca-graf">
+      <h3>Trajetórias</h3>
+      <div class="controles-graf">
+        <label class="chave"><input type="checkbox" data-leque checked> faixas de incerteza</label>
+        <div class="seletor pequeno" data-horizonte role="radiogroup" aria-label="Início dos gráficos"></div>
+      </div>
+    </div>
+    <div class="graficos" id="graf-base"></div>
+    <div class="cabeca-graf"><h3>Hiatos e tendências</h3></div>
+    <div class="graficos" id="graf-tend"></div>
+    <article class="cartao historia" id="hist-base" hidden>
+      <div class="cabeca-cartao">
+        <h3>História da projeção</h3>
+        <div class="controles-graf">
+          <div class="seletor pequeno" data-dec-modo role="radiogroup" aria-label="O que decompor"></div>
+          <select data-dec-var aria-label="Variável"></select>
+        </div>
+      </div>
+      <p class="nota sub-hist" style="margin-top:0"></p>
+      <div class="leg"></div>
+      <div class="area-hist"><canvas id="hist-base-canvas" role="img" aria-label="Decomposição por choques"></canvas></div>
+    </article>
+
+    <article class="cartao">
+      <div class="cabeca-cartao">
+        <h3>Tabela anual</h3>
+        <div class="seletor pequeno" data-def role="radiogroup" aria-label="Definição"></div>
+      </div>
+      <div class="rolagem" id="tabela-base"></div>
+      <p class="nota" id="nota-tabela-base"></p>
+    </article>
+    <article class="cartao" id="jusante-base"></article>
+  </section>
+
   <!-- ===================== SATÉLITES ===================== -->
   <section id="satelites" class="aba" role="tabpanel" aria-labelledby="tab-satelites">
     <div class="cabeca-secao">
@@ -200,10 +236,9 @@
         <p class="sub">Modelos próprios que funcionam sozinhos, com relatório próprio, e alimentam o QPM com sugestões de tune. Nada entra sozinho na base: aplique na aba <a href="#montar">Montar a projeção</a>. Alguns têm também uma edição condicionada à projeção da casa.</p>
       </div>
     </div>
-    <div class="rodadas-layout">
-      <div id="lista-satelites" class="lista-rodadas"></div>
-      <div id="detalhe-satelite" class="detalhe-rodada"></div>
-    </div>
+    <div class="temas" id="temas-sat" role="tablist" aria-label="Temas"></div>
+    <div id="grupos-sat"></div>
+    <div id="detalhe-satelite"></div>
   </section>
 
   <!-- ===================== RODADAS ===================== -->

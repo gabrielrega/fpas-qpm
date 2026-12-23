@@ -5,7 +5,7 @@ As APIs do BCB, do IBGE e do FRED às vezes falham ou devolvem página de erro.
 ## O que o pipeline já faz
 
 - Tenta de novo (o SGS alterna a consulta com e sem data inicial).
-- Se a fonte falhar, usa a última cópia baixada em `dados/cache/` e registra isso na vintage. O painel mostra um aviso no topo e o selo "cópia local" em *Método e fontes*.
+- Se a fonte falhar, usa a última cópia baixada em `dados/cache/` e registra isso na vintage. O painel mostra um aviso no topo (menos nas telas da casa e das rodadas, que são projeções já congeladas) e o selo "cópia local" em *Método e fontes*.
 - Desemprego, PME e utilização da capacidade são opcionais: sem elas o modelo roda.
 - No FRED, se a primeira série falhar, não insiste nas outras.
 

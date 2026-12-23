@@ -1,6 +1,6 @@
 chave = "trabalho"
 nome = "Mercado de trabalho"
-tema = "Atividade e mercado de trabalho"
+tema = "Atividade e trabalho"
 pergunta = "Para onde vão desemprego, ocupação e massa salarial nos próximos 12 meses?"
 frequencia = "mensal: edição nova a cada PNAD Contínua ou Novo Caged divulgado"
 horizonte = "12 meses à frente da última PNAD"
