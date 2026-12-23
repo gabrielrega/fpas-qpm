@@ -1,11 +1,11 @@
 Choque;Trimestre;90 dias;365 dias;No ano
-Risco doméstico;-1,45;-1,25;0,86;0,62
-Política monetária doméstica;-0,47;-0,70;1,19;1,18
-Política monetária dos EUA;-1,12;-2,05;-1,88;-1,95
-Notícias macro dos EUA;-0,29;-0,43;0,16;0,00
-Risco global;-2,75;-2,09;2,51;2,32
-Termos de troca;-1,44;-1,64;1,08;0,95
-Global (soma);-5,59;-6,20;1,87;1,32
-Doméstico (soma);-1,92;-1,95;2,06;1,80
+Risco doméstico;-1,39;-1,19;0,92;0,68
+Política monetária doméstica;-0,59;-0,82;1,08;1,06
+Política monetária dos EUA;-1,10;-2,03;-1,86;-1,93
+Notícias macro dos EUA;-0,31;-0,45;0,14;-0,02
+Risco global;-2,66;-2,01;2,59;2,40
+Termos de troca;-1,46;-1,66;1,05;0,92
+Global (soma);-5,53;-6,15;1,92;1,38
+Doméstico (soma);-1,98;-2,01;2,00;1,75
 Drift;-1,39;-1,51;-6,15;-6,01
 Variação observada;-8,91;-9,67;-2,22;-2,89
