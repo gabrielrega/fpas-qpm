@@ -2,7 +2,7 @@ chave = "combustiveis"
 nome = "Combustíveis no Brasil"
 tema = "Energia"
 pergunta = "Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao gás de botijão no IPCA?"
-frequencia = "mensal: edição nova a cada IPCA e a cada STEO"
+frequencia = "semanal: edição nova a cada preço de produtor da ANP, IPCA ou STEO"
 horizonte = "até dezembro do ano seguinte"
 agenda = "dias úteis, 10h03 de Brasília"
 modos = ["independente"]
@@ -16,6 +16,13 @@ PTAX. Contribuição ao IPCA: peso do item vezes a variação.
 
 Avaliação fora da amostra desde out/2017: previsão de 1 mês com o Brent conhecido, regressão com os
 meses desde out/2016 (paridade de importação e regime atual), contra a média do mesmo período.
+
+Mês em curso: a gasolina e o diesel saem do preço semanal de produtor da ANP, que chega antes do IPCA:
+regressão na variação da média do mês e no carrego do fim do mês anterior, desde out/2016.
+
+Defasagem: preço de produtor sem PIS/Cofins e Cide e com a subvenção federal (premissas.toml) contra
+a paridade de importação que a ANP publica (S&P Global, média de cinco portos). É acompanhamento: não
+melhorou a previsão do IPCA (ADR 0068).
 """
 
 [[variaveis]]
@@ -31,3 +38,4 @@ descricao = "Sem tunes: o efeito do petróleo no não-núcleo vem do bloco de pe
 "IBGE SIDRA" = "IPCA por item (1419 e 7060): variação mensal e peso"
 "EIA" = "Brent spot diário e STEO"
 "BCB SGS" = "PTAX diária (1)"
+"ANP" = "preços médios ponderados de produtores e importadores e preços de paridade de importação, semanais"

@@ -6,7 +6,7 @@ on:
     - cron: "3 13 * * 1-5"
   push:
     branches: [main]
-    paths: ["satelites/combustiveis/*.py", "satelites/combustiveis/ficha.toml", "fpas/**", ".github/workflows/satelite-combustiveis.yml"]
+    paths: ["satelites/combustiveis/*.py", "satelites/combustiveis/ficha.toml", "satelites/combustiveis/premissas.toml", "fpas/**", ".github/workflows/satelite-combustiveis.yml"]
   workflow_dispatch:
 
 concurrency:

@@ -185,5 +185,7 @@ nav:
       - adr/0064-interface-por-telas.md
       - adr/0065-r-menos-g-estimado.md
       - adr/0066-regra-de-taylor-calibrada.md
+      - adr/0067-satelites-de-precos-por-grupo.md
+      - adr/0068-bandeiras-e-preco-de-produtor.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

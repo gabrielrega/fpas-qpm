@@ -1,0 +1,36 @@
+chave = "administrados"
+nome = "Administrados"
+tema = "Preços e salários"
+pergunta = "O que os reajustes já publicados dizem dos preços administrados?"
+frequencia = "mensal: edição nova a cada IPCA"
+horizonte = "trimestre em curso e os três seguintes; por item, 13 meses"
+agenda = "dias úteis, 11h59 de Brasília"
+modos = ["independente"]
+criterio = "passa se erra menos que o AR(1) e que o satélite de IPCA nos administrados, 1 e 2 trimestres à frente, fora da amostra"
+metodo = """
+Soma, com os pesos do último IPCA, de dez itens (cerca de 24% do IPCA) e do resto do grupo (SGS 4449):
+energia elétrica pela média do mês, pela bandeira tarifária e pela devolução do bônus de Itaipu;
+gasolina e diesel pelo preço semanal de produtor da ANP e, depois do primeiro mês, 0,3% ao mês; plano
+de saúde pela última variação, porque o IBGE dilui o reajuste da ANS em parcelas mensais; produtos
+farmacêuticos pela média do mesmo mês em 3 anos; botijão, água e esgoto, ônibus, emplacamento e demais
+pela média do mesmo mês em 5 anos.
+
+Avaliação fora da amostra desde 2014T4, no fim de cada trimestre, com o que se sabia de bandeira e de
+preço de produtor, contra o AR(1) e contra o satélite de IPCA (ADR 0067). Mudanças de ICMS e de
+tributos federais, como em 2022, não são previstas.
+"""
+
+[[variaveis]]
+nome = "Administrados"
+unidade = "tri anualizado, dessazonalizado (%) e variação mensal por item (%)"
+frequencia = "trimestral e mensal"
+
+[ponte]
+variaveis = ["DLA_CPIN"]
+descricao = "Não-núcleo com estes administrados e a alimentação no domicílio do satélite de IPCA"
+
+[fontes]
+"IBGE SIDRA" = "IPCA por item (2938, 1419 e 7060): variação e peso"
+"BCB SGS" = "administrados (4449) e demais grupos do IPCA"
+"ANP" = "preços médios ponderados de produtores e importadores, semanais"
+"Aneel e ANS" = "bandeiras tarifárias (satelites/eletricidade/premissas.toml) e teto dos planos individuais, digitados"

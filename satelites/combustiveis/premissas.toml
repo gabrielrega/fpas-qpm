@@ -1,0 +1,24 @@
+# Tributos federais e subvenções por litro na porta do produtor (R$/l), para comparar o preço de
+# produtor da ANP (que inclui PIS/Cofins e Cide, sem ICMS) com a paridade de importação (sem tributos).
+# "desde" é a semana de início. liquido = tributo − subvenção recebida pelo produtor nacional.
+# Valores aproximados; atualize quando sair decreto ou portaria. Conferido em 23/12/2026.
+#
+# Gasolina: PIS/Cofins 0,79 + Cide 0,10; subvenção de 0,44 (MP 1.358/2026, Portaria MF 1.496) de 25/05 a 09/09/2026; corte de
+# 0,63 em PIS/Cofins (Decreto 13.116/2026) de 10/09; zero, com a Cide, desde 10/10 (Decreto 13.200/2026
+# prorrogou até 31/12/2026).
+# Diesel: PIS/Cofins 0,35, zerado de 12/03 a 31/05/2026 (Decreto 12.875/2026); subvenção de 0,32
+# (MP 1.340/2026) e mais 0,80 ao produtor nacional em abril (MP 1.349/2026); desde junho, 1,12
+# (MP 1.363/2026) e 0,35 que compensa a volta do PIS/Cofins; mais 1,00 desde 15/09 (MP 1.391/2026).
+
+gasolina = [
+  {desde = "2024-01-01", liquido = 0.89},
+  {desde = "2026-05-25", liquido = 0.45},
+  {desde = "2026-09-10", liquido = 0.26},
+  {desde = "2026-10-10", liquido = 0.0},
+]
+diesel = [
+  {desde = "2024-01-01", liquido = 0.35},
+  {desde = "2026-03-12", liquido = -0.32},
+  {desde = "2026-04-07", liquido = -1.12},
+  {desde = "2026-09-15", liquido = -2.12},
+]

@@ -1,13 +1,13 @@
 # Eletricidade e hidrologia
 
-<span class='sub'>Edição 2026-12-22 · independente · EAR até 22/12/2026 · gerada em 2026-12-23 15:14 UTC</span>
+<span class='sub'>Edição 2026-12-22 · independente · EAR até 22/12/2026 · gerada em 2026-12-23 20:41 UTC</span>
 
 > Como estão os reservatórios e quanto a energia elétrica deve pesar no IPCA nos próximos meses?
 
 ## Destaques
 
 - Reservatórios do SIN em 61,8% em 22/12/2026: média de 37,3% no mesmo dia dos dez anos anteriores (percentil 100)
-- Energia elétrica no IPCA: 2026-12 −0,8%; 2027-01 −1,7%; 2027-02 +0,0%
+- Energia elétrica no IPCA: 2026-12 +0,1%; 2027-01 −0,1%; 2027-02 −0,7%
 
 ![Energia armazenada no SIN](grafico-1.png)
 
@@ -15,13 +15,13 @@
 
 **Energia elétrica residencial no IPCA**
 
-| Mês | Variação (%) | Faixa de 90%: de | até | Contribuição (p.p.) | Δ EAR no mês anterior (p.p.) |
+| Mês | Variação (%) | Faixa de 90%: de | até | Contribuição (p.p.) | Bandeira |
 |---|---|---|---|---|---|
-| 2026-12 | -0,83 | -7,18 | 5,52 | -0,03 | 0,71 |
-| 2027-01 | -1,65 | -8,00 | 4,70 | -0,07 | 2,77 |
-| 2027-02 | 0,04 | -6,31 | 6,39 | 0,00 | 8,61 |
+| 2026-12 | 0,07 | -4,13 | 4,27 | 0,00 | verde |
+| 2027-01 | -0,12 | -4,32 | 4,08 | -0,01 | verde (hipótese) |
+| 2027-02 | -0,65 | -4,85 | 3,55 | -0,03 | verde (hipótese) |
 
-*Peso no IPCA de 4,18%. Coeficiente da EAR: −0,145 p.p. por p.p.; EAR adiante pela variação média do mês.*
+*Peso no IPCA de 4,18%. Cada R$ 1 por 100 kWh de bandeira: 1,20 p.p. na conta. Sem bandeira publicada, a última fica parada.*
 
 **Reservatórios do SIN**
 
@@ -33,15 +33,15 @@
 
 ## Avaliação
 
-<span class='selo passa'>passa na avaliação</span> Critério: passa se a regressão com a variação dos reservatórios erra menos que a média do mesmo mês na energia elétrica do IPCA, fora da amostra
+<span class='selo passa'>passa na avaliação</span> Critério: passa se a regressão com a bandeira tarifária erra menos que a média do mesmo mês na energia elétrica do IPCA, fora da amostra
 
 **Avaliação fora da amostra**
 
 | Previsão | RMSE modelo | RMSE média do mês | p (DM) | Meses |
 |---|---|---|---|---|
-| Energia elétrica, 1 mês | 3,91 | 3,94 | 0,60 | 131,00 |
+| Energia elétrica, 1 mês | 3,13 | 3,94 | 0,06 | 131,00 |
 
-*Com a EAR observada; política tarifária (ICMS, Itaipu, contas de compensação) explica boa parte do erro.*
+*Com a bandeira do mês, que a Aneel publica antes; ICMS e contas de compensação explicam boa parte do erro.*
 
 ## Método
 
@@ -49,10 +49,11 @@ Reservatórios: energia armazenada (EAR) do Sistema Interligado Nacional, soma d
 ONS (% da capacidade), comparada ao mesmo dia dos dez anos anteriores.
 
 Energia elétrica residencial no IPCA (SIDRA 1419 e 7060): regressão mensal em dummies de mês (os
-reajustes das distribuidoras se concentram em certos meses) e na variação da EAR no mês anterior,
-que move as bandeiras tarifárias. Projeção de 3 meses com a EAR seguindo a variação média de cada
-mês. Avaliação fora da amostra desde 2016 contra a média do mesmo mês. A política tarifária (ICMS,
-bônus de Itaipu, contas de compensação) pesa mais que a hidrologia, e o ganho é pequeno (ADR 0057).
+reajustes das distribuidoras se concentram em certos meses) e na variação do adicional de bandeira
+tarifária, que a Aneel publica antes de cada mês. O bônus de Itaipu derruba a conta num mês e a queda
+volta no seguinte. As bandeiras e os meses de bônus ficam em premissas.toml, digitados. Projeção de 3
+meses com a última bandeira parada. Avaliação fora da amostra desde 2016 contra a média do mesmo mês
+(ADR 0068, que substitui a regressão na hidrologia do ADR 0057).
 
 ## Fontes
 

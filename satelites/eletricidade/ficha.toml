@@ -6,16 +6,17 @@ frequencia = "diária: edição nova a cada dia com EAR nova"
 horizonte = "3 meses depois do último IPCA"
 agenda = "dias úteis, 10h11 de Brasília"
 modos = ["independente"]
-criterio = "passa se a regressão com a variação dos reservatórios erra menos que a média do mesmo mês na energia elétrica do IPCA, fora da amostra"
+criterio = "passa se a regressão com a bandeira tarifária erra menos que a média do mesmo mês na energia elétrica do IPCA, fora da amostra"
 metodo = """
 Reservatórios: energia armazenada (EAR) do Sistema Interligado Nacional, soma dos subsistemas do
 ONS (% da capacidade), comparada ao mesmo dia dos dez anos anteriores.
 
 Energia elétrica residencial no IPCA (SIDRA 1419 e 7060): regressão mensal em dummies de mês (os
-reajustes das distribuidoras se concentram em certos meses) e na variação da EAR no mês anterior,
-que move as bandeiras tarifárias. Projeção de 3 meses com a EAR seguindo a variação média de cada
-mês. Avaliação fora da amostra desde 2016 contra a média do mesmo mês. A política tarifária (ICMS,
-bônus de Itaipu, contas de compensação) pesa mais que a hidrologia, e o ganho é pequeno (ADR 0057).
+reajustes das distribuidoras se concentram em certos meses) e na variação do adicional de bandeira
+tarifária, que a Aneel publica antes de cada mês. O bônus de Itaipu derruba a conta num mês e a queda
+volta no seguinte. As bandeiras e os meses de bônus ficam em premissas.toml, digitados. Projeção de 3
+meses com a última bandeira parada. Avaliação fora da amostra desde 2016 contra a média do mesmo mês
+(ADR 0068, que substitui a regressão na hidrologia do ADR 0057).
 """
 
 [[variaveis]]
@@ -35,3 +36,4 @@ descricao = "Sem tunes: a energia elétrica fica no não-núcleo do QPM sem bloc
 [fontes]
 "ONS" = "EAR diária por subsistema (dados abertos)"
 "IBGE SIDRA" = "IPCA por item (1419 e 7060): energia elétrica residencial, variação e peso"
+"Aneel" = "bandeiras tarifárias e bônus de Itaipu, digitados em premissas.toml"

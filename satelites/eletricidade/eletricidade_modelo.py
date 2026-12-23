@@ -5,13 +5,16 @@
   contra o mesmo dia dos anos anteriores.
 * **Energia elétrica no IPCA:** regressão mensal da variação do item energia
   elétrica residencial (SIDRA 1419 e 7060) em dummies de mês (reajustes
-  sazonais) e na variação da EAR no mês anterior (bandeiras tarifárias).
-  Projeção de 3 meses com a EAR seguindo a variação média de cada mês.
+  sazonais) e na variação do adicional de bandeira tarifária, que a Aneel
+  publica antes do mês (``premissas.toml``). O bônus de Itaipu volta no mês
+  seguinte (ADR 0068). Projeção de 3 meses com a última bandeira parada.
 """
 from __future__ import annotations
 
 import io
+import tomllib
 from datetime import date
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -24,6 +27,9 @@ URL_EAR = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema
 
 ITEM = 7485
 """Energia elétrica residencial no IPCA (classificação 315)."""
+
+PREMISSAS = Path(__file__).resolve().parent / "premissas.toml"
+"""Bandeiras tarifárias e meses com bônus de Itaipu."""
 
 INICIO_OOS = "2016-01"
 """Primeiro mês da avaliação fora da amostra."""
@@ -72,8 +78,34 @@ def coleta(hoje=None):
     return {"ear": ear, "energia": ser[63], "peso": float(ser[66].dropna().iloc[-1]), "fontes": fontes}
 
 
-def painel(ear, energia):
-    """Painel mensal: variação da energia no IPCA, EAR no fim do mês e a variação dela.
+def bandeiras(caminho=PREMISSAS):
+    """Adicional de bandeira tarifária por mês e meses com bônus de Itaipu.
+
+    Parameters
+    ----------
+    caminho : pathlib.Path
+        Arquivo de premissas.
+
+    Returns
+    -------
+    adicional : pandas.DataFrame
+        ``valor`` (R$ por 100 kWh) e ``cor``, mensal, de 2015 ao último mês
+        digitado.
+    bonus : list of pandas.Period
+        Meses com o bônus na fatura.
+    """
+    p = tomllib.loads(Path(caminho).read_text(encoding="utf-8"))
+    ini, lin = pd.Period("2015-01", freq="M"), {}
+    for b in p["bandeiras"]:
+        for m in pd.period_range(ini, b["ate"], freq="M"):
+            lin[m] = {"valor": float(b["valor"]), "cor": b["cor"]}
+        ini = pd.Period(b["ate"], freq="M") + 1
+    d = pd.DataFrame(lin).T
+    return d.assign(valor=d["valor"].astype(float)), [pd.Period(m, freq="M") for m in p["bonus_itaipu"]]
+
+
+def painel(ear, energia, band=None, bonus=()):
+    """Painel mensal da energia elétrica no IPCA.
 
     Parameters
     ----------
@@ -81,29 +113,67 @@ def painel(ear, energia):
         EAR diária (%).
     energia : pandas.Series
         Variação mensal da energia elétrica no IPCA (%).
+    band : pandas.DataFrame, optional
+        Saída de `bandeiras`.
+    bonus : sequence of pandas.Period
+        Meses com bônus de Itaipu.
 
     Returns
     -------
     pandas.DataFrame
-        ``y``, ``ear`` (fim do mês), ``dear1`` (variação da EAR no mês
-        anterior, p.p.) e ``mes``.
+        ``y``, ``ear`` (fim do mês, %), ``dband`` (variação do adicional de
+        bandeira, R$ por 100 kWh; zero antes de 2015 e sem bandeira
+        conhecida), ``conhecida`` (bandeira digitada), ``bonus`` e ``mes``.
     """
     em = ear.groupby(ear.index.to_period("M")).last()
-    idx = em.index.union(energia.index)
-    em = em.reindex(idx)
-    d = pd.DataFrame({"y": energia.reindex(idx), "ear": em, "dear1": em.diff().shift(1)})
-    d["mes"] = d.index.month
-    return d
+    v = band["valor"] if band is not None else pd.Series(dtype=float, index=pd.PeriodIndex([], freq="M"))
+    idx = em.index.union(energia.index).union(v.index)
+    idx = pd.period_range(idx.min(), idx.max() + 6, freq="M")
+    nivel = v.reindex(idx)
+    if len(v):
+        nivel[idx < v.index[0]] = 0.0
+    nivel = nivel.ffill().fillna(0.0)
+    return pd.DataFrame({"y": energia.reindex(idx), "ear": em.reindex(idx), "dband": nivel.diff(), "conhecida": idx.isin(v.index),
+                         "bonus": idx.isin(list(bonus)), "mes": idx.month}, index=idx)
 
 
 def _ajustar(d, ate):
-    tr = d[(d.index < ate)].dropna(subset=["y", "dear1"])
-    X = pd.concat([pd.get_dummies(tr["mes"], prefix="m").astype(float), tr[["dear1"]]], axis=1)
+    dep = d["bonus"].shift(1, fill_value=False)
+    tr = d[(d.index < ate) & ~d["bonus"] & ~dep].dropna(subset=["y", "dband"])
+    X = pd.get_dummies(tr["mes"], prefix="m").astype(float)
+    if tr["dband"].abs().sum() > 0:      # antes de 2015 não há bandeira
+        X["dband"] = tr["dband"]
     return sm.OLS(tr["y"], X).fit()
 
 
-def _prever(r, mes, dear1):
-    return float(r.params.get(f"m_{mes}", 0.0) + r.params["dear1"] * dear1)
+def prever(d, t, r=None, dband=None):
+    """Variação da energia elétrica no mês `t`, com os dados até `t` − 1.
+
+    Média do mês do ano mais o efeito da mudança de bandeira (que a Aneel
+    publica antes do mês). No mês depois de um bônus de Itaipu, devolve a queda.
+
+    Parameters
+    ----------
+    d : pandas.DataFrame
+        Saída de `painel`.
+    t : pandas.Period
+        Mês.
+    r : statsmodels results, optional
+        Ajuste já feito.
+    dband : float, optional
+        Variação do adicional; padrão, a do painel.
+
+    Returns
+    -------
+    float
+        % no mês.
+    """
+    r = r or _ajustar(d, t)
+    g = lambda q, b: float(r.params.get(f"m_{q.month}", 0.0) + r.params.get("dband", 0.0) * b)  # noqa: E731
+    v = g(t, d.loc[t, "dband"] if dband is None else dband)
+    if t - 1 in d.index and d.loc[t - 1, "bonus"] and np.isfinite(d.loc[t - 1, "y"]):
+        v -= d.loc[t - 1, "y"] - g(t - 1, d.loc[t - 1, "dband"])
+    return v
 
 
 def avaliar(d):
@@ -122,11 +192,10 @@ def avaliar(d):
     from fpas import avaliacao as fav
 
     E, R = [], []
-    for t in d.dropna(subset=["y", "dear1"]).index:
+    for t in d.dropna(subset=["y"]).index:
         if t < pd.Period(INICIO_OOS, freq="M"):
             continue
-        r = _ajustar(d, t)
-        E.append(_prever(r, t.month, d.loc[t, "dear1"]) - d.loc[t, "y"])
+        E.append(prever(d, t) - d.loc[t, "y"])
         R.append(float(d[(d.index < t) & (d["mes"] == t.month)]["y"].mean()) - d.loc[t, "y"])
     dm = fav.diebold_mariano(E, R)
     return [fav.metricas(E)["rmse"], fav.metricas(R)["rmse"], None if dm is None else dm["p"], len(E)]
@@ -135,8 +204,7 @@ def avaliar(d):
 def projetar(d, n=3):
     """Energia elétrica no IPCA nos `n` meses depois do último divulgado.
 
-    A EAR segue a variação média histórica de cada mês a partir do último
-    fim de mês observado.
+    Depois da última bandeira digitada, ela fica parada.
 
     Parameters
     ----------
@@ -148,23 +216,15 @@ def projetar(d, n=3):
     Returns
     -------
     dict
-        ``meses``, ``var`` (%), ``dear1`` (p.p.) e ``dp`` (desvio do resíduo).
+        ``meses``, ``var`` (%), ``dband`` (R$ por 100 kWh), ``conhecida``
+        (bandeira já publicada), ``dp`` (desvio do resíduo) e ``coef`` (p.p. por
+        R$ 1 por 100 kWh).
     """
     ult = d["y"].dropna().index.max()
     r = _ajustar(d, ult + 1)
-    em = d["ear"].copy()
-    med = d["ear"].diff().groupby(d["mes"]).mean()
-    meses, var, dears = [], [], []
-    for k in range(1, n + 1):
-        t = ult + k
-        prev = t - 1
-        if not np.isfinite(em.get(prev, np.nan)):
-            em[prev] = em[prev - 1] + med[prev.month]
-        if not np.isfinite(em.get(prev - 1, np.nan)):
-            em[prev - 1] = em[prev - 2] + med[(prev - 1).month]
-        da = float(em[prev] - em[prev - 1])
-        meses.append(str(t)); var.append(_prever(r, t.month, da)); dears.append(da)
-    return {"meses": meses, "var": var, "dear1": dears, "dp": float(np.sqrt(r.mse_resid)), "coef": float(r.params["dear1"])}
+    meses = [ult + k for k in range(1, n + 1)]
+    return {"meses": [str(t) for t in meses], "var": [prever(d, t, r) for t in meses], "dband": [float(d.loc[t, "dband"]) for t in meses],
+            "conhecida": [bool(d.loc[t, "conhecida"]) for t in meses], "dp": float(np.sqrt(r.mse_resid)), "coef": float(r.params.get("dband", 0.0))}
 
 
 def posicao(ear, anos=10):

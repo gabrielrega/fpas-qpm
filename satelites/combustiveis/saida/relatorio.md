@@ -1,6 +1,6 @@
 # Combustíveis no Brasil
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 15:15 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 20:44 UTC</span>
 
 > Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao gás de botijão no IPCA?
 
@@ -9,9 +9,15 @@
 - Gasolina: +0,9% em 2027
 - Óleo diesel: −7,9% em 2027
 - Gás de botijão: +0,4% em 2027
-- Contribuição dos meses projetados ao IPCA: +0,03 p.p. em 2026 e +0,03 p.p. em 2027
+- Contribuição dos meses projetados ao IPCA: −0,04 p.p. em 2026 e +0,03 p.p. em 2027
+- Gasolina: produtor recebe 8% menos que a paridade de importação, descontados os tributos e somada a subvenção (semana de 07/12)
+- Óleo diesel: produtor recebe 7% mais que a paridade de importação, descontados os tributos e somada a subvenção (semana de 07/12)
 
 ![Combustíveis no IPCA em 12 meses](grafico-1.png)
+
+![Defasagem contra a paridade de importação](grafico-2.png)
+
+*Negativo: o produtor recebe menos que a paridade. De abril a agosto de 2026, o preço do diesel na ANP alterna semanas que parecem com e sem o desconto da subvenção: a defasagem do diesel nesse período não é confiável.*
 
 ## Resultados
 
@@ -19,17 +25,35 @@
 
 | Item | Peso no IPCA (%) | Repasse em 4 meses | 2026 (%) | 2027 (%) |
 |---|---|---|---|---|
-| Gasolina | 5,11 | 0,15 | 4,96 | 0,86 |
-| Óleo diesel | 0,26 | 0,45 | 18,47 | -7,93 |
+| Gasolina | 5,11 | 0,15 | 3,59 | 0,86 |
+| Óleo diesel | 0,26 | 0,45 | 16,78 | -7,93 |
 | Gás de botijão | 1,25 | 0,07 | 4,12 | 0,37 |
 
 *Dezembro sobre dezembro, com o realizado até 2026-11 e a projeção depois. Repasse: p.p. do item por 1% de Brent em reais, somado no mês e nos três anteriores, desde mai/2023. Brent pelo STEO de 03/12/2026; câmbio parado.*
+
+**Mês em curso pelo preço de produtor da ANP**
+
+| Item | Mês | Variação no IPCA (%) | Semanas da ANP | RMSE com a ANP | RMSE com o Brent | p (DM) | Meses avaliados |
+|---|---|---|---|---|---|---|---|
+| Gasolina | 2026-12 | -0,66 | 1 | 2,34 | 3,04 | 0,10 | 110 |
+| Óleo diesel | 2026-12 | -0,55 | 1 | 2,23 | 3,06 | 0,00 | 110 |
+
+*Substitui a projeção pelo Brent no primeiro mês. RMSE em p.p. ao mês, fora da amostra, com o mês completo.*
+
+**Defasagem contra a paridade de importação**
+
+| Produto | Semana de | Preço de produtor (R$/l) | Recebido (R$/l) | Paridade (R$/l) | Defasagem (R$/l) | Defasagem (%) | Média de 4 semanas (%) | Média de 52 semanas (%) |
+|---|---|---|---|---|---|---|---|---|
+| Gasolina | 07/12/2026 | 3,23 | 3,23 | 3,51 | -0,28 | -8,03 | -10,19 | -2,26 |
+| Óleo diesel | 07/12/2026 | 3,78 | 5,90 | 5,52 | 0,38 | 6,82 | 0,89 | 3,80 |
+
+*Recebido: preço de produtor sem PIS/Cofins e Cide e com a subvenção federal (premissas.toml, valores aproximados). Paridade: média de cinco portos, sem tributos (S&P Global, publicada pela ANP). Negativo: abaixo da paridade.*
 
 **Projeção mensal**
 
 | Mês | Brent em reais (%) | Gasolina (%) | Óleo diesel (%) | Gás de botijão (%) | Contribuição ao IPCA (p.p.) |
 |---|---|---|---|---|---|
-| 2026-12 | -0,71 | 0,66 | 0,89 | -0,62 | 0,03 |
+| 2026-12 | -0,71 | -0,66 | -0,55 | -0,62 | -0,04 |
 | 2027-01 | -2,13 | 0,79 | -0,67 | 0,59 | 0,05 |
 | 2027-02 | -1,08 | -0,51 | -1,40 | -0,39 | -0,03 |
 | 2027-03 | -1,09 | 0,22 | -0,27 | 0,09 | 0,01 |
@@ -70,15 +94,26 @@ PTAX. Contribuição ao IPCA: peso do item vezes a variação.
 Avaliação fora da amostra desde out/2017: previsão de 1 mês com o Brent conhecido, regressão com os
 meses desde out/2016 (paridade de importação e regime atual), contra a média do mesmo período.
 
+Mês em curso: a gasolina e o diesel saem do preço semanal de produtor da ANP, que chega antes do IPCA:
+regressão na variação da média do mês e no carrego do fim do mês anterior, desde out/2016.
+
+Defasagem: preço de produtor sem PIS/Cofins e Cide e com a subvenção federal (premissas.toml) contra
+a paridade de importação que a ANP publica (S&P Global, média de cinco portos). É acompanhamento: não
+melhorou a previsão do IPCA (ADR 0068).
+
 ## Fontes
 
 - **IPCA 1419 v63**: IBGE SIDRA 1419
 - **IPCA 7060 v63**: IBGE SIDRA 7060
 - **IPCA 1419 v66**: IBGE SIDRA 1419
 - **IPCA 7060 v66**: IBGE SIDRA 7060
-- **Brent**: EIA, Brent spot (RBRTE), cópia local até 15/12/2026 (download falhou: `Import python-calamine` failed.  Use pip, conda, or your preferred package management tool to install the python-calamine package.)
+- **Brent**: EIA, Brent spot (RBRTE)
 - **PTAX**: BCB SGS 1, cópia local até 22/12/2026 (download falhou: SGS 1: resposta inválida em todas as tentativas)
-- **STEO**: EIA STEO, cópia local (download falhou: `Import openpyxl` failed.  Use pip, conda, or your preferred package management tool to install the openpyxl package.)
+- **STEO**: EIA, Short-Term Energy Outlook
+- **Preço de produtor, gasolina**: ANP, preços médios ponderados de produtores e importadores
+- **Paridade, gasolina**: ANP, preços de paridade de importação
+- **Preço de produtor, diesel**: ANP, preços médios ponderados de produtores e importadores
+- **Paridade, diesel**: ANP, preços de paridade de importação
 
 ## Conjunto de informação
 
@@ -87,6 +122,6 @@ meses desde out/2016 (paridade de importação e regime atual), contra a média 
 | gasolina | 2026-11-01 | 179 |
 | diesel | 2026-11-01 | 179 |
 | glp | 2026-11-01 | 179 |
-| brent | 2026-12-15 | 9152 |
+| brent | 2026-12-22 | 9157 |
 
 *FPAS · satélite combustiveis · só dados públicos.*

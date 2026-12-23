@@ -63,8 +63,8 @@ def test_painel_e_posicao_dos_reservatorios():
     d = pd.date_range("2014-01-01", "2026-12-15", freq="D")
     ear = pd.Series(50 + 20 * np.sin(2 * np.pi * d.dayofyear / 365), index=d)
     en = pd.Series(0.5, index=pd.period_range("2014-01", "2026-11", freq="M"))
-    P = em.painel(ear, en)
-    assert {"y", "ear", "dear1", "mes"} <= set(P.columns)
+    P = em.painel(ear, en, *em.bandeiras())
+    assert {"y", "ear", "dband", "conhecida", "mes"} <= set(P.columns)
     pr = em.projetar(P)
     assert len(pr["meses"]) == 3 and pr["meses"][0] == "2026-12"
     pos = em.posicao(ear)
