@@ -1,6 +1,6 @@
 # Combustíveis no Brasil
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 21:40 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 21:55 UTC</span>
 
 > Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao gás de botijão no IPCA?
 
@@ -103,9 +103,9 @@ melhorou a previsão do IPCA (ADR 0068).
 
 ## Fontes
 
-- **IPCA 1419 v63**: IBGE SIDRA 1419
+- **IPCA 1419 v63**: IBGE SIDRA 1419 (tabela encerrada)
 - **IPCA 7060 v63**: IBGE SIDRA 7060
-- **IPCA 1419 v66**: IBGE SIDRA 1419
+- **IPCA 1419 v66**: IBGE SIDRA 1419 (tabela encerrada)
 - **IPCA 7060 v66**: IBGE SIDRA 7060
 - **Brent**: EIA, Brent spot (RBRTE)
 - **PTAX**: BCB SGS 1, cópia local até 23/12/2026 (download falhou: SGS 1: resposta inválida em todas as tentativas)

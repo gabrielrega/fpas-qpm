@@ -11,7 +11,7 @@
   "brent": "2026-12",
   "anp": "2026-12-07"
  },
- "gerado_em": "2026-12-23T21:40:11+00:00",
+ "gerado_em": "2026-12-23T21:55:03+00:00",
  "resumo": [
   "Gasolina: +0,9% em 2027",
   "Óleo diesel: −8,0% em 2027",
@@ -974,9 +974,9 @@
   }
  },
  "fontes": {
-  "IPCA 1419 v63": "IBGE SIDRA 1419",
+  "IPCA 1419 v63": "IBGE SIDRA 1419 (tabela encerrada)",
   "IPCA 7060 v63": "IBGE SIDRA 7060",
-  "IPCA 1419 v66": "IBGE SIDRA 1419",
+  "IPCA 1419 v66": "IBGE SIDRA 1419 (tabela encerrada)",
   "IPCA 7060 v66": "IBGE SIDRA 7060",
   "Brent": "EIA, Brent spot (RBRTE)",
   "PTAX": "BCB SGS 1, cópia local até 23/12/2026 (download falhou: SGS 1: resposta inválida em todas as tentativas)",
