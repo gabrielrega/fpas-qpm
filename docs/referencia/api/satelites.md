@@ -10,6 +10,28 @@ Os satélites funcionam sozinhos e só sugerem tunes ao QPM ([ADR 0015](../../ad
 
 ::: satelites.ipca.ipca_modelo
 
+## Preços por grupo: base comum
+
+::: satelites.precos_comum
+
+## Alimentos
+
+::: satelites.alimentos.rodar
+
+::: satelites.alimentos.alimentos_modelo
+
+## Administrados
+
+::: satelites.administrados.rodar
+
+::: satelites.administrados.administrados_modelo
+
+## Serviços e salários
+
+::: satelites.servicos.rodar
+
+::: satelites.servicos.servicos_modelo
+
 ## Nowcast do PIB
 
 ::: satelites.pib.rodar

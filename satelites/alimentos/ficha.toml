@@ -1,0 +1,32 @@
+chave = "alimentos"
+nome = "Alimentos"
+tema = "Preços e salários"
+pergunta = "Quanto as commodities agrícolas em reais devem pesar na alimentação no domicílio?"
+frequencia = "mensal: edição nova a cada IPCA"
+horizonte = "trimestre em curso e os três seguintes"
+agenda = "dias úteis, 11h47 de Brasília"
+modos = ["independente"]
+criterio = "passa se erra menos que o AR(1) e que o satélite de IPCA na alimentação no domicílio, 1 e 2 trimestres à frente, fora da amostra"
+metodo = """
+Alimentação no domicílio (IPCA, SGS 27864), tri anualizada e dessazonalizada, por MQO na própria
+defasagem e na variação do IC-Br agropecuária em reais no trimestre e nos dois anteriores, sem
+2020–21. Na projeção, o IC-Br fica parado no último mês observado; o carrego para a média do
+trimestre seguinte entra na conta. No trimestre em curso, os meses divulgados substituem a projeção.
+
+Avaliação fora da amostra desde 2011T4, no fim de cada trimestre, contra o AR(1) e contra o mesmo
+grupo no satélite de IPCA. O LSPA foi testado e não melhorou a previsão: a produção das lavouras de
+mesa aparece só como contexto (ADR 0067).
+"""
+
+[[variaveis]]
+nome = "Alimentação no domicílio"
+unidade = "tri anualizado, dessazonalizado (%)"
+frequencia = "trimestral"
+
+[ponte]
+variaveis = ["DLA_CPIN"]
+descricao = "Não-núcleo com esta alimentação e os administrados do satélite de IPCA"
+
+[fontes]
+"BCB SGS" = "alimentação no domicílio (27864), demais grupos do IPCA e IC-Br agropecuária em reais (27575)"
+"IBGE SIDRA" = "LSPA (6588) e PAM (5457), como contexto"

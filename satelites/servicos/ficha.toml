@@ -1,0 +1,33 @@
+chave = "servicos"
+nome = "Serviços e salários"
+tema = "Preços e salários"
+pergunta = "Quanto o mercado de trabalho, os salários e a inércia sustentam a inflação de serviços?"
+frequencia = "mensal: edição nova a cada IPCA"
+horizonte = "trimestre em curso e os três seguintes"
+agenda = "dias úteis, 11h57 de Brasília"
+modos = ["independente"]
+criterio = "passa se erra menos que o AR(1) e que o satélite de IPCA nos serviços, 1 e 2 trimestres à frente, fora da amostra"
+metodo = """
+Curva de Phillips dos serviços (IPCA, SGS 10844), tri anualizados e dessazonalizados, por MQO sem
+2020–21: a própria defasagem, a média de 4 trimestres, o IPCA esperado para 12 meses no Focus, o
+IGP-M em 12 meses, a desocupação menos a média de 5 anos e o salário mínimo em 4 trimestres. A
+projeção é a média simples dessa equação com os serviços do satélite de IPCA. No trimestre em curso,
+os meses divulgados substituem a projeção.
+
+O rendimento da PNAD Contínua aparece como contexto: a série começa em 2012 e piorou a previsão.
+Avaliação fora da amostra desde 2011T4, no fim de cada trimestre, contra o AR(1) e contra o satélite
+de IPCA (ADR 0067).
+"""
+
+[[variaveis]]
+nome = "Serviços"
+unidade = "tri anualizado, dessazonalizado (%)"
+frequencia = "trimestral"
+
+[ponte]
+variaveis = ["DLA_CPIX"]
+descricao = "Núcleo com estes serviços e os bens industriais do satélite de IPCA"
+
+[fontes]
+"BCB SGS" = "serviços (10844) e demais grupos do IPCA, IGP-M (189), salário mínimo (1619), desocupação da PNAD (24369) e da PME (10777), rendimento real habitual (24382)"
+"BCB Focus" = "IPCA esperado para 12 meses"

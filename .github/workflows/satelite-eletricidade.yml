@@ -6,7 +6,7 @@ on:
     - cron: "11 13 * * 1-5"
   push:
     branches: [main]
-    paths: ["satelites/eletricidade/*.py", "satelites/eletricidade/ficha.toml", "fpas/**", ".github/workflows/satelite-eletricidade.yml"]
+    paths: ["satelites/eletricidade/*.py", "satelites/eletricidade/ficha.toml", "satelites/eletricidade/premissas.toml", "fpas/**", ".github/workflows/satelite-eletricidade.yml"]
   workflow_dispatch:
 
 concurrency:

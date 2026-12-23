@@ -1,0 +1,662 @@
+{
+ "satelite": "servicos",
+ "nome": "Serviços e salários",
+ "edicao": "2026-11",
+ "modo": "independente",
+ "casa": null,
+ "origem": "IPCA até 2026-11",
+ "chave": {
+  "ipca": "2026-11",
+  "edicao_ipca": "2026-11"
+ },
+ "gerado_em": "2026-12-23T20:39:21+00:00",
+ "resumo": [
+  "Serviços: 3,3% a.a. em 2026Q4 e 6,2% na média dos três trimestres seguintes",
+  "Serviços em 4 trimestres a 6,0%, com rendimento nominal a 7,6% (2026Q3)",
+  "Desocupação de 5,3% em 2026Q3, 2,1 p.p. abaixo da média de 5 anos"
+ ],
+ "tabelas": [
+  {
+   "chave": "projecao",
+   "titulo": "Serviços: projeção",
+   "colunas": [
+    "Trimestre",
+    "Projeção",
+    "Faixa de 90%: de",
+    "até",
+    "Satélite de IPCA",
+    "Núcleo com este grupo",
+    "Núcleo no satélite de IPCA"
+   ],
+   "linhas": [
+    [
+     "2026Q4",
+     3.3230597335983214,
+     1.9593263548324855,
+     4.686793112364157,
+     3.1035606335193755,
+     1.5077187227454185,
+     1.371
+    ],
+    [
+     "2027Q1",
+     6.641395420073879,
+     4.043117920073879,
+     9.239672920073879,
+     7.221213474116284,
+     4.258850529478707,
+     4.62
+    ],
+    [
+     "2027Q2",
+     6.180460289083527,
+     3.323342039083527,
+     9.037578539083526,
+     6.491145799040932,
+     4.9514009495669224,
+     5.144916668226398
+    ],
+    [
+     "2027Q3",
+     5.905017782549146,
+     2.789058782549146,
+     9.020976782549146,
+     5.8167027717952235,
+     4.795036209870228,
+     4.740027713410874
+    ]
+   ],
+   "nota": "Tri anualizado e dessazonalizado, %. 2026Q4 com 2 de 3 meses divulgados. Média da curva de Phillips e dos serviços do satélite de IPCA.",
+   "decimais": 1
+  },
+  {
+   "chave": "partes",
+   "titulo": "As duas projeções",
+   "colunas": [
+    "Trimestre",
+    "Curva de Phillips (%)",
+    "Satélite de IPCA (%)"
+   ],
+   "linhas": [
+    [
+     "2026Q4",
+     6.032527657980643,
+     4.524341213571081
+    ],
+    [
+     "2027Q1",
+     6.061577366031475,
+     7.221213474116284
+    ],
+    [
+     "2027Q2",
+     5.869774779126123,
+     6.491145799040932
+    ],
+    [
+     "2027Q3",
+     5.993332793303069,
+     5.8167027717952235
+    ]
+   ],
+   "nota": "No trimestre em curso, as duas partem do último trimestre completo; depois, o satélite de IPCA é o da última edição. RMSE da curva sozinha em 1, 2 e 4 trimestres: 1,61, 1,71, 2,02 p.p.",
+   "decimais": 1
+  },
+  {
+   "chave": "explicativas",
+   "titulo": "O que move os serviços",
+   "colunas": [
+    "Explicativa",
+    "Último valor",
+    "Coeficiente"
+   ],
+   "linhas": [
+    [
+     "Serviços em 4 trimestres (%)",
+     5.977944160049958,
+     0.5636801406579031
+    ],
+    [
+     "IPCA esperado em 12 meses (%)",
+     4.374138440303658,
+     0.39063100008489976
+    ],
+    [
+     "IGP-M em 12 meses (%)",
+     3.3483781728321116,
+     0.15778289705272303
+    ],
+    [
+     "Desocupação menos a média de 5 anos (p.p.)",
+     -2.075208333333334,
+     -0.26966940369378994
+    ],
+    [
+     "Salário mínimo em 4 trimestres (%)",
+     6.564956378010152,
+     0.023114024927597926
+    ]
+   ],
+   "nota": "Inércia de um trimestre: −0,10. Explicativas paradas no último valor na projeção.",
+   "decimais": 2
+  }
+ ],
+ "graficos": [
+  {
+   "chave": "projecao",
+   "titulo": "Serviços, tri anualizado e dessazonalizado",
+   "x": [
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3",
+    "2026Q4",
+    "2027Q1",
+    "2027Q2",
+    "2027Q3"
+   ],
+   "series": [
+    {
+     "nome": "observado",
+     "valores": [
+      3.58,
+      7.92,
+      6.43,
+      4.29,
+      6.3,
+      3.38,
+      3.96,
+      5.58,
+      6.09,
+      7.75,
+      5.17,
+      5.46,
+      5.63,
+      7.4,
+      5.13,
+      5.75,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nome": "projeção",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      5.75,
+      3.32,
+      6.64,
+      6.18,
+      5.91
+     ],
+     "inferior": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      1.96,
+      4.04,
+      3.32,
+      2.79
+     ],
+     "superior": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      4.69,
+      9.24,
+      9.04,
+      9.02
+     ]
+    },
+    {
+     "nome": "satélite de IPCA",
+     "estilo": "tracejado",
+     "valores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3.1,
+      7.22,
+      6.49,
+      5.82
+     ]
+    }
+   ],
+   "unidade": "% a.a.",
+   "nota": "Faixa de 90% pelo erro fora da amostra."
+  },
+  {
+   "chave": "salarios",
+   "titulo": "Serviços, rendimento e desocupação",
+   "x": [
+    "2020Q4",
+    "2021Q1",
+    "2021Q2",
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+   ],
+   "series": [
+    {
+     "nome": "serviços em 4 trimestres",
+     "valores": [
+      1.77,
+      1.69,
+      2.29,
+      4.45,
+      4.79,
+      6.31,
+      8.75,
+      8.52,
+      7.62,
+      7.68,
+      6.24,
+      5.56,
+      6.24,
+      5.1,
+      4.48,
+      4.81,
+      4.75,
+      5.85,
+      6.15,
+      6.12,
+      6.0,
+      5.92,
+      5.9,
+      5.98
+     ]
+    },
+    {
+     "nome": "rendimento nominal em 4 trimestres",
+     "valores": [
+      8.44,
+      6.38,
+      3.08,
+      -1.3,
+      -2.07,
+      0.97,
+      4.59,
+      7.84,
+      12.27,
+      12.19,
+      9.97,
+      9.29,
+      8.18,
+      8.1,
+      8.87,
+      8.39,
+      8.17,
+      8.57,
+      8.4,
+      8.69,
+      8.86,
+      9.06,
+      8.32,
+      7.61
+     ]
+    },
+    {
+     "nome": "desocupação",
+     "valores": [
+      14.72,
+      14.32,
+      14.14,
+      12.8,
+      11.62,
+      10.52,
+      9.24,
+      8.8,
+      8.42,
+      8.22,
+      7.94,
+      7.8,
+      7.92,
+      7.32,
+      6.84,
+      6.5,
+      6.72,
+      6.42,
+      5.74,
+      5.7,
+      5.62,
+      5.52,
+      5.34,
+      5.3
+     ],
+     "estilo": "tracejado"
+    }
+   ],
+   "unidade": "%",
+   "nota": "Rendimento habitual da PNAD Contínua vezes o IPCA; fora da equação, porque a série começa em 2012."
+  }
+ ],
+ "avaliacao": {
+  "status": "passa",
+  "aprovado": true,
+  "criterio": "passa se erra menos que o AR(1) e que o satélite de IPCA nos serviços, 1 e 2 trimestres à frente, fora da amostra",
+  "tabela": {
+   "titulo": "Avaliação fora da amostra",
+   "colunas": [
+    "Trimestres à frente",
+    "RMSE modelo",
+    "RMSE AR(1)",
+    "RMSE satélite de IPCA",
+    "p contra o AR(1)",
+    "p contra o de IPCA",
+    "Origens"
+   ],
+   "linhas": [
+    [
+     "1",
+     1.4359,
+     1.9993,
+     1.5673,
+     0.0001,
+     0.2514,
+     "51"
+    ],
+    [
+     "2",
+     1.5795,
+     2.2411,
+     1.7433,
+     0.0099,
+     0.2803,
+     "50"
+    ],
+    [
+     "4",
+     1.8942,
+     2.3917,
+     2.1032,
+     0.2556,
+     0.3225,
+     "48"
+    ]
+   ],
+   "nota": "Tri anualizado e dessazonalizado; origens no fim de cada trimestre, sem alvos em 2020–21, com os dados finais. Modelo: a média das duas projeções.",
+   "unidade": "p.p. a.a."
+  }
+ },
+ "sugestoes": [
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2026Q4",
+   "valor": 1.5077,
+   "fonte": "satélite de serviços e salários, dados até 11/2026",
+   "meses": "serviços a 3,3%; o outro grupo do satélite de IPCA",
+   "detalhe": "serviços a 3,3%; o outro grupo do satélite de IPCA",
+   "banda": [
+    0.6583,
+    2.3571
+   ]
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2027Q1",
+   "valor": 4.2589,
+   "fonte": "satélite de serviços e salários, dados até 11/2026",
+   "meses": "serviços a 6,6%; o outro grupo do satélite de IPCA",
+   "detalhe": "serviços a 6,6%; o outro grupo do satélite de IPCA",
+   "banda": [
+    2.6405,
+    5.8772
+   ]
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2027Q2",
+   "valor": 4.9514,
+   "fonte": "satélite de serviços e salários, dados até 11/2026",
+   "meses": "serviços a 6,2%; o outro grupo do satélite de IPCA",
+   "detalhe": "serviços a 6,2%; o outro grupo do satélite de IPCA",
+   "banda": [
+    3.1718,
+    6.731
+   ]
+  },
+  {
+   "var": "DLA_CPIX",
+   "trimestre": "2027Q3",
+   "valor": 4.795,
+   "fonte": "satélite de serviços e salários, dados até 11/2026",
+   "meses": "serviços a 5,9%; o outro grupo do satélite de IPCA",
+   "detalhe": "serviços a 5,9%; o outro grupo do satélite de IPCA",
+   "banda": [
+    2.8542,
+    6.7359
+   ]
+  }
+ ],
+ "informacao": {
+  "alim": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "abb69b08bd5f"
+  },
+  "ind": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "aa99f1842766"
+  },
+  "serv": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "5e50a587da6f"
+  },
+  "adm": {
+   "ultimo": "2026-11-01",
+   "n": 275,
+   "hash": "30a37814598c"
+  },
+  "igpm": {
+   "ultimo": "2026-11-01",
+   "n": 299,
+   "hash": "14a74f3fd734"
+  },
+  "minimo": {
+   "ultimo": "2026-12-01",
+   "n": 300,
+   "hash": "62954aa31c29"
+  },
+  "desocupacao": {
+   "ultimo": "2026-10-01",
+   "n": 176,
+   "hash": "17bab50e9dc1"
+  },
+  "rendimento": {
+   "ultimo": "2026-10-01",
+   "n": 176,
+   "hash": "185379c077aa"
+  },
+  "ipca": {
+   "ultimo": "2026-11-01",
+   "n": 299,
+   "hash": "ba899b9344c5"
+  },
+  "focus12": {
+   "ultimo": "2026-12-01",
+   "n": 301,
+   "hash": "37d5aef29d02"
+  }
+ },
+ "fontes": {
+  "IPCA alimentação no domicílio": "BCB SGS 27864",
+  "IPCA bens industriais": "BCB SGS 27863",
+  "IPCA serviços": "BCB SGS 10844",
+  "IPCA administrados": "BCB SGS 4449",
+  "igpm": "BCB SGS 189",
+  "minimo": "BCB SGS 1619",
+  "desocupacao": "BCB SGS 24369",
+  "rendimento": "BCB SGS 24382",
+  "ipca": "BCB SGS 433",
+  "Focus": "BCB Focus (Olinda), IPCA 12 meses"
+ },
+ "avisos": [],
+ "dados": {
+  "trimestres": [
+   "2026Q4",
+   "2027Q1",
+   "2027Q2",
+   "2027Q3"
+  ],
+  "grupo": [
+   3.323,
+   6.641,
+   6.18,
+   5.905
+  ],
+  "avaliacao": {
+   "1": {
+    "modelo": 1.4359,
+    "ar1": 1.9993,
+    "ipca": 1.5673,
+    "p_ar1": 0.0001,
+    "p_ipca": 0.2514,
+    "n": 51
+   },
+   "2": {
+    "modelo": 1.5795,
+    "ar1": 2.2411,
+    "ipca": 1.7433,
+    "p_ar1": 0.0099,
+    "p_ipca": 0.2803,
+    "n": 50
+   },
+   "4": {
+    "modelo": 1.8942,
+    "ar1": 2.3917,
+    "ipca": 2.1032,
+    "p_ar1": 0.2556,
+    "p_ipca": 0.3225,
+    "n": 48
+   }
+  },
+  "phillips": [
+   6.033,
+   6.062,
+   5.87,
+   5.993
+  ],
+  "coeficientes": {
+   "constante": 0.2846,
+   "serv(-1)": -0.0991,
+   "serv4(-1)": 0.5637,
+   "exp(-1)": 0.3906,
+   "igpm12(-1)": 0.1578,
+   "hiato_u(-1)": -0.2697,
+   "minimo4": 0.0231
+  },
+  "avaliacao_phillips": {
+   "1": {
+    "modelo": 1.6082,
+    "ar1": 1.9993,
+    "ipca": 1.5673,
+    "p_ar1": 0.0919,
+    "p_ipca": 0.8783,
+    "n": 51
+   },
+   "2": {
+    "modelo": 1.7121,
+    "ar1": 2.2411,
+    "ipca": 1.7433,
+    "p_ar1": 0.1369,
+    "p_ipca": 0.9227,
+    "n": 50
+   },
+   "4": {
+    "modelo": 2.019,
+    "ar1": 2.3917,
+    "ipca": 2.1032,
+    "p_ar1": 0.5499,
+    "p_ipca": 0.8582,
+    "n": 48
+   }
+  }
+ }
+}

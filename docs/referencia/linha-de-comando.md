@@ -11,6 +11,9 @@ Todos os comandos rodam na raiz do repositório.
 | `python -m qpm.avaliar` | Imprime a avaliação ex post de todas as rodadas |
 | `python -m qpm.publicar` | Monta `site/data` para o painel |
 | `python -m satelites.ipca.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--cache DIR] [--forcar]` | Satélite de IPCA |
+| `python -m satelites.alimentos.rodar [--saida DIR] [--forcar]` | Satélite de alimentos |
+| `python -m satelites.administrados.rodar [--saida DIR] [--forcar]` | Satélite de administrados, por item |
+| `python -m satelites.servicos.rodar [--saida DIR] [--forcar]` | Satélite de serviços e salários |
 | `python -m satelites.pib.rodar [--saida DIR] [--forcar]` | Satélite de nowcast do PIB |
 | `python -m satelites.copom.rodar [--modo independente\|condicionado] [--casa ARQ] [--saida DIR] [--cache ARQ] [--forcar]` | Satélite Copom (`--cache` guarda ou reaproveita a coleta) |
 | `python -m satelites.trabalho.rodar [--saida DIR] [--forcar]` | Satélite de mercado de trabalho |

@@ -8,6 +8,9 @@ O checkout desses workflows usa a ponta do branch (`ref: ${{ github.ref_name }}`
 |---|---|---|---|
 | Rodada automática | `rodada.yml` | dias úteis, 10h17 e 18h17; ao fim dos satélites de trabalho, curva, contas externas, safra e combustíveis; push em `qpm/modelo.py`, `motor.py`, `dados.py`, `rodada.py` | `qpm.rodada`; commit da vintage se houver |
 | Satélite IPCA | `satelite-ipca.yml` | dias úteis, 10h07; push em `satelites/ipca/` ou `fpas/`; depois de cada congelamento | edição nova quando sai um IPCA (independente) ou muda a casa (condicionada) |
+| Satélite de alimentos | `satelite-alimentos.yml` | dias úteis, 11h47; depois do satélite de IPCA; push em `satelites/alimentos/`, `precos_comum.py` ou `fpas/` | edição nova a cada IPCA |
+| Satélite de administrados | `satelite-administrados.yml` | dias úteis, 11h59; depois do satélite de IPCA; push em `satelites/administrados/`, `precos_comum.py`, `combustiveis/`, `eletricidade/` ou `fpas/` | edição nova a cada IPCA, semana de preços da ANP ou bandeira |
+| Satélite de serviços e salários | `satelite-servicos.yml` | dias úteis, 11h57; depois do satélite de IPCA; push em `satelites/servicos/`, `precos_comum.py` ou `fpas/` | edição nova a cada IPCA |
 | Satélite PIB | `satelite-pib.yml` | dias úteis, 10h37; push em `satelites/pib/` | edição nova quando muda a informação |
 | Satélite Copom | `satelite-copom.yml` | dias úteis, 10h47; push em `satelites/copom/` ou `fpas/`; depois de cada congelamento | edição nova a cada semana de Focus ou reunião (independente) e a cada casa nova (condicionada) |
 | Satélite trabalho | `satelite-trabalho.yml` | dias úteis, 10h57; push em `satelites/trabalho/` ou `fpas/` | edição nova a cada PNAD ou Novo Caged |

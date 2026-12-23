@@ -72,6 +72,8 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0064](0064-interface-por-telas.md) | Interface por telas: casa, modelo base, satélites por tema e rodada | 2026-12-23 | Aceita |
 | [0065](0065-r-menos-g-estimado.md) | r − g estimado: testado e mantido calibrado | 2026-12-23 | Aceita |
 | [0066](0066-regra-de-taylor-calibrada.md) | Regra de Taylor: estimada no teste, calibrada no modelo | 2026-12-23 | Aceita |
+| [0067](0067-satelites-de-precos-por-grupo.md) | Satélites de preços por grupo do IPCA: alimentos, administrados e serviços | 2026-12-23 | Aceita |
+| [0068](0068-bandeiras-e-preco-de-produtor.md) | Bandeiras tarifárias e preço de produtor nos satélites de energia (substitui em parte o 0057) | 2026-12-23 | Aceita |
 
 ## Como escrever um ADR novo
 

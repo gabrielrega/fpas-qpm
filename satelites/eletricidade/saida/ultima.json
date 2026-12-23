@@ -7,12 +7,13 @@
  "origem": "EAR até 22/12/2026",
  "chave": {
   "ear": "2026-12-22",
-  "ipca": "2026-11"
+  "ipca": "2026-11",
+  "bandeira": "2026-12"
  },
- "gerado_em": "2026-12-23T15:14:16+00:00",
+ "gerado_em": "2026-12-23T20:41:42+00:00",
  "resumo": [
   "Reservatórios do SIN em 61,8% em 22/12/2026: média de 37,3% no mesmo dia dos dez anos anteriores (percentil 100)",
-  "Energia elétrica no IPCA: 2026-12 −0,8%; 2027-01 −1,7%; 2027-02 +0,0%"
+  "Energia elétrica no IPCA: 2026-12 +0,1%; 2027-01 −0,1%; 2027-02 −0,7%"
  ],
  "tabelas": [
   {
@@ -24,35 +25,35 @@
     "Faixa de 90%: de",
     "até",
     "Contribuição (p.p.)",
-    "Δ EAR no mês anterior (p.p.)"
+    "Bandeira"
    ],
    "linhas": [
     [
      "2026-12",
-     -0.8315443970831655,
-     -7.1836453808407645,
-     5.5205565866744335,
-     -0.03472196784460466,
-     0.7101473054388237
+     0.07389376228416797,
+     -4.126126350006508,
+     4.273913874574845,
+     0.003085507937937718,
+     "verde"
     ],
     [
      "2027-01",
-     -1.6528445628407724,
-     -8.004945546598371,
-     4.699256420916827,
-     -0.06901617756597929,
-     2.7746554153895246
+     -0.12237921179520853,
+     -4.322399324085885,
+     4.077640900495468,
+     -0.005110066367720727,
+     "verde (hipótese)"
     ],
     [
      "2027-02",
-     0.03844685378721446,
-     -6.313654129970384,
-     6.390547837544814,
-     0.0016053868267389272,
-     8.607414087725921
+     -0.6542146266751557,
+     -4.8542347389658325,
+     3.545805485615521,
+     -0.027317385951447802,
+     "verde (hipótese)"
     ]
    ],
-   "nota": "Peso no IPCA de 4,18%. Coeficiente da EAR: −0,145 p.p. por p.p.; EAR adiante pela variação média do mês.",
+   "nota": "Peso no IPCA de 4,18%. Cada R$ 1 por 100 kWh de bandeira: 1,20 p.p. na conta. Sem bandeira publicada, a última fica parada.",
    "decimais": 2
   },
   {
@@ -70,7 +71,7 @@
     [
      "2026-12-22",
      61.7560041454881,
-     37.25857270643628,
+     37.25857270643629,
      21.163517218703763,
      61.39757628130695,
      100.0
@@ -266,7 +267,7 @@
  "avaliacao": {
   "status": "passa",
   "aprovado": true,
-  "criterio": "passa se a regressão com a variação dos reservatórios erra menos que a média do mesmo mês na energia elétrica do IPCA, fora da amostra",
+  "criterio": "passa se a regressão com a bandeira tarifária erra menos que a média do mesmo mês na energia elétrica do IPCA, fora da amostra",
   "tabela": {
    "titulo": "Avaliação fora da amostra",
    "colunas": [
@@ -279,13 +280,13 @@
    "linhas": [
     [
      "Energia elétrica, 1 mês",
-     3.9144,
+     3.129,
      3.9401,
-     0.6007,
+     0.0554,
      131
     ]
    ],
-   "nota": "Com a EAR observada; política tarifária (ICMS, Itaipu, contas de compensação) explica boa parte do erro.",
+   "nota": "Com a bandeira do mês, que a Aneel publica antes; ICMS e contas de compensação explicam boa parte do erro.",
    "unidade": "p.p. ao mês"
   }
  },
@@ -318,30 +319,35 @@
     "2027-02"
    ],
    "var": [
-    -0.8315443970831655,
-    -1.6528445628407724,
-    0.03844685378721446
+    0.07389376228416797,
+    -0.12237921179520853,
+    -0.6542146266751557
    ],
-   "dear1": [
-    0.7101473054388237,
-    2.7746554153895246,
-    8.607414087725921
+   "dband": [
+    0.0,
+    0.0,
+    0.0
    ],
-   "dp": 3.861459564594285,
-   "coef": -0.14505135756206708
+   "conhecida": [
+    true,
+    false,
+    false
+   ],
+   "dp": 2.553203715678223,
+   "coef": 1.1962698651241097
   },
   "ear": {
    "data": "2026-12-22",
    "ear": 61.7560041454881,
-   "media": 37.25857270643628,
+   "media": 37.25857270643629,
    "minimo": 21.163517218703763,
    "maximo": 61.39757628130695,
    "percentil": 100.0
   },
   "avaliacao": [
-   3.9144,
+   3.129,
    3.9401,
-   0.6007,
+   0.0554,
    131
   ]
  }

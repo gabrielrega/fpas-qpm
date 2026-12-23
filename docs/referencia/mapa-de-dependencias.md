@@ -1,6 +1,6 @@
 # Mapa de dependências entre satélites e QPM
 
-Quem alimenta quem no FPAS, inclusive por tune. Levantado do código na 1.25.1 e atualizado na 1.26.0; mude esta página junto com qualquer `ponte.py`, campo `[condicionado]` de ficha ou leitura de `vintages/` e `rodadas/`.
+Quem alimenta quem no FPAS, inclusive por tune. Levantado do código na 1.25.1 e atualizado na 1.29.0; mude esta página junto com qualquer `ponte.py`, campo `[condicionado]` de ficha ou leitura de `vintages/` e `rodadas/`.
 
 **Em resumo:** a rodada automática não lê a casa nem a saída de um satélite que leia a vintage, então a base do modelo não tem ciclo. Os ciclos possíveis passam pela projeção da casa e envolvem quatro satélites: IPCA, Copom, crédito e fiscal. Nenhum fecha sozinho, porque os tunes são aplicados pelo analista ([ADR 0015](../adr/0015-satelites-so-sugerem.md)).
 
@@ -32,6 +32,9 @@ flowchart LR
   cam[Câmbio] -->|S, RR_BAR, L_Z_BAR| casa
   pet[Petróleo] -->|L_POIL| casa
   ipca[IPCA] -->|DLA_CPI, DLA_CPIX| casa
+  ipca -->|outros grupos| ali[Alimentos] & adm[Administrados] & ser[Serviços e salários]
+  ali & adm -->|DLA_CPIN| casa
+  ser -->|DLA_CPIX| casa
   copom[Copom] -->|RS| casa
   cred[Crédito] -->|SPR| casa
   fis[Fiscal] -->|PRIM_T| casa
@@ -63,12 +66,16 @@ Há também ciclos cruzados, como IPCA → Copom → crédito e fiscal → casa.
 
 O câmbio condicionado também lê a casa, mas não sugere tunes, e por isso não fecha ciclo. Ele lê as transações correntes da edição **independente** de contas externas: a condicionada usa o câmbio da casa ([ADR 0059](../adr/0059-fundamentos-projetados-no-beer.md)).
 
+Alimentos, administrados e serviços leem a edição **independente** do satélite de IPCA, que não usa a casa, e trocam só o próprio grupo na projeção dele. Não há volta para o satélite de IPCA, e por isso não fecham ciclo ([ADR 0067](../adr/0067-satelites-de-precos-por-grupo.md)).
+
 ## Código, cache e calibração
 
 | Origem | O que passa | Destino |
 |---|---|---|
 | Curva | código do ajuste da curva de juros | Câmbio (opção a termo) |
 | Petróleo | código de leitura do STEO | Combustíveis |
+| Combustíveis e eletricidade | código e premissas: preço de produtor da ANP, bandeiras | Administrados |
+| Safra | código de leitura do LSPA | Alimentos |
 | QPM | peso do núcleo, funções de dessazonalização e IPCA dessazonalizado em cache | IPCA |
 | IPCA | pesos dos grupos (`PESOS_GRUPOS`, origem ago/26) | QPM |
 | Combustíveis | repasse calibrado `a_oil` ([ADR 0056](../adr/0056-bloco-de-petroleo.md)) | QPM |

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.29.0 — 2026-12-23
+
+Fase 7D, preços e energia (itens 7.13 a 7.17). O modelo e a base não mudam.
+
+- **Três satélites de preços** (ADR 0067), sobre a base comum `satelites/precos_comum.py`: alimentos, administrados (por item) e serviços e salários. Cada um troca o próprio grupo na projeção do satélite de IPCA e sugere `DLA_CPIN` ou `DLA_CPIX` por quatro trimestres. Os três erram menos que o AR(1) e que o satélite de IPCA em 1 e 2 trimestres; nos administrados, a diferença não é estatisticamente significativa.
+- **Eletricidade** (ADR 0068): bandeira tarifária da Aneel e devolução do bônus de Itaipu no lugar da hidrologia. RMSE de 3,13 p.p. contra 3,94 da média do mês.
+- **Combustíveis** (ADR 0068): mês em curso pelo preço semanal de produtor da ANP e defasagem contra a paridade de importação.
+- **Premissas digitadas**, a atualizar: bandeiras e bônus em `satelites/eletricidade/premissas.toml`; tributos e subvenções em `satelites/combustiveis/premissas.toml`.
+- `tests/test_precos.py`.
+
 ## 1.28.0 — 2026-12-23
 
 Fase 7C concluída: r − g e regra de Taylor testados e mantidos calibrados. O modelo e a base não mudam.
