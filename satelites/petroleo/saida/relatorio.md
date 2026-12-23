@@ -1,6 +1,6 @@
 # Petróleo
 
-<span class='sub'>Edição 2026-12-15 · independente · Brent até 15/12/2026 · gerada em 2026-12-17 13:44 UTC</span>
+<span class='sub'>Edição 2026-12-15 · independente · Brent até 15/12/2026 · gerada em 2026-12-23 15:14 UTC</span>
 
 > Qual trajetória de Brent usar?
 
