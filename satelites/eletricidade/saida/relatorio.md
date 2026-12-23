@@ -1,6 +1,6 @@
 # Eletricidade e hidrologia
 
-<span class='sub'>Edição 2026-12-22 · independente · EAR até 22/12/2026 · gerada em 2026-12-23 21:40 UTC</span>
+<span class='sub'>Edição 2026-12-22 · independente · EAR até 22/12/2026 · gerada em 2026-12-23 21:52 UTC</span>
 
 > Como estão os reservatórios e quanto a energia elétrica deve pesar no IPCA nos próximos meses?
 
@@ -59,9 +59,9 @@ meses com a última bandeira parada. Avaliação fora da amostra desde 2016 cont
 ## Fontes
 
 - **EAR**: ONS, EAR diária por subsistema
-- **IPCA 1419 v63**: IBGE SIDRA 1419
+- **IPCA 1419 v63**: IBGE SIDRA 1419 (tabela encerrada)
 - **IPCA 7060 v63**: IBGE SIDRA 7060
-- **IPCA 1419 v66**: IBGE SIDRA 1419
+- **IPCA 1419 v66**: IBGE SIDRA 1419 (tabela encerrada)
 - **IPCA 7060 v66**: IBGE SIDRA 7060
 - **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras)
 
