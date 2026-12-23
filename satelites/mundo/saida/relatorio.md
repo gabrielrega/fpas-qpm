@@ -1,6 +1,6 @@
 # Economia global além dos EUA
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 2026-12-23 · gerada em 2026-12-23 21:39 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 2026-12-23 · gerada em 2026-12-23 21:53 UTC</span>
 
 > Como estão e para onde vão China e área do euro?
 
