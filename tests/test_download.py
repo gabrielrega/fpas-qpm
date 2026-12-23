@@ -2,6 +2,7 @@
 import http.server
 import threading
 import time
+import urllib.error
 
 import pytest
 
@@ -40,9 +41,11 @@ class _Servidor(http.server.BaseHTTPRequestHandler):
 def url(monkeypatch):
     monkeypatch.setenv("no_proxy", "*")
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Servidor)
+    dados._FORA.clear()
     threading.Thread(target=s.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{s.server_port}"
     s.shutdown()
+    dados._FORA.clear()
 
 
 def test_download_inteiro(url):
@@ -78,3 +81,32 @@ def test_falha_da_anp_vale_para_os_dois_produtos(monkeypatch):
     monkeypatch.setattr(cm.fdados, "baixar", falha)
     d = cm.coleta_anp()
     assert len(n) == 2 and all("cópia local" in f for f in d["fontes"].values())
+
+
+def test_site_fora_ganha_uma_tentativa_curta(monkeypatch):
+    n = []
+
+    def sem_rota(req, timeout):
+        n.append(timeout)
+        raise OSError("Network is unreachable")
+    monkeypatch.setattr(dados.urllib.request, "urlopen", sem_rota)
+    monkeypatch.setattr(dados.time, "sleep", lambda s: None)
+    monkeypatch.setattr(dados, "_FORA", set())
+    for k in range(3):
+        with pytest.raises(RuntimeError):
+            dados.baixar(f"https://fora.exemplo/{k}", tentativas=3, timeout=60)
+    assert n == [60, 60, 60, dados.ESPERA_FORA, dados.ESPERA_FORA]
+
+
+@pytest.mark.parametrize("codigo, pedidos", [(404, 4), (None, 1)])
+def test_arrecadacao_so_volta_um_mes_se_o_arquivo_nao_existe(monkeypatch, codigo, pedidos):
+    from blocos import contas_fiscais as cf
+    n = []
+
+    def baixar(url, **k):
+        n.append(url)
+        raise RuntimeError("falha") from (urllib.error.HTTPError(url, codigo, "", None, None) if codigo else OSError("sem rota"))
+    monkeypatch.setattr(cf.fdados, "baixar", baixar)
+    with pytest.raises(RuntimeError):
+        cf._baixar_receita("Tabela IV", "2026-12-23")
+    assert len(n) == pedidos

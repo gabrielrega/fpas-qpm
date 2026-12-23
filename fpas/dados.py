@@ -32,6 +32,11 @@ LIMITE = 3
 """Tempo total de um download, em múltiplos do tempo máximo de espera por dados."""
 
 
+ESPERA_FORA = 15
+"""Espera, em segundos, pela única tentativa num site que não respondeu antes na mesma execução."""
+
+_FORA = set()
+
 RECUSAS = (401, 403, 404, 410)
 """Respostas em que insistir não adianta: o site recusou ou a página não existe."""
 
@@ -53,12 +58,16 @@ def _corpo(r, limite):
 
 
 def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
-    erro = None
+    erro, site = None, urllib.parse.urlsplit(url).netloc
+    if site in _FORA:
+        tentativas, timeout = 1, min(timeout, ESPERA_FORA)
     for i in range(tentativas):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return _corpo(r, LIMITE * timeout)
+                corpo = _corpo(r, LIMITE * timeout)
+            _FORA.discard(site)
+            return corpo
         except urllib.error.HTTPError as e:
             erro = e
             if e.code in RECUSAS:
@@ -67,7 +76,9 @@ def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
         except Exception as e:  # noqa: BLE001
             erro = e
             time.sleep(2 * (i + 1))
-    raise RuntimeError(f"falha ao baixar {url}: {erro}")
+    if not isinstance(erro, urllib.error.HTTPError):
+        _FORA.add(site)
+    raise RuntimeError(f"falha ao baixar {url}: {erro}") from erro
 
 
 def baixar(url, tentativas=4, timeout=60, navegador=False):

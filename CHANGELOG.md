@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.31.2 — 2026-12-23
+
+A rodada automática levou 28 minutos quando o executor do GitHub não alcançou o gov.br.
+
+- Site que não responde ganha uma única tentativa curta no resto da execução.
+- Arrecadação federal: só procura o mês anterior quando o arquivo do mês não existe, e não em qualquer falha.
+- Limite de 45 minutos também na rodada.
+
 ## 1.31.1 — 2026-12-23
 
 Coleta mais rápida quando um site não responde. O satélite de administrados chegou a levar 36 minutos no Actions por isso.

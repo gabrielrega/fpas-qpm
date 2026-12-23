@@ -4,7 +4,7 @@ Horários em Brasília (os crons estão em UTC). Cada workflow que grava no repo
 
 O checkout desses workflows usa a ponta do branch (`ref: ${{ github.ref_name }}`), e não o commit do disparo, que é o padrão do `actions/checkout`. Sem isso, uma execução que esperou na fila não vê a vintage ou a edição gravada pela anterior, grava outra com o mesmo nome e o push falha por conflito.
 
-Os workflows dos satélites têm limite de 45 minutos, e cada download, um tempo total máximo (`fpas.dados.LIMITE`).
+Os workflows dos satélites e o da rodada têm limite de 45 minutos, e cada download, um tempo total máximo (`fpas.dados.LIMITE`). Um site que não responde ganha, no resto da execução, uma única tentativa curta (`fpas.dados.ESPERA_FORA`).
 
 | Workflow | Arquivo | Quando roda | O que faz |
 |---|---|---|---|
