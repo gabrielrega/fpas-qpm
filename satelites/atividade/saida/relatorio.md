@@ -1,6 +1,6 @@
 # Atividade de alta frequência
 
-<span class='sub'>Edição 2026-12-21 · independente · dados até 2026-12-21 · gerada em 2026-12-23 21:53 UTC</span>
+<span class='sub'>Edição 2026-12-22 · independente · dados até 2026-12-22 · gerada em 2026-12-23 22:34 UTC</span>
 
 > O que os dados mensais e diários que saem antes do IBC-Br dizem da atividade?
 
@@ -110,6 +110,6 @@ positiva. A carga de energia é um monitor: anda com a temperatura e não melhor
 | otto | 2026-10-01 | 442 |
 | veiculos | 2026-11-01 | 299 |
 | emplacamentos | 2026-11-01 | 299 |
-| carga_diaria | 2026-12-21 | 9121 |
+| carga_diaria | 2026-12-22 | 9122 |
 
 *FPAS · satélite atividade · só dados públicos.*
