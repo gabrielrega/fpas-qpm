@@ -29,6 +29,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 MODOS = ("independente", "condicionado")
+TEMAS = ("Preços e salários", "Atividade e trabalho", "Juros, crédito e Copom", "Câmbio e externo", "Fiscal", "Energia", "Hiato e riscos")
+"""Temas das fichas, na ordem das sub-abas do painel; todo satélite tem um deles."""
 CAMPOS_FICHA = ("chave", "nome", "pergunta", "tema", "frequencia", "horizonte", "modos", "criterio", "metodo")
 
 

@@ -8,9 +8,9 @@ Você vai precisar de um navegador e, para o último passo, de acesso de escrita
 
 Abra [o painel](https://gabrielrega.github.io/fpas-qpm/). No alto, as pílulas mostram a vintage em uso, o último trimestre com dados e a projeção da casa vigente.
 
-A aba **Visão geral** abre com a projeção da casa para o ano escolhido: IPCA, PIB, Selic e câmbio, cada um com a base do modelo de hoje e o Focus do dia do congelamento ao lado. Se a base com dados novos tiver se afastado da casa, um alerta amarelo lista as diferenças.
+A aba **Projeção da casa** abre com a rodada vigente para o ano escolhido: IPCA, PIB, Selic e câmbio. No alto, escolha comparar **Com a base de hoje** ou **Com o Focus**. Se a base com dados novos tiver se afastado da casa, um aviso oferece a comparação.
 
-Role até **Trajetórias**. A área sombreada é a projeção; a linha tracejada azul é a base do modelo, sem julgamento.
+Role até **Trajetórias**. A área sombreada é a projeção; com a comparação ligada, a linha tracejada azul é a base do modelo, sem julgamento. A aba **Modelo base** mostra só essa base, com hiatos, tendências e equilíbrios.
 
 ## 2. Vá para a montagem
 
@@ -20,7 +20,7 @@ Na barra de cima aparecem o número de tunes e se o rascunho está salvo neste n
 
 ## 3. Aplique uma sugestão do satélite de IPCA
 
-No quadro **Sugestões dos satélites**, abra o grupo **IPCA**. Cada linha mostra o valor sugerido, o valor atual da sua versão e a diferença. Clique em **Aplicar** na sugestão de IPCA do primeiro trimestre da projeção.
+Na grade, na linha do **IPCA** (tri anualizado), clique em **sugestões**. Abre-se uma linha por fonte, com o valor sugerido em cada trimestre e a banda de 90% embaixo. Clique no valor do primeiro trimestre para aplicá-lo. **Aplicar** usa a linha inteira; **Grupo** aplica também as outras variáveis que o satélite sugere. Clicar de novo retira.
 
 Observe três coisas:
 
@@ -50,7 +50,7 @@ Clique em **Enviar para congelar no GitHub**. O GitHub abre com o arquivo da rod
 
 ## 7. Veja a projeção da casa
 
-O Actions refaz a conta em Python sobre a vintage de base, grava o resultado e o relatório e publica o painel de novo. Em alguns minutos, a aba **Rodadas** mostra a sua rodada como vigente, com o relatório imprimível, e a **Visão geral** passa a abrir com ela.
+O Actions refaz a conta em Python sobre a vintage de base, grava o resultado e o relatório e publica o painel de novo. Em alguns minutos, a **Projeção da casa** passa a abrir com ela, e a aba **Rodadas** mostra tudo o que ela projeta, com o relatório imprimível e o CSV.
 
 ## O que você fez
 

@@ -1,6 +1,6 @@
 chave = "credito"
 nome = "Crédito e condições financeiras"
-tema = "Financeiro"
+tema = "Juros, crédito e Copom"
 pergunta = "As condições financeiras estão apertando além da Selic, e para onde vai o spread do crédito?"
 frequencia = "mensal: edição nova a cada nota de estatísticas monetárias e de crédito do BCB"
 horizonte = "8 trimestres"

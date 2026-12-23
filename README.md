@@ -28,10 +28,12 @@ Código próprio, só dados públicos.
 ```
 
 1. **Rodada automática** (`.github/workflows/rodada.yml`). Baixa os dados, monta a base trimestral, filtra hiatos e tendências e projeta o cenário base do modelo, sem julgamento. Só grava uma vintage nova quando os dados mudaram, então na prática roda a cada divulgação. Cada vintage guarda a base usada (`base.csv`) e a solução do modelo, para a avaliação ex post. Vintages nunca são sobrescritas: uma segunda no mesmo dia recebe sufixo (`2026-12-14-2`).
-2. **Interface** (`site/`). Cinco abas:
-   - *Visão geral*: a projeção da casa por ano contra a base do modelo de hoje e o Focus do congelamento, um alerta quando a base se afasta da casa, o que mudou desde a vintage anterior, os meses já divulgados do trimestre, os gráficos e a tabela anual.
-   - *Montar a projeção*: grade de tunes (variáveis × trimestres) onde o analista fixa trajetórias (Selic, IPCA, núcleo, PIB, hiato, câmbio, juro neutro, variáveis dos EUA) e o modelo refaz a projeção na hora, no próprio navegador. A lista de tunes mostra o tamanho, em desvios-padrão, do choque que cada um exige; as sugestões dos satélites se aplicam com um clique; tudo se desfaz com Ctrl+Z.
-   - *Satélites*, *Rodadas* (histórico, detalhe, relatório e avaliação ex post) e *Método e fontes*.
+2. **Interface** (`site/`). Seis abas (ADR 0064):
+   - *Projeção da casa*: a rodada vigente (ou uma antiga) por ano, com trajetórias, história da projeção, tabela anual, cenários para clientes e contas derivadas. A base do modelo e o Focus só aparecem quando escolhidos; um aviso aponta quando a base de hoje se afastou da casa.
+   - *Montar a projeção*: grade de tunes (variáveis × trimestres) onde o analista fixa trajetórias e o modelo refaz a projeção na hora, no próprio navegador. Sob cada variável, as sugestões dos satélites por fonte e trimestre, com banda, aplicadas por célula, linha ou grupo. A lista de tunes mostra o tamanho, em desvios-padrão, do choque que cada um exige; tudo se desfaz com Ctrl+Z.
+   - *Modelo base*: a vintage pura, sem tunes, atual ou antiga: trajetórias, hiatos e tendências, equilíbrios, decomposição por choques e o que mudou.
+   - *Satélites*: por tema, separando os que sugerem tunes dos que monitoram ou alimentam contas derivadas.
+   - *Rodadas*: tudo o que cada rodada projeta, por trimestre e por ano, com a origem dos tunes, comparações, avaliação ex post, relatório e CSV. E *Método e fontes*.
 3. **Congelamento** (`.github/workflows/congelar.yml`). O botão *Enviar para congelar* abre o GitHub com o arquivo da rodada pronto em `rodadas/`. O commit registra quem fez. O Actions refaz a conta em Python, sobre a vintage de base (o resultado não muda se os dados forem atualizados depois), e a rodada vira a projeção da casa vigente.
 
 ## Relatório da rodada

@@ -205,6 +205,21 @@ export function anualMercado(trimestres, s) {
   return linhas;
 }
 
+// Uma série trimestral por ano, só para exibir: valor do 4º tri e média do ano
+// (só com os quatro trimestres). {ano: {t4, media}}
+export function porAnoSerie(trimestres, valores) {
+  const out = {};
+  trimestres.forEach((q, i) => {
+    const v = valores[i];
+    if (v == null || !Number.isFinite(v)) return;
+    const a = (out[Number(q.slice(0, 4))] ??= { t4: null, media: null, n: 0, soma: 0 });
+    a.n += 1; a.soma += v;
+    if (q.endsWith("Q4")) a.t4 = v;
+    if (a.n === 4) a.media = a.soma / 4;
+  });
+  return Object.fromEntries(Object.entries(out).map(([a, { t4, media }]) => [a, { t4, media }]));
+}
+
 // ------------------------------------------------------------------ leque
 // Leque de incerteza (qpm/leque.py): covariância do estado no último
 // trimestre (solucao.P0) mais choques futuros, propagados pela forma reduzida.

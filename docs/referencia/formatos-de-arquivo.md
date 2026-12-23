@@ -86,4 +86,4 @@ Campos de uma edição (`fpas.satelite.edicao`):
 
 ## Dados do painel
 
-`site/data/`, montado no deploy por `qpm.publicar` e fora do repositório: `indice.json` (vintages, rodadas, satélites e casa vigente), `vintages/`, `rodadas/`, `satelites/<chave>/` (ficha e, por modo, última edição, histórico e relatório) e `avaliacoes/` (por rodada e `satelites.json`, o uso das sugestões).
+`site/data/`, montado no deploy por `qpm.publicar` e fora do repositório: `indice.json` (vintages, rodadas, satélites, ordem dos temas e casa vigente), `vintages/`, `rodadas/`, `satelites/<chave>/` (ficha e, por modo, última edição, histórico e relatório) e `avaliacoes/` (por rodada e `satelites.json`, o uso das sugestões).

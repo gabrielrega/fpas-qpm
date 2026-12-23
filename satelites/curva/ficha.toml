@@ -1,6 +1,6 @@
 chave = "curva"
 nome = "Curva de juros"
-tema = "Financeiro"
+tema = "Juros, crédito e Copom"
 pergunta = "Quanto da curva de juros é expectativa de Selic e quanto é prêmio?"
 frequencia = "diária: edição nova a cada dia útil com taxas novas do Tesouro Direto"
 horizonte = "curva até 10 anos"

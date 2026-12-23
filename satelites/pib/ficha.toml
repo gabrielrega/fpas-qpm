@@ -1,6 +1,6 @@
 chave = "pib"
 nome = "Nowcast do PIB"
-tema = "Atividade e mercado de trabalho"
+tema = "Atividade e trabalho"
 pergunta = "Quanto o PIB cresce no trimestre ainda não divulgado, com os indicadores mensais já disponíveis?"
 frequencia = "a cada indicador: edição nova quando sai um mês de IBC-Br, PIM ou PMC do trimestre-alvo, ou um PIB novo"
 horizonte = "primeiro trimestre sem PIB divulgado (alvo) e o seguinte (t+1)"

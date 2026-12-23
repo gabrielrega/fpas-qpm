@@ -19,7 +19,7 @@ satelites/<chave>/
 ```toml
 chave = "copom"                       # igual ao nome da pasta
 nome = "Copom"
-tema = "Monetário e financeiro"       # agrupa os satélites no painel
+tema = "Juros, crédito e Copom"      # sub-aba no painel; um dos fpas.satelite.TEMAS
 pergunta = "O que o Copom faz nas próximas reuniões?"
 frequencia = "a cada reunião e a cada Focus"
 horizonte = "próximas 4 reuniões"
@@ -67,9 +67,9 @@ fs.gravar(PASTA_SAT, ed, a.forcar, a.saida)
 
 `gravar` só grava se a `chave` mudou (salvo `--forcar`), mantém o histórico em `edicoes.json` e gera o relatório (Markdown, HTML imprimível, PNG dos gráficos e um CSV por tabela). Com `--saida DIR`, grava uma edição avulsa numa pasta, sem tocar no histórico: é o uso independente fora do FPAS.
 
-O painel monta a página do satélite a partir da ficha e da edição, sem código específico.
+O painel monta a página do satélite a partir da ficha e da edição, sem código específico. O `tema` precisa ser um dos `fpas.satelite.TEMAS` (o teste das fichas confere). Com variáveis na `[ponte]`, o satélite aparece entre os que sugerem tunes; sem elas, entre os que monitoram ou alimentam contas derivadas. O endereço `#sat-<chave>` abre a página dele.
 
-Um satélite que oferece mais de uma trajetória passa `opcao` em `fs.sugestao` (por exemplo, `opcao="BEER"`): o painel mostra um grupo de sugestões por satélite e opção, e o analista aplica a opção inteira com **Aplicar todas** ([ADR 0048](../adr/0048-opcoes-de-projecao-do-cambio.md)).
+Um satélite que oferece mais de uma trajetória passa `opcao` em `fs.sugestao` (por exemplo, `opcao="BEER"`): o painel mostra, na grade de tunes, uma linha por satélite e opção, e o analista aplica a opção inteira com **Aplicar todas** ([ADR 0048](../adr/0048-opcoes-de-projecao-do-cambio.md)).
 
 ## 5. Dados
 

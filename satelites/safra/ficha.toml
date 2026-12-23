@@ -1,6 +1,6 @@
 chave = "safra"
 nome = "Safra e PIB agro"
-tema = "Atividade"
+tema = "Atividade e trabalho"
 pergunta = "Quanto a safra soma ao PIB do ano?"
 frequencia = "mensal: edição nova a cada LSPA ou contas trimestrais"
 horizonte = "os quatro trimestres do ano da safra"

@@ -1,6 +1,6 @@
 chave = "contas_externas"
 nome = "Contas externas"
-tema = "Externo"
+tema = "Câmbio e externo"
 pergunta = "Para onde vão a conta corrente e o investimento direto, e quanto o país precisa de financiamento externo?"
 frequencia = "mensal: edição nova a cada trimestre fechado do balanço de pagamentos"
 horizonte = "até o 4º trimestre de dois anos à frente"

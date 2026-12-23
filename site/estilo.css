@@ -92,7 +92,7 @@ main { padding: 20px 24px 40px; max-width: 1320px; margin: 0 auto; }
 .seletor { display: inline-flex; background: var(--cartao2); border: 1px solid var(--linha); border-radius: 8px; padding: 2px; gap: 2px; }
 .seletor button { border: 0; background: transparent; color: var(--sutil); padding: 6px 12px; border-radius: 6px; font: inherit; cursor: pointer; }
 .seletor button[aria-checked="true"] { background: var(--cartao); color: var(--texto); font-weight: 600; box-shadow: 0 0 0 1px var(--linha); }
-.seletor.pequeno button { padding: 3px 9px; font-size: 12px; }
+.seletor.pequeno button { padding: 3px 9px; font-size: 12px; white-space: nowrap; }
 
 /* ---------- KPIs ---------- */
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
@@ -187,14 +187,21 @@ td.quebra { white-space: normal; min-width: 220px; }
   border-radius: 5px; background: var(--cartao); color: var(--texto); }
 .lista-tunes td input.falta { border-color: var(--aviso); }
 
-.grupo-sug { border: 1px solid var(--linha); border-radius: 8px; margin: 0 0 8px; background: var(--cartao); }
-.grupo-sug > summary { cursor: pointer; display: flex; gap: 8px; align-items: center; padding: 8px 10px; list-style: none; flex-wrap: wrap; }
-.grupo-sug > summary::-webkit-details-marker { display: none; }
-.grupo-sug > summary::before { content: "▸"; color: var(--sutil); transition: transform .15s; }
-.grupo-sug[open] > summary::before { transform: rotate(90deg); }
-.grupo-sug > summary .acoes { margin-left: auto; display: flex; gap: 6px; }
-.grupo-sug .rolagem { padding: 0 10px 8px; }
-.grupo-sug table { font-size: 12.5px; }
+/* sugestões dos satélites dentro da grade */
+.marca-sug { background: var(--base-fundo); color: var(--base); padding: 0 4px; border-radius: 3px; }
+button.sug-b { display: flex; width: max-content; margin-top: 3px; padding: 1px 7px; font-size: 10.5px; font-weight: 600; border-radius: 999px; border: 1px solid transparent; background: var(--base-fundo); color: var(--base); }
+button.sug-b[aria-expanded="true"] { border-color: var(--base); }
+button.sug-b.usada { background: var(--casa-fundo); color: var(--casa); }
+.grade tr.sugl td { background: color-mix(in srgb, var(--base-fundo) 55%, var(--cartao)); }
+.grade tr.sugl td.rotulo { background: color-mix(in srgb, var(--base-fundo) 55%, var(--cartao)); font-size: 11.5px; padding-left: 18px; }
+.grade tr.sugl td.rotulo .acoes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.grade tr.sugl td.rotulo button { padding: 2px 7px; font-size: 10.5px; }
+.grade button.sv { display: block; width: 100%; min-height: 32px; background: none; border: 0; border-radius: 0; color: var(--base); padding: 4px 8px; text-align: right; font-variant-numeric: tabular-nums; }
+.grade button.sv:hover { background: var(--base-fundo); filter: none; }
+.grade button.sv small { display: block; font-size: 9.5px; color: var(--sutil); white-space: nowrap; }
+.grade button.sv.usada { background: var(--casa-fundo); color: var(--casa); font-weight: 700; }
+.ponto-av { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 4px; background: var(--ref); }
+.ponto-av.passa { background: var(--ok); } .ponto-av.nao_passa { background: var(--alerta); }
 
 /* ---------- botões e formulário ---------- */
 .botoes { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
@@ -312,3 +319,29 @@ dl.conv dd { margin: 0; }
 .historia .leg span { display: inline-flex; align-items: center; gap: 5px; }
 .historia .leg i:not(.faixa) { width: 14px; border-top: 2px solid; display: inline-block; }
 @media (max-width: 640px) { .historia .area-hist { height: 260px; } }
+
+/* Interface por tela: casa, modelo base, satélites por tema e rodada (1.27.0) */
+.campo-sel { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--sutil); }
+.campo-sel select { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--linha); border-radius: 7px; background: var(--cartao); color: var(--texto); max-width: 260px; }
+.linha-controles { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.temas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; padding: 2px; }
+.temas::-webkit-scrollbar { display: none; }
+.temas button { flex: none; background: var(--cartao); color: var(--sutil); border: 1px solid var(--linha); border-radius: 999px; padding: 6px 13px; font-size: 13px; }
+.temas button[aria-selected="true"] { color: var(--texto); font-weight: 600; border-color: var(--casa); box-shadow: 0 0 0 1px var(--casa); }
+.sat-grupo { margin-bottom: 14px; }
+.sat-grupo > .sat-sub { margin-top: 0; }
+.sat-cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.sat-cartoes .rodada-card { display: flex; flex-direction: column; align-items: stretch; height: 100%; }
+.sat-cartoes .r { font-size: 13px; margin: 6px 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sat-cartoes .d:last-child { margin-top: auto; }
+#detalhe-satelite { min-width: 0; }
+.tab-vars td:first-child, .tab-vars th:first-child { position: sticky; left: 0; background: var(--cartao); z-index: 1; min-width: 170px; max-width: 240px; white-space: normal; }
+.tab-vars tr.grupo td { background: var(--cartao2); font-size: 11px; font-weight: 600; color: var(--sutil); text-transform: uppercase; letter-spacing: .04em; text-align: left; }
+.tab-vars td small { display: block; color: var(--fraco); font-size: 10.5px; }
+@media (max-width: 640px) {
+  .sat-cartoes { grid-template-columns: 1fr; }
+  .tab-vars td:first-child, .tab-vars th:first-child { min-width: 128px; max-width: 140px; font-size: 12px; }
+  .campo-sel select { max-width: 200px; }
+}
+.nota-rodada { margin: 14px 0 4px; padding: 8px 12px; border-left: 3px solid var(--casa); background: var(--cartao2); border-radius: 0 6px 6px 0; }
+.alerta.fina { padding: 8px 12px; }

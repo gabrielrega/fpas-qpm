@@ -1,6 +1,6 @@
 chave = "externo"
 nome = "Premissas externas (EUA)"
-tema = "Setor externo e câmbio"
+tema = "Câmbio e externo"
 pergunta = "Que trajetórias de juros, inflação e hiato dos EUA usar no bloco externo?"
 frequencia = "a cada reunião do FOMC com projeções ou dado novo"
 horizonte = "12 trimestres"

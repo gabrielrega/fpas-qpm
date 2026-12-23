@@ -1,8 +1,8 @@
-// FPAS · QPM Brasil — interface v1
+// FPAS · QPM Brasil — interface v2
 // A conta da projeção fica em motor.js (paridade com qpm/motor.py); aqui só a interface.
-import { NIVEIS, anualMercado, calcular, decompor, exibir, paraModelo, projetar, validar } from "./motor.js";
+import { NIVEIS, anualMercado, calcular, decompor, exibir, paraModelo, porAnoSerie, projetar, validar } from "./motor.js";
 
-const VERSAO = "1.14.0";
+const VERSAO = "2.0.0";
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
 const CHAVE_PREFS = "fpas-qpm-prefs";
 
@@ -14,6 +14,15 @@ const GRAFS = [
   { v: "S", t: "Câmbio", u: "R$/US$, média do tri" },
   { v: "RR", t: "Juro real ex ante", u: "% a.a., expectativa 12 meses", refs: [["RR_BAR", "neutro", "ref", "pontilhado"]] },
   { v: "D4L_GDP", t: "PIB", u: "variação em 4 trimestres, %" },
+];
+// Hiatos e tendências, só na tela do modelo base
+const GRAFS_TEND = [
+  { v: "DLA_GDP", t: "PIB e potencial", u: "tri anualizado, %", refs: [["DLA_GDP_BAR", "potencial", "ref", "pontilhado"]] },
+  { v: "L_Z", t: "Câmbio real e equilíbrio", u: "100·log, + = depreciação", refs: [["L_Z_BAR", "equilíbrio", "ref", "pontilhado"]] },
+  { v: "L_Z_GAP", t: "Hiato do câmbio real", u: "%" },
+  { v: "RR_GAP", t: "Hiato do juro real", u: "p.p." },
+  { v: "PREM", t: "Prêmio de risco", u: "p.p." },
+  { v: "DIV", t: "Dívida bruta", u: "% do PIB" },
 ];
 const HORIZONTES = [["2010Q1", "2010"], ["2016Q1", "2016"], ["2021Q1", "2021"]];
 
@@ -98,13 +107,15 @@ let CASA = null;         // rodada vigente
 let CASA_FOCUS = null;   // Focus guardado no congelamento da vintage vigente
 const SATS = [];          // satélites: {chave, info, ficha, ed: {independente, condicionado}, hist}
 let USO_SAT = {};          // avaliação ex post das sugestões aplicadas, por satélite
+let TELA = null;         // rodada aberta na tela da casa: {arquivo, vig, d, est, foc}
+let BASE = null;         // vintage aberta na tela do modelo base
 let tunes = [];
 let historico = [];
 let ultimo = null;       // resultado da sua versão
 let salvoEm = null;
 const charts = {};
 const cacheJson = {};
-const prefs = Object.assign({ horizonte: "2016Q1", tabela: "casa", comp: "base", casa: true, soTunadas: false, ano: null, def: "mercado", sat: null, satModo: "independente", leque: true, decVar: "D4L_CPI", decModo: "contrib" }, lerLocal(CHAVE_PREFS) || {});
+const prefs = Object.assign({ horizonte: "2016Q1", compCasa: "nada", compRod: "nada", periodoRod: "tri", anoBase: null, tema: null, comp: "base", casa: true, soTunadas: false, ano: null, def: "mercado", sat: null, satModo: "independente", leque: true, decVar: "D4L_CPI", decModo: "contrib" }, lerLocal(CHAVE_PREFS) || {});
 
 // --------------------------------------------------------------- utilidades
 const $ = (s, r = document) => r.querySelector(s);
@@ -169,7 +180,7 @@ function cores() {
 }
 
 // Anos: último ano com os 4 trimestres realizados
-const ultHist = () => anoDe(E.ultimo_trimestre) - (E.ultimo_trimestre.endsWith("Q4") ? 0 : 1);
+const ultHist = (est = E) => anoDe(est.ultimo_trimestre) - (est.ultimo_trimestre.endsWith("Q4") ? 0 : 1);
 const porAno = (linhas) => Object.fromEntries((linhas || []).map((l) => [l.ano, l]));
 // Focus no formato das tabelas: IPCA dez/dez, PIB, Selic meta no fim do ano e
 // câmbio média de dezembro (definições de mercado; não se comparam às médias do 4º tri)
@@ -183,11 +194,11 @@ function completo(anual, mercado) {
   const m = porAno(mercado);
   return (anual || []).map((l) => ({ ...l, ...(m[l.ano] || {}), ipca: l.ipca }));
 }
-const comb = (proj, trimestresProj) => Object.fromEntries(["D4L_CPI", "RS", "S"].map((k) => [k, E.hist[k].concat(proj[k])]));
-const anualBase = () => completo(E.anual_base, E.anual_mercado_base || anualMercado(E.trimestres_hist.concat(E.trimestres_proj), comb(E.base)));
-function anualCasa(r = CASA) {
+const comb = (proj, est) => Object.fromEntries(["D4L_CPI", "RS", "S"].map((k) => [k, est.hist[k].concat(proj[k])]));
+const anualBase = (est = E) => completo(est.anual_base, est.anual_mercado_base || anualMercado(est.trimestres_hist.concat(est.trimestres_proj), comb(est.base, est)));
+function anualCasa(r = CASA, est = E) {
   if (!r) return null;
-  return completo(r.anual, r.anual_mercado || anualMercado(E.trimestres_hist.concat(r.trimestres_proj), comb(r.projecao)));
+  return completo(r.anual, r.anual_mercado || anualMercado(est.trimestres_hist.concat(r.trimestres_proj), comb(r.projecao, est)));
 }
 
 // ===================================================================== carga
@@ -218,7 +229,14 @@ async function iniciar() {
   carregarRascunho();
   ligarAbas();
   ligarMontar();
-  visao();
+  ligarSugestoes();
+  $$("[data-def]").forEach(seletorDef);
+  ligarHorizonte();
+  ligarLeque();
+  if (INDICE.casa) await abrirCasa(INDICE.casa); else visao();
+  BASE = E;
+  telaBase();
+  parcial();
   satelites();
   metodo();
   recalcular({ salvar: false });
@@ -227,9 +245,11 @@ async function iniciar() {
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
     Object.keys(charts).forEach((k) => { charts[k].destroy(); delete charts[k]; });
     $$(".graficos").forEach((g) => (g.innerHTML = ""));
-    graficosVisao(); graficosMontar();
+    pintarGraficos();
+    if (prefs.sat) abrirSatelite(false);
   });
 }
+const pintarGraficos = () => { graficosVisao(); graficosBase(); graficosMontar(); };
 
 async function carregarSatelites() {
   const lista = (INDICE.satelites || []).map((x) => (typeof x === "string" ? { chave: x, nome: x, edicoes: {} } : x));
@@ -257,13 +277,12 @@ function cabecalho() {
     <span class="pilula opc">Atualizada ${dataBr(E.gerado_em)}</span>${casa}`;
   const falhas = Object.entries(E.fontes).filter(([, v]) => /indisponível|cópia local|falhou/i.test(v));
   if (falhas.length) {
-    $("#avisos").innerHTML = `<div class="alerta aviso"><h4>${falhas.length} fonte(s) não vieram atualizadas nesta vintage</h4>
-      <p>${falhas.map(([k, v]) => `<b>${esc(k)}</b>: ${esc(v)}`).join(" · ")}. Detalhes em <a href="#metodo">Método e fontes</a>.</p></div>`;
+    $("#avisos").innerHTML = `<div class="alerta aviso fina"><p><b>${falhas.length === 1 ? "Uma fonte não veio atualizada" : `${falhas.length} fontes não vieram atualizadas`}</b> nesta vintage: ${falhas.map(([k]) => esc(k)).join(", ")}. <a href="#metodo">Detalhes</a></p></div>`;
   }
 }
 
 // =================================================================== abas
-const ABAS = ["visao", "montar", "satelites", "rodadas", "metodo"];
+const ABAS = ["visao", "montar", "base", "satelites", "rodadas", "metodo"];
 function ligarAbas() {
   $$(".abas button").forEach((b) => b.addEventListener("click", () => {
     history.replaceState(null, "", "#" + b.dataset.aba);
@@ -282,6 +301,11 @@ function ligarAbas() {
 
 function irPara(alvo, rolar = true) {
   let aba = alvo, el = null;
+  if (alvo?.startsWith("sat-")) {   // endereço direto de um satélite: #sat-cambio
+    const S = SATS.find((x) => x.chave === alvo.slice(4));
+    if (S) { prefs.sat = S.chave; prefs.tema = temaDe(S); satelites(); }
+    aba = alvo = "satelites";
+  }
   if (!ABAS.includes(alvo)) {
     el = alvo ? document.getElementById(alvo) : null;
     aba = el?.closest(".aba")?.id || "visao";
@@ -290,8 +314,10 @@ function irPara(alvo, rolar = true) {
     const at = b.dataset.aba === aba;
     b.setAttribute("aria-selected", at);
     b.tabIndex = at ? 0 : -1;
+    if (at) { const n = b.parentElement; n.scrollLeft = Math.min(n.scrollLeft, b.offsetLeft - n.offsetLeft - 12) + Math.max(0, b.offsetLeft - n.offsetLeft + b.offsetWidth + 12 - n.clientWidth - Math.min(n.scrollLeft, b.offsetLeft - n.offsetLeft - 12)); }
   });
   $$(".aba").forEach((a) => a.classList.toggle("ativa", a.id === aba));
+  $("#avisos").hidden = ["visao", "rodadas"].includes(aba);   // o aviso é da vintage, não da casa congelada
   Object.values(charts).forEach((c) => c.resize());
   if (aba === "rodadas" && !$("#detalhe-rodada").dataset.aberta && INDICE.casa) abrirRodada(INDICE.casa, false);
   if (el && rolar) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -319,8 +345,8 @@ const pluginProjecao = {
 
 // Faixas de incerteza (qpm/leque.py) de uma trajetória em qualquer vintage:
 // larguras da vintage atual (unidades do modelo), centradas na trajetória dada.
-function faixasDe(serie, trimestres) {
-  const dpBase = E.leque_base?.bandas;
+function faixasDe(serie, trimestres, est = E) {
+  const dpBase = est.leque_base?.bandas;
   if (!dpBase || !serie) return null;
   const out = {};
   for (const v of Object.keys(dpBase)) {
@@ -329,9 +355,9 @@ function faixasDe(serie, trimestres) {
     for (const n of [70, 90]) {
       const z = NIVEIS[n];
       const lado = (sg) => trimestres.map((q, i) => {
-        const k = E.trimestres_proj.indexOf(q), x = serie[v][i];
+        const k = est.trimestres_proj.indexOf(q), x = serie[v][i];
         if (k < 0 || !ok(x)) return null;
-        return exibir(E, v, paraModelo(E, v, x) + sg * z * dpBase[v].dp[k]);
+        return exibir(est, v, paraModelo(est, v, x) + sg * z * dpBase[v].dp[k]);
       });
       d[n] = { inferior: lado(-1), superior: lado(1) };
     }
@@ -340,30 +366,39 @@ function faixasDe(serie, trimestres) {
   return out;
 }
 
-function eixo() {
-  const i0 = Math.max(0, E.trimestres_hist.indexOf(prefs.horizonte));
-  const hist = E.trimestres_hist.slice(i0);
-  return { i0, rotulos: hist.concat(E.trimestres_proj), nh: hist.length };
+function eixo(est, linhas) {
+  const i0 = Math.max(0, est.trimestres_hist.indexOf(prefs.horizonte));
+  const hist = est.trimestres_hist.slice(i0), fim = hist.at(-1);
+  const proj = [...new Set(linhas.flatMap((l) => l.trimestres))].filter((q) => q > fim).sort();
+  return { i0, rotulos: hist.concat(proj), proj, nh: hist.length };
+}
+function limparGraficos(alvo) {
+  Object.keys(charts).filter((k) => k.startsWith(`${alvo.slice(1)}-`)).forEach((k) => { charts[k].destroy(); delete charts[k]; });
+  $(alvo).innerHTML = "";
 }
 
 // Linha de projeção ligada ao último ponto do histórico
 const serieProj = (rotulos, nh, histUlt, mapa) => rotulos.map((q, i) => (i === nh - 1 ? histUlt : i < nh ? null : mapa[q] ?? null));
 
-// faixa: {bandas, trimestres, cor} ou null
-function desenhar(alvo, extras, faixa = null) {
+// est: vintage do histórico; linhas: [{rotulo, cor, serie, trimestres, marcas, fino, tracejado}], a primeira
+// é a principal e dá as referências (meta, neutro…) na projeção; faixa: {bandas, trimestres, cor} ou null
+function desenhar(alvo, { est, grafs, linhas, faixa = null }) {
   if (!window.Chart) { $(alvo).innerHTML = "<p class='vazio'>Biblioteca de gráficos indisponível.</p>"; return; }
   const C = cores();
-  const { i0, rotulos, nh } = eixo();
+  const { i0, rotulos, proj, nh } = eixo(est, linhas);
   const anos = new Set(rotulos.map(anoDe)).size;
   const passo = anos > 14 ? 4 : anos > 8 ? 2 : 1;
   const box = $(alvo);
-  for (const g of GRAFS) {
+  const mapa = (l, v) => Object.fromEntries(l.trimestres.map((q, i) => [q, l.serie[v]?.[i]]));
+  for (const g of grafs) {
+    if (!est.hist[g.v]) continue;      // variável que a vintage ainda não tinha
     const id = `${alvo.slice(1)}-${g.v}`;
-    const hist = E.hist[g.v].slice(i0);
-    const ds = [{ label: "histórico", data: hist.concat(E.trimestres_proj.map(() => null)), borderColor: C.hist, borderWidth: 1.6, leg: "" }];
+    const hist = est.hist[g.v].slice(i0);
+    const ds = [{ label: "histórico", data: hist.concat(proj.map(() => null)), borderColor: C.hist, borderWidth: 1.6, leg: "" }];
     for (const [rv, rt, rc, estilo] of g.refs || []) {
-      if (!E.hist[rv]) continue;
-      ds.push({ label: rt, data: E.hist[rv].slice(i0).concat(E.base[rv]), borderColor: C[rc], borderWidth: rc === "ref" ? 1.1 : 1.2,
+      if (!est.hist[rv]) continue;
+      const mr = mapa(linhas[0], rv);
+      ds.push({ label: rt, data: est.hist[rv].slice(i0).concat(proj.map((q) => mr[q] ?? null)), borderColor: C[rc], borderWidth: rc === "ref" ? 1.1 : 1.2,
         borderDash: estilo === "pontilhado" ? [2, 3] : undefined, leg: estilo });
     }
     const fx = prefs.leque && faixa?.bandas?.[g.v];
@@ -375,12 +410,10 @@ function desenhar(alvo, extras, faixa = null) {
           fill: "-1", backgroundColor: C[faixa.cor] + alfa, faixa: true });
       }
     }
-    const baseMap = Object.fromEntries(E.trimestres_proj.map((q, i) => [q, E.base[g.v][i]]));
-    ds.push({ label: "base do modelo", data: serieProj(rotulos, nh, hist[nh - 1], baseMap), borderColor: C.base, borderWidth: 1.6, borderDash: [5, 4], leg: "tracejado" });
-    for (const x of extras) {
+    for (const x of linhas) {
       if (!x.serie?.[g.v]) continue;
-      const mp = Object.fromEntries(x.trimestres.map((q, i) => [q, x.serie[g.v][i]]));
-      const d = { label: x.rotulo, data: serieProj(rotulos, nh, hist[nh - 1], mp), borderColor: C[x.cor], borderWidth: x.fino ? 1.4 : 2.2, leg: "" };
+      const d = { label: x.rotulo, data: serieProj(rotulos, nh, hist[nh - 1], mapa(x, g.v)), borderColor: C[x.cor], borderWidth: x.fino || x.tracejado ? 1.5 : 2.2,
+        borderDash: x.tracejado ? [5, 4] : undefined, leg: x.tracejado ? "tracejado" : "" };
       const marcas = x.marcas?.[g.v];
       if (marcas?.length) {
         d.pointRadius = rotulos.map((q) => (marcas.includes(q) ? 3.5 : 0));
@@ -417,7 +450,7 @@ function desenhar(alvo, extras, faixa = null) {
           legend: { display: false },
           projecao: plug,
           tooltip: {
-            filter: (c) => c.parsed.y != null && !c.dataset.faixa && !(c.dataset.label !== "histórico" && c.dataIndex === nh - 1),
+            filter: (c) => c.parsed.y != null && !c.dataset.faixa && !(c.dataset.label !== "histórico" && c.dataIndex === c.chart.options.plugins.projecao.inicio),
             callbacks: { title: (it) => qlab(it[0]?.label), label: (c) => `${c.dataset.label}: ${fmt(c.parsed.y, g.v === "S" ? 2 : 1)}` },
           },
         },
@@ -436,7 +469,7 @@ function tickAno(rotulos, passo) {
 function ligarLeque() {
   $$("[data-leque]").forEach((el) => {
     el.checked = prefs.leque;
-    el.onchange = () => { prefs.leque = el.checked; salvarPrefs(); $$("[data-leque]").forEach((o) => (o.checked = prefs.leque)); graficosVisao(); graficosMontar(); };
+    el.onchange = () => { prefs.leque = el.checked; salvarPrefs(); $$("[data-leque]").forEach((o) => (o.checked = prefs.leque)); pintarGraficos(); };
   });
 }
 
@@ -444,14 +477,14 @@ function ligarHorizonte() {
   $$("[data-horizonte]").forEach((el) => seletor(el, HORIZONTES, prefs.horizonte, (v) => {
     prefs.horizonte = v; salvarPrefs();
     $$("[data-horizonte]").forEach((o) => $$("button", o).forEach((b) => b.setAttribute("aria-checked", b.dataset.v === v)));
-    graficosVisao(); graficosMontar();
+    pintarGraficos();
   }));
 }
 
 // ============================================================ tabela anual
 // comps: [{rotulo, linhas, tipo: "valor" | "dif"}]: linhas menores abaixo do valor principal
-function tabelaAnual(linhas, { anoMin, comps = [], modoDif = false, anoMax = Infinity, colunas = cols() }) {
-  const uh = ultHist();
+function tabelaAnual(linhas, { anoMin, comps = [], modoDif = false, anoMax = Infinity, colunas = cols(), est = E }) {
+  const uh = ultHist(est);
   const cm = comps.map((c) => ({ ...c, m: porAno(c.linhas) }));
   const COLS = colunas;
   let h = `<table><thead><tr><th>Ano</th>${COLS.map((c) => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>`;
@@ -482,74 +515,159 @@ function tabelaAnual(linhas, { anoMin, comps = [], modoDif = false, anoMax = Inf
   return h + "</tbody></table>";
 }
 
-// Ano a ano da casa: realizado da vintage atual, projeção da rodada
-function linhasCasa() {
-  const uh = ultHist();
-  const c = porAno(anualCasa());
-  return anualBase().map((l) => (l.ano > uh && c[l.ano] ? c[l.ano] : l));
-}
+// ============================================================ blocos comuns
+// Uma tela mostra uma rodada ou uma vintage sobre o histórico de uma vintage `est`.
+const celBase = (m, a, k, d, f = 1) => (ok(m[a]?.[k]) ? fmt(m[a][k] * f, d) : "–");
 
-function seletorDef(el, depois) {
-  seletor(el, [["mercado", "Definição do mercado"], ["modelo", "Do modelo"]], prefs.def, (v) => {
-    prefs.def = v; salvarPrefs();
-    $$("[data-def]").forEach((o) => $$("button", o).forEach((b) => b.setAttribute("aria-checked", b.dataset.v === v)));
-    kpis(); alertaRevisao(); tabelaVisao(); if (ultimo) tabelaMontar();
-  });
-}
-
-// ================================================================== visão
-function visao() {
-  const uh = ultHist();
-  const anosProj = E.anual_base.filter((l) => l.ano > uh).map((l) => l.ano).slice(0, 4);
-  if (!anosProj.includes(Number(prefs.ano))) prefs.ano = anosProj[Math.min(1, anosProj.length - 1)];
-  seletor($("#sel-ano"), anosProj.map((a) => [String(a), String(a)]), String(prefs.ano), (v) => { prefs.ano = Number(v); salvarPrefs(); kpis(); });
-
-  $("#titulo-visao").textContent = CASA ? "Projeção da casa" : "Base do modelo";
-  $("#sub-visao").innerHTML = CASA
-    ? `Rodada <b>${esc(CASA.rodada)}</b>, de ${esc(CASA.autor)}, congelada em ${dataBr(CASA.congelado_em, false)} sobre a vintage ${esc(CASA.base_vintage)}. Ao lado, a base do modelo com os dados de hoje${CASA_FOCUS ? ` e o Focus de ${dataBr(CASA_FOCUS.data, false)}` : ""}.`
-    : "Ainda não há projeção da casa congelada: os números abaixo são o cenário base do modelo, sem julgamento.";
-  $$("[data-def]").forEach((el) => seletorDef(el));
-  kpis();
-  alertaRevisao();
-  mudou();
-  parcial();
-  ligarHorizonte();
-  ligarLeque();
-  graficosVisao();
-  const modos = CASA ? [["casa", "Casa"], ["base", "Base do modelo"], ["dif", "Base − casa"]] : [["base", "Base do modelo"]];
-  if (!modos.some(([m]) => m === prefs.tabela)) prefs.tabela = modos[0][0];
-  seletor($("#sel-tabela"), modos, prefs.tabela, (v) => { prefs.tabela = v; salvarPrefs(); tabelaVisao(); });
-  tabelaVisao();
-  tabelaJusante();
-}
-
-function kpis() {
-  const a = Number(prefs.ano);
-  const base = porAno(anualBase())[a] || {};
-  const casa = CASA ? porAno(anualCasa())[a] || {} : null;
-  const foc = porAno(focusLinhas(CASA_FOCUS))[a] || null;
-  const dps = porAno((CASA ? CASA.leque?.anual_dp : null) || E.leque_base?.anual_dp)[a] || {};
-  const z70 = NIVEIS[70];
-  $("#kpis").innerHTML = (KPIS_DEF[prefs.def] || KPIS_DEF.mercado).map(({ k, t, u, d, nota }) => {
-    const prin = casa ? casa[k] : base[k];
-    const linhas = [];
-    if (casa) linhas.push(["casa", "Casa", casa[k], null]);
-    linhas.push(["base", casa ? "Base hoje" : "Base", base[k], casa ? base[k] - casa[k] : null]);
-    if (foc && ok(foc[k])) linhas.push(["focus", "Focus", foc[k], casa ? foc[k] - casa[k] : null]);
-    return `<div class="kpi"><div class="rot"><span><b>${t}</b> ${a}</span><span>${nota}</span></div>
-      <div class="valor">${fmt(prin, d)}<small>${u === "%" ? "%" : " " + u}</small></div>
-      ${ok(dps[k]) && ok(prin) && dps[k] > 0 ? `<div class="faixa-kpi" title="Faixa de 70% do modelo: incerteza do estado atual e dos choques futuros">70%: ${fmt(prin - z70 * dps[k], d)} a ${fmt(prin + z70 * dps[k], d)}</div>` : ""}
-      <div class="linhas">${linhas.map(([c, r, v, df]) => `<span><i class="pt ${c}"></i>${r}</span><span>${fmt(v, d)}</span><span>${ok(df) ? `<span class="delta">${sinal(df, d)}</span>` : ""}</span>`).join("")}</div></div>`;
+// Indicadores do ano: valor principal, faixa de 70% e linhas de comparação
+function kpisHtml(ano, linhas, dpAnual, comps = []) {
+  const p = porAno(linhas)[ano] || {}, dps = porAno(dpAnual)[ano] || {}, z70 = NIVEIS[70];
+  const cm = comps.map((c) => ({ ...c, l: porAno(c.linhas)[ano] || {} }));
+  return (KPIS_DEF[prefs.def] || KPIS_DEF.mercado).map(({ k, t, u, d, nota }) => {
+    const ls = cm.filter((c) => ok(c.l[k])).map((c) => `<span><i class="pt ${c.cls}"></i>${esc(c.rotulo)}</span><span>${fmt(c.l[k], d)}</span><span>${ok(p[k]) ? `<span class="delta">${sinal(c.l[k] - p[k], d)}</span>` : ""}</span>`);
+    return `<div class="kpi"><div class="rot"><span><b>${t}</b> ${ano}</span><span>${nota}</span></div>
+      <div class="valor">${fmt(p[k], d)}<small>${u === "%" ? "%" : " " + u}</small></div>
+      ${ok(dps[k]) && ok(p[k]) && dps[k] > 0 ? `<div class="faixa-kpi" title="Faixa de 70% do modelo: incerteza do estado atual e dos choques futuros">70%: ${fmt(p[k] - z70 * dps[k], d)} a ${fmt(p[k] + z70 * dps[k], d)}</div>` : ""}
+      ${ls.length ? `<div class="linhas">${ls.join("")}</div>` : ""}</div>`;
   }).join("");
 }
 
-function alertaRevisao() {
-  const box = $("#alerta-revisao");
-  if (!CASA) {
-    box.innerHTML = `<div class="alerta aviso"><h4>Nenhuma projeção da casa congelada</h4><p>Monte a primeira rodada a partir da base do modelo e das sugestões dos satélites.</p>
-      <div class="botoes"><a class="botao" href="#montar">Montar a projeção</a></div></div>`;
+// Contas derivadas (blocos/): `j` da tela; `jb`, opcional, abaixo de cada valor com o rótulo `rot`
+const BLOCOS_J = [
+  ["inflacao_grupos", "Inflação por grupo (dezembro sobre dezembro, %)", [["alim", "Alimentação no domicílio"], ["ind", "Industriais"], ["serv", "Serviços"], ["adm", "Administrados"], ["livres", "Livres"]]],
+  ["demanda_oferta", "Demanda e oferta (crescimento da média anual, %)", [["consumo", "Consumo das famílias"], ["governo", "Consumo do governo"], ["fbcf", "Investimento"],
+    ["exportacoes", "Exportações"], ["importacoes", "Importações"], ["agro", "Agropecuária"], ["industria", "Indústria"], ["servicos", "Serviços"]]],
+  ["contas_fiscais", "Contas fiscais (4º trimestre, 12 meses, % do PIB; + = superávit)", [["primario", "Primário"], ["meta_gc", "Meta do governo central"], ["juros", "Juros nominais"],
+    ["nominal", "Resultado nominal"], ["divida", "Dívida bruta"], ["primario_rs", "Primário (R$ bi)"]]],
+  ["juros_mercado", "Juros de mercado (fim do ano, % a.a.)", [["pre_1a", "Prefixado 1 ano"], ["pre_2a", "Prefixado 2 anos"], ["pre_5a", "Prefixado 5 anos"]]],
+  ["contas_externas", "Contas externas (4 trimestres até o 4º, % do PIB)", [["bc", "Balança de bens"], ["tc", "Transações correntes"], ["idp", "Investimento direto"],
+    ["nfe", "Necessidade de financiamento"], ["tc_usd", "Transações correntes (US$ bi)"]]],
+  ["energia", "Energia (crescimento anual, %)", [["diesel", "Demanda de diesel"], ["otto", "Demanda do ciclo Otto"], ["carga", "Carga de energia"],
+    ["gasolina_ipca", "Gasolina no IPCA"], ["diesel_ipca", "Diesel no IPCA"]]],
+];
+function jusanteHtml(j, jb, rot) {
+  const tab = (cols, mapas) => {
+    const as = [...new Set(mapas.flatMap(([m]) => Object.keys(m)).map(Number))].sort((a, b) => a - b).slice(0, 4);
+    if (!as.length) return "";
+    return `<div class="rolagem"><table><thead><tr><th>Ano</th>${cols.map((c) => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${
+      as.map((a) => `<tr><td>${a}</td>${cols.map(([k, , d = 1, f = 1, im = 0]) => `<td>${celBase(mapas[im][0], a, k, d, f)}${jb ? `<span class="dif">${esc(rot)} ${celBase(mapas[im][1], a, k, d, f)}</span>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  };
+  let h = tab([["pib_nominal", "PIB nominal (R$ tri)", 2, 1e-3], ["nominal", "PIB nominal (%)"], ["deflator", "Deflator (%)"], ["media", "Desemprego médio (%)", 1, 1, 1], ["t4", "Desemprego 4º tri (%)", 1, 1, 1]],
+    [[porAno(j.pib_nominal), porAno(jb?.pib_nominal)], [porAno(j.trabalho?.anual), porAno(jb?.trabalho?.anual)]]);
+  for (const [chave, titulo, cs] of BLOCOS_J) {
+    const t = tab(cs.map(([k, r]) => [k, r, k === "meta_gc" ? 2 : 1]), [[porAno(j[chave]?.anual), porAno(jb?.[chave]?.anual)]]);
+    if (t) h += `<div class="sat-sub">${titulo}</div>${t}`;
+  }
+  return h;
+}
+function notaJusante(est, casa) {
+  const ins = est?.jusante_insumos || {};
+  const spread = ins.pib_nominal ? `deflator = IPCA médio do ano + ${fmt(ins.pib_nominal.spread, 2)} p.p. (mediana ${ins.pib_nominal.janela.join("–")} da diferença entre deflator e IPCA médio), a partir do PIB nominal de ${ins.pib_nominal.ultimo_ano} (IBGE, via SGS)` : "";
+  const sat = ins.trabalho?.satelite && Object.keys(ins.trabalho.satelite).length
+    ? `satélite de trabalho (edição ${ins.trabalho.satelite_edicao}) em ${Object.keys(ins.trabalho.satelite).map(qlab).join(" e ")}, depois ` : "";
+  const okun = ins.trabalho ? `desemprego pelo ${sat}lei de Okun do modelo sobre o hiato ${casa ? "da casa" : "da base"}, a partir do último dado (${qlab(ins.trabalho.ultimo)}: ${fmt(ins.trabalho.unr.at(-1), 1)}%)` : "";
+  const grupos = ins.inflacao_grupos ? "grupos do IPCA pela divisão do núcleo e do não-núcleo do modelo, com as diferenças entre grupos voltando à média histórica" : "";
+  const demanda = ins.demanda_oferta ? `componentes do PIB por elasticidades ao PIB, ao câmbio real e ao hiato dos EUA (não somam o PIB)${ins.demanda_oferta.safra ? `, com a agropecuária de ${Object.keys(ins.demanda_oferta.safra.va).map(qlab).join(" e ")} pelo satélite de safra (edição ${ins.demanda_oferta.safra.edicao})` : ""}` : "";
+  const juros = ins.juros_mercado ? `prefixados = Selic média projetada no prazo + prêmio de prazo do satélite de curva (${ins.juros_mercado.mes}), voltando à média histórica` : "";
+  const externas = ins.contas_externas ? `contas externas com as razões ao PIB em dólares de ${qlab(ins.contas_externas.ultimo)} paradas, câmbio e PIB nominal da projeção` : "";
+  const fiscal = ins.contas_fiscais ? `primário e dívida do modelo; juros nominais = ${fmt(ins.contas_fiscais.k, 2)} × dívida média × Selic média (razão média ${ins.contas_fiscais.janela.map(qlab).join("–")})` : "";
+  const energia = ins.energia ? `demanda de diesel, ciclo Otto e carga de energia pelas elasticidades ao PIB${ins.energia.precos_edicao ? `, preços de combustíveis do satélite (IPCA de ${ins.energia.precos_edicao})` : ""}` : "";
+  const ps = [spread, okun, grupos, demanda, fiscal, juros, externas, energia].filter(Boolean);
+  return `Blocos a jusante, que não voltam para o modelo${ps.length ? `: ${ps.join("; ")}` : ""}.`;
+}
+// Cenários para clientes (blocos/cenarios.toml), só em rodada congelada
+const cenariosHtml = (cen, cartao) => Object.values(cen || {}).map((c) => {
+  const tab = `<div class="rolagem"><table><thead><tr><th></th><th style="text-align:left">Unidade</th>${c.anos.map((a) => `<th>${a}</th>`).join("")}</tr></thead><tbody>${
+    c.linhas.map((l) => `<tr><td>${esc(l.rotulo)}</td><td style="text-align:left" class="sutil">${esc(l.unidade)}</td>${l.valores.map((v) => `<td>${ok(v) ? fmt(v, l.decimais) : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return cartao ? `<article class="cartao"><h3>Cenário para clientes: ${esc(c.nome)}</h3><p class="nota" style="margin-top:0">${esc(c.descricao)}</p>${tab}</article>`
+    : `<p class="nota"><b>${esc(c.nome)}</b> · ${esc(c.descricao)}</p>${tab}`;
+}).join("");
+
+const notaDef = () => " IPCA: dezembro sobre dezembro (dessazonalizado). PIB: crescimento da média anual. " + (prefs.def !== "modelo"
+  ? "Selic: meta no fim do ano; câmbio: média de dezembro (conceitos do Focus), estimados das médias trimestrais do modelo. Médias anuais para referência."
+  : "Selic e câmbio: média do 4º tri, como o modelo projeta. O Focus só aparece na definição do mercado.");
+const anosProjecao = (est) => (est.anual_base || []).map((l) => l.ano).filter((a) => a > ultHist(est)).slice(0, 4);
+
+function seletorDef(el) {
+  seletor(el, [["mercado", "Definição do mercado"], ["modelo", "Do modelo"]], prefs.def, (v) => {
+    prefs.def = v; salvarPrefs();
+    $$("[data-def]").forEach((o) => $$("button", o).forEach((b) => b.setAttribute("aria-checked", b.dataset.v === v)));
+    if (TELA) { kpis(); alertaRevisao(); tabelaVisao(); }
+    kpisBase(); tabelaBase(); if (ultimo) tabelaMontar();
+  });
+}
+
+// ========================================================= projeção da casa
+// Abre uma rodada congelada na tela da casa. A vigente usa o histórico de hoje;
+// as antigas, o da vintage em que foram congeladas.
+async function abrirCasa(arquivo) {
+  const info = (INDICE.rodadas || []).find((r) => r.arquivo === arquivo) || {};
+  const vig = arquivo === INDICE.casa;
+  const d = await json(`data/rodadas/${arquivo}`);
+  const [est, foc] = await Promise.all([
+    vig ? E : json(`data/vintages/${d.base_vintage}.json`).catch(() => E),
+    info.focus ? json(`data/rodadas/${info.focus}`).catch(() => null) : null,
+  ]);
+  TELA = { arquivo, vig, d, est, foc };
+  visao();
+}
+
+function visao() {
+  const rs = (INDICE.rodadas || []).slice().reverse();
+  const sel = $("#sel-rodada");
+  $("#casa-corpo").hidden = !TELA;
+  sel.closest("label").hidden = $("#sel-comp-casa").hidden = !TELA;
+  if (!TELA) {
+    $("#sub-visao").innerHTML = `Ainda não há projeção da casa congelada. <a href="#montar">Monte a primeira rodada</a> a partir do <a href="#base">modelo base</a> e das sugestões dos satélites.`;
     return;
   }
+  const { d, est, foc, vig } = TELA;
+  sel.innerHTML = rs.map((r) => `<option value="${esc(r.arquivo)}">${esc(r.rodada)} · ${dataBr(r.congelado_em)}${r.arquivo === INDICE.casa ? " · vigente" : ""}</option>`).join("");
+  sel.value = TELA.arquivo;
+  sel.onchange = () => abrirCasa(sel.value).catch((e) => toast(e.message));
+  $("#sub-visao").innerHTML = `Rodada <b>${esc(d.rodada)}</b>${vig ? " (vigente)" : ""}, de ${esc(d.autor)}, congelada em ${dataBr(d.congelado_em, false)} sobre a vintage ${esc(d.base_vintage)}. <a href="#rodadas" id="ver-rodada">Todas as variáveis, tunes e CSV</a>`;
+  $("#ver-rodada").onclick = () => { abrirRodada(TELA.arquivo, false); };
+  const comps = [["nada", "Só a casa"], ["base", vig ? "Com a base de hoje" : "Com a base da época"], ...(foc ? [["focus", "Com o Focus"]] : [])];
+  if (!comps.some(([c]) => c === prefs.compCasa)) prefs.compCasa = "nada";
+  seletor($("#sel-comp-casa"), comps, prefs.compCasa, (v) => { prefs.compCasa = v; salvarPrefs(); pintarCasa(); });
+  const anos = anosProjecao(est);
+  if (!anos.includes(Number(prefs.ano))) prefs.ano = anos[Math.min(1, anos.length - 1)];
+  seletor($("#sel-ano"), anos.map((a) => [String(a), String(a)]), String(prefs.ano), (v) => { prefs.ano = Number(v); salvarPrefs(); kpis(); });
+  limparGraficos("#graf-visao");
+  pintarCasa();
+  const cen = $("#cenarios-clientes");
+  cen.innerHTML = cenariosHtml(d.cenarios, true);
+}
+
+function pintarCasa() {
+  kpis(); alertaRevisao(); graficosVisao(); tabelaVisao();
+  const { d, est } = TELA, box = $("#jusante");
+  box.hidden = !d.jusante;
+  if (d.jusante) box.innerHTML = `<h3>Contas derivadas</h3>${jusanteHtml(d.jusante, prefs.compCasa === "base" ? est.jusante_base : null, "base")}<p class="nota">${notaJusante(est, true)}</p>`;
+}
+
+// Comparação escolhida, nas tabelas e nos indicadores
+function compsCasa() {
+  const { est, foc } = TELA;
+  if (prefs.compCasa === "base") return [{ cls: "base", rotulo: "base", linhas: anualBase(est), tipo: "valor" }];
+  if (prefs.compCasa === "focus" && foc) return [{ cls: "focus", rotulo: "Focus", linhas: focusLinhas(foc), tipo: "valor" }];
+  return [];
+}
+// Ano a ano da rodada: realizado da vintage da tela, projeção da rodada
+function linhasCasa({ d, est } = TELA) {
+  const uh = ultHist(est), c = porAno(anualCasa(d, est));
+  return anualBase(est).map((l) => (l.ano > uh && c[l.ano] ? c[l.ano] : l));
+}
+function kpis() { $("#kpis").innerHTML = kpisHtml(Number(prefs.ano), anualCasa(TELA.d, TELA.est), TELA.d.leque?.anual_dp || TELA.est.leque_base?.anual_dp, compsCasa()); }
+function tabelaVisao() {
+  $("#tabela-visao").innerHTML = tabelaAnual(linhasCasa(), { anoMin: ultHist(TELA.est) - 1, comps: compsCasa(), est: TELA.est });
+  $("#nota-tabela-visao").textContent = `Projeção da casa (rodada ${TELA.d.rodada}).${prefs.compCasa === "nada" ? "" : prefs.compCasa === "base" ? " Abaixo, a base do modelo." : " Abaixo, o Focus do congelamento."}${notaDef()}`;
+}
+
+// Só na vigente. Sem a comparação ligada, avisa em uma linha, sem números da base
+function alertaRevisao() {
+  const box = $("#alerta-revisao");
+  if (!TELA.vig) { box.innerHTML = ""; return; }
   const uh = ultHist();
   const b = porAno(anualBase()), c = porAno(anualCasa());
   const nomes = { ipca: "IPCA", pib: "PIB", selic_4t: "Selic 4º tri", cambio_4t: "câmbio 4º tri", selic_fim: "Selic fim do ano", cambio_dez: "câmbio de dezembro" };
@@ -562,19 +680,92 @@ function alertaRevisao() {
   }
   const vs = INDICE.vintages || [];
   const novas = Math.max(0, vs.length - 1 - vs.indexOf(CASA.base_vintage));
-  const desde = novas ? `${novas} vintage(s) nova(s) desde a base da casa (${esc(CASA.base_vintage)}).` : "A casa já usa a vintage mais recente.";
+  const desde = novas ? `${novas} vintage${novas === 1 ? " nova" : "s novas"} desde a base da casa (${esc(CASA.base_vintage)}).` : "A casa já usa a vintage mais recente.";
+  if (prefs.compCasa !== "base") {
+    box.innerHTML = desvios.length ? `<div class="alerta aviso fina"><p><b>Vale revisar:</b> com os dados de hoje, o modelo base se afastou desta projeção. ${desde} <button type="button" class="sec mini" id="ligar-base">Comparar com a base</button></p></div>` : "";
+    $("#ligar-base")?.addEventListener("click", () => { prefs.compCasa = "base"; salvarPrefs(); visao(); });
+    return;
+  }
   box.innerHTML = desvios.length
     ? `<div class="alerta aviso"><h4>A base do modelo se afastou da projeção da casa</h4><p>${desde} Com os dados de hoje, sem julgamento:</p>
-        <ul>${desvios.slice(0, 6).map((d) => `<li>${d}</li>`).join("")}</ul>
+        <ul>${desvios.slice(0, 6).map((x) => `<li>${x}</li>`).join("")}</ul>
         <div class="botoes"><button type="button" id="revisar">Revisar a partir da casa</button><span class="nota" style="margin:0">Limites: IPCA e PIB 0,3 p.p.; Selic 0,5 p.p.; câmbio R$ 0,15.</span></div></div>`
     : `<div class="alerta ok"><p><b>Casa e base do modelo próximas.</b> ${desde} Nenhuma diferença acima dos limites de revisão nos próximos três anos.</p></div>`;
   $("#revisar")?.addEventListener("click", () => { carregarTunesDe(CASA, "casa vigente"); history.replaceState(null, "", "#montar"); irPara("montar"); });
 }
 
+function graficosVisao() {
+  if (!TELA) return;
+  const { d, est } = TELA;
+  const b = d.leque?.bandas || faixasDe(d.projecao, d.trimestres_proj, est);
+  const linhas = [{ rotulo: "casa", cor: "casa", serie: d.projecao, trimestres: d.trimestres_proj }];
+  if (prefs.compCasa === "base") linhas.push(linhaBase(est));
+  desenhar("#graf-visao", { est, grafs: GRAFS, linhas, faixa: b ? { bandas: b, trimestres: d.trimestres_proj, cor: "casa" } : null });
+  historia("#hist-visao", decCasa());
+}
+const linhaBase = (est) => ({ rotulo: "base do modelo", cor: "base", serie: est.base, trimestres: est.trimestres_proj, tracejado: true });
+
+function decCasa() {
+  const { d, est } = TELA;
+  if (!est.decomposicao) return null;
+  let proj = d.decomposicao;
+  if (!proj && d.trimestres_proj.join() === est.trimestres_proj.join()) {
+    try { const pr = projetar(est, d.tunes || []); proj = decompor(est, pr.E, pr.EA); } catch { proj = null; }
+  }
+  return proj ? { hist: est.decomposicao, proj, trimestres: d.trimestres_proj, rotulo: "casa" } : null;
+}
+
+// ============================================================== modelo base
+// A vintage pura: sem tunes, sem casa e sem sugestões
+async function abrirBase(v) {
+  BASE = v === E.vintage ? E : await json(`data/vintages/${v}.json`);
+  telaBase();
+}
+
+function telaBase() {
+  const sel = $("#sel-vintage");
+  sel.innerHTML = (INDICE.vintages || []).slice().reverse().map((v) => `<option value="${esc(v)}">${esc(v)}${v === E.vintage ? " · mais recente" : ""}</option>`).join("");
+  sel.value = BASE.vintage;
+  sel.onchange = () => abrirBase(sel.value).catch((e) => toast(e.message));
+  $("#sub-base").innerHTML = `O cenário do modelo com os dados da vintage <b>${esc(BASE.vintage)}</b> (até ${qlab(BASE.ultimo_trimestre)}, gerada em ${dataBr(BASE.gerado_em)}), sem julgamento: nenhum tune, nada da casa nem dos satélites nas trajetórias.`;
+  const anos = anosProjecao(BASE);
+  if (!anos.includes(Number(prefs.anoBase))) prefs.anoBase = anos[Math.min(1, anos.length - 1)];
+  seletor($("#sel-ano-base"), anos.map((a) => [String(a), String(a)]), String(prefs.anoBase), (v) => { prefs.anoBase = Number(v); salvarPrefs(); kpisBase(); });
+  limparGraficos("#graf-base"); limparGraficos("#graf-tend");
+  kpisBase(); mudou(); equilibrios(); graficosBase(); tabelaBase();
+  const box = $("#jusante-base");
+  box.hidden = !BASE.jusante_base;
+  if (BASE.jusante_base) box.innerHTML = `<h3>Contas derivadas</h3>${jusanteHtml(BASE.jusante_base)}<p class="nota">${notaJusante(BASE, false)}</p>`;
+}
+function kpisBase() { if (BASE) $("#kpis-base").innerHTML = kpisHtml(Number(prefs.anoBase), anualBase(BASE), BASE.leque_base?.anual_dp); }
+function tabelaBase() {
+  if (!BASE) return;
+  $("#tabela-base").innerHTML = tabelaAnual(anualBase(BASE), { anoMin: ultHist(BASE) - 1, est: BASE });
+  $("#nota-tabela-base").textContent = "Cenário base do modelo, sem julgamento." + notaDef();
+}
+function graficosBase() {
+  if (!BASE) return;
+  const faixa = BASE.leque_base ? { bandas: BASE.leque_base.bandas, trimestres: BASE.trimestres_proj, cor: "base" } : null;
+  const linhas = [{ ...linhaBase(BASE), tracejado: false }];
+  desenhar("#graf-base", { est: BASE, grafs: GRAFS, linhas, faixa });
+  desenhar("#graf-tend", { est: BASE, grafs: GRAFS_TEND, linhas, faixa });
+  historia("#hist-base", BASE.decomposicao && BASE.decomposicao_base ? { hist: BASE.decomposicao, proj: BASE.decomposicao_base, trimestres: BASE.trimestres_proj, rotulo: "base" } : null);
+}
+
+// Tendências estimadas pelo filtro: hoje, na projeção e no longo prazo (parâmetro)
+function equilibrios() {
+  const P = BASE.parametros || {};
+  const nomes = { RR_BAR: "Juro real neutro (%)", DLA_GDP_BAR: "Crescimento potencial (%)", L_Z_BAR: "Câmbio real de equilíbrio", PREM: "Prêmio de risco (p.p.)", D4L_CPI_TAR: "Meta percebida (%)", PRIM: "Primário estrutural (% PIB)", DIV: "Dívida bruta (% PIB)" };
+  const ls = [["RR_BAR", null], ["DLA_GDP_BAR", "g_ss"], ["L_Z_BAR", null], ["PREM", "prem_ss"], ["D4L_CPI_TAR", null], ["PRIM", "prim_ss"], ["DIV", "div_ss"]].filter(([v]) => BASE.hist[v]);
+  const tp = BASE.trimestres_proj, cols = [3, tp.length - 1];
+  $("#equilibrios").innerHTML = `<table><thead><tr><th></th><th>${qlab(BASE.ultimo_trimestre)}</th>${cols.map((i) => `<th>${qlab(tp[i])}</th>`).join("")}<th>Longo prazo</th></tr></thead><tbody>${
+    ls.map(([v, p]) => `<tr><td style="white-space:normal" title="${esc(rotuloVar(v, BASE))}">${nomes[v]}</td><td>${fmt(BASE.hist[v].at(-1), 1)}</td>${cols.map((i) => `<td class="proj">${fmt(BASE.base[v]?.[i], 1)}</td>`).join("")}<td class="sutil">${p && ok(P[p]) ? fmt(P[p], 1) : "–"}</td></tr>`).join("")}</tbody></table>`;
+}
+
 function mudou() {
-  const m = E.mudancas;
+  const m = BASE.mudancas;
   const box = $("#mudou .corpo");
-  if (!m) { box.innerHTML = "<p class='vazio'>Primeira vintage: nada para comparar.</p>"; return; }
+  if (!m) { box.innerHTML = "<p class='vazio'>Nada para comparar nesta vintage.</p>"; return; }
   const rot = { L_GDP_GAP: "Hiato do produto", RR_BAR: "Juro neutro", L_Z_GAP: "Hiato do câmbio real", DLA_GDP_BAR: "Crescimento potencial" };
   let h = `<p class="nota" style="margin-top:0">Contra a vintage ${esc(m.vintage_anterior)}. ${m.trimestres_novos?.length ? `<span class="selo casa">novo: ${m.trimestres_novos.map(qlab).join(", ")}</span>` : "Sem trimestre novo: mudaram dados revisados ou parciais."}</p>`;
   const est = Object.entries(m.ultimo_trimestre || {});
@@ -584,7 +775,7 @@ function mudou() {
       est.map(([v, d]) => `<tr><td>${rot[v] || v}</td><td>${fmt(d.novo)}</td><td class="sutil">${fmt(d.anterior)}</td><td>${Math.abs(d.revisao) >= 0.005 ? `<b>${sinal(d.revisao)}</b>` : "<span class='sutil'>0</span>"}</td></tr>`).join("")}</tbody></table></div>`;
     if (!relev.length) h += "<p class='nota'>Nenhuma revisão relevante nas estimativas do último trimestre.</p>";
   }
-  const uh = ultHist();
+  const uh = ultHist(BASE);
   const anuais = (m.anual || []).filter((a) => a.ano > uh).map((a) => [a.ano, [["ipca", "IPCA", 1], ["pib", "PIB", 1], ["selic_4t", "Selic", 1], ["cambio_4t", "câmbio", 2]]
     .filter(([k, , d]) => ok(a[k]) && Math.abs(a[k]) >= 0.5 * 10 ** -d).map(([k, r, d]) => `${r} ${sinal(a[k], d)}`)]).filter(([, p]) => p.length);
   h += anuais.length
@@ -608,35 +799,10 @@ function parcial() {
   box.innerHTML = `<p class="nota" style="margin-top:0">Meses de ${qlab(p.trimestre)} já divulgados, para apoiar os tunes do trimestre.${naBase}</p><div class="rolagem"><table>${linhas}</table></div>`;
 }
 
-function faixaVisao() {
-  if (CASA) {
-    const b = CASA.leque?.bandas || faixasDe(CASA.projecao, CASA.trimestres_proj);
-    return b ? { bandas: b, trimestres: CASA.trimestres_proj, cor: "casa" } : null;
-  }
-  return E.leque_base ? { bandas: E.leque_base.bandas, trimestres: E.trimestres_proj, cor: "base" } : null;
-}
-
-function graficosVisao() {
-  desenhar("#graf-visao", CASA ? [{ rotulo: "casa", cor: "casa", serie: CASA.projecao, trimestres: CASA.trimestres_proj }] : [], faixaVisao());
-  historia("#hist-visao", decVisao());
-}
-
 // ======================================================= história (choques)
 const DEC_VARS = { D4L_CPI: "IPCA 12 meses", D4L_CPIX: "Núcleo 12 meses", RS: "Selic", RR_GAP: "Hiato do juro real",
   L_GDP_GAP: "Hiato do produto", L_Z_GAP: "Hiato do câmbio real", D4L_GDP: "PIB, 4 trimestres" };
 const COR_GRUPO = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948", "#b07aa1", "#ff9da7", "#9c755f"];
-
-function decVisao() {
-  if (!E.decomposicao) return null;
-  if (CASA) {
-    let proj = CASA.decomposicao;
-    if (!proj && CASA.trimestres_proj.join() === E.trimestres_proj.join()) {
-      try { const pr = projetar(E, CASA.tunes || []); proj = decompor(E, pr.E, pr.EA); } catch { proj = null; }
-    }
-    if (proj) return { hist: E.decomposicao, proj, trimestres: CASA.trimestres_proj, rotulo: "casa" };
-  }
-  return { hist: E.decomposicao, proj: E.decomposicao_base, trimestres: E.trimestres_proj, rotulo: "base" };
-}
 
 function historia(alvo, d) {
   const box = $(alvo);
@@ -644,19 +810,18 @@ function historia(alvo, d) {
   box.hidden = !d;
   if (!d || !window.Chart) return;
   const id = `${alvo.slice(1)}-canvas`;
-  if (!box.dataset.ligado) {
-    box.dataset.ligado = "1";
+  {
     const sel = $("[data-dec-var]", box);
     sel.innerHTML = Object.entries(DEC_VARS).filter(([v]) => d.hist.variaveis.includes(v)).map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("");
-    sel.addEventListener("change", () => { prefs.decVar = sel.value; salvarPrefs(); graficosVisao(); graficosMontar(); });
+    sel.onchange = () => { prefs.decVar = sel.value; salvarPrefs(); pintarGraficos(); };
   }
   const sel = $("[data-dec-var]", box);
   if (!d.hist.variaveis.includes(prefs.decVar)) prefs.decVar = d.hist.variaveis[0];
   sel.value = prefs.decVar;
-  seletor($("[data-dec-modo]", box), [["contrib", "Contribuições"], ["tunes", `${d.rotulo === "base" ? "Casa" : d.rotulo[0].toUpperCase() + d.rotulo.slice(1)} − base`]], prefs.decModo,
-    (m) => { prefs.decModo = m; salvarPrefs(); graficosVisao(); graficosMontar(); });
+  seletor($("[data-dec-modo]", box), [["contrib", "Contribuições"], ["tunes", `${d.rotulo[0].toUpperCase() + d.rotulo.slice(1)} − base`]], prefs.decModo,
+    (m) => { prefs.decModo = m; salvarPrefs(); pintarGraficos(); });
   const v = prefs.decVar, grupos = d.hist.grupos, modo = d.rotulo === "base" ? "contrib" : prefs.decModo;
-  $$("[data-dec-modo] button", box).forEach((b) => { b.disabled = d.rotulo === "base" && b.dataset.v === "tunes"; });
+  $("[data-dec-modo]", box).hidden = d.rotulo === "base";
   let rotulos, valores, nh;
   if (modo === "tunes") {
     rotulos = d.trimestres; nh = 0;
@@ -698,82 +863,6 @@ function historia(alvo, d) {
   });
   if (modo === "tunes") charts[id].options.scales.x.ticks.callback = (_v, i) => qlab(rotulos[i]);
   charts[id].update("none");
-}
-
-// Blocos a jusante (blocos/): PIB nominal e desemprego, casa e base
-function tabelaJusante() {
-  const box = $("#jusante");
-  const jb = E.jusante_base, jc = CASA?.jusante;
-  box.hidden = !jb && !jc;
-  if (box.hidden) return;
-  const pn = porAno((jc || jb).pib_nominal), pnb = porAno(jb?.pib_nominal);
-  const tr = porAno((jc || jb).trabalho?.anual), trb = porAno(jb?.trabalho?.anual);
-  const anos = [...new Set([...Object.keys(pn), ...Object.keys(tr)].map(Number))].sort().slice(0, 4);
-  const cols = [["PIB nominal (R$ tri)", pn, pnb, "pib_nominal", 2, 1e-3], ["PIB nominal (%)", pn, pnb, "nominal", 1, 1], ["Deflator (%)", pn, pnb, "deflator", 1, 1],
-    ["Desemprego médio (%)", tr, trb, "media", 1, 1], ["Desemprego 4º tri (%)", tr, trb, "t4", 1, 1]];
-  const cel = (m, a, k, d, f) => (ok(m[a]?.[k]) ? fmt(m[a][k] * f, d) : "–");
-  $("#tabela-jusante").innerHTML = `<table><thead><tr><th>Ano</th>${cols.map((c) => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${
-    anos.map((a) => `<tr><td>${a}</td>${cols.map(([, m, mb, k, d, f]) => `<td>${cel(m, a, k, d, f)}${jc && jb ? `<span class="dif">base ${cel(mb, a, k, d, f)}</span>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-  const tabBloco = (alvo, chave, colsB) => {
-    const mc = porAno((jc || jb)?.[chave]?.anual), mb = porAno(jb?.[chave]?.anual);
-    const as = Object.keys(mc).map(Number).sort().slice(0, 4);
-    $(alvo).innerHTML = as.length ? `<table><thead><tr><th>Ano</th>${colsB.map((c) => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${
-      as.map((a) => `<tr><td>${a}</td>${colsB.map(([k]) => `<td>${cel(mc, a, k, k === "meta_gc" ? 2 : 1, 1)}${jc && jb ? `<span class="dif">base ${cel(mb, a, k, k === "meta_gc" ? 2 : 1, 1)}</span>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`
-      : "<p class='vazio'>Sem dados nesta vintage.</p>";
-  };
-  tabBloco("#tabela-grupos", "inflacao_grupos", [["alim", "Alimentação no domicílio"], ["ind", "Industriais"], ["serv", "Serviços"], ["adm", "Administrados"], ["livres", "Livres"]]);
-  tabBloco("#tabela-demanda", "demanda_oferta", [["consumo", "Consumo das famílias"], ["governo", "Consumo do governo"], ["fbcf", "Investimento"],
-    ["exportacoes", "Exportações"], ["importacoes", "Importações"], ["agro", "Agropecuária"], ["industria", "Indústria"], ["servicos", "Serviços"]]);
-  tabBloco("#tabela-fiscal", "contas_fiscais", [["primario", "Primário"], ["meta_gc", "Meta do governo central"], ["juros", "Juros nominais"],
-    ["nominal", "Resultado nominal"], ["divida", "Dívida bruta"], ["primario_rs", "Primário (R$ bi)"]]);
-  tabBloco("#tabela-externas", "contas_externas", [["bc", "Balança de bens"], ["tc", "Transações correntes"], ["idp", "Investimento direto"],
-    ["nfe", "Necessidade de financiamento"], ["tc_usd", "Transações correntes (US$ bi)"]]);
-  tabBloco("#tabela-juros", "juros_mercado", [["pre_1a", "Prefixado 1 ano"], ["pre_2a", "Prefixado 2 anos"], ["pre_5a", "Prefixado 5 anos"]]);
-  tabBloco("#tabela-energia", "energia", [["diesel", "Demanda de diesel"], ["otto", "Demanda do ciclo Otto"], ["carga", "Carga de energia"],
-    ["gasolina_ipca", "Gasolina no IPCA"], ["diesel_ipca", "Diesel no IPCA"]]);
-  // Cenários para clientes (blocos/cenarios.toml), só na casa congelada
-  const cen = CASA?.cenarios || {};
-  $("#cenarios-clientes").innerHTML = Object.values(cen).map((c) => `<div class="sat-sub">Cenário para clientes: ${esc(c.nome)} <span class="sutil">${esc(c.descricao)}</span></div>
-    <div class="rolagem"><table><thead><tr><th></th><th>Unidade</th>${c.anos.map((a) => `<th>${a}</th>`).join("")}</tr></thead><tbody>${
-      c.linhas.map((l) => `<tr><td>${esc(l.rotulo)}</td><td>${esc(l.unidade)}</td>${l.valores.map((v) => `<td>${ok(v) ? fmt(v, l.decimais) : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
-  const ins = E.jusante_insumos || {};
-  const spread = ins.pib_nominal ? `deflator = IPCA médio do ano + ${fmt(ins.pib_nominal.spread, 2)} p.p. (mediana ${ins.pib_nominal.janela.join("–")} da diferença entre deflator e IPCA médio), a partir do PIB nominal de ${ins.pib_nominal.ultimo_ano} (IBGE, via SGS)` : "";
-  const sat = ins.trabalho?.satelite && Object.keys(ins.trabalho.satelite).length
-    ? `satélite de trabalho (edição ${ins.trabalho.satelite_edicao}) em ${Object.keys(ins.trabalho.satelite).map(qlab).join(" e ")}, depois `
-    : "";
-  const okun = ins.trabalho ? `desemprego pelo ${sat}lei de Okun do modelo sobre o hiato ${jc ? "da casa" : "da base"}, a partir do último dado (${qlab(ins.trabalho.ultimo)}: ${fmt(ins.trabalho.unr.at(-1), 1)}%)` : "";
-  const grupos = ins.inflacao_grupos ? "grupos do IPCA pela divisão do núcleo e do não-núcleo do modelo, com as diferenças entre grupos voltando à média histórica" : "";
-  const demanda = ins.demanda_oferta ? `componentes do PIB por elasticidades ao PIB, ao câmbio real e ao hiato dos EUA (não somam o PIB)${ins.demanda_oferta.safra ? `, com a agropecuária de ${Object.keys(ins.demanda_oferta.safra.va).map(qlab).join(" e ")} pelo satélite de safra (edição ${ins.demanda_oferta.safra.edicao})` : ""}` : "";
-  const juros = ins.juros_mercado ? `prefixados = Selic média projetada no prazo + prêmio de prazo do satélite de curva (${ins.juros_mercado.mes}), voltando à média histórica` : "";
-  const externas = ins.contas_externas ? `contas externas com as razões ao PIB em dólares de ${qlab(ins.contas_externas.ultimo)} paradas, câmbio e PIB nominal da projeção` : "";
-  const fiscal = ins.contas_fiscais ? `primário e dívida do modelo; juros nominais = ${fmt(ins.contas_fiscais.k, 2)} × dívida média × Selic média (razão média ${ins.contas_fiscais.janela.map(qlab).join("–")})` : "";
-  const energia = ins.energia ? `demanda de diesel, ciclo Otto e carga de energia pelas elasticidades ao PIB${ins.energia.precos_edicao ? `, preços de combustíveis do satélite (IPCA de ${ins.energia.precos_edicao})` : ""}` : "";
-  $("#nota-jusante").textContent = `${jc ? "Projeção da casa, com a base do modelo abaixo." : "Base do modelo."} Blocos a jusante, que não voltam para o modelo: ${[spread, okun, grupos, demanda, fiscal, juros, externas, energia].filter(Boolean).join("; ")}.`;
-}
-
-function tabelaVisao() {
-  const anoMin = ultHist() - 1;
-  const mercado = prefs.def !== "modelo";
-  let h, nota;
-  if (prefs.tabela === "casa" && CASA) {
-    const comps = [{ rotulo: "base", linhas: anualBase(), tipo: "valor" }];
-    if (CASA_FOCUS && mercado) comps.push({ rotulo: "Focus", linhas: focusLinhas(CASA_FOCUS), tipo: "valor" });
-    h = tabelaAnual(linhasCasa(), { anoMin, comps });
-    nota = `Projeção da casa (rodada ${esc(CASA.rodada)}); abaixo, a base do modelo de hoje${CASA_FOCUS && mercado ? " e o Focus do congelamento" : ""}.`;
-  } else if (prefs.tabela === "dif" && CASA) {
-    const c = porAno(anualCasa());
-    const uh = ultHist();
-    const dif = anualBase().filter((l) => l.ano > uh && c[l.ano]).map((l) => Object.fromEntries([["ano", l.ano], ...cols().map(([k]) => [k, ok(l[k]) && ok(c[l.ano][k]) ? l[k] - c[l.ano][k] : null])]));
-    h = tabelaAnual(dif, { anoMin, modoDif: true });
-    nota = "Base do modelo de hoje menos a projeção da casa: positivo = a base está acima da casa.";
-  } else {
-    h = tabelaAnual(anualBase(), { anoMin, comps: CASA ? [{ rotulo: "vs casa", linhas: anualCasa(), tipo: "dif" }] : [] });
-    nota = "Cenário base do modelo, sem julgamento" + (CASA ? "; abaixo, a diferença para a casa." : ".");
-  }
-  $("#tabela-visao").innerHTML = h;
-  $("#nota-tabela-visao").innerHTML = nota + " IPCA: dezembro sobre dezembro (dessazonalizado). PIB: crescimento da média anual. " + (mercado
-    ? "Selic: meta no fim do ano; câmbio: média de dezembro (conceitos do Focus), estimados das médias trimestrais do modelo. Médias anuais para referência."
-    : "Selic e câmbio: média do 4º tri, como o modelo projeta. O Focus só aparece na definição do mercado.");
 }
 
 // ================================================================= montar
@@ -859,7 +948,6 @@ function recalcular({ salvar = true } = {}) {
 function renderMontar() {
   grade();
   listaTunes();
-  sugestoes();
   graficosMontar();
   tabelaMontar();
   barraEstado();
@@ -915,7 +1003,7 @@ function grade() {
     h += `<tr class="grupo"><td colspan="${qs.length + 1}">${esc(g)}</td></tr>`;
     for (const v of vs) {
       const [nome, unid] = CURTO[v] || [E.tunaveis[v].rotulo, ""];
-      h += `<tr><td class="rotulo" title="${esc(E.tunaveis[v].rotulo)} · choque: ${esc(NOME_CHOQUE[E.tunaveis[v].choque] || E.tunaveis[v].choque)}">${esc(nome)}<small>${esc(unid)}</small></td>`;
+      h += `<tr><td class="rotulo" title="${esc(E.tunaveis[v].rotulo)} · choque: ${esc(NOME_CHOQUE[E.tunaveis[v].choque] || E.tunaveis[v].choque)}">${esc(nome)}<small>${esc(unid)}</small>${botaoSug(v)}</td>`;
       qs.forEach((q, i) => {
         const t = acharTune(v, q);
         const sua = ultimo?.serie?.[v]?.[i];
@@ -926,7 +1014,7 @@ function grade() {
         const tit = `${nome} em ${qlab(q)} · base ${fmt(base, 2)}${t ? ` · tune ${fmt(val, dec(v))}` : ""}${efeito ? ` · sua versão ${fmt(sua, 2)}` : ""}`;
         h += `<td class="${cls}" data-v="${v}" data-q="${q}" tabindex="0" title="${esc(tit)}"><span>${fmt(val, 2)}</span></td>`;
       });
-      h += "</tr>";
+      h += "</tr>" + linhasSug(v);
     }
   }
   $("#grade").innerHTML = h + "</tbody>";
@@ -998,7 +1086,7 @@ function ligarMontar() {
       if (viz?.matches(".cel")) viz.focus();
     } else {
       let r = mov[0] > 0 ? tr.nextElementSibling : tr.previousElementSibling;
-      while (r && r.classList.contains("grupo")) r = mov[0] > 0 ? r.nextElementSibling : r.previousElementSibling;
+      while (r && /grupo|sugl/.test(r.className)) r = mov[0] > 0 ? r.nextElementSibling : r.previousElementSibling;
       r?.children[[...tr.children].indexOf(td)]?.focus();
     }
   });
@@ -1049,7 +1137,7 @@ function ligarMontar() {
 function listaTunes() {
   $("#n-tunes").textContent = tunes.length ? `· ${tunes.length}` : "";
   const box = $("#lista-tunes");
-  if (!tunes.length) { box.innerHTML = "<p class='vazio'>Sem tunes: sua versão é igual à base do modelo. Clique numa célula da grade ou aplique uma sugestão.</p>"; return; }
+  if (!tunes.length) { box.innerHTML = "<p class='vazio'>Sem tunes: sua versão é igual à base do modelo. Clique numa célula da grade ou abra as sugestões de uma variável.</p>"; return; }
   const qs = E.trimestres_proj;
   const ord = tunes.slice().sort((a, b) => qs.indexOf(a.trimestre) - qs.indexOf(b.trimestre) || a.var.localeCompare(b.var));
   box.innerHTML = `<table class="lista-tunes"><thead><tr><th>Trimestre</th><th>Variável</th><th>Tune</th><th>Base</th><th>Choque</th><th title="Antecipado: os agentes conhecem o tune desde o início da projeção (trajetória anunciada, reajuste contratado)">Antecipado</th><th style="text-align:left">Motivo</th><th></th></tr></thead><tbody>${
@@ -1073,59 +1161,87 @@ function listaTunes() {
   });
 }
 
-function sugestoes() {
+// Sugestões dos satélites, uma linha por fonte (satélite, modo e opção) sob a variável
+let SUG = null;
+const abertas = new Set();   // variáveis com as sugestões à mostra
+function listaSug() {
+  if (SUG) return SUG;
   const todas = [];
   for (const S of SATS) for (const [modo, ed] of Object.entries(S.ed)) {
     if (!ed?.sugestoes?.length) continue;
-    const grupo = (S.ficha?.nome || ed.nome || S.chave) + (modo === "condicionado" ? " · condicionado à casa" : "");
-    for (const t of ed.sugestoes) todas.push({ ...t, grupo: t.opcao ? `${grupo} · opção ${t.opcao}` : grupo, status: statusSat(ed), origem: { satelite: S.chave, edicao: ed.edicao ?? ed.origem ?? null, modo, ...(t.opcao ? { opcao: t.opcao } : {}) } });
+    const nome = S.ficha?.nome || ed.nome || S.chave, cond = modo === "condicionado" ? " · condicionado à casa" : "";
+    for (const t of ed.sugestoes) todas.push({ ...t, grupo: nome + cond + (t.opcao ? ` · opção ${t.opcao}` : ""), curto: nome.split(/[:(]/)[0].trim() + (cond ? " · condicionado" : "") + (t.opcao ? ` · ${t.opcao}` : ""), status: statusSat(ed),
+      origem: { satelite: S.chave, edicao: ed.edicao ?? ed.origem ?? null, modo, ...(t.opcao ? { opcao: t.opcao } : {}) } });
   }
-  const lista = todas.filter((t) => E.trimestres_proj.includes(t.trimestre) && E.tunaveis[t.var]);
-  const box = $("#sug");
-  if (!lista.length) { box.innerHTML = "<p class='vazio'>Sem sugestões dos satélites para os trimestres desta projeção.</p>"; return; }
-  const usado = (t) => { const x = acharTune(t.var, t.trimestre); return x && Math.abs(Number(x.valor) - t.valor) < 1e-6; };
-  const grupos = [...new Set(lista.map((t) => t.grupo))];
-  const abertos = new Set($$("details.grupo-sug[open]", box).map((d) => d.dataset.g));
-  const primeiraVez = !box.dataset.pronto;
-  let h = "<p class='nota' style='margin-top:0'>Nada entra sozinho: aplique o que fizer sentido. O tune guarda o satélite e a edição, para a avaliação ex post.</p>";
-  for (const g of grupos) {
-    const ls = lista.map((t, i) => [t, i]).filter(([t]) => t.grupo === g);
-    const ap = ls.filter(([t]) => usado(t)).length;
-    const aberto = primeiraVez ? ls.length <= 6 : abertos.has(g);
-    h += `<details class="grupo-sug" data-g="${esc(g)}" ${aberto ? "open" : ""}><summary><b>${esc(g)}</b> ${SELO_SAT[ls[0][0].status].replace("na avaliação", "")} <span class="sutil">${ls.length} sugest${ls.length === 1 ? "ão" : "ões"}${ap ? `, ${ap} aplicada${ap === 1 ? "" : "s"}` : ""}</span>
-      <span class="acoes"><button class="sec mini" data-g="${esc(g)}" ${ap === ls.length ? "disabled" : ""}>Aplicar todas</button></span></summary>
-      <div class="rolagem"><table><thead><tr><th>Tri</th><th>Variável</th><th>Sugerido</th><th>Banda 90%</th><th>Sua versão</th><th></th></tr></thead><tbody>${ls.map(([t, i]) => {
-        const q = E.trimestres_proj.indexOf(t.trimestre);
-        const atual = ultimo?.serie?.[t.var]?.[q];
-        const b = t.banda;
-        return `<tr><td>${qlab(t.trimestre)}</td><td title="${esc(t.detalhe || t.meses || "")}">${esc(rotulo(t.var))}</td><td><b>${fmt(t.valor, 2)}</b></td>
-          <td class="sutil">${b ? `${fmt(b[0], 1)} a ${fmt(b[1], 1)}` : "–"}</td>
-          <td class="sutil">${fmt(atual, 2)}<span class="dif">${ok(atual) ? sinal(t.valor - atual, 2) : ""}</span></td>
-          <td>${usado(t) ? "<span class='selo ok'>aplicado</span>" : `<button class="sec mini" data-i="${i}">Aplicar</button>`}</td></tr>`;
-      }).join("")}</tbody></table></div></details>`;
+  return (SUG = todas.filter((t) => E.trimestres_proj.includes(t.trimestre) && E.tunaveis[t.var]));
+}
+const sugUsada = (t) => { const x = acharTune(t.var, t.trimestre); return !!x && Math.abs(Number(x.valor) - t.valor) < 1e-6; };
+const aplicarSug = (t) => definirTune(t.var, t.trimestre, t.valor, `${t.fonte}${t.detalhe || t.meses ? ` (${t.detalhe || t.meses})` : ""}`, t.origem);
+
+// Aplica as sugestões da lista ou, se todas já estão aplicadas, retira esses tunes
+function alternarSug(ls, nome) {
+  guardar();
+  if (ls.every(sugUsada)) {
+    const fora = new Set(ls.map((t) => acharTune(t.var, t.trimestre)));
+    tunes = tunes.filter((t) => !fora.has(t));
+    recalcular();
+    toast(`${nome}: ${fora.size} tune${fora.size === 1 ? "" : "s"} retirado${fora.size === 1 ? "" : "s"}.`, { rotulo: "Desfazer", fn: desfazer });
+    return;
   }
-  box.innerHTML = h;
-  box.dataset.pronto = "1";
-  const aplicar = (t) => definirTune(t.var, t.trimestre, t.valor, `${t.fonte}${t.detalhe || t.meses ? ` (${t.detalhe || t.meses})` : ""}`, t.origem);
-  $$("button[data-i]", box).forEach((b) => b.addEventListener("click", () => {
-    guardar(); const m = aplicar(lista[Number(b.dataset.i)]); recalcular(); toast(m || "Sugestão aplicada.", { rotulo: "Desfazer", fn: desfazer });
-  }));
-  $$("button[data-g]", box).forEach((b) => b.addEventListener("click", (ev) => {
-    ev.preventDefault(); ev.stopPropagation();
-    guardar(); const ls = lista.filter((t) => t.grupo === b.dataset.g); ls.forEach(aplicar); recalcular();
-    toast(`${ls.length} sugestões aplicadas.`, { rotulo: "Desfazer", fn: desfazer });
-  }));
+  const msgs = ls.map(aplicarSug).filter(Boolean);
+  recalcular();
+  toast(`${nome}: ${ls.length} sugest${ls.length === 1 ? "ão aplicada" : "ões aplicadas"}.${msgs.length ? " " + [...new Set(msgs)].join(" ") : ""}`, { rotulo: "Desfazer", fn: desfazer });
+}
+
+const sugDaVar = (v) => listaSug().filter((t) => t.var === v);
+function botaoSug(v) {
+  const ls = sugDaVar(v);
+  if (!ls.length) return "";
+  const n = new Set(ls.map((t) => t.grupo)).size, ap = ls.filter(sugUsada).length;
+  return `<button type="button" class="sug-b${ap ? " usada" : ""}" data-sv="${v}" aria-expanded="${abertas.has(v)}" title="Sugestões dos satélites para ${esc(rotulo(v))}">${n} sugest${n === 1 ? "ão" : "ões"}${ap ? " ✓" : ""}</button>`;
+}
+function linhasSug(v) {
+  if (!abertas.has(v)) return "";
+  const todas = listaSug(), ls = sugDaVar(v);
+  return [...new Set(ls.map((t) => t.grupo))].map((g) => {
+    const da = ls.filter((t) => t.grupo === g), doGrupo = todas.filter((t) => t.grupo === g);
+    const porQ = Object.fromEntries(da.map((t) => [t.trimestre, t]));
+    const varias = new Set(doGrupo.map((t) => t.var)).size > 1;
+    const st = da[0].status, rotSt = { passa: "passa na avaliação", nao_passa: "não passa na avaliação", premissa: "premissa oficial" }[st];
+    return `<tr class="sugl"><td class="rotulo" title="${esc(g)} · ${rotSt}"><i class="ponto-av ${st}" role="img" aria-label="${rotSt}"></i>${esc(da[0].curto)}
+      <span class="acoes"><button type="button" class="sec" data-sl="${esc(g)}" data-de="${v}">${da.every(sugUsada) ? "Retirar" : "Aplicar"}</button>${varias ? `<button type="button" class="sec" data-sg="${esc(g)}">${doGrupo.every(sugUsada) ? "Retirar grupo" : `Grupo (${doGrupo.length})`}</button>` : ""}</span></td>${
+      E.trimestres_proj.map((q) => {
+        const t = porQ[q], ini = q.endsWith("Q1") ? " ano-ini" : "";
+        if (!t) return `<td class="cels${ini}"></td>`;
+        const b = t.banda, us = sugUsada(t);
+        const tit = `${g}: ${rotulo(v)} em ${qlab(q)}, ${fmt(t.valor, dec(v))}${b ? `, banda de 90% de ${fmt(b[0], 1)} a ${fmt(b[1], 1)}` : ""} · ${t.fonte || ""}${t.detalhe || t.meses ? ` (${t.detalhe || t.meses})` : ""}${us ? " · aplicada; clique para retirar" : " · clique para aplicar"}`;
+        return `<td class="cels${ini}"><button type="button" class="sv${us ? " usada" : ""}" data-si="${todas.indexOf(t)}" title="${esc(tit)}" aria-label="${esc(tit)}">${fmt(t.valor, 2)}${b ? `<small>${fmt(b[0], 1)} a ${fmt(b[1], 1)}</small>` : ""}</button></td>`;
+      }).join("")}</tr>`;
+  }).join("");
+}
+function ligarSugestoes() {
+  const chk = $("#todas-sug");
+  const vars = () => [...new Set(listaSug().map((t) => t.var))];
+  const marcar = () => { chk.checked = vars().length > 0 && vars().every((v) => abertas.has(v)); };
+  $("#grade").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.sv) { const v = b.dataset.sv; abertas.has(v) ? abertas.delete(v) : abertas.add(v); marcar(); grade(); $(`#grade [data-sv="${v}"]`)?.focus(); return; }
+    if (b.dataset.si) { const t = listaSug()[Number(b.dataset.si)]; alternarSug([t], `${rotulo(t.var)} em ${qlab(t.trimestre)}`); $(`#grade [data-si="${b.dataset.si}"]`)?.focus(); return; }
+    if (b.dataset.sl) alternarSug(sugDaVar(b.dataset.de).filter((t) => t.grupo === b.dataset.sl), rotulo(b.dataset.de));
+    else if (b.dataset.sg) alternarSug(listaSug().filter((t) => t.grupo === b.dataset.sg), b.dataset.sg);
+  });
+  chk.addEventListener("change", () => { abertas.clear(); if (chk.checked) vars().forEach((v) => abertas.add(v)); grade(); });
 }
 
 function graficosMontar() {
   if (!ultimo) return;
   const marcas = {};
   for (const t of tunes) (marcas[t.var] = marcas[t.var] || []).push(t.trimestre);
-  const extras = [];
-  if (CASA && prefs.casa) extras.push({ rotulo: "casa vigente", cor: "casa", serie: CASA.projecao, trimestres: CASA.trimestres_proj, fino: true });
-  extras.push({ rotulo: "sua versão", cor: "sua", serie: ultimo.serie, trimestres: E.trimestres_proj, marcas });
+  const linhas = [{ rotulo: "sua versão", cor: "sua", serie: ultimo.serie, trimestres: E.trimestres_proj, marcas }, linhaBase(E)];
+  if (CASA && prefs.casa) linhas.push({ rotulo: "casa vigente", cor: "casa", serie: CASA.projecao, trimestres: CASA.trimestres_proj, fino: true });
   const fx = ultimo.leque ? { bandas: ultimo.leque.bandas, trimestres: E.trimestres_proj, cor: "sua" } : null;
-  desenhar("#graf-montar", extras, fx);
+  desenhar("#graf-montar", { est: E, grafs: GRAFS, linhas, faixa: fx });
   historia("#hist-montar", ultimo.decomposicao ? { hist: E.decomposicao, proj: ultimo.decomposicao, trimestres: E.trimestres_proj, rotulo: "sua versão" } : null);
 }
 
@@ -1177,9 +1293,9 @@ function arquivoRodada() {
 // área de transferência e o endereço leva só o nome do arquivo
 const LIMITE_URL = 6000;
 
-function baixarArquivo(nome, texto) {
+function baixarArquivo(nome, texto, tipo = "application/json") {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([texto], { type: "application/json" }));
+  a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
   a.download = nome; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
@@ -1193,20 +1309,34 @@ function podeFechar() {
 }
 
 // ============================================================== satélites
+const temaDe = (S) => S.ficha?.tema || "Outros";
+const sugere = (S) => (S.ficha?.ponte?.variaveis || []).length > 0;   // sem variáveis na ponte = monitora ou alimenta blocos
+
 function satelites() {
-  const lista = $("#lista-satelites");
-  if (!SATS.length) { lista.innerHTML = "<div class='cartao'><p class='vazio'>Nenhum satélite publicou edição ainda.</p></div>"; return; }
-  if (!SATS.some((S) => S.chave === prefs.sat)) prefs.sat = SATS[0].chave;
-  const temas = [...new Set(SATS.map((S) => S.ficha?.tema || "Outros"))];
-  lista.innerHTML = temas.map((t) => `<div class="sat-sub" style="margin:4px 2px 2px">${esc(t)}</div>` + SATS.filter((S) => (S.ficha?.tema || "Outros") === t).map((S) => {
+  const box = $("#temas-sat");
+  if (!SATS.length) { box.innerHTML = ""; $("#grupos-sat").innerHTML = "<div class='cartao'><p class='vazio'>Nenhum satélite publicou edição ainda.</p></div>"; return; }
+  const ordem = INDICE.temas || [];
+  const temas = [...new Set(SATS.map(temaDe))].sort((a, b) => ((ordem.indexOf(a) + 1) || 99) - ((ordem.indexOf(b) + 1) || 99));
+  if (!temas.includes(prefs.tema)) prefs.tema = temas[0];
+  box.innerHTML = temas.map((t) => `<button type="button" role="tab" aria-selected="${t === prefs.tema}" tabindex="${t === prefs.tema ? 0 : -1}" data-t="${esc(t)}">${esc(t)} <span class="sutil">${SATS.filter((S) => temaDe(S) === t).length}</span></button>`).join("");
+  $$("button", box).forEach((b) => b.addEventListener("click", () => { prefs.tema = b.dataset.t; prefs.sat = null; salvarPrefs(); satelites(); $("#temas-sat [aria-selected=true]")?.focus(); }));
+  box.onkeydown = (ev) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(ev.key)) return;
+    ev.preventDefault();
+    const i = temas.indexOf(prefs.tema);
+    $$("button", box)[(i + (ev.key === "ArrowRight" ? 1 : -1) + temas.length) % temas.length].click();
+  };
+  const doTema = SATS.filter((S) => temaDe(S) === prefs.tema);
+  const cartao = (S) => {
     const ed = S.ed.independente || S.ed.condicionado;
-    return `<button type="button" class="rodada-card" data-s="${esc(S.chave)}"><div class="t">${esc(S.ficha?.nome || S.chave)}</div>
-      <div class="d">${SELO_SAT[statusSat(ed)]}${S.ed.condicionado ? " <span class='selo casa'>condicionado</span>" : ""}</div>
-      <div class="d">edição ${esc(ed?.edicao ?? ed?.origem ?? "–")} · ${dataBr(ed?.gerado_em, false)}</div></button>`;
-  }).join("")).join("");
-  $$(".rodada-card", lista).forEach((b) => b.addEventListener("click", () => {
-    prefs.sat = b.dataset.s; salvarPrefs(); abrirSatelite(true);
-  }));
+    return `<button type="button" class="rodada-card" data-s="${esc(S.chave)}"><span class="t">${esc(S.ficha?.nome || S.chave)}</span>
+      <span class="r">${esc(ed?.resumo?.[0] || S.ficha?.pergunta || "")}</span>
+      <span class="d">${SELO_SAT[statusSat(ed)]}${S.ed.condicionado ? " <span class='selo casa'>condicionado</span>" : ""} edição ${esc(ed?.edicao ?? ed?.origem ?? "–")} · ${dataBr(ed?.gerado_em, false)}</span></button>`;
+  };
+  const grupo = (titulo, ls) => (ls.length ? `<div class="sat-grupo"><div class="sat-sub">${titulo}</div><div class="sat-cartoes">${ls.map(cartao).join("")}</div></div>` : "");
+  $("#grupos-sat").innerHTML = grupo("Sugerem tunes ao QPM", doTema.filter(sugere)) + grupo("Monitoram ou alimentam as contas derivadas", doTema.filter((S) => !sugere(S)));
+  $$("#grupos-sat .rodada-card").forEach((b) => b.addEventListener("click", () => { prefs.sat = b.dataset.s; salvarPrefs(); abrirSatelite(true); }));
+  if (!doTema.some((S) => S.chave === prefs.sat)) prefs.sat = null;
   abrirSatelite(false);
 }
 
@@ -1252,7 +1382,7 @@ function graficoSat(g, id) {
 async function abrirSatelite(rolar) {
   const S = SATS.find((x) => x.chave === prefs.sat);
   const box = $("#detalhe-satelite");
-  $$("#lista-satelites .rodada-card").forEach((b) => b.setAttribute("aria-current", b.dataset.s === prefs.sat));
+  $$("#grupos-sat .rodada-card").forEach((b) => b.setAttribute("aria-current", b.dataset.s === prefs.sat));
   if (!S) { box.innerHTML = ""; return; }
   const modos = Object.keys(S.ed).filter((m) => S.ed[m]);
   const modo = modos.includes(prefs.satModo) ? prefs.satModo : modos[0];
@@ -1294,10 +1424,15 @@ async function abrirSatelite(rolar) {
   (ed.graficos || []).forEach((g, i) => graficoSat(g, `sat-${S.chave}-${i}`));
   if (modos.length > 1) seletor($("#sel-modo-sat"), modos.map((m) => [m, m === "independente" ? "Independente" : "Condicionado à casa"]), modo, (v) => { prefs.satModo = v; salvarPrefs(); abrirSatelite(false); });
   $$("[data-ir-sug]", box).forEach((a) => a.addEventListener("click", (ev) => {
-    ev.preventDefault(); history.replaceState(null, "", "#montar"); irPara("montar", false);
-    setTimeout(() => $("#sug").closest(".cartao").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    ev.preventDefault();
+    abertas.clear();
+    listaSug().filter((t) => t.origem.satelite === S.chave).forEach((t) => abertas.add(t.var));
+    grade();
+    history.replaceState(null, "", "#montar"); irPara("montar", false);
+    const alvo = $("#grade [data-sv][aria-expanded=true]")?.closest("tr") || $("#grade");
+    setTimeout(() => alvo.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
   }));
-  if (rolar && matchMedia("(max-width: 1080px)").matches) box.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (rolar) box.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // ================================================================ rodadas
@@ -1312,51 +1447,169 @@ function listaRodadas() {
   $$(".rodada-card", box).forEach((b) => b.addEventListener("click", () => abrirRodada(b.dataset.a, true)));
 }
 
+// Todas as variáveis do QPM, na ordem da tela da rodada; as que faltarem vão em "Outras"
+const GRUPOS_VAR = [
+  ["Inflação e expectativas", ["D4L_CPI", "D4L_CPIX", "DLA_CPI", "DLA_CPIX", "DLA_CPIN", "D4L_CPI_TAR", "D4L_CPI_META", "E12", "W_E12"]],
+  ["Juros e crédito", ["RS", "RR", "RR_BAR", "RR_GAP", "SPR", "SPR_GAP", "MCI", "PREM"]],
+  ["Atividade", ["D4L_GDP", "DLA_GDP", "L_GDP_GAP", "DLA_GDP_BAR"]],
+  ["Câmbio e petróleo", ["S", "L_Z", "L_Z_BAR", "L_Z_GAP", "L_POIL"]],
+  ["Fiscal", ["PRIM_T", "PRIM", "IMP", "DIV"]],
+  ["EUA", ["RS_RW", "DLA_CPI_RW", "L_GDP_RW_GAP"]],
+];
+const rotuloVar = (v, est = E) => est.rotulos?.[v] || E.rotulos?.[v] || rotulo(v);
+let RODADA = null;   // {arquivo, d, est, foc, aval, ant}
+
 async function abrirRodada(arquivo, rolar) {
   const box = $("#detalhe-rodada");
   box.dataset.aberta = arquivo;
-  $$(".rodada-card").forEach((b) => b.setAttribute("aria-current", b.dataset.a === arquivo));
+  $$("#lista-rodadas .rodada-card").forEach((b) => b.setAttribute("aria-current", b.dataset.a === arquivo));
   box.innerHTML = "<div class='cartao'><p class='vazio'>carregando…</p></div>";
   let d;
   try { d = await json(`data/rodadas/${arquivo}`); } catch (e) { box.innerHTML = `<div class='cartao'><p class='erros'>${esc(e.message)}</p></div>`; return; }
-  const info = (INDICE.rodadas || []).find((r) => r.arquivo === arquivo) || {};
-  const [foc, baseV, aval] = await Promise.all([
+  const rs = INDICE.rodadas || [], i = rs.findIndex((r) => r.arquivo === arquivo), info = rs[i] || {};
+  const [foc, est, aval, ant] = await Promise.all([
     info.focus ? json(`data/rodadas/${info.focus}`).catch(() => null) : null,
     json(`data/vintages/${d.base_vintage}.json`).catch(() => null),
     json(`data/avaliacoes/${arquivo.replace(".resultado.json", ".json")}`).catch(() => null),
+    i > 0 ? json(`data/rodadas/${rs[i - 1].arquivo}`).catch(() => null) : null,
   ]);
-  const anoMin = anoDe(d.ultimo_trimestre);
-  const comps = [...(foc && prefs.def !== "modelo" ? [{ rotulo: "Focus", linhas: focusLinhas(foc), tipo: "valor" }] : []), { rotulo: "base hoje", linhas: anualBase(), tipo: "valor" }];
-  const tunesH = d.tunes.map((t) => {
-    const i = d.trimestres_proj.indexOf(t.trimestre);
-    const b = baseV?.base?.[t.var]?.[i];
-    const ch = E.tunaveis[t.var]?.choque;
-    const z = ch && d.choques_usados?.[ch] ? d.choques_usados[ch][i] / E.desvios_choques[ch] : null;
-    return `<tr><td>${qlab(t.trimestre)}</td><td title="${esc(E.tunaveis[t.var]?.rotulo || t.var)}">${esc(rotulo(t.var))}</td><td><b>${fmt(Number(t.valor), dec(t.var))}</b></td>
+  const antEst = ant && !ant.anual_mercado ? await json(`data/vintages/${ant.base_vintage}.json`).catch(() => null) : est || E;
+  if (box.dataset.aberta !== arquivo) return;   // outra rodada foi aberta enquanto esta carregava
+  RODADA = { arquivo, info, d, est: est || E, foc, aval, ant, antEst: antEst || E, semBase: !est };
+  telaRodada();
+  if (rolar && matchMedia("(max-width: 1080px)").matches) box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Referência da comparação: trajetórias por trimestre, tabela anual e contas derivadas
+function refRodada() {
+  const { d, est, foc, ant, antEst, semBase } = RODADA;
+  const mapa = (serie, tri) => (v, q) => serie?.[v]?.[tri.indexOf(q)];
+  if (prefs.compRod === "base" && !semBase) return { rotulo: "base", valor: mapa(est.base, est.trimestres_proj), anual: anualBase(est), jus: est.jusante_base };
+  if (prefs.compRod === "hoje") return { rotulo: "hoje", valor: mapa(E.base, E.trimestres_proj), anual: anualBase(), jus: E.jusante_base };
+  if (prefs.compRod === "anterior" && ant) return { rotulo: "anterior", valor: mapa(ant.projecao, ant.trimestres_proj), anual: anualCasa(ant, antEst), jus: ant.jusante };
+  if (prefs.compRod === "focus" && foc) return { rotulo: "Focus", valor: () => null, anual: focusLinhas(foc), jus: null };
+  return null;
+}
+function gruposVar(d) {
+  const conhecidas = new Set(GRUPOS_VAR.flatMap(([, vs]) => vs));
+  const outras = Object.keys(d.projecao).filter((v) => !conhecidas.has(v));
+  return GRUPOS_VAR.map(([g, vs]) => [g, vs.filter((v) => d.projecao[v])]).concat(outras.length ? [["Outras", outras]] : []).filter(([, vs]) => vs.length);
+}
+
+// Trajetórias com o realizado do ano corrente, para as médias anuais
+function serieCompleta(v) {
+  const { d, est } = RODADA, h = est.hist[v] || [];
+  const n = est.trimestres_hist.filter((q) => q < d.trimestres_proj[0]).length;
+  return [est.trimestres_hist.slice(0, n).concat(d.trimestres_proj), h.slice(0, n).concat(d.projecao[v])];
+}
+function tabelaVars(ref) {
+  const { d, est } = RODADA, modo = prefs.periodoRod;
+  const dif = (x, y) => (ref && ok(x) && ok(y) ? (Math.abs(x - y) >= 0.005 ? `<span class="dif">${sinal(x - y, 2)}</span>` : `<span class="dif">0</span>`) : "");
+  let cab, linha;
+  if (modo === "tri") {
+    const tunado = new Set(d.tunes.map((t) => t.var + t.trimestre));
+    cab = d.trimestres_proj.map(qlab);
+    linha = (v) => d.trimestres_proj.map((q, i) => { const x = d.projecao[v][i], t = tunado.has(v + q); return `<td>${t ? `<span class="marca-tune" title="fixado por tune">${fmt(x, 2)}</span>` : fmt(x, 2)}${dif(x, ref?.valor(v, q))}</td>`; });
+  } else {
+    const anos = [...new Set(d.trimestres_proj.map(anoDe))];
+    cab = anos;
+    linha = (v) => {
+      const [tri, val] = serieCompleta(v), m = porAnoSerie(tri, val);
+      const r = ref ? porAnoSerie(tri, tri.map((q, i) => (q < d.trimestres_proj[0] ? val[i] : ref.valor(v, q)))) : {};
+      return anos.map((a) => `<td>${fmt(m[a]?.[modo], 2)}${dif(m[a]?.[modo], r[a]?.[modo])}</td>`);
+    };
+  }
+  return `<table class="tab-vars"><thead><tr><th>Variável</th>${cab.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${
+    gruposVar(d).map(([g, vs]) => `<tr class="grupo"><td colspan="${cab.length + 1}">${esc(g)}</td></tr>${vs.map((v) => `<tr><td>${esc(rotuloVar(v, est))}</td>${linha(v).join("")}</tr>`).join("")}`).join("")}</tbody></table>`;
+}
+
+function origemTune(t) {
+  const o = t.origem;
+  if (!o) return "<span class='sutil'>julgamento</span>";
+  const S = SATS.find((x) => x.chave === o.satelite);
+  return `${esc(S?.ficha?.nome || o.satelite)}<span class="dif">edição ${esc(o.edicao ?? "–")}${o.modo === "condicionado" ? " · condicionado" : ""}${o.opcao ? ` · ${esc(o.opcao)}` : ""}</span>`;
+}
+function tabelaTunes() {
+  const { d, est, semBase } = RODADA;
+  if (!d.tunes.length) return "<p class='vazio'>Sem tunes: a casa adotou a base do modelo.</p>";
+  return `<table><thead><tr><th>Tri</th><th>Variável</th><th>Tune</th><th>Base</th><th>Choque</th><th style="text-align:left">Origem</th><th style="text-align:left">Motivo</th></tr></thead><tbody>${d.tunes.map((t) => {
+    const i = d.trimestres_proj.indexOf(t.trimestre), b = semBase ? null : est.base?.[t.var]?.[i];
+    const ch = (est.tunaveis?.[t.var] || E.tunaveis[t.var])?.choque, dp = est.desvios_choques?.[ch] ?? E.desvios_choques[ch];
+    const z = ch && d.choques_usados?.[ch] && dp ? d.choques_usados[ch][i] / dp : null;
+    return `<tr><td>${qlab(t.trimestre)}</td><td title="${esc(rotuloVar(t.var, est))}">${esc(rotulo(t.var))}${t.antecipado ? "<span class='dif'>antecipado</span>" : ""}</td><td><b>${fmt(Number(t.valor), dec(t.var))}</b></td>
       <td class="sutil">${fmt(b, 2)}${ok(b) ? `<span class="dif">${sinal(Number(t.valor) - b, 2)}</span>` : ""}</td><td class="${Math.abs(z ?? 0) > 2 ? "alto" : ""}">${ok(z) ? sinal(z, 1) + " dp" : "–"}</td>
-      <td class="quebra" style="text-align:left">${esc(t.motivo)}</td></tr>`;
-  }).join("");
+      <td style="text-align:left">${origemTune(t)}</td><td class="quebra" style="text-align:left">${esc(t.motivo)}</td></tr>`;
+  }).join("")}</tbody></table>`;
+}
+
+function telaRodada() {
+  const box = $("#detalhe-rodada"), { arquivo, info, d, est, foc, aval, ant, semBase } = RODADA;
+  const comps = [["nada", "Só a rodada"], ...(semBase ? [] : [["base", "Base da rodada"]]), ["hoje", "Base de hoje"], ...(ant ? [["anterior", "Rodada anterior"]] : []), ...(foc ? [["focus", "Focus"]] : [])];
+  if (!comps.some(([c]) => c === prefs.compRod)) prefs.compRod = "nada";
+  const ref = refRodada();
+  const compA = ref ? [{ rotulo: ref.rotulo, linhas: ref.anual, tipo: "valor" }] : [];
+  const anoMin = anoDe(d.trimestres_proj[0]);
+  const jus = d.jusante ? jusanteHtml(d.jusante, ref?.jus, ref?.rotulo) : "";
+  const cen = cenariosHtml(d.cenarios, false);
+  const refTxt = { base: "a base do modelo na vintage da rodada", hoje: "a base do modelo com os dados de hoje", anterior: `a rodada anterior (${ant ? `${esc(ant.rodada)}, ${dataBr(ant.congelado_em, false)}` : ""})`, focus: "o Focus do dia do congelamento (só nas definições do mercado)" }[prefs.compRod];
   box.innerHTML = `<article class="cartao">
     <div class="sat-cab"><h3>Rodada ${esc(d.rodada)}</h3>${arquivo === INDICE.casa ? "<span class='selo casa'>vigente</span>" : ""}</div>
     <div class="sat-meta"><span>${esc(d.autor)}</span><span>congelada em ${dataBr(d.congelado_em)}</span><span>vintage <b>${esc(d.base_vintage)}</b></span><span>dados até ${qlab(d.ultimo_trimestre)}</span>${foc ? `<span>Focus de ${dataBr(foc.data, false)}</span>` : ""}</div>
     <div class="botoes" style="margin-top:0">
-      ${info.relatorio ? `<a class="botao" href="data/rodadas/${esc(info.relatorio)}" target="_blank" rel="noopener">Abrir o relatório</a>` : ""}
+      <button type="button" id="ver-na-casa">Ver gráficos</button>
+      ${info.relatorio ? `<a class="botao sec" href="data/rodadas/${esc(info.relatorio)}" target="_blank" rel="noopener">Relatório</a>` : ""}
+      <button type="button" class="sec" id="csv-rodada">Baixar CSV</button>
       <button type="button" class="sec" id="usar-rodada">Usar como ponto de partida</button>
     </div>
-    ${d.nota ? `<blockquote style="margin:14px 0 4px;padding:8px 12px;border-left:3px solid var(--casa);background:var(--cartao2);border-radius:0 6px 6px 0">${esc(d.nota).replace(/\n/g, "<br>")}</blockquote>` : ""}
-    <div class="sat-sub">Projeção anual</div>
-    <div class="rolagem">${tabelaAnual(anualCasa(d), { anoMin, comps })}</div>
-    <p class="nota">Abaixo de cada valor da casa: ${foc ? "o Focus do dia do congelamento e " : ""}a base do modelo com os dados de hoje.</p>
-    <div class="sat-sub">Tunes</div>
-    <div class="rolagem">${d.tunes.length ? `<table><thead><tr><th>Tri</th><th>Variável</th><th>Tune</th><th>Base</th><th>Choque</th><th style="text-align:left">Motivo</th></tr></thead><tbody>${tunesH}</tbody></table>` : "<p class='vazio'>Sem tunes: a casa adotou a base do modelo.</p>"}</div>
-    ${avaliacaoHtml(aval)}
-  </article>`;
+    ${d.nota ? `<blockquote class="nota-rodada">${esc(d.nota).replace(/\n/g, "<br>")}</blockquote>` : ""}
+    <div class="linha-controles" style="margin:14px 0 0"><div class="rolagem"><div class="seletor pequeno" id="sel-comp-rod" role="radiogroup" aria-label="Comparar com"></div></div></div>
+    <p class="nota">${refTxt ? `Abaixo de cada valor: ${refTxt}. Nas trajetórias, a diferença (rodada menos referência).` : "Escolha uma referência para ver as diferenças."}</p>
+  </article>
+  <article class="cartao"><h3>Projeção anual: definições do mercado</h3><div class="rolagem">${tabelaAnual(anualCasa(d, est), { anoMin, comps: compA, colunas: COLS_DEF.mercado, est })}</div>
+    <div class="sat-sub">Definições do modelo</div><div class="rolagem">${tabelaAnual(anualCasa(d, est), { anoMin, comps: prefs.compRod === "focus" ? [] : compA, colunas: COLS_DEF.modelo, est })}</div></article>
+  <article class="cartao"><div class="cabeca-cartao"><h3>Todas as variáveis do modelo</h3><div class="seletor pequeno" id="sel-periodo" role="radiogroup" aria-label="Período"></div></div>
+    <div class="rolagem">${tabelaVars(prefs.compRod === "focus" ? null : ref)}</div>
+    <p class="nota"><span class="marca-tune">Laranja</span> = fixado por tune. Nas colunas por ano, o realizado do ano corrente entra na média; sem os quatro trimestres, o ano fica sem média.</p></article>
+  <article class="cartao"><h3>Tunes <span class="sutil">· ${d.tunes.length}</span></h3><div class="rolagem">${tabelaTunes()}</div></article>
+  ${jus ? `<article class="cartao"><h3>Contas derivadas</h3>${jus}</article>` : ""}
+  ${cen ? `<article class="cartao"><h3>Cenários para clientes</h3>${cen}</article>` : ""}
+  <article class="cartao">${avaliacaoHtml(aval)}</article>`;
+  seletor($("#sel-comp-rod"), comps, prefs.compRod, (v) => { prefs.compRod = v; salvarPrefs(); telaRodada(); });
+  seletor($("#sel-periodo"), [["tri", "Trimestre"], ["t4", "4º trimestre"], ["media", "Média do ano"]], prefs.periodoRod, (v) => { prefs.periodoRod = v; salvarPrefs(); telaRodada(); });
   $("#usar-rodada").addEventListener("click", () => { carregarTunesDe(d, `rodada ${d.rodada}`); history.replaceState(null, "", "#montar"); irPara("montar"); });
-  if (rolar && matchMedia("(max-width: 1080px)").matches) box.scrollIntoView({ behavior: "smooth", block: "start" });
+  $("#ver-na-casa").addEventListener("click", () => { history.replaceState(null, "", "#visao"); abrirCasa(arquivo).then(() => irPara("visao")).catch((e) => toast(e.message)); });
+  $("#csv-rodada").addEventListener("click", () => baixarArquivo(arquivo.replace(".resultado.json", ".csv"), csvRodada(), "text/csv;charset=utf-8"));
+}
+
+// CSV longo com tudo o que o resultado congelado guarda (separador ; e vírgula decimal)
+function csvRodada() {
+  const { d, est, ant, semBase } = RODADA, L = [];
+  const num = (v) => (typeof v === "number" ? (Number.isFinite(v) ? String(v).replace(".", ",") : "") : v ?? "");
+  const cel = (v) => { const s = String(num(v)); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const add = (bloco, serie, rot, periodo, valor, base, anterior) => L.push([bloco, serie, rot, periodo, valor, base, anterior].map(cel).join(";"));
+  for (const [v, s] of Object.entries(d.projecao)) d.trimestres_proj.forEach((q, i) => add("projecao", v, rotuloVar(v, est), q, s[i],
+    semBase ? null : est.base?.[v]?.[est.trimestres_proj.indexOf(q)], ant?.projecao?.[v]?.[ant.trimestres_proj.indexOf(q)]));
+  // Blocos aninhados: o caminho vira o nome da série; ano ou trimestre viram o período
+  const plano = (bloco, x, serie, periodo) => {
+    if (x == null) return;
+    if (Array.isArray(x)) {
+      if (x.every((y) => y !== null && typeof y === "object")) x.forEach((y) => { const p = y.ano ?? y.trimestre; plano(bloco, y, serie, p ?? periodo); });
+      else x.forEach((y, i) => plano(bloco, y, serie, x.length === d.trimestres_proj.length ? d.trimestres_proj[i] : i + 1));
+    } else if (typeof x === "object") {
+      for (const [k, y] of Object.entries(x)) if (k !== "ano" && k !== "trimestre") plano(bloco, y, serie ? `${serie}.${k}` : k, periodo);
+    } else add(bloco, serie, "", periodo, x);
+  };
+  for (const [k, x] of Object.entries(d)) {
+    if (["projecao", "trimestres_proj", "tunes", "cenarios"].includes(k)) continue;
+    if (x !== null && typeof x === "object") plano(k, x, "", ""); else add("rodada", k, "", "", x);
+  }
+  for (const c of Object.values(d.cenarios || {})) for (const l of c.linhas) c.anos.forEach((a, i) => add("cenarios", `${c.nome}: ${l.rotulo}`, l.unidade, a, l.valores[i]));
+  for (const t of d.tunes) add("tunes", t.var, `${t.origem ? `${t.origem.satelite} ${t.origem.edicao ?? ""} ${t.origem.modo ?? ""} ${t.origem.opcao ?? ""}`.trim() : "julgamento"}${t.antecipado ? ", antecipado" : ""}: ${t.motivo || ""}`, t.trimestre, Number(t.valor));
+  return "\ufeffbloco;serie;rotulo;periodo;valor;base_da_rodada;rodada_anterior\n" + L.join("\n") + "\n";
 }
 
 function avaliacaoHtml(a) {
-  let h = `<div class="sat-sub">Avaliação ex post</div>`;
+  let h = `<h3>Avaliação ex post</h3>`;
   if (!a) return h + "<p class='vazio'>Avaliação indisponível.</p>";
   if (a.status === "aguardando") return h + `<p class='vazio'>Aguardando dados: o primeiro trimestre avaliável é ${qlab(a.proximo)}. A avaliação é refeita a cada vintage nova.</p>`;
   h += `<p class='nota' style='margin-top:0'>Com a vintage ${esc(a.vintage_avaliacao)}. Erro = realizado − casa, decomposto em julgamento (base − casa), revisão de dados e modelo e choques; as três parcelas somam o erro.</p>`;

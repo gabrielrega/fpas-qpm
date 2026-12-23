@@ -1,6 +1,6 @@
 chave = "cambio"
 nome = "Câmbio: global × doméstico"
-tema = "Setor externo e câmbio"
+tema = "Câmbio e externo"
 pergunta = "O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?"
 frequencia = "diária: edição nova a cada dia com dado novo"
 horizonte = "decomposição do histórico (trimestre corrente, 90 e 365 dias, ano); sugestões para o trimestre corrente e, por opção de projeção, para os oito trimestres seguintes"

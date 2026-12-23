@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.27.0 — 2026-12-23
+
+Fase 7B concluída: interface por telas (ADR 0064). O modelo e as projeções não mudam.
+
+- **Projeção da casa** é a tela inicial, só com a rodada congelada. A base e o Focus aparecem quando escolhidos; rodadas antigas abrem no mesmo formato.
+- **Modelo base**, aba nova: a vintage pura, atual ou antiga, com hiatos, tendências, equilíbrios, decomposição e o que mudou.
+- **Satélites por tema**, em sete sub-abas (`fpas.satelite.TEMAS`), separando os que sugerem tunes dos que monitoram. Endereço direto por `#sat-<chave>`.
+- **Sugestões na grade de tunes**, sob cada variável, por fonte e trimestre, com banda; aplica e retira por célula, linha ou grupo.
+- **Tela da rodada**: todas as variáveis por trimestre, 4º trimestre e média do ano; tunes com a origem; comparação com a base da rodada, a base de hoje, a rodada anterior e o Focus; CSV com tudo o que o resultado guarda.
+- Correção: nos gráficos da casa, a meta percebida, o núcleo e o juro neutro projetados vinham da base do modelo; agora são os da própria rodada.
+- `tests/test_interface.py`: estrutura das telas e médias por ano.
+
 ## 1.26.0 — 2026-12-23
 
 Fase 7A concluída: câmbio (ADRs 0059 a 0063). Cinco testes fora da amostra; nenhum muda as sugestões nem o modelo.
