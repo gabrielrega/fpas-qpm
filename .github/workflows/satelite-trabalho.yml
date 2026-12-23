@@ -30,7 +30,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Projeção e avaliação
-        run: python -m satelites.pib.rodar ${{ github.event_name == 'push' && '--forcar' || '' }}
+        run: python -m satelites.trabalho.rodar ${{ github.event_name == 'push' && '--forcar' || '' }}
       - name: Gravar edição
         run: |
           git config user.name "fpas-bot"
