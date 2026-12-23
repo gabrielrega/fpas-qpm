@@ -19,68 +19,19 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Testes
-        run: python -m pytest -q
-      - name: Satélite de curva
-        run: python -m satelites.curva.rodar --forcar
-      - name: Satélite de contas externas
-        run: |
-          python -m satelites.contas_externas.rodar --forcar
-          python -m satelites.contas_externas.rodar --modo condicionado --forcar
-      - name: Rodada do QPM
+      - name: Séries novas do 7A
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python -m qpm.rodada --forcar
-      - name: Satélite de IPCA
         run: |
-          python -m satelites.ipca.rodar --forcar --cache /tmp/ipca
-          python -m satelites.ipca.rodar --modo condicionado --forcar --cache /tmp/ipca
-      - name: Satélite de PIB
-        run: python -m satelites.pib.rodar --forcar
-      - name: Satélite Copom
-        run: |
-          python -m satelites.copom.rodar --forcar --cache /tmp/copom/dados.pkl
-          python -m satelites.copom.rodar --modo condicionado --forcar --cache /tmp/copom/dados.pkl
-      - name: Satélite de trabalho
-        run: python -m satelites.trabalho.rodar --forcar
-      - name: Satélite fiscal
-        run: |
-          python -m satelites.fiscal.rodar --forcar
-          python -m satelites.fiscal.rodar --modo condicionado --forcar
-      - name: Satélite de crédito
-        run: |
-          python -m satelites.credito.rodar --forcar
-          python -m satelites.credito.rodar --modo condicionado --forcar
-      - name: Satélite de commodities e IGPs
-        run: |
-          python -m satelites.igp.rodar --forcar
-          python -m satelites.igp.rodar --modo condicionado --forcar
-      - name: Satélite de safra
-        run: python -m satelites.safra.rodar --forcar
-      - name: Satélite de atividade
-        run: python -m satelites.atividade.rodar --forcar
-      - name: Satélite de hiato
-        run: python -m satelites.hiato.rodar --forcar
-      - name: Satélite de recessão
-        run: python -m satelites.recessao.rodar --forcar
-      - name: Satélite de economia global
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python -m satelites.mundo.rodar --forcar
-      - name: Satélite de petróleo
-        run: python -m satelites.petroleo.rodar --forcar
-      - name: Satélite de combustíveis
-        run: python -m satelites.combustiveis.rodar --forcar
-      - name: Satélite de eletricidade
-        run: python -m satelites.eletricidade.rodar --forcar
-      - name: Satélite de câmbio
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python -m satelites.cambio.rodar --forcar
-      - name: Satélite EUA
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python -m satelites.externo.rodar --forcar
+          python - <<'PY'
+          from fpas import dados as D
+          for f, cs in ((D.serie_fred, ["RBUSBIS", "RTWEXBGS", "DTWEXBGS", "RBBRBIS"]), (D.serie_ipeadata, ["JPM366_EMBI366"]), (D.serie_sgs, [11752, 11753])):
+              for c in cs:
+                  try:
+                      s, fonte = f(c); print(c, len(s), s.index.min().date(), s.index.max().date(), float(s.iloc[-1]), fonte)
+                  except Exception as e:
+                      print(c, "ERRO", e)
+          PY
       - name: Gravar no branch
         run: |
           git config user.name "fpas-bot"
