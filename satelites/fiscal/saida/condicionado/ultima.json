@@ -10,7 +10,7 @@
   "focus": "2026-12-18",
   "casa": "2026-12-gabriel-rega-202612171444.resultado.json"
  },
- "gerado_em": "2026-12-23T15:14:11+00:00",
+ "gerado_em": "2026-12-23T21:16:29+00:00",
  "resumo": [
   "Primário em 12 meses de −0,52% do PIB em 2026T3 (estrutural −0,36%; impulso de −0,30 p.p. em 4 trimestres)",
   "2026: primário central de −0,37% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,3%",
@@ -1158,11 +1158,11 @@
  "dados": {
   "ultimo_trimestre": "2026Q3",
   "elasticidade": {
-   "c": 0.4191238034958068,
-   "c_mqo": 0.4191238034958068,
-   "ep": 0.08746627873952623,
+   "c": 0.41912380349484474,
+   "c_mqo": 0.41912380349484474,
+   "ep": 0.08746627873948648,
    "n": 80,
-   "r2": 0.23708666132446432
+   "r2": 0.2370866613238254
   },
   "ajuste_divida": -0.6258626954746246,
   "lambda": 0.15,
