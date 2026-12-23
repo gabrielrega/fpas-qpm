@@ -1,15 +1,15 @@
 # Combustíveis no Brasil
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-17 13:45 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 15:15 UTC</span>
 
 > Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao gás de botijão no IPCA?
 
 ## Destaques
 
-- Gasolina: +1,0% em 2027
-- Óleo diesel: −7,6% em 2027
-- Gás de botijão: +0,5% em 2027
-- Contribuição dos meses projetados ao IPCA: +0,04 p.p. em 2026 e +0,03 p.p. em 2027
+- Gasolina: +0,9% em 2027
+- Óleo diesel: −7,9% em 2027
+- Gás de botijão: +0,4% em 2027
+- Contribuição dos meses projetados ao IPCA: +0,03 p.p. em 2026 e +0,03 p.p. em 2027
 
 ![Combustíveis no IPCA em 12 meses](grafico-1.png)
 
@@ -19,9 +19,9 @@
 
 | Item | Peso no IPCA (%) | Repasse em 4 meses | 2026 (%) | 2027 (%) |
 |---|---|---|---|---|
-| Gasolina | 5,11 | 0,15 | 5,14 | 0,96 |
-| Óleo diesel | 0,26 | 0,45 | 18,98 | -7,57 |
-| Gás de botijão | 1,25 | 0,07 | 4,10 | 0,52 |
+| Gasolina | 5,11 | 0,15 | 4,96 | 0,86 |
+| Óleo diesel | 0,26 | 0,45 | 18,47 | -7,93 |
+| Gás de botijão | 1,25 | 0,07 | 4,12 | 0,37 |
 
 *Dezembro sobre dezembro, com o realizado até 2026-11 e a projeção depois. Repasse: p.p. do item por 1% de Brent em reais, somado no mês e nos três anteriores, desde mai/2023. Brent pelo STEO de 03/12/2026; câmbio parado.*
 
@@ -29,10 +29,10 @@
 
 | Mês | Brent em reais (%) | Gasolina (%) | Óleo diesel (%) | Gás de botijão (%) | Contribuição ao IPCA (p.p.) |
 |---|---|---|---|---|---|
-| 2026-12 | 1,14 | 0,83 | 1,32 | -0,65 | 0,04 |
-| 2027-01 | -2,13 | 0,84 | -0,52 | 0,73 | 0,05 |
-| 2027-02 | -1,08 | -0,54 | -1,29 | -0,42 | -0,04 |
-| 2027-03 | -1,09 | 0,30 | -0,14 | 0,14 | 0,02 |
+| 2026-12 | -0,71 | 0,66 | 0,89 | -0,62 | 0,03 |
+| 2027-01 | -2,13 | 0,79 | -0,67 | 0,59 | 0,05 |
+| 2027-02 | -1,08 | -0,51 | -1,40 | -0,39 | -0,03 |
+| 2027-03 | -1,09 | 0,22 | -0,27 | 0,09 | 0,01 |
 | 2027-04 | -1,10 | 0,13 | -0,32 | 0,04 | 0,01 |
 | 2027-05 | -1,12 | 0,18 | -0,25 | 0,06 | 0,01 |
 | 2027-06 | -2,27 | 0,07 | -0,52 | 0,08 | 0,00 |
@@ -77,7 +77,7 @@ meses desde out/2016 (paridade de importação e regime atual), contra a média 
 - **IPCA 1419 v66**: IBGE SIDRA 1419
 - **IPCA 7060 v66**: IBGE SIDRA 7060
 - **Brent**: EIA, Brent spot (RBRTE), cópia local até 15/12/2026 (download falhou: `Import python-calamine` failed.  Use pip, conda, or your preferred package management tool to install the python-calamine package.)
-- **PTAX**: BCB SGS 1, cópia local até 16/12/2026 (download falhou: SGS 1: resposta inválida em todas as tentativas)
+- **PTAX**: BCB SGS 1, cópia local até 22/12/2026 (download falhou: SGS 1: resposta inválida em todas as tentativas)
 - **STEO**: EIA STEO, cópia local (download falhou: `Import openpyxl` failed.  Use pip, conda, or your preferred package management tool to install the openpyxl package.)
 
 ## Conjunto de informação
