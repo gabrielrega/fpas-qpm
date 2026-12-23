@@ -13,10 +13,10 @@
    "pmc": 1
   }
  },
- "gerado_em": "2026-12-17T13:34:08+00:00",
+ "gerado_em": "2026-12-23T15:14:27+00:00",
  "resumo": [
   "PIB do 2026T4: +0,17% contra o trimestre anterior (bridge v2), banda de 90% de -0,96 a 1,30",
-  "Equivale a 1,15% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 1,00% (sem ajuste)",
+  "Equivale a 1,15% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 0,99% (sem ajuste)",
   "Informação: 1 de 3 meses do trimestre",
   "Trimestre seguinte (2027T1): +0,31% (AR(1) a partir do nowcast)",
   "IMFNow: +0,57% no 2026T4"
@@ -408,9 +408,9 @@
   "modelo_preferido": "bridge v2",
   "nowcast_yoy_sa": 1.15,
   "focus": {
-   "data_boletim": "2026-12-11",
-   "mediana_yoy": 1.0,
-   "respondentes": 116
+   "data_boletim": "2026-12-18",
+   "mediana_yoy": 0.99,
+   "respondentes": 125
   },
   "indicadores_alvo_qoq": {
    "ibc": 0.12,
