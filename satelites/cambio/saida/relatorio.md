@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-23 22:15 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-23 22:35 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
