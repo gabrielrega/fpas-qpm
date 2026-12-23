@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.31.1 — 2026-12-23
+
+Coleta mais rápida quando um site não responde. O satélite de administrados chegou a levar 36 minutos no Actions por isso.
+
+- Falha de um arquivo da ANP vale para os dois produtos, com duas tentativas de 60 segundos em vez de quatro de 120.
+- Recusa do site (401, 403, 404 e 410) não é repetida: vai direto para a cópia local.
+- Tabelas encerradas do IPCA no SIDRA (2938 e 1419) são lidas da cópia.
+
 ## 1.31.0 — 2026-12-23
 
 Fase 7 concluída, com as fontes liberadas depois da 1.30.0. O modelo e a base não mudam.

@@ -12,6 +12,7 @@ import json
 import os
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -29,6 +30,10 @@ OLINDA = "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/
 
 LIMITE = 3
 """Tempo total de um download, em múltiplos do tempo máximo de espera por dados."""
+
+
+RECUSAS = (401, 403, 404, 410)
+"""Respostas em que insistir não adianta: o site recusou ou a página não existe."""
 
 
 def _corpo(r, limite):
@@ -54,6 +59,11 @@ def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
             req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return _corpo(r, LIMITE * timeout)
+        except urllib.error.HTTPError as e:
+            erro = e
+            if e.code in RECUSAS:
+                break
+            time.sleep(2 * (i + 1))
         except Exception as e:  # noqa: BLE001
             erro = e
             time.sleep(2 * (i + 1))
@@ -355,8 +365,15 @@ def sidra(tabela, variavel, classificacao=None, categorias=None, periodos="all",
                          "valor": pd.to_numeric([l["V"] for l in linhas], errors="coerce")})
 
 
+ENCERRADAS = (2938, 1419)
+"""Tabelas do SIDRA que não mudam mais (estruturas antigas do IPCA): baixadas uma vez só."""
+
+
 def tabela_sidra(nome, tabela, variavel, classificacao=None, categorias=None, periodos="all"):
     """Tabela do SIDRA com cópia local em ``dados/cache/sidra_<nome>.csv``.
+
+    As tabelas de `ENCERRADAS` só são baixadas se não houver cópia: se os
+    itens pedidos mudarem, use outro `nome`.
 
     Parameters
     ----------
@@ -374,6 +391,8 @@ def tabela_sidra(nome, tabela, variavel, classificacao=None, categorias=None, pe
     """
     arq = CACHE / f"sidra_{nome}.csv"
     desc = f"IBGE SIDRA {tabela}"
+    if tabela in ENCERRADAS and arq.exists():
+        return pd.read_csv(arq, dtype={"periodo": str}), f"{desc} (tabela encerrada)"
     try:
         t = sidra(tabela, variavel, classificacao, categorias, periodos)
         if t.empty:

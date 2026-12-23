@@ -9,7 +9,13 @@ from fpas import dados
 
 
 class _Servidor(http.server.BaseHTTPRequestHandler):
+    pedidos = []
+
     def do_GET(self):  # noqa: N802
+        self.pedidos.append(self.path)
+        if self.path == "/recusa":
+            self.send_error(403)
+            return
         self.send_response(200)
         self.send_header("Content-Length", "200000" if self.path != "/ok" else "150000")
         self.end_headers()
@@ -53,3 +59,22 @@ def test_servidor_lento_nao_prende(url):
 def test_resposta_incompleta(url):
     with pytest.raises(RuntimeError, match="incompleto"):
         dados.baixar(url + "/curto", tentativas=1, timeout=5)
+
+
+def test_recusa_nao_e_repetida(url):
+    _Servidor.pedidos.clear()
+    with pytest.raises(RuntimeError, match="403"):
+        dados.baixar(url + "/recusa", tentativas=4, timeout=5)
+    assert _Servidor.pedidos == ["/recusa"]
+
+
+def test_falha_da_anp_vale_para_os_dois_produtos(monkeypatch):
+    from satelites.combustiveis import combustiveis_modelo as cm
+    n = []
+
+    def falha(url, **k):
+        n.append(url)
+        raise RuntimeError("sem rota")
+    monkeypatch.setattr(cm.fdados, "baixar", falha)
+    d = cm.coleta_anp()
+    assert len(n) == 2 and all("cópia local" in f for f in d["fontes"].values())
