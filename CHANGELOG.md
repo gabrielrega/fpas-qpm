@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.25.2 — 2026-12-23
+
+- **Documentação:** mapa de dependências entre satélites e QPM (`docs/referencia/mapa-de-dependencias.md`): insumos da rodada, tunes, variáveis da casa lidas no modo condicionado, ligações de código e calibração, e ciclos possíveis (IPCA, Copom, crédito e fiscal, sempre pela casa). O modelo não muda.
+
 ## 1.25.1 — 2026-12-23
 
 - **Correção na automação:** rodada, satélites e congelamento fazem checkout da ponta do branch, e não do commit do disparo. Quando dois gatilhos vinham juntos (satélite e agenda), a segunda execução não via a vintage da primeira, gravava outra com o mesmo nome e o push falhava por conflito. O modelo não muda.

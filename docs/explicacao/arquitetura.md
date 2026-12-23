@@ -27,6 +27,8 @@ flowchart LR
 5. **Blocos a jusante.** Contas derivadas da projeção (por ora, as definições do Focus: meta Selic no fim do ano e câmbio de dezembro) rodam na rodada e no congelamento, sem voltar para o modelo ([ADR 0022](../adr/0022-blocos-a-jusante.md)).
 6. **Avaliação ex post.** A cada vintage nova, cada projeção da casa é comparada com o realizado, com o erro decomposto em julgamento, revisão de dados e modelo ([ADR 0017](../adr/0017-avaliacao-ex-post-em-tres-parcelas.md)). As sugestões de satélite aplicadas são comparadas com a base do modelo nos mesmos trimestres.
 
+Quem alimenta quem, variável por variável, e onde pode haver ciclo: [mapa de dependências](../referencia/mapa-de-dependencias.md).
+
 ## Por que assim
 
 - **Registro.** Vintages e rodadas nunca são editadas. Sem isso não há como separar, depois, o que foi erro do modelo, do analista ou dos dados.
