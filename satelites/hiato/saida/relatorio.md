@@ -1,6 +1,6 @@
 # Conjunto de estimativas do hiato
 
-<span class='sub'>Edição 2026-12-23-2 · independente · vintage 2026-12-23-2 · gerada em 2026-12-23 11:45 UTC</span>
+<span class='sub'>Edição 2026-12-23-2 · independente · vintage 2026-12-23-2 · gerada em 2026-12-23 15:14 UTC</span>
 
 > O hiato do filtro do QPM está coerente com outras medidas?
 
