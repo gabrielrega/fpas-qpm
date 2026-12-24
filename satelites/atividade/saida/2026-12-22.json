@@ -12,7 +12,7 @@
   "emplacamentos": "2026-11",
   "carga": "2026-12-20"
  },
- "gerado_em": "2026-12-23T22:34:08+00:00",
+ "gerado_em": "2026-12-24T00:51:12+00:00",
  "resumo": [
   "IBC-Br de 2026-11: +0,5% sobre o ano anterior (veículos e emplacamentos)",
   "IBC-Br do 2026Q4: −0,1% sobre o mesmo trimestre do ano anterior",
@@ -678,5 +678,6 @@
    "2026-10": 80.0,
    "2026-11": 100.0
   }
- }
+ },
+ "relatorio": "0ff471064e7d"
 }
