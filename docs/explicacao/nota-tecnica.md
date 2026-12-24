@@ -286,7 +286,7 @@ A equação de medida é \(y_t = H x_t + u_t\), com \(H\) selecionando as observ
 
 ### Borda irregular
 
-O histórico termina no último trimestre com PIB, \(T\). Os trimestres seguintes entram no filtro com o que já saiu deles ([ADR 0043](../adr/0043-borda-irregular.md)): toda observável com o trimestre fechado, como no histórico, e, com o trimestre incompleto, só Selic, câmbio nominal, Focus 12 meses, meta percebida e Brent ([ADR 0077](../adr/0077-brent-na-borda.md)), pela média do que já saiu. O PIB e os meses avulsos do IPCA ficam com os satélites. Os \(k\) trimestres da borda continuam sendo os primeiros da projeção; a base passa por eles com os choques implícitos no estado suavizado,
+O histórico termina no último trimestre com PIB, \(T\). Os trimestres seguintes entram no filtro com o que já saiu deles ([ADR 0043](../adr/0043-borda-irregular.md)): toda observável com o trimestre fechado, como no histórico, e, com o trimestre incompleto, só Selic, câmbio nominal, Focus 12 meses, meta percebida e Brent ([ADR 0077](../adr/0077-brent-na-borda.md)), pela média do que já saiu; no câmbio, os dias que faltam no trimestre repetem a última PTAX ([ADR 0080](../adr/0080-ptax-do-mes-em-curso.md)). O PIB e os meses avulsos do IPCA ficam com os satélites. Os \(k\) trimestres da borda continuam sendo os primeiros da projeção; a base passa por eles com os choques implícitos no estado suavizado,
 
 $$
 \hat\varepsilon_{T+p} = \arg\min_{\varepsilon}\big\lVert \hat x_{T+p} - c - P\,\hat x_{T+p-1} - Q\,\varepsilon \big\rVert, \qquad p = 1, \dots, k,
@@ -419,7 +419,7 @@ Desde a 1.25.0 ([ADR 0058](../adr/0058-energia-a-jusante.md)), a demanda de dies
 
 A tabela anual da interface, do relatório e do congelamento usa as mesmas convenções em Python (`qpm.rodada.tabela_anual`) e no navegador (`site/motor.js`):
 
-- **PIB**: crescimento da média anual do nível, reconstruído das taxas trimestrais;
+- **PIB**: crescimento da média anual sem ajuste sazonal, como no IBGE ([ADR 0081](../adr/0081-pib-anual-na-definicao-do-ibge.md)). Com \(N_t\) o índice sem ajuste e \(Y_t\) o nível dessazonalizado, os trimestres por sair são \(N_t = N_{t-4}\,(Y_t / Y_{t-4})\,e^{\lambda b_t / 100}\), com \(b_t = 1\) no 1º trimestre de ano bissexto, \(-1\) no do ano seguinte e 0 no resto, e \(\lambda \approx 1\) estimado desde 1999;
 - **IPCA**: dezembro sobre dezembro, dessazonalizado. Como o IPCA tri anualizado é a soma das variações mensais, a variação em 4 trimestres do 4º tri soma os 12 meses do ano;
 - **Selic e câmbio**: média do 4º trimestre. O bloco a jusante `blocos.mercado` converte para as definições do Focus (meta no fim do ano e média de dezembro);
 - **Hiato**: média do ano.

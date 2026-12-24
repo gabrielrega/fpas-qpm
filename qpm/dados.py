@@ -383,6 +383,14 @@ def baixar():
         except Exception as e:  # noqa: BLE001
             meta["fontes"][nome] = f"BCB SGS {cod} indisponível: {e}"
     try:
+        t, meta["fontes"]["pib_volume"] = tabela_sidra("pib_volume", 1620, 583, 11255, [90707])
+        t = t.dropna(subset=["valor"])
+        p = t["periodo"].astype(str)
+        bruto["pib_volume"] = pd.Series(t["valor"].astype(float).to_numpy(),
+                                        index=pd.PeriodIndex(p.str[:4] + "Q" + p.str[-1], freq="Q"))
+    except Exception as e:  # noqa: BLE001
+        meta["fontes"]["pib_volume"] = f"IBGE SIDRA 1620 indisponível: {e}"
+    try:
         t, meta["fontes"]["pib_ano"] = tabela_sidra("pib_ano", 5932, 6563, 11255, [90707])
         t = t[t["periodo"].astype(str).str.endswith("04")].dropna(subset=["valor"])
         bruto["pib_ano"] = pd.Series(t["valor"].astype(float).to_numpy(), index=t["periodo"].astype(str).str[:4].astype(int))
@@ -544,8 +552,43 @@ def montar(bruto, fim=None):
 OBS_PARCIAIS = ["RS", "L_S", "E12", "D4L_CPI_TAR", "L_POIL"]
 """Observáveis que entram no filtro mesmo com o trimestre incompleto (borda
 irregular): Selic, câmbio nominal, as duas expectativas do Focus e o Brent, pela
-média dos meses (ou dias) já divulgados. As demais só entram com o trimestre
-fechado (ADR 0043; Brent, ADR 0077)."""
+média dos meses (ou dias) já divulgados; no câmbio, os dias que faltam repetem a
+última cotação (ADR 0080). As demais só entram com o trimestre fechado (ADR 0043;
+Brent, ADR 0077)."""
+
+
+def ptax_mensal(bruto):
+    """PTAX média mensal, com o trimestre em curso completado (ADR 0080).
+
+    Os dias que faltam até o fim do trimestre repetem a última cotação: de 2004
+    a 2026, o erro da média do trimestre caiu de 2,9% para 1,6% no segundo mês e
+    de 1,6% para 0,5% no terceiro (`analises.teste_pib_anual_ptax`).
+
+    Parameters
+    ----------
+    bruto : dict
+        Saída de `baixar`: ``ptax`` (média mensal, R$/US$) e, se houver,
+        ``ptax_dia`` (diária). Não é alterado.
+
+    Returns
+    -------
+    serie : pandas.Series
+        Média mensal, R$/US$. Sem PTAX diária mais nova que a mensal, só os
+        meses fechados.
+    ate : pandas.Timestamp or None
+        Data da última cotação, se houver mês completado.
+    """
+    s, dia = bruto["ptax"].dropna(), bruto.get("ptax_dia")
+    if dia is None or not len(dia.dropna()):
+        return s, None
+    dia = dia.dropna()
+    ate = dia.index[-1]
+    novo = dia[dia.index >= s.index[-1] + pd.offsets.MonthBegin(1)]
+    if not len(novo):
+        return s, None
+    falta = pd.bdate_range(ate + pd.Timedelta(days=1), ate.to_period("Q").end_time.normalize())
+    novo = pd.concat([novo, pd.Series(float(dia.iloc[-1]), index=falta)])
+    return pd.concat([s, novo.resample("MS").mean().dropna()]), (ate if len(falta) else None)
 
 
 def borda(bruto, ultimo):
@@ -582,6 +625,8 @@ def borda(bruto, ultimo):
         (``"selic"``, ``"ptax"``, ``"focus12"``, ``"brent"``, ``"focus_anual"``, em
         ``"MM/AAAA"``; o último mês pode estar em curso) e a lista
         ``"completos"`` das demais observáveis com o trimestre fechado.
+        ``"ptax_ate"`` traz a data da última cotação quando o câmbio do
+        trimestre foi completado com ela (`ptax_mensal`).
     """
     def taxa(x):
         return 100 * np.log1p(x / 100)
@@ -596,6 +641,9 @@ def borda(bruto, ultimo):
     if "brent" in bruto:
         # médias mensais, como em `montar`; o mês em curso entra com os dias que já saíram
         mensais["brent"] = bruto["brent"].dropna().resample("MS").mean().dropna()
+    ptax_ate = None
+    if "ptax" in mensais:
+        mensais["ptax"], ptax_ate = ptax_mensal(bruto)
     fim = pd.Period(max(datas), freq="Q")
     if fim <= ultimo:
         return pd.DataFrame(columns=cols, dtype=float), {}
@@ -624,7 +672,10 @@ def borda(bruto, ultimo):
         for t in obs.index:
             if t in media.index:
                 obs.loc[t, col] = f(media[t])
-                meses[str(t)][nome] = [d.strftime("%m/%Y") for d in s.index if d.to_period("Q") == t]
+                meses[str(t)][nome] = [d.strftime("%m/%Y") for d in s.index if d.to_period("Q") == t
+                                       and not (nome == "ptax" and ptax_ate is not None and d > ptax_ate)]
+                if nome == "ptax" and ptax_ate is not None and ptax_ate.to_period("Q") == t:
+                    meses[str(t)]["ptax_ate"] = f"{ptax_ate:%Y-%m-%d}"
     if "focus_anual" in bruto:
         fa = bruto["focus_anual"]
         for t in obs.index:
@@ -700,13 +751,15 @@ def parcial(bruto, ultimo):
     for nome, rot, como in [("selic", "Selic (% a.a.)", "media"),
                             ("ptax", "Câmbio R$/US$", "media"),
                             ("ipca", "IPCA no mês (%)", "lista")]:
-        s = bruto[nome]
+        s, ate = ptax_mensal(bruto) if nome == "ptax" else (bruto[nome], None)
         s = s[s.index.to_period("Q") >= alvo]
         if s.empty:
             continue
-        meses = [d.strftime("%m/%Y") for d in s.index]
+        meses = [d.strftime("%m/%Y") for d in s.index if ate is None or d <= ate]
         if como == "media":
             out["series"][nome] = {"rotulo": rot, "valor": round(float(s.mean()), 4), "meses": meses}
+            if ate is not None:
+                out["series"][nome]["ate"] = f"{ate:%Y-%m-%d}"
         else:
             out["series"][nome] = {"rotulo": rot, "valores": [round(float(v), 2) for v in s], "meses": meses}
     return out
@@ -768,3 +821,33 @@ def mercado_conhecido(bruto, desde=2019) -> dict:
     out["ipca_ano"] = {"ano": ano, "acumulado": round(acum(ipca[ipca.index.year == ano]), 2), "ultimo": f"{ano}-{mes:02d}",
                        "faltam": 12 - mes, "media": round(float(np.mean(resto)), 2), "dp": round(float(np.std(resto, ddof=1)), 2)}
     return out
+
+
+def pib_ibge(bruto, ultimo) -> dict | None:
+    """O que a tabela anual precisa para dar o PIB na definição do IBGE (ADR 0081).
+
+    Parameters
+    ----------
+    bruto : dict
+        Saída de `baixar`: ``pib_volume`` (índice trimestral sem ajuste sazonal)
+        e ``pib_dessaz``.
+    ultimo : pandas.Period
+        Último trimestre da base.
+
+    Returns
+    -------
+    dict or None
+        ``nsa``: trimestre (``"2026Q3"``) → índice sem ajuste, até `ultimo`;
+        ``bissexto``: efeito do dia a mais no 1º trimestre, em 100·log
+        (mínimos quadrados, desde 1999, da diferença entre as variações em 4
+        trimestres sem e com ajuste). ``None`` sem a série.
+    """
+    if "pib_volume" not in bruto:
+        return None
+    n = bruto["pib_volume"]
+    n = n[n.index <= ultimo]
+    s = _periodos(bruto["pib_dessaz"])
+    d = 100 * (np.log(n).diff(4) - np.log(s).diff(4)).dropna()["1999Q1":]
+    b = np.array([(t.quarter == 1) * (float(t.year % 4 == 0) - float(t.year % 4 == 1)) for t in d.index])
+    return {"nsa": {str(t): round(float(v), 2) for t, v in n[n.index >= pd.Period(INICIO)].items()},
+            "bissexto": round(float((d.to_numpy() * b).sum() / (b ** 2).sum()), 4)}
