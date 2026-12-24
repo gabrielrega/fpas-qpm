@@ -32,6 +32,9 @@ ARQUIVOS_MODELO = ["qpm/modelo.py", "qpm/motor.py", "qpm/leque.py", "qpm/decompo
                    "blocos/inflacao_grupos.py", "blocos/demanda_oferta.py", "blocos/contas_fiscais.py", "blocos/juros_mercado.py", "blocos/contas_externas.py", "blocos/energia.py"]
 """Arquivos cujo código (sem documentação) entra na assinatura da vintage."""
 
+CONTAS_DA_RODADA = ("HORIZONTE", "filtrar", "estimar", "tabela_anual", "series_exibidas", "montar_estado")
+"""Partes deste módulo que fazem a projeção e também entram na assinatura; o resto só baixa, compara e grava."""
+
 MOSTRAR = list(M.ROTULOS)
 
 
@@ -207,8 +210,8 @@ def series_exibidas(m, X, extra_s=None):
     for v in MOSTRAR:
         if v not in m.variaveis:
             continue
-        out[v] = _r(motor.exibir(v, X[:, m.idx(v)]))
-    out["S"] = _r(motor.exibir("S", X[:, m.idx("L_S")]))
+        out[v] = _r(motor.exibir(v, X[:, m.idx(v)], m))
+    out["S"] = _r(motor.exibir("S", X[:, m.idx("L_S")], m))
     if extra_s is not None:
         out["S"] = _r(extra_s)
     return out
@@ -372,7 +375,7 @@ def mudancas(novo, velho):
     return out
 
 
-def codigo_sem_documentacao(caminho: Path) -> str:
+def codigo_sem_documentacao(caminho: Path, nomes=None) -> str:
     """Código de um módulo sem docstrings nem comentários.
 
     Usado na assinatura da vintage: mudar só a documentação de
@@ -382,6 +385,8 @@ def codigo_sem_documentacao(caminho: Path) -> str:
     ----------
     caminho : pathlib.Path
         Arquivo Python.
+    nomes : sequence of str, optional
+        Só estas funções e constantes do módulo. Padrão: o módulo inteiro.
 
     Returns
     -------
@@ -391,6 +396,11 @@ def codigo_sem_documentacao(caminho: Path) -> str:
         atributo).
     """
     arv = ast.parse(caminho.read_text())
+    if nomes is not None:
+        def nome(no):
+            return no.targets[0].id if isinstance(no, ast.Assign) and isinstance(no.targets[0], ast.Name) else getattr(no, "name", None)
+        partes = {nome(no): no for no in arv.body}
+        arv.body = [partes[n] for n in nomes]
     for no in ast.walk(arv):
         corpo = getattr(no, "body", None)
         if isinstance(corpo, list):
@@ -398,6 +408,24 @@ def codigo_sem_documentacao(caminho: Path) -> str:
                                               and isinstance(c.value.value, str))]
             no.body = corpo or [ast.Pass()]
     return ast.unparse(arv)
+
+
+def codigo_do_modelo(raiz=None) -> str:
+    """Código que faz a projeção, sem documentação.
+
+    Parameters
+    ----------
+    raiz : pathlib.Path, optional
+        Raiz do repositório (padrão: a deste pacote).
+
+    Returns
+    -------
+    str
+        `ARQUIVOS_MODELO` inteiros e `CONTAS_DA_RODADA` deste módulo.
+    """
+    raiz = raiz or RAIZ
+    return ("".join(codigo_sem_documentacao(raiz / f) for f in ARQUIVOS_MODELO)
+            + codigo_sem_documentacao(raiz / "qpm" / "rodada.py", CONTAS_DA_RODADA))
 
 
 SATELITES_DA_RODADA = ["trabalho", "curva", "contas_externas", "safra", "combustiveis"]
@@ -431,8 +459,7 @@ def partes_da_assinatura(csv: str, borda_csv: str = "", raiz=None) -> dict:
     for nome in SATELITES_DA_RODADA:
         f = raiz / "satelites" / nome / "saida" / "ultima.json"
         sat += nome + ":" + (hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else "-") + ";"
-    codigo = "".join(codigo_sem_documentacao(raiz / f) for f in ARQUIVOS_MODELO)
-    return {"dados": h(csv + borda_csv), "satelites": h(sat), "codigo": h(codigo)}
+    return {"dados": h(csv + borda_csv), "satelites": h(sat), "codigo": h(codigo_do_modelo(raiz))}
 
 
 def motivo(partes: dict, anteriores: dict | None, forcada: bool = False) -> list:
@@ -483,10 +510,9 @@ def assinatura(csv: str, borda_csv: str = "", satelites: str = "") -> str:
     -------
     str
         Primeiros 16 caracteres do SHA-256 da base, da borda, dos satélites e
-        do código, sem documentação, de `ARQUIVOS_MODELO`.
+        do código, sem documentação (`codigo_do_modelo`).
     """
-    codigo = "".join(codigo_sem_documentacao(RAIZ / f) for f in ARQUIVOS_MODELO)
-    return hashlib.sha256((csv + borda_csv + codigo + satelites).encode()).hexdigest()[:16]
+    return hashlib.sha256((csv + borda_csv + codigo_do_modelo() + satelites).encode()).hexdigest()[:16]
 
 
 def _ultima_vintage():

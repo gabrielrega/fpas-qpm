@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import time
 import urllib.parse
 import urllib.error
@@ -39,6 +40,38 @@ _FORA = set()
 
 RECUSAS = (401, 403, 404, 410)
 """Respostas em que insistir não adianta: o site recusou ou a página não existe."""
+
+
+_SEGREDO = re.compile(r"((?:api_?key|token|senha|password)=)[^&\s]+", re.I)
+
+
+def sem_segredo(texto):
+    """Texto sem o valor de chaves de API em endereços.
+
+    As mensagens de erro da coleta são gravadas nas vintages e publicadas.
+
+    Parameters
+    ----------
+    texto : object
+        Endereço ou mensagem.
+
+    Returns
+    -------
+    str
+        O texto com ``***`` no lugar da chave.
+    """
+    return _SEGREDO.sub(r"\1***", str(texto))
+
+
+class SerieIncompleta(RuntimeError):
+    """O download devolveu menos do que a cópia local já tinha."""
+
+
+FOLGA_FIM = 7
+"""Dias que uma série baixada pode terminar antes da cópia local sem ser recusada."""
+
+MINIMO = 0.9
+"""Parte mínima das observações da cópia, no período baixado, para aceitar o download."""
 
 
 def _corpo(r, limite):
@@ -78,7 +111,7 @@ def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
             time.sleep(2 * (i + 1))
     if not isinstance(erro, urllib.error.HTTPError):
         _FORA.add(site)
-    raise RuntimeError(f"falha ao baixar {url}: {erro}") from erro
+    raise RuntimeError(sem_segredo(f"falha ao baixar {url}: {erro}")) from erro
 
 
 def baixar(url, tentativas=4, timeout=60, navegador=False):
@@ -245,8 +278,44 @@ def olinda(recurso, filtro, campos, top=200000):
     raise RuntimeError(f"Focus: resposta inválida em todas as tentativas ({recurso})")
 
 
+def conferir(nome, datas, antes):
+    """Recusa um download vazio ou menor que a cópia local.
+
+    A comparação vale para o período baixado (quem pede um início mais
+    recente recebe menos) e até hoje (há séries com datas futuras).
+
+    Parameters
+    ----------
+    nome : str
+        Nome da série, para a mensagem.
+    datas : array_like
+        Datas do que foi baixado.
+    antes : array_like or None
+        Datas da cópia local.
+
+    Raises
+    ------
+    SerieIncompleta
+        Se nada veio, se o fim recuou mais que `FOLGA_FIM` dias ou se faltam
+        mais de 1 − `MINIMO` das observações.
+    """
+    d = pd.DatetimeIndex(datas)
+    if not len(d):
+        raise SerieIncompleta(f"{nome}: download vazio")
+    if antes is None or not len(antes):
+        return
+    a = pd.DatetimeIndex(antes)
+    a = a[(a >= d.min()) & (a <= pd.Timestamp.today())]
+    if not len(a):
+        return
+    if d.max() < a.max() - pd.Timedelta(days=FOLGA_FIM):
+        raise SerieIncompleta(f"{nome}: download termina em {d.max():%d/%m/%Y}, antes da cópia local")
+    if len(d) < MINIMO * len(a):
+        raise SerieIncompleta(f"{nome}: download com {len(d)} observações, contra {len(a)} na cópia local")
+
+
 def salvar_cache(nome, s):
-    """Grava a cópia local de uma série.
+    """Grava a cópia local de uma série, se não for menor que a que já existe.
 
     Parameters
     ----------
@@ -254,7 +323,14 @@ def salvar_cache(nome, s):
         Nome do arquivo, sem extensão (``dados/cache/<nome>.csv``).
     s : pandas.Series
         Série indexada por data.
+
+    Raises
+    ------
+    SerieIncompleta
+        Se a série perde dados da cópia (`conferir`); a cópia fica como estava.
     """
+    antes = ler_cache(nome)
+    conferir(nome, s.index, None if antes is None else antes.index)
     CACHE.mkdir(parents=True, exist_ok=True)
     s.rename("valor").to_csv(CACHE / f"{nome}.csv", index_label="data")
 
@@ -280,6 +356,8 @@ def ler_cache(nome):
 
 def com_copia(nome, baixar_fn, descricao):
     """Baixa uma série e guarda cópia; se falhar, usa a última cópia.
+
+    Um download vazio ou menor que a cópia (`conferir`) conta como falha.
 
     Parameters
     ----------
@@ -337,6 +415,7 @@ def serie_sgs(codigo, inicio="01/01/2000"):
     c = ler_cache(nome)
     try:
         s = sgs(codigo, inicio)
+        conferir(desc, s.index, None if c is None else c.index)
     except Exception as e:  # noqa: BLE001
         if c is None:
             raise
@@ -610,6 +689,7 @@ def tesouro_direto():
     desc = "Tesouro Direto (Tesouro Transparente), taxas de compra"
     try:
         t = _tesouro_fim_de_mes(baixar(URL_TESOURO_DIRETO, timeout=180, navegador=True))
+        conferir("Tesouro Direto", t["data"].unique(), pd.read_csv(arq, parse_dates=["data"])["data"].unique() if arq.exists() else None)
         CACHE.mkdir(parents=True, exist_ok=True)
         t.to_csv(arq, index=False)
         return t, desc

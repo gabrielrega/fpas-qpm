@@ -450,7 +450,7 @@ def test_partes_e_motivo_da_vintage(tmp_path):
     assert rodada.motivo(a, None) == ["desconhecido"]
     # satélite novo muda só a parte dos satélites
     raiz = tmp_path
-    for f in rodada.ARQUIVOS_MODELO:
+    for f in [*rodada.ARQUIVOS_MODELO, "qpm/rodada.py"]:
         (raiz / f).parent.mkdir(parents=True, exist_ok=True)
         (raiz / f).write_text((rodada.RAIZ / f).read_text())
     c = rodada.partes_da_assinatura("csv1", "", raiz=raiz)
@@ -458,3 +458,37 @@ def test_partes_e_motivo_da_vintage(tmp_path):
     (s / "ultima.json").write_text("{}")
     d = rodada.partes_da_assinatura("csv1", "", raiz=raiz)
     assert rodada.motivo(d, c) == ["satelites"]
+
+
+def test_assinatura_inclui_o_filtro(tmp_path):
+    """Mudar o filtro ou o horizonte em qpm/rodada.py gera vintage; mudar a linha de comando, não."""
+    for f in [*rodada.ARQUIVOS_MODELO, "qpm/rodada.py"]:
+        (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / f).write_text((RAIZ / f).read_text())
+    antes = rodada.codigo_do_modelo(tmp_path)
+    alvo, orig = tmp_path / "qpm" / "rodada.py", (RAIZ / "qpm" / "rodada.py").read_text()
+    alvo.write_text(orig.replace("nada a fazer", "nada mudou"))
+    assert rodada.codigo_do_modelo(tmp_path) == antes
+    for a, b in (("HORIZONTE = 16", "HORIZONTE = 12"), ("Y[:corte, il] = np.nan", "Y[:corte + 1, il] = np.nan")):
+        assert a in orig
+        alvo.write_text(orig.replace(a, b))
+        assert rodada.codigo_do_modelo(tmp_path) != antes
+
+
+def test_congelar_usa_as_definicoes_da_vintage():
+    """Uma vintage antiga aceita só as variáveis dela, com os choques dela."""
+    from qpm import congelar
+    est = json.loads((RAIZ / "vintages" / "2026-12-13" / "estado.json").read_text())
+    q = est["trimestres_proj"][1]
+    assert "não é tunável" in congelar.validar(est, {"tunes": [{"var": "L_POIL", "trimestre": q, "valor": 80}]})[0]
+    t = [{"var": "D4L_CPI", "trimestre": q, "valor": 5.0}]       # choque que não existe mais no modelo atual
+    assert congelar.validar(est, {"tunes": t}) == []
+    series, _, choques = congelar.calcular(est, t)
+    assert series["D4L_CPI"][1] == pytest.approx(5.0, abs=1e-3) and list(choques) == ["SHK_DLA_CPI"]
+
+
+def test_rodadas_pendentes(tmp_path):
+    from qpm import congelar
+    for n in ("a.json", "a.resultado.json", "a.focus.json", "b.json"):
+        (tmp_path / n).write_text("{}")
+    assert [f.name for f in congelar.pendentes(tmp_path)] == ["b.json"]

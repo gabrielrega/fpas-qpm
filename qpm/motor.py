@@ -371,6 +371,11 @@ def kalman(sol: Solucao, Y: np.ndarray, observaveis: list[str],
 # ---------------------------------------------------------------------------
 # Projeção com tunes
 # ---------------------------------------------------------------------------
+def _definicao(m, nome):
+    # a solução de uma vintage traz as próprias definições (`congelar.solucao_da_vintage`)
+    return getattr(m, nome, None) or getattr(M, nome.upper())
+
+
 def alvo_linha(sol: Solucao, var: str):
     """Linha do vetor de estado e conversão de unidade para um tune.
 
@@ -393,14 +398,14 @@ def alvo_linha(sol: Solucao, var: str):
     m = sol.modelo
     if var == "S":
         return m.idx("L_S"), lambda v: 100.0 * np.log(v)
-    if var in M.NIVEIS_LOG:
+    if var in _definicao(m, "niveis_log"):
         return m.idx(var), lambda v: 100.0 * np.log(v)
-    if var in M.TAXAS_LOG:
+    if var in _definicao(m, "taxas_log"):
         return m.idx(var), lambda v: 100.0 * np.log1p(v / 100.0)
     return m.idx(var), lambda v: v
 
 
-def exibir(var: str, valores):
+def exibir(var: str, valores, m=None):
     """Converte da unidade do modelo para a unidade mostrada ao analista.
 
     Parameters
@@ -409,6 +414,8 @@ def exibir(var: str, valores):
         Nome da variável. ``"S"`` e ``"L_S"`` são o câmbio nominal.
     valores : array_like
         Valores na unidade do modelo.
+    m : Modelo, optional
+        Modelo de uma vintage, com as unidades dela. Padrão: `qpm.modelo`.
 
     Returns
     -------
@@ -418,9 +425,9 @@ def exibir(var: str, valores):
         %, prêmio em p.p.).
     """
     v = np.asarray(valores, float)
-    if var == "S" or var in M.NIVEIS_LOG:
+    if var == "S" or var in _definicao(m, "niveis_log"):
         return np.exp(v / 100.0)
-    if var in M.TAXAS_LOG:
+    if var in _definicao(m, "taxas_log"):
         return np.expm1(v / 100.0) * 100.0
     return v
 
@@ -538,7 +545,7 @@ def projetar(sol: Solucao, x0: np.ndarray, h: int, tunes=None, separar=False, bo
         for t in tunes:
             passo = int(t["passo"])
             i, f = alvo_linha(sol, t["var"])
-            ch = m.choques.index(M.TUNAVEIS[t["var"]]["choque"])
+            ch = m.choques.index(_definicao(m, "tunaveis")[t["var"]]["choque"])
             if (passo, ch) in vistos:
                 raise ValueError(f"dois tunes no passo {passo} usam o mesmo choque ({m.choques[ch]})")
             vistos.add((passo, ch))

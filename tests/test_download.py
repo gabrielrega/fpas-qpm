@@ -133,3 +133,55 @@ def test_focus_tenta_de_novo_se_a_resposta_nao_e_json(monkeypatch):
     monkeypatch.setattr(dados, "_get", lambda *a, **k: r.pop(0))
     monkeypatch.setattr(dados.time, "sleep", lambda s: None)
     assert dados.olinda("X", "1 eq 1", "Mediana", "Data")["Mediana"].tolist() == [4.0]
+
+
+def test_chave_de_api_nao_sai_na_mensagem_de_erro(monkeypatch):
+    monkeypatch.setenv("FRED_API_KEY", "SEGREDO123")
+    monkeypatch.setattr(dados.time, "sleep", lambda s: None)
+
+    def fora(req, **k):
+        raise OSError(f"sem rota para {req.full_url}")
+    monkeypatch.setattr(dados.urllib.request, "urlopen", fora)
+    monkeypatch.setattr(dados, "_FORA", set())
+    with pytest.raises(RuntimeError) as e:
+        dados.fred("GDPC1")
+    assert "SEGREDO123" not in str(e.value) and "series_id=GDPC1" in str(e.value)
+
+
+def _serie(ini, n, freq="MS"):
+    import pandas as pd
+    return pd.Series(1.0, index=pd.date_range(ini, periods=n, freq=freq))
+
+
+@pytest.mark.parametrize("nova, aceita", [
+    (("2020-01-01", 0), False),      # vazia
+    (("2020-01-01", 20), False),     # perdeu o fim
+    (("2022-01-01", 13), True),      # começa depois, um mês a mais
+    (("2020-01-01", 37), True),
+])
+def test_download_menor_nao_apaga_a_copia(tmp_path, monkeypatch, nova, aceita):
+    monkeypatch.setattr(dados, "CACHE", tmp_path)
+    dados.salvar_cache("x", _serie("2020-01-01", 36))
+    s, f = dados.com_copia("x", lambda: _serie(*nova), "fonte")
+    assert ("cópia local" not in f) == aceita
+    assert len(dados.ler_cache("x")) == (nova[1] if aceita else 36) == len(s)
+
+
+def test_download_com_buracos_e_recusado(tmp_path, monkeypatch):
+    monkeypatch.setattr(dados, "CACHE", tmp_path)
+    s = _serie("2020-01-01", 36)
+    monkeypatch.setattr(dados, "sgs", lambda c, i: s)
+    dados.serie_sgs(7)
+    monkeypatch.setattr(dados, "sgs", lambda c, i: s.iloc[::2])
+    x, f = dados.serie_sgs(7)
+    assert len(x) == 36 and "cópia local" in f
+
+
+def test_copia_com_datas_futuras_nao_recusa_o_download(tmp_path, monkeypatch):
+    """A meta Selic do SGS vai até o próximo Copom; a mesma cópia também recebe a série até hoje."""
+    import pandas as pd
+    monkeypatch.setattr(dados, "CACHE", tmp_path)
+    hoje = pd.Timestamp.today().normalize()
+    s = pd.Series(1.0, index=pd.date_range(hoje - pd.Timedelta(days=60), hoje + pd.Timedelta(days=40)))
+    dados.salvar_cache("x", s)
+    assert "cópia local" not in dados.com_copia("x", lambda: s[:hoje], "fonte")[1]

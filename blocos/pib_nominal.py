@@ -18,7 +18,6 @@ projeção ([ADR 0022](../../adr/0022-blocos-a-jusante.md)).
 """
 from __future__ import annotations
 
-import numpy as np
 import pandas as pd
 
 JANELA = 10

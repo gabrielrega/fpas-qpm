@@ -7,6 +7,7 @@ Todos os comandos rodam na raiz do repositório.
 | `python -m pytest -q` | Testes (sem rede): motor, paridade Python × JS, satélites, avaliação e documentação |
 | `python -m qpm.rodada [--forcar]` | Baixa os dados, filtra, projeta e grava a vintage se a assinatura mudou |
 | `python -m qpm.congelar rodadas/<arquivo>.json` | Congela a rodada sobre a vintage de base |
+| `python -m qpm.congelar --pendentes` | Lista as rodadas sem resultado |
 | `python -m qpm.relatorio rodadas/<arquivo>.resultado.json [--sem-focus]` | Gera o relatório da rodada (Markdown, HTML e Focus) |
 | `python -m qpm.avaliar` | Imprime a avaliação ex post de todas as rodadas |
 | `python -m fpas.brutos <vintage ou edição> --saida DIR` | Dados brutos como eram numa vintage ou edição de satélite |

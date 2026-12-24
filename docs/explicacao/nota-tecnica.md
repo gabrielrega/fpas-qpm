@@ -286,7 +286,7 @@ A equação de medida é \(y_t = H x_t + u_t\), com \(H\) selecionando as observ
 
 ### Borda irregular
 
-O histórico termina no último trimestre com PIB, \(T\). Os trimestres seguintes entram no filtro com o que já saiu deles ([ADR 0043](../adr/0043-borda-irregular.md)): toda observável com o trimestre fechado, como no histórico, e, com o trimestre incompleto, só Selic, câmbio nominal, Focus 12 meses e meta percebida, pela média do que já saiu. O PIB e os meses avulsos do IPCA ficam com os satélites. Os \(k\) trimestres da borda continuam sendo os primeiros da projeção; a base passa por eles com os choques implícitos no estado suavizado,
+O histórico termina no último trimestre com PIB, \(T\). Os trimestres seguintes entram no filtro com o que já saiu deles ([ADR 0043](../adr/0043-borda-irregular.md)): toda observável com o trimestre fechado, como no histórico, e, com o trimestre incompleto, só Selic, câmbio nominal, Focus 12 meses, meta percebida e Brent ([ADR 0077](../adr/0077-brent-na-borda.md)), pela média do que já saiu. O PIB e os meses avulsos do IPCA ficam com os satélites. Os \(k\) trimestres da borda continuam sendo os primeiros da projeção; a base passa por eles com os choques implícitos no estado suavizado,
 
 $$
 \hat\varepsilon_{T+p} = \arg\min_{\varepsilon}\big\lVert \hat x_{T+p} - c - P\,\hat x_{T+p-1} - Q\,\varepsilon \big\rVert, \qquad p = 1, \dots, k,

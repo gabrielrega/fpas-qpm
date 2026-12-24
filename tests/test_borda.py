@@ -205,3 +205,14 @@ console.log(JSON.stringify({{serie: r.serie, leque: r.leque, dec: r.decomposicao
         for v, d in hist_py["decomposicao"][parte].items():
             for g, x in d.items():
                 assert np.allclose(x, out["dec"][parte][v][g], atol=2e-4), (parte, v, g)
+
+
+def test_brent_entra_com_o_trimestre_em_curso(bruto):
+    """Desde o primeiro mês, sem salto quando o terceiro começa (ADR 0077)."""
+    ult = dados.montar(bruto).index[-1]
+    for fim, n in (("2026-10-20", 1), ("2026-11-30", 2)):
+        b = dict(bruto, brent=bruto["brent"][:fim])
+        obs, meses = dados.borda(b, ult)
+        m = b["brent"]["2026-10-01":].resample("MS").mean()
+        assert len(m) == n and obs.loc[pd.Period("2026Q4"), "L_POIL"] == pytest.approx(100 * np.log(m.mean()))
+        assert len(meses["2026Q4"]["brent"]) == n and "L_POIL" not in meses["2026Q4"]["completos"]
