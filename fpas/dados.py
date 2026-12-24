@@ -310,6 +310,9 @@ def com_copia(nome, baixar_fn, descricao):
 def serie_sgs(codigo, inicio="01/01/2000"):
     """Série do SGS com cópia local em ``dados/cache/sgs_<código>.csv``.
 
+    A cópia é comum a todos os que usam a série: quem pede um início mais
+    recente não apaga o começo, e a cópia volta cortada em `inicio`.
+
     Parameters
     ----------
     codigo : int
@@ -324,7 +327,17 @@ def serie_sgs(codigo, inicio="01/01/2000"):
     fonte : str
         Fonte efetiva (ver `com_copia`).
     """
-    return com_copia(f"sgs_{codigo}", lambda: sgs(codigo, inicio), f"BCB SGS {codigo}")
+    nome, desc = f"sgs_{codigo}", f"BCB SGS {codigo}"
+    c = ler_cache(nome)
+    try:
+        s = sgs(codigo, inicio)
+    except Exception as e:  # noqa: BLE001
+        if c is None:
+            raise
+        c = c.loc[pd.to_datetime(inicio, dayfirst=True):]
+        return c, f"{desc}, cópia local até {c.index.max():%d/%m/%Y} (download falhou: {e})"
+    salvar_cache(nome, s if c is None else pd.concat([c[c.index < s.index[0]], s]))
+    return s, desc
 
 
 IPEADATA = "https://www.ipeadata.gov.br/api/odata4/"

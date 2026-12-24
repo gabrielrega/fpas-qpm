@@ -110,3 +110,19 @@ def test_arrecadacao_so_volta_um_mes_se_o_arquivo_nao_existe(monkeypatch, codigo
     with pytest.raises(RuntimeError):
         cf._baixar_receita("Tabela IV", "2026-12-23")
     assert len(n) == pedidos
+
+
+def test_copia_do_sgs_guarda_o_inicio_mais_antigo(tmp_path, monkeypatch):
+    import pandas as pd
+    monkeypatch.setattr(dados, "CACHE", tmp_path)
+    s = pd.Series(range(36), index=pd.date_range("2001-01-01", periods=36, freq="MS"), dtype=float)
+    monkeypatch.setattr(dados, "sgs", lambda c, i: s.loc[pd.to_datetime(i, dayfirst=True):])
+    dados.serie_sgs(1, "01/01/2001")
+    x, _ = dados.serie_sgs(1, "01/01/2002")
+    assert len(x) == 24 and len(dados.ler_cache("sgs_1")) == 36
+
+    def falha(c, i):
+        raise RuntimeError("fora")
+    monkeypatch.setattr(dados, "sgs", falha)
+    y, f = dados.serie_sgs(1, "01/01/2002")
+    assert y.tolist() == x.tolist() and "cópia local" in f
