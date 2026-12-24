@@ -23,7 +23,10 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
+import math
+import re
 import tomllib
 from pathlib import Path
 
@@ -291,6 +294,58 @@ def pasta_saida(pasta, modo):
     return Path(pasta) / "saida" / ("condicionado" if modo == "condicionado" else "")
 
 
+TOLERANCIA = 1e-8
+"""Diferença numérica, relativa ou absoluta, que conta como a mesma projeção (ruído de máquina)."""
+
+CONTEUDO = ("chave", "modo", "casa", "relatorio", "resumo", "tabelas", "graficos", "avaliacao", "avisos", "sugestoes", "dados")
+"""Campos que fazem o resultado de uma edição; hora, nome, origem e informação só o descrevem."""
+
+
+def _iguais(a, b):
+    num = (int, float)
+    if isinstance(a, num) and isinstance(b, num) and not isinstance(a, bool) and not isinstance(b, bool):
+        return a == b or math.isclose(a, b, rel_tol=TOLERANCIA, abs_tol=TOLERANCIA) or (math.isnan(a) and math.isnan(b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_iguais(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(map(_iguais, a, b))
+    return a == b
+
+
+def mesmo_resultado(antes, ed):
+    """Se duas edições têm o mesmo resultado.
+
+    Compara `CONTEUDO`, com `TOLERANCIA` nos números, e as fontes sem a
+    mensagem de erro do download, que muda a cada tentativa. A vintage citada
+    em ``dados`` não conta: a base que importa está na ``chave``.
+
+    Parameters
+    ----------
+    antes, ed : dict
+        Edições (`edicao`).
+
+    Returns
+    -------
+    bool
+    """
+    def conteudo(e):
+        e = json.loads(json.dumps(e, ensure_ascii=False, default=str))
+        c = {k: e.get(k) for k in CONTEUDO}
+        if isinstance(c["dados"], dict):
+            c["dados"].pop("vintage", None)
+        c["fontes"] = {k: re.sub(r" \(download falhou.*", " (cópia)", str(v), flags=re.S) for k, v in (e.get("fontes") or {}).items()}
+        return c
+    return _iguais(conteudo(antes), conteudo(ed))
+
+
+def _versao_relatorio(pasta):
+    # mudança no gerador do relatório ou na ficha muda os arquivos, mesmo com os mesmos números
+    h = hashlib.sha1()
+    for p in (Path(__file__).with_name("relatorio.py"), Path(pasta) / "ficha.toml"):
+        h.update(p.read_bytes())
+    return h.hexdigest()[:12]
+
+
 def gravar(pasta, ed, forcar=False, saida=""):
     """Grava uma edição, o histórico de edições e o relatório.
 
@@ -298,8 +353,10 @@ def gravar(pasta, ed, forcar=False, saida=""):
     ``ultima.json``, ``<edição>.json``, ``edicoes.json`` (histórico, a mais
     recente primeiro) e o relatório da última edição (``relatorio.md``,
     ``relatorio.html`` e um CSV por tabela). Só grava se a ``chave`` mudou
-    desde a última edição, salvo com `forcar`. Com `saida`, grava tudo numa
-    pasta avulsa, sem tocar no histórico.
+    desde a última edição ou, com `forcar`, se o resultado mudou
+    (`mesmo_resultado`): código novo com os mesmos números não regrava nada
+    (ADR 0075). Com `saida`, grava tudo numa pasta avulsa, sem tocar no
+    histórico.
 
     Parameters
     ----------
@@ -308,7 +365,7 @@ def gravar(pasta, ed, forcar=False, saida=""):
     ed : dict
         Edição (`edicao`).
     forcar : bool, default False
-        Gravar mesmo sem informação nova.
+        Comparar o resultado, e não só a chave (o código pode ter mudado).
     saida : str, optional
         Pasta avulsa.
 
@@ -324,10 +381,14 @@ def gravar(pasta, ed, forcar=False, saida=""):
     destino = Path(saida) if saida else pasta_saida(pasta, ed["modo"])
     destino.mkdir(parents=True, exist_ok=True)
     ultima = destino / "ultima.json"
-    if not saida and ultima.exists() and not forcar:
+    ed = {**ed, "relatorio": _versao_relatorio(pasta)}
+    if not saida and ultima.exists():
         antes = json.loads(ultima.read_text())
-        if antes.get("chave") == ed["chave"]:
+        if not forcar and antes.get("chave") == ed["chave"]:
             print(f"{ed['satelite']}: sem informação nova ({ed['edicao']}); nada a gravar")
+            return False
+        if forcar and mesmo_resultado(antes, ed):
+            print(f"{ed['satelite']}: mesmo resultado da edição {antes['edicao']}; nada a gravar")
             return False
     texto = json.dumps(ed, ensure_ascii=False, indent=1, default=str)
     ultima.write_text(texto)

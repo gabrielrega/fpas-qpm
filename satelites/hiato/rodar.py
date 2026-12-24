@@ -7,6 +7,7 @@ Lê a base da vintage mais recente do QPM. Não sugere tunes.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -44,7 +45,22 @@ def vintage_recente(raiz=RAIZ):
     return vs[-1]
 
 
-def editar(F, av, vint, ficha, fontes=None, avisos=None):
+def assinar(b):
+    """Assinatura dos dados do satélite, insensível a ruído de máquina.
+
+    Parameters
+    ----------
+    b : pandas.DataFrame
+        Base do QPM com o capital e a ocupação.
+
+    Returns
+    -------
+    str
+    """
+    return hashlib.sha1(b.to_csv(float_format="%.8g").encode()).hexdigest()[:12]
+
+
+def editar(F, av, vint, ficha, fontes=None, avisos=None, assinatura=None):
     """Monta a edição.
 
     Parameters
@@ -61,6 +77,9 @@ def editar(F, av, vint, ficha, fontes=None, avisos=None):
         Fontes do capital e da ocupação.
     avisos : list of str, optional
         Avisos da edição.
+    assinatura : str, optional
+        Assinatura dos dados usados: a edição só muda com ela, e não a cada
+        vintage (padrão, o nome da vintage).
 
     Returns
     -------
@@ -98,8 +117,8 @@ def editar(F, av, vint, ficha, fontes=None, avisos=None):
               f"O QPM está {'dentro' if u.min() <= u['qpm'] <= u.max() else 'fora'} da faixa e "
               f"{_br(u['qpm'] - u.median())} p.p. da mediana",
               f"Revisão RMS do hiato do QPM entre a hora e a amostra toda: {_br(q[4], 2, False)} p.p."]
-    return fs.edicao(ficha, vint, "independente", {"vintage": vint}, resumo, [tab, tab_r], [g], avaliacao, [],
-                     {"vintage": {"ultimo": str(ult), "n": len(F), "hash": vint}}, {"Base do QPM": f"vintages/{vint}/base.csv", **(fontes or {})}, avisos or [],
+    return fs.edicao(ficha, vint, "independente", {"dados": assinatura or vint}, resumo, [tab, tab_r], [g], avaliacao, [],
+                     {"vintage": {"ultimo": str(ult), "n": len(F), "hash": assinatura or vint}}, {"Base do QPM": "base.csv da vintage mais recente", **(fontes or {})}, avisos or [],
                      {"ultimo": str(ult), "medidas": {k: [round(float(v), 3) for v in F[k].iloc[-12:]] for k in F},
                       "trimestres": [str(x) for x in F.index[-12:]], "avaliacao": av["tabela"]},
                      origem=f"vintage {vint}")
@@ -130,7 +149,7 @@ def main(argv=None):
         b = b.join(fp)
     except Exception as e:  # noqa: BLE001 — as outras medidas só dependem da vintage
         avisos.append(f"Função de produção de fora: dados indisponíveis ({e}).")
-    fs.gravar(PASTA_SAT, editar(hm.medidas(b, sol), hm.avaliar(b, sol), v.name, ficha, fontes, avisos), a.forcar, a.saida)
+    fs.gravar(PASTA_SAT, editar(hm.medidas(b, sol), hm.avaliar(b, sol), v.name, ficha, fontes, avisos, assinar(b)), a.forcar, a.saida)
     return 0
 
 

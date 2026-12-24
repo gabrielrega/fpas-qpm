@@ -65,7 +65,7 @@ ed = fs.edicao(ficha, identificador, a.modo, chave,
 fs.gravar(PASTA_SAT, ed, a.forcar, a.saida)
 ```
 
-`gravar` só grava se a `chave` mudou (salvo `--forcar`), mantém o histórico em `edicoes.json` e gera o relatório (Markdown, HTML imprimível, PNG dos gráficos e um CSV por tabela). Com `--saida DIR`, grava uma edição avulsa numa pasta, sem tocar no histórico: é o uso independente fora do FPAS.
+`gravar` só grava se a `chave` mudou. Com `--forcar`, usado quando o código muda, compara o resultado e só grava se ele mudou ([ADR 0075](../adr/0075-edicao-so-com-resultado-novo.md)). Também mantém o histórico em `edicoes.json` e gera o relatório (Markdown, HTML imprimível, PNG dos gráficos e um CSV por tabela). Com `--saida DIR`, grava uma edição avulsa numa pasta, sem tocar no histórico: é o uso independente fora do FPAS.
 
 O painel monta a página do satélite a partir da ficha e da edição, sem código específico. O `tema` precisa ser um dos `fpas.satelite.TEMAS` (o teste das fichas confere). Com variáveis na `[ponte]`, o satélite aparece entre os que sugerem tunes; sem elas, entre os que monitoram ou alimentam contas derivadas. O endereço `#sat-<chave>` abre a página dele.
 

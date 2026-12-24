@@ -54,3 +54,9 @@ def test_recentes_area_do_euro():
     r = mm.recentes(s)
     assert r["pib"]["anual"] == pytest.approx(100 * (1.01 ** 4 - 1))
     assert r["hicp"]["doze_meses"] == pytest.approx(100 * (1.002 ** 12 - 1)) and r["deposito"]["taxa"] == 2.0
+
+
+def test_assinatura_do_hiato_ignora_ruido():
+    from satelites.hiato import rodar
+    b = pd.DataFrame({"L_GDP": [100.123456789, 101.0]})
+    assert rodar.assinar(b) == rodar.assinar(b * (1 + 1e-13)) != rodar.assinar(b * 1.001)
