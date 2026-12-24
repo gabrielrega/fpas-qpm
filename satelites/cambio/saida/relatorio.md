@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 01:22 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 01:36 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
@@ -76,7 +76,7 @@
 | Drift | -1,43 | -1,53 | -6,21 | -6,09 |
 | Variação observada | -8,79 | -8,81 | -1,65 | -2,77 |
 
-*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,13 a +2,46; Política monetária doméstica −3,82 a +1,71; Política monetária dos EUA −6,27 a +2,59; Notícias macro dos EUA −3,94 a +2,41; Risco global −8,44 a +2,09; Termos de troca −6,55 a +1,82.*
+*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,13 a +2,46; Política monetária doméstica −3,81 a +1,70; Política monetária dos EUA −6,26 a +2,59; Notícias macro dos EUA −3,93 a +2,40; Risco global −8,44 a +2,08; Termos de troca −6,55 a +1,82.*
 
 **Decomposição da variação do juro de 10 anos**
 
@@ -107,7 +107,7 @@
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
 | S | 2026Q4 | 5,49 | 5,48 a 5,51 | 57 de 63 dias observados; resto pelo último valor |
-| RR_BAR | 2026Q4 | 6,44 | 5,62 a 7,14 | neutro de 6,33% +0,11 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
+| RR_BAR | 2026Q4 | 6,44 | 5,63 a 7,14 | neutro de 6,33% +0,11 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
 | S | 2027Q1 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
 | S | 2027Q2 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
 | S | 2027Q3 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
