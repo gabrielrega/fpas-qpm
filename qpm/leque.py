@@ -25,30 +25,6 @@ VARS_ANUAIS = ["L_GDP", "D4L_CPI", "RS", "L_S", "L_GDP_GAP"]
 """Variáveis do modelo que entram nas contas anuais (`dp_anual`)."""
 
 
-def condicionar(Pv: np.ndarray, i: int) -> np.ndarray:
-    """Covariância do estado sabendo o valor exato da variável `i`.
-
-    Usado para o câmbio nominal, que no último trimestre vem da PTAX e não do
-    filtro: ``Pv − Pv[:, i]·Pv[i, :] / Pv[i, i]``.
-
-    Parameters
-    ----------
-    Pv : numpy.ndarray
-        Covariância n × n do estado, nas unidades do modelo.
-    i : int
-        Índice da variável observada sem erro.
-
-    Returns
-    -------
-    numpy.ndarray
-        Covariância condicionada, n × n.
-    """
-    if Pv[i, i] <= 0:
-        return Pv.copy()
-    out = Pv - np.outer(Pv[:, i], Pv[i, :]) / Pv[i, i]
-    return (out + out.T) / 2
-
-
 def covariancias(sol, P0: np.ndarray, h: int, desvios=None, inicio=None) -> np.ndarray:
     """Covariância do erro de projeção a cada horizonte.
 

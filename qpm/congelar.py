@@ -16,6 +16,7 @@ O resultado vai para rodadas/<nome>.resultado.json.
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
 import sys
@@ -252,24 +253,38 @@ def pendentes(pasta=None):
 def main(argv=None):
     """Congela uma rodada: grava ``rodadas/<nome>.resultado.json``.
 
+    Um resultado já gravado não é refeito: é o registro da avaliação ex post.
+    Para conferir uma mudança, use ``--saida`` com outra pasta.
+
     Parameters
     ----------
     argv : list of str, optional
-        Caminho do arquivo da rodada, ou ``--pendentes`` para só listar as que
-        ainda não têm resultado (`pendentes`).
+        Caminho do arquivo da rodada e, opcionalmente, ``--saida <pasta>``; ou
+        ``--pendentes``, para só listar as que ainda não têm resultado
+        (`pendentes`).
 
     Returns
     -------
     int
-        0 em caso de sucesso; 1 se a vintage de base não existir ou os tunes
-        forem inválidos.
+        0 em caso de sucesso; 1 se a rodada já tiver resultado, a vintage de
+        base não existir ou os tunes forem inválidos.
     """
-    argv = argv if argv is not None else sys.argv[1:]
-    if argv[0] == "--pendentes":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("arquivo", nargs="?")
+    ap.add_argument("--saida", help="gravar em outra pasta, sem tocar no resultado congelado")
+    ap.add_argument("--pendentes", action="store_true", help="só listar as rodadas sem resultado")
+    a = ap.parse_args(argv)
+    if a.pendentes:
         for f in pendentes():
             print(f.relative_to(RAIZ).as_posix())
         return 0
-    arq = Path(argv[0])
+    if not a.arquivo:
+        ap.error("informe o arquivo da rodada")
+    arq = Path(a.arquivo)
+    saida = (Path(a.saida) if a.saida else arq.parent) / (arq.stem + ".resultado.json")
+    if not a.saida and saida.exists():
+        print(f"{saida} já existe e não é refeito; para corrigir, congele uma rodada nova", file=sys.stderr)
+        return 1
     rod = json.loads(arq.read_text())
     vint = RAIZ / "vintages" / rod["base_vintage"] / "estado.json"
     if not vint.exists():
@@ -303,7 +318,7 @@ def main(argv=None):
         a0 = int(estado["trimestres_proj"][0][:4])
         anos = sorted({int(l["ano"]) for l in res["anual_mercado"] if int(l["ano"]) >= a0})
         res["cenarios"] = cenarios.montar(anual, res["anual_mercado"], res["jusante"], anos)
-    saida = arq.with_name(arq.stem + ".resultado.json")
+    saida.parent.mkdir(parents=True, exist_ok=True)
     saida.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     print(f"projeção da casa congelada em {saida}")
     return 0

@@ -15,4 +15,4 @@ As tabelas por cliente saem de `blocos/cenarios.toml` ([ADR 0055](../adr/0055-ce
     - `contas_externas.bc`, `tc`, `idp`, `nfe`, `tc_usd`;
     - `energia.diesel`, `otto`, `carga` (crescimento, %), `diesel_nivel`, `otto_nivel`, `carga_nivel`, `gasolina_ipca`, `diesel_ipca`, `glp_ipca`.
 3. Rode `python -m pytest -q tests/test_cenarios.py`: o teste confere que toda fonte existe.
-4. Congele a rodada de novo (`python -m qpm.congelar rodadas/<arquivo>.json`) para ver a tabela no resultado, no relatório e no painel.
+4. Para conferir a tabela, congele uma rodada em outra pasta: `python -m qpm.congelar rodadas/<arquivo>.json --saida /tmp/teste` e `python -m qpm.relatorio /tmp/teste/<arquivo>.resultado.json`. No painel, ela aparece a partir da próxima rodada: as já congeladas não são refeitas.

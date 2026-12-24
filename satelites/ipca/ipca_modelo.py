@@ -212,27 +212,6 @@ def estima_pesos(df, T, comps=COMPONENTES, alvo="ipca"):
     return pd.Series(w_T, index=comps), float(np.sqrt(np.mean(ajuste ** 2)) * 100)
 
 # ---------------- 04_estimacao ----------------
-def ajusta_eventos(df, pesos_adm):
-    """Remove do administrados o impacto de eventos conhecidos.
-
-    Parameters
-    ----------
-    df : pandas.DataFrame
-        Base mensal.
-    pesos_adm : float
-        Peso do administrados no IPCA.
-
-    Returns
-    -------
-    pandas.Series
-        Variação mensal do administrados, %, sem os eventos de `EVENTOS`.
-    """
-    adj = df["adm"].copy()
-    for _, e in EVENTOS.iterrows():
-        if e["date"] in adj.index:
-            adj.loc[e["date"]] -= e["impacto_ipca_pp"] / pesos_adm
-    return adj
-
 def monta_X(y, df, c, idx):
     """Regressores de um componente para as datas pedidas.
 

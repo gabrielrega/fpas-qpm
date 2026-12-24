@@ -74,6 +74,10 @@ MINIMO = 0.9
 """Parte mínima das observações da cópia, no período baixado, para aceitar o download."""
 
 
+INSISTIR = ("apisidra.ibge.gov.br",)
+"""Sites que recusam (403) de vez em quando e atendem na tentativa seguinte."""
+
+
 def _corpo(r, limite):
     # o timeout do urllib vale por leitura: um servidor lento, que manda aos poucos, nunca o atinge
     fim, partes = time.monotonic() + limite, []
@@ -103,7 +107,7 @@ def _get(url, tentativas=4, timeout=60, ua="fpas-qpm/0.1"):
             return corpo
         except urllib.error.HTTPError as e:
             erro = e
-            if e.code in RECUSAS:
+            if e.code in RECUSAS and not (e.code == 403 and site in INSISTIR):
                 break
             time.sleep(2 * (i + 1))
         except Exception as e:  # noqa: BLE001

@@ -4,7 +4,7 @@ As APIs do BCB, do IBGE e do FRED às vezes falham ou devolvem página de erro.
 
 ## O que o pipeline já faz
 
-- Tenta de novo (o SGS alterna a consulta com e sem data inicial).
+- Tenta de novo (o SGS alterna a consulta com e sem data inicial). Uma recusa (erros 401, 403, 404 e 410) não é repetida, salvo o 403 do IBGE, que costuma ser passageiro.
 - Se a fonte falhar, usa a última cópia baixada em `dados/cache/` e registra isso na vintage. O painel mostra um aviso no topo (menos nas telas da casa e das rodadas, que são projeções já congeladas) e o selo "cópia local" em *Método e fontes*.
 - Um download vazio, ou que perde dados que a cópia já tinha, conta como falha: a cópia fica (`fpas.dados.conferir`). Se a fonte encurtou a série de propósito, apague o arquivo dela em `dados/cache/`.
 - Desemprego, PME e utilização da capacidade são opcionais: sem elas o modelo roda.

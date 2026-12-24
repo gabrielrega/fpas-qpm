@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.34.2 — 2026-12-24
+
+- **Resultado congelado não é sobrescrito**: `qpm.congelar` recusa uma rodada que já tem resultado. Para conferir uma mudança, `--saida <pasta>` grava à parte.
+- **IBGE**: o erro 403 do SIDRA passa a ter nova tentativa.
+- Testes para o relatório da rodada e a publicação do painel.
+- Removidas duas funções sem uso (`leque.condicionar` e `ajusta_eventos`, no satélite de IPCA). Os números não mudam.
+
 ## 1.34.1 — 2026-12-24
 
 - **Versões fixas das bibliotecas** (ADR 0078): `requirements.txt` e `requirements-docs.txt` passam a trazer a versão exata de todas, inclusive as indiretas, gerados de `requirements*.in`. São as versões que o Actions já usava: nenhum número muda.
