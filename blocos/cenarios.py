@@ -11,6 +11,8 @@ from __future__ import annotations
 import tomllib
 from pathlib import Path
 
+from fpas.formato import arredondar
+
 CONFIG = Path(__file__).resolve().parent / "cenarios.toml"
 """Arquivo com os clientes e as linhas."""
 
@@ -88,7 +90,7 @@ def montar(anual, mercado, jus, anos, config=None):
             vals = []
             for a in anos:
                 v = F.get(bloco, {}).get(a, {}).get(chave)
-                vals.append(None if v is None else round(float(v), int(dec)))
+                vals.append(None if v is None else arredondar(v, int(dec)))
             lin.append({"rotulo": rot, "unidade": unid, "fonte": fonte, "decimais": int(dec), "valores": vals})
         out[cli] = {"nome": c["nome"], "descricao": c.get("descricao", ""), "anos": list(anos), "linhas": lin}
     return out

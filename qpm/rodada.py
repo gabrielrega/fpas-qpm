@@ -217,7 +217,7 @@ def series_exibidas(m, X, extra_s=None):
     return out
 
 
-def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=None, borda=None):
+def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=None, borda=None, conhecido=None):
     """Monta o ``estado.json`` da vintage.
 
     Parameters
@@ -249,6 +249,8 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
         passa pelos dados já divulgados dos primeiros trimestres da projeção, e
         a vintage grava tudo em ``borda`` e em ``solucao`` (``borda`` e
         ``cov_borda``) para o congelamento e a avaliação refazerem a conta.
+    conhecido : dict, optional
+        Saída de `dados.mercado_conhecido`, gravada em ``mercado_conhecido``.
 
     Returns
     -------
@@ -275,7 +277,8 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
     anual = tabela_anual(trim_hist + trim_proj,
                          {k: hist[k] + proj[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]})
     from blocos.mercado import anual_mercado
-    mercado = anual_mercado(trim_hist + trim_proj, {k: hist[k] + proj[k] for k in ["D4L_CPI", "RS", "S"]})
+    mercado = anual_mercado(trim_hist + trim_proj, {k: hist[k] + proj[k] for k in ["D4L_CPI", "RS", "S"]},
+                            (conhecido or {}).get("anos"))
 
     solucao = {"c": _r(sol.c, 10), "P": [_r(l, 10) for l in sol.P],
                "Q": [_r(l, 10) for l in sol.Q], "x0": _r(xs[-1], 8)}
@@ -328,6 +331,7 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
         "desvios_choques": M.CHOQUES,
         "grupos_choques": M.GRUPOS_CHOQUES,
         "observaveis": M.OBSERVAVEIS,
+        **({"mercado_conhecido": conhecido} if conhecido else {}),
         **extras,
     }
 
@@ -572,7 +576,7 @@ def main(argv=None):
         print("aviso:", a)
     bor = {"choques": f["borda"], "covs": f["cov_borda"], "observado": obs_b, "meses": meses_b} if len(obs_b) else None
     estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]), P0=P0, jusante=jus,
-                           borda=bor)
+                           borda=bor, conhecido=dados.mercado_conhecido(bruto))
     velho = json.loads((ult / "estado.json").read_text()) if ult else None
     estado["mudancas"] = mudancas(estado, velho)
     ant = json.loads((ult / "assinaturas.json").read_text()) if ult and (ult / "assinaturas.json").exists() else None

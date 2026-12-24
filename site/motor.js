@@ -173,7 +173,7 @@ export function calcular(estado, tunes) {
   for (const k of ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]) comb[k] = h[k].concat(serie[k]);
   const tri = estado.trimestres_hist.concat(estado.trimestres_proj);
   const anual = tabelaAnual(tri, comb);
-  const mercado = anualMercado(tri, comb);
+  const mercado = anualMercado(tri, comb, estado.mercado_conhecido?.anos);
   return { serie, anual, mercado, E, leque: leque(estado, X, comb), decomposicao: decompor(estado, Es, EA) };
 }
 
@@ -181,7 +181,16 @@ export function calcular(estado, tunes) {
 // do ano, câmbio média de dezembro e médias anuais. Mesmos coeficientes.
 export const MERCADO = { alfaSelic: 0.5, spreadMeta: 0.11, alfaCambio: 1 / 3 };
 
-export function anualMercado(trimestres, s) {
+// Inflação que o IPCA projetado exige dos meses que faltam no ano (blocos/mercado.py)
+export function ipcaExigido(ipca, ano) {
+  if (ipca == null || !ano || ano.faltam < 1 || ano.faltam > 3) return null;
+  const x = 100 * ((1 + ipca / 100) / (1 + ano.acumulado / 100) - 1);
+  return { exigido: r(x, 2), fora: Math.abs(x - ano.media) > ano.dp };
+}
+
+// `conhecido`: por ano, o dado que já existe no lugar da estimativa (ADR 0079)
+const CONHECIDAS = ["pib", "selic_fim", "cambio_dez"];
+export function anualMercado(trimestres, s, conhecido) {
   const pos = Object.fromEntries(trimestres.map((q, i) => [q, i]));
   const anos = [...new Set(trimestres.map((q) => Number(q.slice(0, 4))))].sort((a, b) => a - b);
   const rr = (v, d) => (v == null || !Number.isFinite(v) ? null : r(v, d));
@@ -200,6 +209,7 @@ export function anualMercado(trimestres, s) {
       cambio_dez: ok([s3, s4]) ? rr(s4 + MERCADO.alfaCambio * (s4 - s3), 3) : null,
       selic_media: ok(rs) ? rr(rs.reduce((x, y) => x + y, 0) / 4, 2) : null,
       cambio_media: ok(ss) ? rr(ss.reduce((x, y) => x + y, 0) / 4, 3) : null,
+      ...Object.fromEntries(Object.entries(conhecido?.[a] || {}).filter(([k]) => CONHECIDAS.includes(k))),
     });
   }
   return linhas;

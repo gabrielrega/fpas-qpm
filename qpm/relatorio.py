@@ -19,6 +19,8 @@ from pathlib import Path
 
 import markdown
 
+from fpas.formato import brasileiro
+
 from . import dados
 from . import modelo as M
 
@@ -44,7 +46,7 @@ def n(v, d=1):
     """
     if v is None:
         return "–"
-    return f"{v:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return brasileiro(v, d)
 
 
 def s(v, d=1):
@@ -134,7 +136,8 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
     T = res["ultimo_trimestre"]
     ano0 = int(T[:4]) + (1 if T.endswith("Q4") else 0)
     anos = [ano0, ano0 + 1, ano0 + 2]
-    from blocos.mercado import anual_mercado
+    from blocos.mercado import anual_mercado, ipca_exigido
+    con = res.get("mercado_conhecido") or {}
     tri = est["trimestres_hist"] + est["trimestres_proj"]
     merc_casa = res.get("anual_mercado") or anual_mercado(tri, {k: est["hist"][k] + res["projecao"][k] for k in ["D4L_CPI", "RS", "S"]})
     merc_base = est.get("anual_mercado_base") or anual_mercado(tri, {k: est["hist"][k] + est["base"][k] for k in ["D4L_CPI", "RS", "S"]})
@@ -188,7 +191,14 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
         L.append(f"| {rot} | " + " | ".join(cel) + " |")
     L.append(f"*{fonte_tab} Definições do Focus: PIB, crescimento da média anual; IPCA, dezembro sobre dezembro (casa e base "
              "dessazonalizados); Selic, meta no fim do ano; câmbio, média de dezembro. Para a casa e a base, Selic e câmbio "
-             "são estimados das médias trimestrais do modelo (`blocos.mercado`).*")
+             "são estimados das médias trimestrais do modelo (`blocos.mercado`), salvo onde o dado já existe (meta depois do último "
+             "Copom do ano; PTAX de dezembro).*")
+    x = ipca_exigido(casa[ano0]["ipca"], con.get("ipca_ano")) if (con.get("ipca_ano") or {}).get("ano") == ano0 else None
+    if x:
+        ia = con["ipca_ano"]
+        L.append(f"**O que falta do IPCA de {ano0}.** Até {ia['ultimo'][5:]}/{ano0}, o acumulado é de {n(ia['acumulado'], 2)}%. A projeção da casa "
+                 f"exige {n(x['exigido'], 2)}% {'no mês que falta' if ia['faltam'] == 1 else 'nos meses que faltam'}; a média dos dez anos anteriores é "
+                 f"{n(ia['media'], 2)}%" + (", e a diferença passa de um desvio-padrão." if x["fora"] else "."))
 
     # Incerteza do modelo
     dps = {l["ano"]: l for l in (res.get("leque") or {}).get("anual_dp", [])}
@@ -203,6 +213,9 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
             cel = []
             for a in anos:
                 dp, c = dps.get(a, {}).get(k), casa[a].get(k)
+                if k in (con.get("anos") or {}).get(str(a), {}):
+                    cel.append("já conhecida" if k == "selic_fim" else "já conhecido")
+                    continue
                 cel.append(f"{n(c - z * dp, d)} a {n(c + z * dp, d)}" if dp is not None and c is not None else "–")
             L.append(f"| {rot} | " + " | ".join(cel) + " |")
         L.append("*Faixas de 70% em torno da projeção da casa, pela incerteza que o próprio modelo atribui ao ponto de partida "

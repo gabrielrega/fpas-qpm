@@ -139,6 +139,8 @@ def test_paridade_python_js(estado, tmp_path):
     """A interface (site/motor.js) precisa dar o mesmo resultado que o
     congelamento em Python."""
     tunes = _tunes(estado)
+    ano = estado["trimestres_proj"][0][:4]
+    estado = dict(estado, mercado_conhecido={"anos": {ano: {"selic_fim": 13.75, "cambio_ate": "x"}, "2024": {"pib": 3.4}}})
     serie_py, anual_py, _ = congelar.calcular(estado, tunes)
     (tmp_path / "estado.json").write_text(json.dumps(estado))
     (tmp_path / "tunes.json").write_text(json.dumps(tunes))
@@ -157,7 +159,9 @@ console.log(JSON.stringify({{serie: r.serie, anual: r.anual, mercado: r.mercado,
         assert np.allclose(a, b, atol=2e-4), k
     merc_py = congelar.anual_mercado(estado, serie_py)
     assert len(merc_py) == len(out["mercado"])
+    assert {l["ano"]: l for l in out["mercado"]}[int(ano)]["selic_fim"] == 13.75
     for a, b in zip(merc_py, out["mercado"]):
+        assert set(a) == set(b)
         for k in a:
             assert (a[k] is None and b[k] is None) or a[k] == pytest.approx(b[k], abs=0.011), (a["ano"], k)
     assert len(anual_py) == len(out["anual"])

@@ -167,7 +167,7 @@ def anual_mercado(estado, series):
     from blocos.mercado import anual_mercado as am
     h = estado["hist"]
     return am(estado["trimestres_hist"] + estado["trimestres_proj"],
-              {k: h[k] + series[k] for k in ["D4L_CPI", "RS", "S"]})
+              {k: h[k] + series[k] for k in ["D4L_CPI", "RS", "S"]}, (estado.get("mercado_conhecido") or {}).get("anos"))
 
 
 def historia(estado, tunes):
@@ -309,6 +309,7 @@ def main(argv=None):
         "projecao": series,
         "anual": anual,
         "anual_mercado": anual_mercado(estado, series),
+        **({"mercado_conhecido": estado["mercado_conhecido"]} if estado.get("mercado_conhecido") else {}),
         "choques_usados": choques,
         **historia(estado, rod.get("tunes", [])),
         **jusante(estado, series, anual),

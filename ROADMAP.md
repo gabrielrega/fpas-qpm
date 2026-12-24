@@ -251,6 +251,8 @@ Todas as fases planejadas foram feitas. Sem data nem compromisso:
 - **Viés da Selic para baixo** de 2023 a 2026 (−2,7 a −3,5 p.p. em 8 trimestres, [ADR 0047](https://gabrielrega.github.io/fpas-qpm/docs/adr/0047-fechamento-da-revisao/)): r − g e regra de Taylor já testados (ADRs 0065 e 0066); faltam o prêmio e o juro neutro.
 - **Expectativa de mercado no juro real**, no lugar da do modelo (ADR 0044).
 - **Commodities e termos de troca:** curvas do Banco Mundial e da EIA.
+- **PIB anual:** a projeção usa a média dessazonalizada, que diferiu do número do IBGE em 0,3 a 0,4 p.p. em 2024 e 2025 (ADR 0079).
+- **Câmbio na borda:** a PTAX do mês em curso ainda não entra na média do trimestre, ao contrário da Selic e do Brent.
 - **Safra:** Conab e pecuária. **Trabalho:** seguro-desemprego.
 - **Não-núcleo:** nenhum satélite supera um AR(1) do agregado (ADR 0076).
 - **Repositório público:** a projeção da casa e os dados do Yahoo ficam abertos. Decisão de negócio.
