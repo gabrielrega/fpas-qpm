@@ -33,7 +33,8 @@ flowchart LR
   pet[Petróleo] -->|L_POIL| casa
   ipca[IPCA] -->|DLA_CPI, DLA_CPIX| casa
   ipca -->|outros grupos| ali[Alimentos] & adm[Administrados] & ser[Serviços e salários]
-  ali & adm -->|DLA_CPIN| casa
+  ali -->|alimentação| adm
+  adm -->|DLA_CPIN| casa
   ser -->|DLA_CPIX| casa
   copom[Copom] -->|RS| casa
   cred[Crédito] -->|SPR| casa
@@ -66,7 +67,7 @@ Há também ciclos cruzados, como IPCA → Copom → crédito e fiscal → casa.
 
 O câmbio condicionado também lê a casa, mas não sugere tunes, e por isso não fecha ciclo. Ele lê as transações correntes da edição **independente** de contas externas: a condicionada usa o câmbio da casa ([ADR 0059](../adr/0059-fundamentos-projetados-no-beer.md)).
 
-Alimentos, administrados e serviços leem a edição **independente** do satélite de IPCA, que não usa a casa, e trocam só o próprio grupo na projeção dele. Não há volta para o satélite de IPCA, e por isso não fecham ciclo ([ADR 0067](../adr/0067-satelites-de-precos-por-grupo.md)).
+Alimentos, administrados e serviços leem a edição **independente** do satélite de IPCA, que não usa a casa, e trocam só o próprio grupo na projeção dele. O de administrados lê também o de alimentos e sugere o não-núcleo com os dois ([ADR 0076](../adr/0076-sugestao-unica-do-nao-nucleo.md)). Não há volta para o satélite de IPCA, e por isso não fecham ciclo ([ADR 0067](../adr/0067-satelites-de-precos-por-grupo.md)).
 
 ## Código, cache e calibração
 

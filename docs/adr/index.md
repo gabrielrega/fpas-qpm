@@ -81,6 +81,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0073](0073-fontes-oficiais-aneel-rtn-ipea.md) | Bandeiras da Aneel, receita do RTN e capital do Ipea (substitui em parte 0068, 0069 e 0071) | 2026-12-23 | Aceita |
 | [0074](0074-nowcast-da-china-nao-adotado.md) | Nowcast da China: testado e não adotado | 2026-12-23 | Aceita |
 | [0075](0075-edicao-so-com-resultado-novo.md) | Edição de satélite só com resultado novo | 2026-12-23 | Aceita |
+| [0076](0076-sugestao-unica-do-nao-nucleo.md) | Sugestão única do não-núcleo, com alimentos e administrados (substitui em parte o 0067) | 2026-12-23 | Aceita |
 
 ## Como escrever um ADR novo
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.33.0 — 2026-12-23
+
+- **Sugestão única do não-núcleo** (ADR 0076): alimentos e administrados saem juntos, pelo satélite de administrados. Antes, cada um sugeria a mesma variável, e aplicar os dois deixava só o último. O satélite de alimentos deixa de sugerir sozinho.
+- `python -m analises.teste_nao_nucleo`: a combinação erra menos que cada satélite sozinho, mas não supera um AR(1) do não-núcleo inteiro.
+- `ROADMAP.md` e `CLAUDE.md` atualizados: itens já feitos deixam de aparecer como pendentes, com uma seção do que está em aberto.
+
 ## 1.32.2 — 2026-12-23
 
 - **Focus**: nova tentativa quando a API do Banco Central devolve uma página de erro no lugar dos dados.

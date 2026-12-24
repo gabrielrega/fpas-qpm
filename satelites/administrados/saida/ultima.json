@@ -9,9 +9,15 @@
   "ipca": "2026-11",
   "edicao_ipca": "2026-11",
   "produtor": "2026-12-07",
-  "bandeira": "2026-12"
+  "bandeira": "2026-12",
+  "alimentos": {
+   "2026Q4": 15.031,
+   "2027Q1": 6.363,
+   "2027Q2": 5.681,
+   "2027Q3": 5.315
+  }
  },
- "gerado_em": "2026-12-24T01:09:01+00:00",
+ "gerado_em": "2026-12-24T02:10:53+00:00",
  "resumo": [
   "Administrados: 0,6% a.a. em 2026Q4 e 5,0% na média dos três trimestres seguintes",
   "Administrados: +4,1% em 2026 e +5,1% em 2027",
@@ -96,7 +102,7 @@
     [
      "Óleo diesel",
      0.2623,
-     -0.5527971495451187,
+     -0.5527971495451183,
      0.3,
      0.3,
      16.77617777137481,
@@ -114,11 +120,11 @@
     [
      "Energia elétrica",
      4.1756,
-     0.07906667825289544,
-     -0.11942701008866073,
-     -0.5680837685019791,
+     0.07906667825289525,
+     -0.11942701008866048,
+     -0.5680837685019788,
      5.068976671847936,
-     5.073938235566033
+     5.073938235566011
     ],
     [
      "Produtos farmacêuticos",
@@ -132,7 +138,7 @@
     [
      "Gasolina",
      5.1133,
-     -0.6556419306822209,
+     -0.6556419306822207,
      0.3,
      0.3,
      3.590017814526103,
@@ -178,17 +184,17 @@
      "Demais administrados",
      1.658999999999999,
      1.304422491338817,
-     1.1925149277695455,
-     0.5009908134126969,
+     1.1925149277695444,
+     0.5009908134126976,
      4.171678756745711,
-     6.950702992088176
+     6.950702992088198
     ],
     [
      "Administrados",
      26.0,
-     0.1470944907061847,
-     0.48381332468628696,
-     0.3004560221421077,
+     0.14709449070618466,
+     0.483813324686287,
+     0.30045602214210776,
      4.070638329279075,
      5.129581678511874
     ]
@@ -601,50 +607,54 @@
   {
    "var": "DLA_CPIN",
    "trimestre": "2026Q4",
-   "valor": 6.9506,
-   "fonte": "satélite de administrados, dados até 11/2026",
-   "meses": "administrados a 0,6%; o outro grupo do satélite de IPCA",
-   "detalhe": "administrados a 0,6%; o outro grupo do satélite de IPCA",
+   "valor": 6.3639,
+   "fonte": "satélites de administrados e de alimentação no domicílio, dados até 11/2026",
+   "meses": "administrados a 0,6% e alimentação no domicílio a 15,0%",
+   "detalhe": "administrados a 0,6% e alimentação no domicílio a 15,0%",
    "banda": [
-    1.8978,
-    12.0034
-   ]
+    0.6625,
+    12.0653
+   ],
+   "opcao": "com alimentação no domicílio"
   },
   {
    "var": "DLA_CPIN",
    "trimestre": "2027Q1",
-   "valor": 7.4363,
-   "fonte": "satélite de administrados, dados até 11/2026",
-   "meses": "administrados a 3,3%; o outro grupo do satélite de IPCA",
-   "detalhe": "administrados a 3,3%; o outro grupo do satélite de IPCA",
+   "valor": 7.1733,
+   "fonte": "satélites de administrados e de alimentação no domicílio, dados até 11/2026",
+   "meses": "administrados a 3,3% e alimentação no domicílio a 6,4%",
+   "detalhe": "administrados a 3,3% e alimentação no domicílio a 6,4%",
    "banda": [
-    0.342,
-    14.5306
-   ]
+    -1.448,
+    15.7945
+   ],
+   "opcao": "com alimentação no domicílio"
   },
   {
    "var": "DLA_CPIN",
    "trimestre": "2027Q2",
-   "valor": 6.3868,
-   "fonte": "satélite de administrados, dados até 11/2026",
-   "meses": "administrados a 6,6%; o outro grupo do satélite de IPCA",
-   "detalhe": "administrados a 6,6%; o outro grupo do satélite de IPCA",
+   "valor": 6.2388,
+   "fonte": "satélites de administrados e de alimentação no domicílio, dados até 11/2026",
+   "meses": "administrados a 6,6% e alimentação no domicílio a 5,7%",
+   "detalhe": "administrados a 6,6% e alimentação no domicílio a 5,7%",
    "banda": [
-    -0.9666,
-    13.7403
-   ]
+    -2.6217,
+    15.0993
+   ],
+   "opcao": "com alimentação no domicílio"
   },
   {
    "var": "DLA_CPIN",
    "trimestre": "2027Q3",
-   "valor": 5.7898,
-   "fonte": "satélite de administrados, dados até 11/2026",
-   "meses": "administrados a 5,2%; o outro grupo do satélite de IPCA",
-   "detalhe": "administrados a 5,2%; o outro grupo do satélite de IPCA",
+   "valor": 5.2471,
+   "fonte": "satélites de administrados e de alimentação no domicílio, dados até 11/2026",
+   "meses": "administrados a 5,2% e alimentação no domicílio a 5,3%",
+   "detalhe": "administrados a 5,2% e alimentação no domicílio a 5,3%",
    "banda": [
-    -1.8228,
-    13.4025
-   ]
+    -3.8539,
+    14.3481
+   ],
+   "opcao": "com alimentação no domicílio"
   }
  ],
  "informacao": {
@@ -977,5 +987,5 @@
    "2027": 5.13
   }
  },
- "relatorio": "0ecbf030b099"
+ "relatorio": "227f4dce71f5"
 }

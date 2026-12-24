@@ -1,6 +1,6 @@
 # Alimentos
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 00:52 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 02:10 UTC</span>
 
 > Quanto as commodities agrícolas em reais devem pesar na alimentação no domicílio?
 
@@ -48,15 +48,6 @@
 
 *LSPA de 2026-11. Contexto: não entra na equação, porque não melhorou a previsão.*
 
-## Sugestões para o QPM
-
-| Variável | Trimestre | Valor | Banda de 90% | Detalhe |
-|---|---|---|---|---|
-| DLA_CPIN | 2026Q4 | 5,73 | 3,09 a 8,37 | alimentação no domicílio a 15,0%; o outro grupo do satélite de IPCA |
-| DLA_CPIN | 2027Q1 | 7,25 | 2,35 a 12,15 | alimentação no domicílio a 6,4%; o outro grupo do satélite de IPCA |
-| DLA_CPIN | 2027Q2 | 5,48 | 0,54 a 10,43 | alimentação no domicílio a 5,7%; o outro grupo do satélite de IPCA |
-| DLA_CPIN | 2027Q3 | 5,17 | 0,18 a 10,16 | alimentação no domicílio a 5,3%; o outro grupo do satélite de IPCA |
-
 ## Avaliação
 
 <span class='selo passa'>passa na avaliação</span> Critério: passa se erra menos que o AR(1) e que o satélite de IPCA na alimentação no domicílio, 1 e 2 trimestres à frente, fora da amostra
@@ -81,6 +72,8 @@ trimestre seguinte entra na conta. No trimestre em curso, os meses divulgados su
 Avaliação fora da amostra desde 2011T4, no fim de cada trimestre, contra o AR(1) e contra o mesmo
 grupo no satélite de IPCA. O LSPA foi testado e não melhorou a previsão: a produção das lavouras de
 mesa aparece só como contexto (ADR 0067).
+
+A sugestão para o não-núcleo sai no satélite de administrados, com os dois grupos juntos (ADR 0076).
 
 ## Fontes
 

@@ -1,6 +1,6 @@
 # Administrados
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 01:09 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 02:10 UTC</span>
 
 > O que os reajustes já publicados dizem dos preços administrados?
 
@@ -64,10 +64,10 @@
 
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
-| DLA_CPIN | 2026Q4 | 6,95 | 1,90 a 12,00 | administrados a 0,6%; o outro grupo do satélite de IPCA |
-| DLA_CPIN | 2027Q1 | 7,44 | 0,34 a 14,53 | administrados a 3,3%; o outro grupo do satélite de IPCA |
-| DLA_CPIN | 2027Q2 | 6,39 | -0,97 a 13,74 | administrados a 6,6%; o outro grupo do satélite de IPCA |
-| DLA_CPIN | 2027Q3 | 5,79 | -1,82 a 13,40 | administrados a 5,2%; o outro grupo do satélite de IPCA |
+| DLA_CPIN | 2026Q4 | 6,36 | 0,66 a 12,07 | administrados a 0,6% e alimentação no domicílio a 15,0% |
+| DLA_CPIN | 2027Q1 | 7,17 | -1,45 a 15,79 | administrados a 3,3% e alimentação no domicílio a 6,4% |
+| DLA_CPIN | 2027Q2 | 6,24 | -2,62 a 15,10 | administrados a 6,6% e alimentação no domicílio a 5,7% |
+| DLA_CPIN | 2027Q3 | 5,25 | -3,85 a 14,35 | administrados a 5,2% e alimentação no domicílio a 5,3% |
 
 ## Avaliação
 
@@ -95,6 +95,10 @@ pela média do mesmo mês em 5 anos.
 Avaliação fora da amostra desde 2014T4, no fim de cada trimestre, com o que se sabia de bandeira e de
 preço de produtor, contra o AR(1) e contra o satélite de IPCA (ADR 0067). Mudanças de ICMS e de
 tributos federais, como em 2022, não são previstas.
+
+A sugestão para o não-núcleo junta estes administrados com o satélite de alimentos (ADR 0076). No
+não-núcleo inteiro, a combinação erra menos que cada satélite sozinho e que o satélite de IPCA, mas não
+supera um AR(1) do próprio não-núcleo: use como leitura dos componentes, não como previsão melhor.
 
 ## Fontes
 

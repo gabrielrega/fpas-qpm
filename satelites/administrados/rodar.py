@@ -17,9 +17,11 @@ from satelites import precos_comum as pc
 from . import administrados_modelo as am
 
 PASTA_SAT = Path(__file__).resolve().parent
+ALIMENTOS = PASTA_SAT.parent / "alimentos" / "saida" / "ultima.json"
+"""Edição do satélite de alimentos usada na sugestão."""
 
 
-def editar(d, ficha, ref=None, ed=None):
+def editar(d, ficha, ref=None, ed=None, outro=None):
     """Projeta os itens, avalia e monta a edição.
 
     Parameters
@@ -33,6 +35,8 @@ def editar(d, ficha, ref=None, ed=None):
         (`satelites.precos_comum.grupo_no_satelite_ipca`).
     ed : dict, optional
         Saída de `satelites.precos_comum.edicao_ipca`.
+    outro : dict, optional
+        Alimentação no domicílio (`satelites.precos_comum.outro_grupo`).
 
     Returns
     -------
@@ -81,7 +85,8 @@ def editar(d, ficha, ref=None, ed=None):
                   "Soma dos itens com reajuste conhecido.", "Origens desde 2014T4, com o que se sabia de bandeira e preço de produtor.",
                   em_curso=False,
                   chave_extra={"produtor": str(max(s.dropna().index[-1] for s in d["produtor"].values()).date()),
-                               "bandeira": str(d["energia"]["dband"].where(d["energia"]["conhecida"]).last_valid_index())})
+                               "bandeira": str(d["energia"]["dband"].where(d["energia"]["conhecida"]).last_valid_index()),
+                               "alimentos": outro["prev"] if outro else None}, outro=outro)
     return e
 
 
@@ -103,7 +108,10 @@ def main(argv=None):
     d = am.coleta()
     ult = d["grupos"]["adm"].dropna().index[-1].to_period("Q")
     ref = pc.grupo_no_satelite_ipca(pc.base_ipca(), "adm", pd.period_range(am.INICIO_OOS, ult, freq="Q"))
-    fs.gravar(PASTA_SAT, editar(d, ficha, ref, pc.edicao_ipca(d["grupos"])), a.forcar, a.saida)
+    ed = pc.edicao_ipca(d["grupos"])
+    mes = f"{d['grupos']['adm'].dropna().index[-1]:%Y-%m}"
+    outro = pc.outro_grupo("alim", ALIMENTOS, mes, ed["edicao"] if ed else None)
+    fs.gravar(PASTA_SAT, editar(d, ficha, ref, ed, outro), a.forcar, a.saida)
     return 0
 
 

@@ -16,16 +16,14 @@ trimestre seguinte entra na conta. No trimestre em curso, os meses divulgados su
 Avaliação fora da amostra desde 2011T4, no fim de cada trimestre, contra o AR(1) e contra o mesmo
 grupo no satélite de IPCA. O LSPA foi testado e não melhorou a previsão: a produção das lavouras de
 mesa aparece só como contexto (ADR 0067).
+
+A sugestão para o não-núcleo sai no satélite de administrados, com os dois grupos juntos (ADR 0076).
 """
 
 [[variaveis]]
 nome = "Alimentação no domicílio"
 unidade = "tri anualizado, dessazonalizado (%)"
 frequencia = "trimestral"
-
-[ponte]
-variaveis = ["DLA_CPIN"]
-descricao = "Não-núcleo com esta alimentação e os administrados do satélite de IPCA"
 
 [fontes]
 "BCB SGS" = "alimentação no domicílio (27864), demais grupos do IPCA e IC-Br agropecuária em reais (27575)"

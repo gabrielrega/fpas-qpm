@@ -57,16 +57,16 @@ Quinze satélites novos em sete temas, além dos três atuais. A coluna **Fase**
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Administrados desagregados (módulo do IPCA) | Quanto sobem energia elétrica, combustíveis, saúde e transporte? | Regras de reajuste por item (Aneel, ANS, contratos) e repasse de preços de referência | Aneel (bandeiras, reajustes), ANP, ANS, IBGE | `DLA_CPIN` | 2 |
-| Alimentos (módulo do IPCA) | Para onde vai a alimentação no domicílio? | Repasse de commodities agrícolas em reais e do câmbio; clima | IC-Br agro (BCB), Banco Mundial, NOAA (ENSO) | `DLA_CPIN` | 2 |
-| Serviços e salários | Quanto da inflação de serviços vem do mercado de trabalho? | Curva de Phillips de salários e repasse para serviços subjacentes | PNAD (rendimento), Caged, IPCA serviços | `DLA_CPIX` | 2 |
-| IGPs e atacado | Para onde vão IGP-M e IPA, que indexam aluguéis e contratos? | Feito na 1.13.0 (`satelites/igp`, com commodities): ponte do IGP-M com o IC-Br em reais e o IPCA; IPA por estágio fica para depois | BCB SGS (IGP-M, IPA), IC-Br, PTAX | — | 4 |
+| Administrados desagregados (módulo do IPCA) | Quanto sobem energia elétrica, combustíveis, saúde e transporte? | Feito na 1.29.0 (ADR 0067): soma de dez itens, com bandeira da Aneel e preço de produtor da ANP; desde a 1.33.0, a sugestão inclui alimentos (ADR 0076) | Aneel (bandeiras, reajustes), ANP, ANS, IBGE | `DLA_CPIN` | 2 |
+| Alimentos (módulo do IPCA) | Para onde vai a alimentação no domicílio? | Feito na 1.29.0 (ADR 0067): repasse do IC-Br agro em reais; o LSPA não ajudou | IC-Br agro (BCB), Banco Mundial, NOAA (ENSO) | `DLA_CPIN` | 2 |
+| Serviços e salários | Quanto da inflação de serviços vem do mercado de trabalho? | Feito na 1.29.0 (ADR 0067): curva de Phillips combinada com o satélite de IPCA; o rendimento da PNAD não ajudou | PNAD (rendimento), Caged, IPCA serviços | `DLA_CPIX` | 2 |
+| IGPs e atacado | Para onde vão IGP-M e IPA, que indexam aluguéis e contratos? | Feito na 1.13.0 (`satelites/igp`, com commodities): ponte do IGP-M com o IC-Br em reais e o IPCA; IPP do IBGE por categoria no lugar do IPA por estágio na 1.30.0 (ADR 0071) | BCB SGS (IGP-M, IPA), IC-Br, PTAX | — | 4 |
 
 ### Atividade e mercado de trabalho
 
 | Satélite | Pergunta | Método | Dados públicos | QPM | Fase |
 |---|---|---|---|---|---|
-| Nowcast do PIB, 2ª variante (módulo do PIB) | O nowcast melhora com fatores e com o trimestre seguinte? | Feito na 1.5.0: IMFNow como comparação e horizonte t+1; modelo de fatores próprio fica para depois | os do nowcast atual mais os do IMFNow | `DLA_GDP` | 1 |
+| Nowcast do PIB, 2ª variante (módulo do PIB) | O nowcast melhora com fatores e com o trimestre seguinte? | Feito na 1.5.0: IMFNow como comparação e horizonte t+1; modelo de fatores próprio na 1.30.0 (ADR 0070) | os do nowcast atual mais os do IMFNow | `DLA_GDP` | 1 |
 | Mercado de trabalho | Para onde vão desemprego, ocupação e massa salarial? | Feito na 1.5.0: projeção mensal da PNAD com o Novo Caged (seguro-desemprego fica para outra coleta) | PNAD Contínua, Caged, MTE | — (insumo do bloco a jusante de trabalho) | 1 |
 | Safra e PIB agro | Quanto o agro soma ao PIB do ano? | Feito na 1.21.0 (ADR 0049): LSPA com pesos da PAM e calendário de colheita, ponte para o valor adicionado; sem tunes, alimenta a agropecuária do bloco de demanda e oferta. Conab e pecuária ficam para depois | IBGE LSPA, PAM e contas trimestrais | — (insumo do bloco a jusante de demanda e oferta) | 4 |
 | Atividade de alta frequência | O que os dados diários e semanais dizem antes do IBC-Br? | Feito na 1.22.0 (ADR 0050): nowcast mensal do IBC-Br por pontes com diesel, veículos e dias úteis, índice de difusão e carga semanal; não melhorou o nowcast do PIB e ficou fora dele | ONS (carga de energia), ANP (vendas de combustíveis), Anfavea e Fenabrave (SGS) | — | 4 |
@@ -142,7 +142,7 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 | Inflação por grupo | Feito na 1.8.0: IPCA por grupo e livres coerentes com núcleo e não-núcleo da casa | núcleo, não-núcleo e pesos do IPCA | 2 |
 | Demanda e oferta | Feito na 1.8.0: consumo, governo, investimento, exportações e importações; agro, indústria e serviços (sem fechar a identidade); agro do satélite de safra desde a 1.21.0 | hiato, câmbio real, hiato dos EUA e satélite de safra | 2 |
 | Energia | Feito na 1.25.0 (ADR 0058): demanda de diesel, ciclo Otto e carga pelas elasticidades ao PIB; preços de combustíveis do satélite | PIB, renda, preços de combustíveis e bandeiras | 6 |
-| Contas fiscais | Feito na 1.10.0: juros nominais pela taxa implícita histórica em relação à Selic, resultado nominal, primário em reais e meta (primário e dívida vêm do modelo central); receita pela elasticidade ao PIB nominal fica para depois, com o RTN | PIB nominal, Selic, primário e dívida do modelo | 3 |
+| Contas fiscais | Feito na 1.10.0: juros nominais pela taxa implícita histórica em relação à Selic, resultado nominal, primário em reais e meta (primário e dívida vêm do modelo central); arrecadação e receita líquida pela elasticidade ao PIB nominal na 1.30.0 e na 1.31.0 (ADRs 0071 e 0073) | PIB nominal, Selic, primário e dívida do modelo | 3 |
 | Contas externas | Feito na 1.14.0: balança de bens, transações correntes, investimento direto e necessidade de financiamento em % do PIB e em dólares | câmbio, PIB nominal e satélite de contas externas | 4 |
 | Juros de mercado | Feito na 1.12.0: prefixados de 1, 2 e 5 anos pela Selic da casa e o prêmio de prazo voltando à média | Selic e satélite de curva | 4 |
 | Cenários para clientes | Feito na 1.24.0 (ADR 0055): tabelas no formato de cada cliente (energia, varejo, crédito) a partir da projeção da casa, configuradas em `blocos/cenarios.toml` | todos os anteriores | 5 |
@@ -153,14 +153,14 @@ Contas feitas a partir da projeção trimestral do QPM (base e casa), sem voltar
 |---|---|---|---|---|---|
 | 0 | Fundação | contrato, dados, avaliação e relatório comuns para os três atuais | — | definições de mercado | feita (1.2.0) |
 | 1 | Curto prazo e história da projeção | câmbio, Copom, PIB 2ª variante, mercado de trabalho | leque de incerteza, decomposição por choques | PIB nominal, trabalho e renda | feita (1.3.0 a 1.5.0) |
-| 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | blocos feitos (1.7.0 e 1.8.0); satélites adiados |
+| 2 | Inflação fina | administrados, alimentos, serviços e salários | choques antecipados | inflação por grupo, demanda e oferta | feita: blocos na 1.7.0 e na 1.8.0, satélites na 1.29.0 |
 | 3 | Fiscal e expectativas | fiscal | bloco fiscal, expectativas e credibilidade | contas fiscais | feita (1.10.0) |
 | 4 | Financeiro e externo | curva de juros, crédito, contas externas, commodities e termos de troca, IGPs, safra, alta frequência | condições financeiras | contas externas, juros de mercado | crédito e condições financeiras (1.11.0), curva e juros de mercado (1.12.0), commodities e IGPs (1.13.0), contas externas (1.14.0), safra (1.21.0) e alta frequência (1.22.0) feitos: fase concluída |
 | 5 | Hiato, riscos e global | estimativas do hiato, recessão, economia global | mercado de trabalho no filtro, estimação das variâncias | cenários para clientes | estimação das variâncias (1.9.0), satélites de hiato, recessão e economia global (1.23.0), blocos centrais testados e cenários para clientes (1.24.0): fase concluída |
 | 6 | Energia | petróleo, combustíveis, eletricidade | bloco de energia | energia | feita (1.25.0) |
-| 7 | Câmbio primeiro, depois a interface, o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | 7A (1.26.0), 7B (1.27.0) e 7C (1.28.0) e 7D (1.29.0 a 1.31.0) feitas, com a interface (abas da base e da casa, satélites por tema, sugestões por variável); ver abaixo |
+| 7 | Câmbio primeiro, depois a interface, o núcleo e as pendências | câmbio (fundamentos projetados, BEER multilateral, combinação, risco-país), alimentos, administrados, serviços, eletricidade, atividade | BEER no filtro, r − g, regra de Taylor | — | 7A (1.26.0), 7B (1.27.0), 7C (1.28.0) e 7D (1.29.0 a 1.31.0) feitas, com a interface (abas da base e da casa, satélites por tema, sugestões por variável); ver abaixo |
 
-Os satélites de administrados, alimentos e serviços e salários foram adiados em 15/12/2026. Na avaliação inicial (fora da amostra desde 2012, com séries públicas do SGS), só alimentos, com as commodities agrícolas em reais, bateu um AR(1) (erro de 5,5 contra 5,8 p.p. em 4 trimestres); administrados com energia e IGP-M, serviços com salários, expectativas e desemprego e o núcleo inteiro perderam. Voltam com dados próprios (reajustes da Aneel e da ANS, preços da ANP, clima) ou só com o de alimentos; a base comum e a avaliação ficam no ramo `lab/fase2-satelites`.
+Os satélites de administrados, alimentos e serviços e salários foram adiados em 15/12/2026 e feitos na 1.29.0, na Fase 7D. Na avaliação inicial (fora da amostra desde 2012, com séries públicas do SGS), só alimentos, com as commodities agrícolas em reais, bateu um AR(1) (erro de 5,5 contra 5,8 p.p. em 4 trimestres); administrados com energia e IGP-M, serviços com salários, expectativas e desemprego e o núcleo inteiro perderam. Voltaram com dados próprios: bandeira da Aneel, preços da ANP e itens do IPCA.
 
 A energia foi para o fim por decisão de 15/12/2026: depende do contrato e dos satélites de preço e de commodities, e o restante do sistema tem prioridade.
 
@@ -168,7 +168,7 @@ Critérios da ordem: (1) dar fonte própria às variáveis que o analista mais a
 
 ## Fase 7 — Câmbio primeiro, depois o núcleo e as pendências
 
-Planejada em 17/12/2026. **7A (1.26.0), 7B (1.27.0) e 7C (1.28.0) e 7D (1.29.0 a 1.31.0) concluídas em 23/12/2026.** A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; depois vem a revisão da interface, e os demais seguem na ordem das tabelas.
+Planejada em 17/12/2026. **7A (1.26.0), 7B (1.27.0), 7C (1.28.0) e 7D (1.29.0 a 1.31.0) concluídas em 23/12/2026.** A ordem dá prioridade ao câmbio. O satélite já tem as opções de projeção e o BEER como tendência (ADR 0048), mas o BEER segura os fundamentos no último valor, erra mais que o passeio aleatório em 1 trimestre e tem cointegração fraca. Os itens de câmbio vêm em sequência, porque cada um usa o anterior; depois vem a revisão da interface, e os demais seguem na ordem das tabelas.
 
 ### 7A — Câmbio
 
@@ -243,6 +243,17 @@ O plano original, para registro:
 | 7.19 Fundação | Guardar as vintages completas dos dados brutos (pendência da Fase 0) | — | — | — |
 
 Ordem: ~~7.1 a 7.19~~ (feitos). Cada item segue "Como cada item fica pronto", abaixo.
+
+## Em aberto
+
+Todas as fases planejadas foram feitas. Sem data nem compromisso:
+
+- **Viés da Selic para baixo** de 2023 a 2026 (−2,7 a −3,5 p.p. em 8 trimestres, [ADR 0047](https://gabrielrega.github.io/fpas-qpm/docs/adr/0047-fechamento-da-revisao/)): r − g e regra de Taylor já testados (ADRs 0065 e 0066); faltam o prêmio e o juro neutro.
+- **Expectativa de mercado no juro real**, no lugar da do modelo (ADR 0044).
+- **Commodities e termos de troca:** curvas do Banco Mundial e da EIA.
+- **Safra:** Conab e pecuária. **Trabalho:** seguro-desemprego.
+- **Não-núcleo:** nenhum satélite supera um AR(1) do agregado (ADR 0076).
+- **Repositório público:** a projeção da casa e os dados do Yahoo ficam abertos. Decisão de negócio.
 
 ## Como cada item fica pronto
 
