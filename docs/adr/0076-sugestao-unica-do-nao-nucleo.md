@@ -37,5 +37,5 @@ Não-núcleo inteiro, tri anualizado, fora da amostra desde 2014T4, sem alvos em
 
 ## Consequências
 
-- Uma linha só para o não-núcleo vinda dos satélites de grupo. A do satélite de IPCA continua.
+- Uma linha só de sugestão para o não-núcleo no painel. O satélite de IPCA continua sugerindo o IPCA cheio e o núcleo.
 - Quem quiser só um dos grupos digita o tune.
