@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 00:55 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 01:09 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
@@ -76,7 +76,7 @@
 | Drift | -1,43 | -1,53 | -6,21 | -6,09 |
 | Variação observada | -8,79 | -8,81 | -1,65 | -2,77 |
 
-*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,14 a +2,47; Política monetária doméstica −3,82 a +1,71; Política monetária dos EUA −6,27 a +2,59; Notícias macro dos EUA −3,94 a +2,41; Risco global −8,45 a +2,10; Termos de troca −6,56 a +1,82.*
+*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,14 a +2,47; Política monetária doméstica −3,83 a +1,71; Política monetária dos EUA −6,28 a +2,60; Notícias macro dos EUA −3,94 a +2,41; Risco global −8,45 a +2,10; Termos de troca −6,56 a +1,83.*
 
 **Decomposição da variação do juro de 10 anos**
 
@@ -217,7 +217,7 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 - **FRED DGS1**: FRED DGS1 (API)
 - **FRED DGS2**: FRED DGS2 (API)
 - **FRED DGS3**: FRED DGS3 (API)
-- **Ipeadata FUNCEX12_TTR12**: Ipeadata FUNCEX12_TTR12, cópia local até 01/09/2026 (download falhou: falha ao baixar https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='FUNCEX12_TTR12'): HTTP Error 500: Internal Server Error)
+- **Ipeadata FUNCEX12_TTR12**: Ipeadata FUNCEX12_TTR12
 - **Tesouro Direto**: Tesouro Direto (Tesouro Transparente), taxas de compra
 
 ## Conjunto de informação
