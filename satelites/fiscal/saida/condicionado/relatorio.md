@@ -1,6 +1,6 @@
 # Fiscal
 
-<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · NFSP até 10/2026 · gerada em 2026-12-24 03:52 UTC</span>
+<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · NFSP até 10/2026 · gerada em 2026-12-24 13:08 UTC</span>
 
 > Qual é o impulso fiscal e para onde vão o primário e a dívida bruta?
 
@@ -100,7 +100,7 @@
 | 1 trimestre | 0,52 | 0,56 | 50,00 |
 | 2 trimestres | 0,87 | 0,95 | 49,00 |
 | 3 trimestres | 1,37 | 1,46 | 48,00 |
-| 4 trimestres | 2,02 | 2,23 | 47,00 |
+| 4 trimestres | 2,02 | 2,24 | 47,00 |
 | 5 trimestres | 2,55 | 2,88 | 46,00 |
 | 6 trimestres | 3,00 | 3,37 | 45,00 |
 | 7 trimestres | 3,29 | 3,61 | 44,00 |
