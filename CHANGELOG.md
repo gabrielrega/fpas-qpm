@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.31.3 — 2026-12-23
+
+- **Dados brutos**: num clone raso, `fpas.brutos` devolvia os dados do commit mais antigo do clone para as vintages sem manifesto, sem avisar. Agora recusa e pede `git fetch --unshallow`.
+- **Correção ao ADR 0072**: a conferência citada lá, de 151 arquivos na vintage 2026-12-14-8, foi feita num clone raso e está errada. Essa vintage tem 17 arquivos. A cobertura cresce com o projeto: nenhum em 13/12/2026, 9 a 21 em 14/12, 32 a 100 em 15/12, 151 desde 17/12 e 180 desde 23/12.
+
 ## 1.31.2 — 2026-12-23
 
 A rodada automática levou 28 minutos quando o executor do GitHub não alcançou o gov.br.
