@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 01:36 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 09:50 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
@@ -65,25 +65,25 @@
 
 | Choque | Trimestre | 90 dias | 365 dias | No ano |
 |---|---|---|---|---|
-| Risco doméstico | -1,39 | -1,08 | 0,98 | 0,67 |
-| Política monetária doméstica | -0,54 | -0,73 | 1,17 | 1,07 |
-| Política monetária dos EUA | -1,04 | -1,55 | -1,70 | -1,81 |
+| Risco doméstico | -1,39 | -1,07 | 0,98 | 0,68 |
+| Política monetária doméstica | -0,54 | -0,74 | 1,17 | 1,06 |
+| Política monetária dos EUA | -1,04 | -1,56 | -1,70 | -1,81 |
 | Notícias macro dos EUA | -0,32 | -0,31 | 0,23 | -0,06 |
-| Risco global | -2,58 | -2,00 | 2,92 | 2,64 |
-| Termos de troca | -1,49 | -1,61 | 0,97 | 0,82 |
-| Global (soma) | -5,43 | -5,48 | 2,41 | 1,58 |
+| Risco global | -2,58 | -2,00 | 2,91 | 2,63 |
+| Termos de troca | -1,48 | -1,60 | 0,97 | 0,83 |
+| Global (soma) | -5,43 | -5,47 | 2,41 | 1,58 |
 | Doméstico (soma) | -1,93 | -1,81 | 2,15 | 1,74 |
 | Drift | -1,43 | -1,53 | -6,21 | -6,09 |
 | Variação observada | -8,79 | -8,81 | -1,65 | -2,77 |
 
-*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,13 a +2,46; Política monetária doméstica −3,81 a +1,70; Política monetária dos EUA −6,26 a +2,59; Notícias macro dos EUA −3,93 a +2,40; Risco global −8,44 a +2,08; Termos de troca −6,55 a +1,82.*
+*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −6,89 a +2,19; Política monetária doméstica −3,70 a +1,59; Política monetária dos EUA −6,10 a +2,44; Notícias macro dos EUA −3,77 a +2,19; Risco global −8,18 a +1,83; Termos de troca −6,37 a +1,60.*
 
 **Decomposição da variação do juro de 10 anos**
 
 | Choque | Trimestre | 90 dias | 365 dias | No ano |
 |---|---|---|---|---|
-| Risco doméstico | 0,11 | 0,05 | -0,05 | -0,00 |
-| Política monetária doméstica | -0,08 | -0,12 | 0,21 | 0,21 |
+| Risco doméstico | 0,11 | 0,05 | -0,06 | -0,00 |
+| Política monetária doméstica | -0,09 | -0,12 | 0,21 | 0,21 |
 | Política monetária dos EUA | -0,02 | 0,01 | 0,15 | 0,18 |
 | Notícias macro dos EUA | -0,12 | -0,14 | 0,03 | 0,07 |
 | Risco global | 0,23 | 0,16 | -0,30 | -0,27 |
@@ -107,7 +107,7 @@
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
 | S | 2026Q4 | 5,49 | 5,48 a 5,51 | 57 de 63 dias observados; resto pelo último valor |
-| RR_BAR | 2026Q4 | 6,44 | 5,63 a 7,14 | neutro de 6,33% +0,11 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
+| RR_BAR | 2026Q4 | 6,44 | 5,66 a 7,09 | neutro de 6,33% +0,11 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
 | S | 2027Q1 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
 | S | 2027Q2 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
 | S | 2027Q3 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
