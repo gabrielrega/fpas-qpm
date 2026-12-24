@@ -233,3 +233,59 @@ def projecao(sol, dec: dict, E: np.ndarray, variaveis=None, EA=None, borda=None)
         "contrib": {v: {g: r(z[g][:, m.idx(v)]) for g in z} for v in variaveis},
         "tunes": {v: {g: r(zt[g][:, m.idx(v)]) for g in zt} for v in variaveis},
     }
+
+
+def chave_origem(tune) -> str:
+    """Quem pediu o tune.
+
+    Parameters
+    ----------
+    tune : dict
+        Tune, com ``origem`` se veio de um satélite.
+
+    Returns
+    -------
+    str
+        Satélite, com o modo condicionado e a opção se houver
+        (``"cambio|BEER"``), ou ``"julgamento"``.
+    """
+    o = tune.get("origem") or {}
+    if not o.get("satelite"):
+        return "julgamento"
+    return "|".join(x for x in (o["satelite"], "condicionado" if o.get("modo") == "condicionado" else None, o.get("opcao")) if x)
+
+
+def por_origem(sol, tunes, trimestres, E, EA, variaveis=("D4L_CPI", "RS", "L_GDP_GAP")) -> dict:
+    """Efeito dos tunes de cada origem sobre a base.
+
+    Os choques dos tunes são resolvidos juntos; cada um pertence a um tune, e as
+    parcelas somam a diferença entre a casa e a base.
+
+    Parameters
+    ----------
+    sol : motor.Solucao
+        Forma reduzida da vintage (`congelar.solucao_da_vintage`).
+    tunes : list of dict
+        Tunes com ``var``, ``trimestre`` e, se houver, ``origem`` e ``antecipado``.
+    trimestres : list of str
+        Trimestres da projeção.
+    E, EA : numpy.ndarray
+        Choques-surpresa e antecipados dos tunes (h × m, `motor.projetar`).
+    variaveis : sequence of str
+        Variáveis decompostas.
+
+    Returns
+    -------
+    dict
+        Origem (`chave_origem`) → variável → lista por trimestre, nas unidades
+        do modelo.
+    """
+    from .motor import resposta
+    m, h, out = sol.modelo, len(trimestres), {}
+    for t in tunes:
+        p, j, ant = trimestres.index(t["trimestre"]), m.choques.index(m.tunaveis[t["var"]]["choque"]), bool(t.get("antecipado"))
+        x = (EA if ant else E)[p, j] * resposta(sol, j, p + 1, h, antecipado=ant)
+        o = out.setdefault(chave_origem(t), {v: np.zeros(h) for v in variaveis})
+        for v in variaveis:
+            o[v] += x[:, m.idx(v)]
+    return {k: {v: [round(float(a), 4) for a in l] for v, l in o.items()} for k, o in out.items()}

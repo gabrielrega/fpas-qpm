@@ -16,7 +16,7 @@ Role até **Trajetórias**. A área sombreada é a projeção; com a comparaçã
 
 Clique na aba **Montar a projeção**. A **grade de tunes** tem uma linha por variável que você pode fixar e uma coluna por trimestre da projeção. Sem tunes, os valores da grade são a base do modelo.
 
-Na barra de cima aparecem o número de tunes e se o rascunho está salvo neste navegador.
+Na barra de cima aparecem o número de tunes, se o rascunho está salvo neste navegador e a projeção de cada ano, com a diferença contra a base.
 
 ## 3. Aplique uma sugestão do satélite de IPCA
 
@@ -34,7 +34,9 @@ Na grade, clique na célula da **Selic** do segundo trimestre da projeção, dig
 
 Veja o efeito nos gráficos de **Sua versão**: a linha verde sai da base no trimestre do tune, e o câmbio, o hiato e a inflação reagem pelos canais do modelo. Na tabela anual, as diferenças contra a base aparecem embaixo de cada número.
 
-Se errar, use **Desfazer** (ou Ctrl+Z).
+Se errar, use **Desfazer** (ou Ctrl+Z). Um valor que exija mais de 6 desvios-padrão, como uma Selic de 150, gera um aviso na hora.
+
+Em **De onde vem a sua versão**, veja quanto cada satélite mudou o IPCA e a Selic, retire um deles com um clique e confira quais você não usou.
 
 ## 5. Escreva os motivos
 
@@ -44,7 +46,7 @@ Se algum choque passar de 2 desvios-padrão, ele aparece em vermelho: o modelo a
 
 ## 6. Feche a rodada
 
-Desça até **Fechar a rodada**. Preencha a rodada (o mês, como `2026-12`), o seu nome e a nota: a história da projeção e os riscos. A lista de conferência mostra o que falta.
+Desça até **Fechar a rodada**. O nome da rodada já vem sugerido (o mês e, se houver outra, um número). Preencha o seu nome e a nota: a história da projeção e os riscos. A lista de conferência mostra o que falta e, no fim do ano, quanto o seu IPCA exige dos meses que ainda não saíram.
 
 Clique em **Enviar para congelar no GitHub**. O GitHub abre com o arquivo da rodada pronto em `rodadas/`. Confirme o commit no `main`.
 

@@ -126,6 +126,27 @@ export function projetar(estado, tunes = []) {
   return { X, E, EA };
 }
 
+// Quem pediu cada tune: "ipca", "cambio|BEER", "copom|condicionado" ou "julgamento"
+export function chaveOrigem(t) {
+  const o = t.origem;
+  return o?.satelite ? [o.satelite, o.modo === "condicionado" ? o.modo : null, o.opcao].filter(Boolean).join("|") : "julgamento";
+}
+
+// Efeito dos tunes de cada origem sobre a base (qpm/decomposicao.py: por_origem), nas
+// unidades do modelo. Os choques são resolvidos juntos; as parcelas somam o total.
+const ORIGEM_VARS = ["D4L_CPI", "RS", "L_GDP_GAP"];
+export function porOrigem(estado, tunes, E, EA) {
+  const h = estado.trimestres_proj.length, out = {};
+  for (const t of tunes) {
+    const p = estado.trimestres_proj.indexOf(t.trimestre), j = estado.choques.indexOf(estado.tunaveis[t.var].choque);
+    const resp = resposta(estado, j, p + 1, h, !!t.antecipado), e = (t.antecipado ? EA : E)[p][j];
+    const o = (out[chaveOrigem(t)] ??= Object.fromEntries(ORIGEM_VARS.map((v) => [v, new Array(h).fill(0)])));
+    for (const v of ORIGEM_VARS) { const i = estado.variaveis.indexOf(v); for (let q = 0; q < h; q++) o[v][q] += e * resp[q][i]; }
+  }
+  for (const o of Object.values(out)) for (const v of ORIGEM_VARS) o[v] = o[v].map((x) => r(x, 4));
+  return out;
+}
+
 const r4 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 1e4) / 1e4);
 const r = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
 
@@ -174,7 +195,7 @@ export function calcular(estado, tunes) {
   const tri = estado.trimestres_hist.concat(estado.trimestres_proj);
   const anual = tabelaAnual(tri, comb);
   const mercado = anualMercado(tri, comb, estado.mercado_conhecido?.anos);
-  return { serie, anual, mercado, E, leque: leque(estado, X, comb), decomposicao: decompor(estado, Es, EA) };
+  return { serie, anual, mercado, E, leque: leque(estado, X, comb), decomposicao: decompor(estado, Es, EA), origens: porOrigem(estado, tunes, Es, EA) };
 }
 
 // Definições de mercado (blocos/mercado.py): IPCA dez/dez, Selic meta no fim

@@ -1,6 +1,6 @@
 // FPAS · QPM Brasil — interface v2
 // A conta da projeção fica em motor.js (paridade com qpm/motor.py); aqui só a interface.
-import { NIVEIS, anualMercado, calcular, ipcaExigido, decompor, exibir, paraModelo, porAnoSerie, projetar, validar } from "./motor.js";
+import { NIVEIS, anualMercado, calcular, chaveOrigem, ipcaExigido, decompor, exibir, paraModelo, porAnoSerie, projetar, validar } from "./motor.js";
 
 const VERSAO = "2.0.0";
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
@@ -112,7 +112,7 @@ let BASE = null;         // vintage aberta na tela do modelo base
 let tunes = [];
 let historico = [];
 let ultimo = null;       // resultado da sua versão
-let salvoEm = null;
+let salvoEm = null, falhouSalvar = false, recuperado = false;
 const charts = {};
 const cacheJson = {};
 const prefs = Object.assign({ horizonte: "2016Q1", compCasa: "nada", compRod: "nada", periodoRod: "tri", anoBase: null, tema: null, comp: "base", casa: true, soTunadas: false, ano: null, def: "mercado", sat: null, satModo: "independente", leque: true, decVar: "D4L_CPI", decModo: "contrib" }, lerLocal(CHAVE_PREFS) || {});
@@ -599,7 +599,7 @@ function seletorDef(el) {
     prefs.def = v; salvarPrefs();
     $$("[data-def]").forEach((o) => $$("button", o).forEach((b) => b.setAttribute("aria-checked", b.dataset.v === v)));
     if (TELA) { kpis(); alertaRevisao(); tabelaVisao(); }
-    kpisBase(); tabelaBase(); if (ultimo) tabelaMontar();
+    kpisBase(); tabelaBase(); if (ultimo) { tabelaMontar(); resumoAnual(); }
   });
 }
 
@@ -628,7 +628,7 @@ function visao() {
     return;
   }
   const { d, est, foc, vig } = TELA;
-  sel.innerHTML = rs.map((r) => `<option value="${esc(r.arquivo)}">${esc(r.rodada)} · ${dataBr(r.congelado_em)}${r.arquivo === INDICE.casa ? " · vigente" : ""}</option>`).join("");
+  sel.innerHTML = rs.map((r) => `<option value="${esc(r.arquivo)}">${esc(r.rodada)} · ${dataBr(r.congelado_em)}${r.arquivo === INDICE.casa ? " · vigente" : ""} · ${r.n_tunes} tunes${r.nota ? ` · ${esc(r.nota.length > 40 ? r.nota.slice(0, 39) + "…" : r.nota)}` : ""}</option>`).join("");
   sel.value = TELA.arquivo;
   sel.onchange = () => abrirCasa(sel.value).catch((e) => toast(e.message));
   $("#sub-visao").innerHTML = `Rodada <b>${esc(d.rodada)}</b>${vig ? " (vigente)" : ""}, de ${esc(d.autor)}, congelada em ${dataBr(d.congelado_em, false)} sobre a vintage ${esc(d.base_vintage)}. <a href="#rodadas" id="ver-rodada">Todas as variáveis, tunes e CSV</a>`;
@@ -743,9 +743,21 @@ async function abrirBase(v) {
   telaBase();
 }
 
+// O que cada vintage mudou na base (qpm/publicar.py: mudou_a_base)
+const NOME_ANUAL = { ipca: "IPCA", pib: "PIB", selic_4t: "Selic", cambio_4t: "câmbio" };
+function mudouVint(v) {
+  const m = INDICE.vintages_resumo?.[v]?.mudou;
+  if (!m) return "primeira";
+  return m.length ? m.map((x) => { const d = x.chave === "cambio_4t" ? 2 : 1; return `${NOME_ANUAL[x.chave]} ${x.ano} ${fmt(x.de, d)} → ${fmt(x.para, d)}`; }).join(", ") : "base igual à anterior";
+}
+
 function telaBase() {
   const sel = $("#sel-vintage");
-  sel.innerHTML = (INDICE.vintages || []).slice().reverse().map((v) => `<option value="${esc(v)}">${esc(v)}${v === E.vintage ? " · mais recente" : ""}</option>`).join("");
+  const todas = $("#vint-todas");
+  todas.checked = !!prefs.vintTodas;
+  todas.onchange = () => { prefs.vintTodas = todas.checked; salvarPrefs(); telaBase(); };
+  const mostra = (v) => prefs.vintTodas || v === E.vintage || v === BASE.vintage || v === CASA?.base_vintage || mudouVint(v) !== "base igual à anterior";
+  sel.innerHTML = (INDICE.vintages || []).slice().reverse().filter(mostra).map((v) => `<option value="${esc(v)}">${esc(v)}${v === E.vintage ? " · mais recente" : ""}${v === CASA?.base_vintage ? " · base da casa" : ""} · ${mudouVint(v)}</option>`).join("");
   sel.value = BASE.vintage;
   sel.onchange = () => abrirBase(sel.value).catch((e) => toast(e.message));
   $("#sub-base").innerHTML = `O cenário do modelo com os dados da vintage <b>${esc(BASE.vintage)}</b> (até ${qlab(BASE.ultimo_trimestre)}, gerada em ${dataBr(BASE.gerado_em)}), sem julgamento: nenhum tune, nada da casa nem dos satélites nas trajetórias.`;
@@ -889,18 +901,28 @@ function historia(alvo, d) {
 // ================================================================= montar
 function salvarRascunho() {
   const okk = gravarLocal(CHAVE_RASCUNHO, { vintage: E.vintage, tunes, rodada: $("#f-rodada").value, autor: $("#f-autor").value, nota: $("#f-nota").value });
-  salvoEm = okk ? new Date() : null;
+  salvoEm = okk ? new Date() : null; falhouSalvar = !okk;
+}
+
+// Nome livre para a rodada: o mês e, se já houver, o número seguinte (2026-12-2)
+const nomeRepetido = (n) => (INDICE.rodadas || []).some((r) => r.rodada === n);
+function proximaRodada() {
+  const mes = E.vintage.slice(0, 7);
+  let n = (INDICE.rodadas || []).filter((r) => String(r.rodada).startsWith(mes)).length + 1;
+  while (n > 1 && nomeRepetido(`${mes}-${n}`)) n += 1;
+  return n === 1 ? mes : `${mes}-${n}`;
 }
 
 function carregarRascunho() {
-  $("#f-rodada").value = E.vintage.slice(0, 7);
+  $("#f-rodada").value = proximaRodada();
   const r = lerLocal(CHAVE_RASCUNHO);
   if (!r) return;
   const antes = (r.tunes || []).length;
   tunes = (r.tunes || []).filter((t) => E.trimestres_proj.includes(t.trimestre) && E.tunaveis[t.var]);
+  recuperado = tunes.length > 0;
   if (r.autor) $("#f-autor").value = r.autor;
   if (r.nota) $("#f-nota").value = r.nota;
-  if (r.rodada && r.vintage === E.vintage) $("#f-rodada").value = r.rodada;
+  if (r.rodada && r.vintage === E.vintage && !nomeRepetido(r.rodada)) $("#f-rodada").value = r.rodada;
   if (antes > tunes.length) setTimeout(() => toast(`${antes - tunes.length} tune(s) do rascunho ficaram fora do horizonte desta vintage.`), 400);
 }
 
@@ -932,7 +954,8 @@ function definirTune(v, q, valor, motivo, origem) {
   if (existente) {
     existente.valor = valor;
     if (motivo != null) existente.motivo = motivo;
-    if (origem) existente.origem = origem; else if (motivo == null) delete existente.origem; // editado à mão: julgamento
+    if (origem) existente.origem = origem;
+    else if (motivo == null && existente.origem) { delete existente.origem; existente.motivo = ""; } // editado à mão: julgamento, com motivo próprio
   } else tunes.push({ var: v, trimestre: q, valor, motivo: motivo || "", ...(origem ? { origem } : {}) });
   return rivais.length ? `${rivais.map((t) => rotulo(t.var)).join(", ")} em ${qlab(q)} saiu: usa o mesmo choque (${NOME_CHOQUE[ch] || ch}).` : null;
 }
@@ -971,6 +994,8 @@ function renderMontar() {
   listaTunes();
   graficosMontar();
   tabelaMontar();
+  resumoAnual();
+  resumoOrigens();
   barraEstado();
   checklist();
 }
@@ -983,6 +1008,64 @@ function choqueTune(t) {
   return ok(v) ? v / E.desvios_choques[ch] : null;
 }
 
+// Choque que quase sempre é erro de digitação: avisa na hora e, sem motivo, não deixa fechar
+const DP_ABSURDO = 6;
+const absurdo = (t) => Math.abs(choqueTune(t) ?? 0) > DP_ABSURDO;
+const absurdosSemMotivo = () => tunes.filter((t) => absurdo(t) && !String(t.motivo || "").trim());
+const textoAbsurdo = (t) => `${rotulo(t.var)} de ${fmt(Number(t.valor), dec(t.var))} em ${qlab(t.trimestre)} exige um choque de ${fmt(Math.abs(choqueTune(t)), 0)} desvios-padrão.`;
+
+// O ano, sempre à vista enquanto se mexe no trimestre
+function resumoAnual() {
+  const box = $("#resumo-anual");
+  if (!ultimo) return;
+  const s = porAno(completo(ultimo.anual, ultimo.mercado)), b = porAno(anualBase());
+  const cs = (KPIS_DEF[prefs.def] || KPIS_DEF.mercado);
+  box.innerHTML = anosProjecao(E).slice(0, 3).map((a) => `<span class="ano"><b>${a}</b>${cs.map(({ k, t: rot, d, nota }) => {
+    const df = s[a]?.[k] - b[a]?.[k];
+    return `<span title="${esc(rot)}, ${esc(nota)}; ao lado, a diferença contra a base"><small>${rot}</small> ${fmt(s[a]?.[k], d)}${ok(df) && Math.abs(df) >= 0.5 * 10 ** -d ? `<i class="${df > 0 ? "num-mais" : "num-menos"}">${sinal(df, d)}</i>` : ""}</span>`;
+  }).join("")}</span>`).join("");
+}
+
+// De onde vem a sua versão: tunes e efeito por origem, e o que ficou de fora
+const nomeOrigem = (k) => {
+  if (k === "julgamento") return "Julgamento";
+  const [sat, ...r] = k.split("|"), S = SATS.find((x) => x.chave === sat);
+  return [(S?.ficha?.nome || sat).split(/[:(]/)[0].trim(), ...r].join(" · ");
+};
+function resumoOrigens() {
+  const box = $("#origens"), or = ultimo?.origens || {}, qs = E.trimestres_proj;
+  const anos = anosProjecao(E).slice(0, 3).filter((a) => qs.includes(`${a}Q4`)), iq = anos.map((a) => qs.indexOf(`${a}Q4`));
+  const ks = Object.keys(or);
+  const cel = (o, v, i) => { const x = o[v][i]; return `<td>${Math.abs(x) < 0.05 ? "<span class='sutil'>0</span>" : `<span class="${x > 0 ? "num-mais" : "num-menos"}">${sinal(x, 1)}</span>`}</td>`; };
+  let h = "";
+  if (ks.length) {
+    const peso = (o) => Math.max(...["D4L_CPI", "RS"].flatMap((v) => iq.map((i) => Math.abs(o[v][i]))));
+    h = `<div class="rolagem"><table><thead><tr><th>Origem</th><th>Tunes</th>${["IPCA", "Selic"].flatMap((r) => anos.map((a) => `<th>${r} ${a}</th>`)).join("")}<th></th></tr></thead><tbody>${
+      ks.sort((a, b) => peso(or[b]) - peso(or[a])).map((k) => {
+        const ts = tunes.filter((t) => chaveOrigem(t) === k), vars = [...new Set(ts.map((t) => rotulo(t.var)))];
+        const novas = k !== "julgamento" && ts.some((t) => listaSug().some((x) => chaveOrigem(x) === k && x.var === t.var && x.trimestre === t.trimestre && !sugUsada(x)));
+        return `<tr><td>${esc(nomeOrigem(k))}<span class="dif">${esc(vars.join(", "))}${novas ? " · <b>há edição mais nova</b>" : ""}</span></td><td>${ts.length}</td>${["D4L_CPI", "RS"].flatMap((v) => iq.map((i) => cel(or[k], v, i))).join("")}<td><button type="button" class="sec mini" data-tirar="${esc(k)}">Retirar</button></td></tr>`;
+      }).join("")}</tbody></table></div><p class="nota">Efeito sobre a base no 4º trimestre, em p.p. As parcelas somam o efeito total dos tunes.</p>`;
+  }
+  // Sugestões do primeiro trimestre que não entraram: é onde o satélite tem mais informação
+  const q0 = qs[0], usadas = new Set(tunes.map((t) => t.origem?.satelite).filter(Boolean)), vistas = new Set();
+  const fora = listaSug().filter((t) => t.trimestre === q0 && t.origem.modo !== "condicionado" && !usadas.has(t.origem.satelite) && !vistas.has(t.origem.satelite + t.var) && vistas.add(t.origem.satelite + t.var))
+    .map((t) => ({ t, sua: ultimo?.serie?.[t.var]?.[0] })).filter(({ t, sua }) => ok(sua) && Math.abs(t.valor - sua) >= 0.01 * Math.max(1, Math.abs(sua)));
+  if (fora.length) h += `<div class="sat-sub">Satélites não usados em ${qlab(q0)}</div><div class="rolagem"><table><thead><tr><th>Satélite</th><th style="text-align:left">Variável</th><th>Sugere</th><th>Sua versão</th><th></th></tr></thead><tbody>${
+    fora.map(({ t, sua }) => `<tr><td>${esc(t.curto)}${t.status === "nao_passa" ? "<span class='dif'>não passa na avaliação</span>" : ""}</td><td style="text-align:left">${esc(rotulo(t.var))}</td><td>${fmt(t.valor, dec(t.var))}</td><td>${fmt(sua, dec(t.var))}</td><td><button type="button" class="sec mini" data-ver="${t.var}">Ver na grade</button></td></tr>`).join("")}</tbody></table></div>`;
+  box.innerHTML = h || "<p class='vazio'>Sem tunes: sua versão é a base do modelo.</p>";
+  $$("[data-ver]", box).forEach((b) => b.addEventListener("click", () => {
+    prefs.soTunadas = false; $("#so-tunadas").checked = false;
+    abertas.add(b.dataset.ver); grade();
+    $(`#grade [data-sv="${b.dataset.ver}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
+  $$("[data-tirar]", box).forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.tirar, n = tunes.length;
+    guardar(); tunes = tunes.filter((t) => chaveOrigem(t) !== k); recalcular();
+    toast(`${nomeOrigem(k)}: ${n - tunes.length} tune(s) retirado(s).`, { rotulo: "Desfazer", fn: desfazer });
+  }));
+}
+
 function barraEstado() {
   const n = tunes.length;
   const altos = tunes.filter((t) => Math.abs(choqueTune(t) ?? 0) > 2).length;
@@ -990,7 +1073,9 @@ function barraEstado() {
   const partes = [`<b>${n}</b> tune${n === 1 ? "" : "s"}`];
   if (altos) partes.push(`<span class="alto">${altos} acima de 2 dp</span>`);
   if (semMotivo) partes.push(`${semMotivo} sem motivo`);
-  partes.push(salvoEm ? `rascunho salvo às ${salvoEm.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : "rascunho só nesta aba");
+  if (salvoEm) partes.push(`rascunho salvo neste navegador às ${salvoEm.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`);
+  else if (falhouSalvar) partes.push(`<span class="alto">o navegador não deixou salvar o rascunho: baixe o arquivo antes de sair</span>`);
+  else if (recuperado) partes.push("rascunho recuperado deste navegador");
   $("#estado-rascunho").innerHTML = partes.map((p) => `<span>${p}</span>`).join("");
   $("#desfazer").disabled = !historico.length;
   const c = $("#cont-tunes");
@@ -1030,7 +1115,7 @@ function grade() {
         const sua = ultimo?.serie?.[v]?.[i];
         const base = E.base[v]?.[i];
         const efeito = !t && ok(sua) && ok(base) && Math.abs(sua - base) >= 0.005;
-        const cls = ["cel" + ini(q), t ? "tune" : efeito ? "efeito" : "", conflitos.has(v + "|" + q) ? "conflito" : ""].join(" ");
+        const cls = ["cel" + ini(q), t ? "tune" : efeito ? "efeito" : "", conflitos.has(v + "|" + q) || (t && absurdo(t)) ? "conflito" : ""].join(" ");
         const val = t ? Number(t.valor) : sua;
         const tit = `${nome} em ${qlab(q)} · base ${fmt(base, 2)}${t ? ` · tune ${fmt(val, dec(v))}` : ""}${efeito ? ` · sua versão ${fmt(sua, 2)}` : ""}`;
         h += `<td class="${cls}" data-v="${v}" data-q="${q}" tabindex="0" title="${esc(tit)}"><span>${fmt(val, 2)}</span></td>`;
@@ -1062,7 +1147,9 @@ function abrirEditor(td) {
       else { guardar(); msg = definirTune(v, q, n); mudou = true; }
     }
     if (mudou) recalcular(); else grade();
-    if (msg) toast(msg, { rotulo: "Desfazer", fn: desfazer });
+    const tn = mudou && acharTune(v, q);
+    if (tn && absurdo(tn)) toast(`${textoAbsurdo(tn)} Confira o valor.`, { rotulo: "Desfazer", fn: desfazer, duracao: 10000 });
+    else if (msg) toast(msg, { rotulo: "Desfazer", fn: desfazer });
     if (mover) {
       const qs = E.trimestres_proj;
       let j = qs.indexOf(q) + mover;
@@ -1282,8 +1369,10 @@ function checklist() {
   if (erros.length) itens.push(["erro", `Tunes com conflito: ${erros.join("; ")}`]);
   const autor = $("#f-autor").value.trim();
   itens.push([autor ? "" : "erro", autor ? `Autor: ${esc(autor)}` : "Preencha o autor."]);
-  const rodada = $("#f-rodada").value.trim() || E.vintage.slice(0, 7);
+  const rodada = $("#f-rodada").value.trim() || proximaRodada();
   itens.push(["", `Rodada ${esc(rodada)} sobre a vintage ${esc(E.vintage)}, com ${tunes.length} tune${tunes.length === 1 ? "" : "s"}.`]);
+  if (nomeRepetido(rodada)) itens.push(["pendente", `Já existe uma rodada chamada ${esc(rodada)}. Sugestão: ${proximaRodada()}.`]);
+  absurdosSemMotivo().forEach((t) => itens.push(["erro", `${textoAbsurdo(t)} Corrija o valor ou escreva o motivo.`]));
   const semMotivo = tunes.filter((t) => !String(t.motivo || "").trim()).length;
   if (semMotivo) itens.push(["pendente", `${semMotivo} tune(s) sem motivo.`]);
   const altos = tunes.filter((t) => Math.abs(choqueTune(t) ?? 0) > 2);
@@ -1296,7 +1385,7 @@ function checklist() {
 
 function arquivoRodada() {
   const autor = $("#f-autor").value.trim();
-  const rodada = $("#f-rodada").value.trim() || E.vintage.slice(0, 7);
+  const rodada = $("#f-rodada").value.trim() || proximaRodada();
   const slug = (autor || "analista").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
   const nome = `${rodada}-${slug}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}`;
   const conteudo = {
@@ -1327,6 +1416,7 @@ function podeFechar() {
   checklist();
   const erros = validar(E, tunes);
   if (!$("#f-autor").value.trim()) erros.push("Preencha o autor.");
+  if (absurdosSemMotivo().length) erros.push(`${textoAbsurdo(absurdosSemMotivo()[0])} Corrija o valor ou escreva o motivo.`);
   if (erros.length) { toast(erros[0]); $("#fechar").scrollIntoView({ behavior: "smooth" }); return false; }
   return true;
 }
@@ -1466,7 +1556,7 @@ function listaRodadas() {
   box.innerHTML = rs.map((r) => `<button type="button" class="rodada-card" data-a="${esc(r.arquivo)}">
     <div class="t">${esc(r.rodada)} ${r.arquivo === INDICE.casa ? "<span class='selo casa'>vigente</span>" : ""}</div>
     <div class="d">${esc(r.autor)} · ${dataBr(r.congelado_em)}</div>
-    <div class="d">vintage ${esc(r.base_vintage)} · ${r.n_tunes} tune${r.n_tunes === 1 ? "" : "s"}</div></button>`).join("");
+    <div class="d">vintage ${esc(r.base_vintage)} · ${r.n_tunes} tune${r.n_tunes === 1 ? "" : "s"}</div>${r.nota ? `<div class="d nota-rodada">${esc(r.nota)}</div>` : ""}</button>`).join("");
   $$(".rodada-card", box).forEach((b) => b.addEventListener("click", () => abrirRodada(b.dataset.a, true)));
 }
 
@@ -1679,7 +1769,7 @@ function metodo() {
     <dt>Câmbio nominal</dt><dd>Identidade a partir do câmbio real e do diferencial de inflação.</dd></dl>`;
   const vs = (INDICE.vintages || []).slice().reverse();
   $("#vintages").innerHTML = `<p class="nota" style="margin-top:0">${vs.length} vintages. Cada uma guarda a base e a solução do modelo, para a avaliação ex post; nunca são sobrescritas.</p>
-    <div class="chips" style="margin-top:8px">${vs.map((v) => `<span class="pilula">${v === E.vintage ? `<b>${esc(v)}</b> atual` : esc(v)}${CASA && v === CASA.base_vintage ? " · base da casa" : ""}</span>`).join("")}</div>`;
+    <div class="rolagem" style="max-height:420px"><table><thead><tr><th style="text-align:left">Vintage</th><th style="text-align:left">Gravada em</th><th style="text-align:left">O que mudou na base</th></tr></thead><tbody>${vs.map((v) => `<tr><td>${esc(v)}${v === E.vintage ? " <b>atual</b>" : ""}${CASA && v === CASA.base_vintage ? " · base da casa" : ""}</td><td style="text-align:left">${dataBr(INDICE.vintages_resumo?.[v]?.gerado_em)}</td><td style="text-align:left">${mudouVint(v)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 iniciar();
