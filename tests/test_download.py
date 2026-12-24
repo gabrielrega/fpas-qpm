@@ -185,3 +185,18 @@ def test_copia_com_datas_futuras_nao_recusa_o_download(tmp_path, monkeypatch):
     s = pd.Series(1.0, index=pd.date_range(hoje - pd.Timedelta(days=60), hoje + pd.Timedelta(days=40)))
     dados.salvar_cache("x", s)
     assert "cópia local" not in dados.com_copia("x", lambda: s[:hoje], "fonte")[1]
+
+
+@pytest.mark.parametrize("site, codigo, n", [("apisidra.ibge.gov.br", 403, 3), ("apisidra.ibge.gov.br", 404, 1), ("outro.exemplo", 403, 1)])
+def test_recusa_do_ibge_tem_nova_tentativa(monkeypatch, site, codigo, n):
+    pedidos = []
+
+    def recusa(req, timeout):
+        pedidos.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, codigo, "", None, None)
+    monkeypatch.setattr(dados.urllib.request, "urlopen", recusa)
+    monkeypatch.setattr(dados.time, "sleep", lambda s: None)
+    monkeypatch.setattr(dados, "_FORA", set())
+    with pytest.raises(RuntimeError, match=str(codigo)):
+        dados.baixar(f"https://{site}/x", tentativas=3)
+    assert len(pedidos) == n

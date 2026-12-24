@@ -41,4 +41,4 @@ O congelamento refaz a conta sobre a vintage de base: o resultado não muda se o
 
 ## Desfazer uma rodada
 
-Não edite nem apague resultados congelados: eles são o registro da avaliação ex post. Para corrigir, congele uma rodada nova; a mais recente é a vigente.
+Não edite nem apague resultados congelados: eles são o registro da avaliação ex post. Para corrigir, congele uma rodada nova; a mais recente é a vigente. O `qpm.congelar` recusa uma rodada que já tem resultado.
