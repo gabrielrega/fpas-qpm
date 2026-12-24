@@ -73,7 +73,7 @@ def argumentos(descricao, ficha):
     Opções: ``--modo`` (independente ou condicionado, conforme a ficha),
     ``--casa`` (resultado congelado a usar no modo condicionado; padrão: a
     rodada vigente), ``--saida`` (pasta para uma edição avulsa, com relatório,
-    sem tocar em ``saida/``) e ``--forcar`` (grava mesmo sem informação nova).
+    sem tocar em ``saida/``) e ``--forcar`` (compara o resultado, e não só a informação: grava se ele mudou).
 
     Parameters
     ----------
@@ -91,7 +91,7 @@ def argumentos(descricao, ficha):
     ap.add_argument("--modo", choices=list(ficha["modos"]), default="independente")
     ap.add_argument("--casa", default="", help="resultado congelado (padrão: a rodada vigente)")
     ap.add_argument("--saida", default="", help="pasta de uma edição avulsa, com relatório")
-    ap.add_argument("--forcar", action="store_true", help="grava mesmo sem informação nova")
+    ap.add_argument("--forcar", action="store_true", help="compara o resultado, e não só a informação: grava se ele mudou")
     return ap
 
 
