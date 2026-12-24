@@ -1,0 +1,10 @@
+numpy>=2.0
+scipy>=1.13
+sympy>=1.13
+pandas>=2.2
+pytest>=8
+statsmodels>=0.14
+markdown>=3.5
+matplotlib>=3.8
+yfinance>=0.2.50
+python-calamine>=0.3

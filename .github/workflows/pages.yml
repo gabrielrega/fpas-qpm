@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths: ["site/**", "qpm/**", "satelites/**", "blocos/**", "fpas/**", "analises/**", "docs/**", "mkdocs.yml", "mkdocs_hooks.py",
-            "ROADMAP.md", "CHANGELOG.md", "requirements-docs.txt", ".github/workflows/pages.yml"]
+            "ROADMAP.md", "CHANGELOG.md", "requirements.txt", "requirements-docs.txt", ".github/workflows/pages.yml"]
   # Depois de cada rodada, satélite ou congelamento (publicar sem mudança é inofensivo)
   workflow_run:
     workflows: ["Rodada automática", "Satélite IPCA", "Satélite PIB", "Satélite Copom", "Satélite câmbio", "Satélite trabalho", "Satélite fiscal", "Satélite de crédito", "Satélite de curva", "Satélite de commodities e IGPs", "Satélite de contas externas", "Satélite de safra", "Satélite de atividade", "Satélite de hiato", "Satélite de recessão", "Satélite de economia global", "Satélite de petróleo", "Satélite de combustíveis", "Satélite de eletricidade", "Satélite de alimentos", "Satélite de administrados", "Satélite de serviços e salários", "Satélite EUA", "Congelar projeção da casa"]
