@@ -10,7 +10,7 @@
   "ipca": "2026-11",
   "bandeira": "2026-12"
  },
- "gerado_em": "2026-12-24T00:51:09+00:00",
+ "gerado_em": "2026-12-24T13:08:56+00:00",
  "resumo": [
   "Reservatórios do SIN em 61,7% em 22/12/2026: média de 37,3% no mesmo dia dos dez anos anteriores (percentil 100)",
   "Energia elétrica no IPCA: 2026-12 +0,2%; 2027-01 −0,0%; 2027-02 −0,8%"
@@ -30,26 +30,26 @@
    "linhas": [
     [
      "2026-12",
-     0.15537316015561634,
-     -3.843500395664663,
-     4.154246715975896,
-     0.006487761675457916,
+     0.1553731601556226,
+     -3.8435003956646567,
+     4.154246715975902,
+     0.006487761675458178,
      "verde"
     ],
     [
      "2027-01",
-     -0.02269696971843419,
-     -4.0215705255387135,
-     3.976176586101845,
-     -0.0009477346675629382,
+     -0.022696969718433557,
+     -4.021570525538713,
+     3.976176586101846,
+     -0.0009477346675629116,
      "verde (hipótese)"
     ],
     [
      "2027-02",
-     -0.7626556313785258,
-     -4.761529187198805,
-     3.2362179244417533,
-     -0.03184544854384172,
+     -0.7626556313785232,
+     -4.761529187198803,
+     3.236217924441756,
+     -0.031845448543841616,
      "verde (hipótese)"
     ]
    ],
@@ -309,7 +309,7 @@
   "IPCA 7060 v63": "IBGE SIDRA 7060",
   "IPCA 1419 v66": "IBGE SIDRA 1419 (tabela encerrada)",
   "IPCA 7060 v66": "IBGE SIDRA 7060",
-  "Bandeiras": "Aneel, dados abertos (acionamento das bandeiras)"
+  "Bandeiras": "Aneel, dados abertos (acionamento das bandeiras), cópia local até 01/12/2026 (download falhou: falha ao baixar https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>)"
  },
  "avisos": [],
  "dados": {
@@ -320,9 +320,9 @@
     "2027-02"
    ],
    "var": [
-    0.15537316015561634,
-    -0.02269696971843419,
-    -0.7626556313785258
+    0.1553731601556226,
+    -0.022696969718433557,
+    -0.7626556313785232
    ],
    "dband": [
     0.0,
@@ -352,5 +352,5 @@
    131
   ]
  },
- "relatorio": "6381502abb70"
+ "relatorio": "b6e4ec9a231a"
 }
