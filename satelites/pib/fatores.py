@@ -84,6 +84,7 @@ def prever(x, q, params=None):
     """
     from statsmodels.tsa.statespace.dynamic_factor_mq import DynamicFactorMQ
     m = DynamicFactorMQ(x, endog_quarterly=q, factors=1, factor_orders=2, idiosyncratic_ar1=True)
+    m.ssm.filter_univariate = True      # o filtro multivariado perde precisão, e o EM para em pontos diferentes a cada máquina
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         if params is None:

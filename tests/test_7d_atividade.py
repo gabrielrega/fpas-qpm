@@ -169,3 +169,11 @@ def test_dados_brutos_recusa_clone_raso(tmp_path):
     subprocess.run(["git", "clone", "-q", "--depth", "1", o.as_uri(), str(c)], check=True, capture_output=True)
     with pytest.raises(LookupError, match="unshallow"):
         brutos.arquivos("v1", c)
+
+
+def test_fatores_nao_dependem_de_ruido_de_maquina():
+    mens, pib, _ = _painel()
+    alvo = pd.Period("2009Q1", freq="Q")
+    rng = np.random.default_rng(1)
+    v = [fatores.prever(*fatores.painel({k: s * (1 + i * 1e-13 * rng.standard_normal(len(s))) for k, s in mens.items()}, pib, alvo))[0] for i in range(4)]
+    assert np.ptp(v) < 1e-7

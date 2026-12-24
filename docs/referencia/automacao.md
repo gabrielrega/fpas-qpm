@@ -4,6 +4,8 @@ Horários em Brasília (os crons estão em UTC). Cada workflow que grava no repo
 
 O checkout desses workflows usa a ponta do branch (`ref: ${{ github.ref_name }}`), e não o commit do disparo, que é o padrão do `actions/checkout`. Sem isso, uma execução que esperou na fila não vê a vintage ou a edição gravada pela anterior, grava outra com o mesmo nome e o push falha por conflito.
 
+Código novo recalcula os satélites, mas só grava edição se o resultado mudar ([ADR 0075](../adr/0075-edicao-so-com-resultado-novo.md)). Por isso a data de uma edição é a do último resultado novo, e não a da última execução.
+
 Os workflows dos satélites e o da rodada têm limite de 45 minutos, e cada download, um tempo total máximo (`fpas.dados.LIMITE`). Um site que não responde ganha, no resto da execução, uma única tentativa curta (`fpas.dados.ESPERA_FORA`).
 
 | Workflow | Arquivo | Quando roda | O que faz |

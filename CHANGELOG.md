@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.32.0 — 2026-12-23
+
+- **Satélites só gravam edição com resultado novo** (ADR 0075): mudança de código com os mesmos números não regrava relatórios e gráficos. O hiato deixa de gravar uma edição por vintage quando a base é a mesma.
+- **Nowcast do PIB, correção**: o modelo de fatores dava resultados um pouco diferentes a cada máquina, porque o filtro de Kalman multivariado perdia precisão e a estimação parava em pontos distintos. Passa a usar o filtro univariado.
+
 ## 1.31.3 — 2026-12-23
 
 - **Dados brutos**: num clone raso, `fpas.brutos` devolvia os dados do commit mais antigo do clone para as vintages sem manifesto, sem avisar. Agora recusa e pede `git fetch --unshallow`.
