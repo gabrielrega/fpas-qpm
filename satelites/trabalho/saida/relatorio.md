@@ -1,6 +1,6 @@
 # Mercado de trabalho
 
-<span class='sub'>Edição 2026-10 · independente · PNAD até 10/2026; Caged até 09/2026 · gerada em 2026-12-24 00:51 UTC</span>
+<span class='sub'>Edição 2026-10 · independente · PNAD até 10/2026; Caged até 09/2026 · gerada em 2026-12-24 13:08 UTC</span>
 
 > Para onde vão desemprego, ocupação e massa salarial nos próximos 12 meses?
 
