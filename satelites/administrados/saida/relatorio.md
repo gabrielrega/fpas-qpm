@@ -1,6 +1,6 @@
 # Administrados
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 22:34 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 00:54 UTC</span>
 
 > O que os reajustes já publicados dizem dos preços administrados?
 
@@ -104,14 +104,14 @@ tributos federais, como em 2022, não são previstas.
 - **IPCA administrados**: BCB SGS 4449
 - **IPCA 2938 v63**: IBGE SIDRA 2938 (tabela encerrada)
 - **IPCA 1419 v63**: IBGE SIDRA 1419 (tabela encerrada)
-- **IPCA 7060 v63**: IBGE SIDRA 7060
+- **IPCA 7060 v63**: IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)
 - **IPCA 2938 v66**: IBGE SIDRA 2938 (tabela encerrada)
 - **IPCA 1419 v66**: IBGE SIDRA 1419 (tabela encerrada)
-- **IPCA 7060 v66**: IBGE SIDRA 7060
+- **IPCA 7060 v66**: IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/66/p/all/c315/7657,7659,7482,7485,7696,7662,7451,7628,7631,7642: HTTP Error 403: Forbidden)
 - **EAR**: ONS, EAR diária por subsistema
 - **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras)
-- **Preço de produtor, gasolina**: ANP, preços médios ponderados de produtores e importadores
-- **Preço de produtor, diesel**: ANP, preços médios ponderados de produtores e importadores
+- **Preço de produtor, gasolina**: ANP, preços médios ponderados de produtores e importadores, cópia local até 07/12/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/ppidp/precos-medios-ponderados-semanais-2013.xls: <urlopen error [Errno 101] Network is unreachable>)
+- **Preço de produtor, diesel**: ANP, preços médios ponderados de produtores e importadores, cópia local até 07/12/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/ppidp/precos-medios-ponderados-semanais-2013.xls: <urlopen error [Errno 101] Network is unreachable>)
 
 ## Conjunto de informação
 
