@@ -128,8 +128,8 @@ def bandas(sol, X: np.ndarray, Sig: np.ndarray, variaveis, niveis=(50, 70, 90)):
         d = {"dp": [round(float(x), 6) for x in dp]}
         for n in niveis:
             z = NIVEIS[n]
-            d[str(n)] = {"inferior": [round(float(x), 4) for x in exibir(v, X[:, i] - z * dp)],
-                         "superior": [round(float(x), 4) for x in exibir(v, X[:, i] + z * dp)]}
+            d[str(n)] = {"inferior": [round(float(x), 4) for x in exibir(v, X[:, i] - z * dp, m)],
+                         "superior": [round(float(x), 4) for x in exibir(v, X[:, i] + z * dp, m)]}
         out[v] = d
     return out
 

@@ -10,7 +10,7 @@ A rodada congelada vira a projeção da casa vigente. Há dois caminhos; os dois
 
 Com muitos tunes, a rodada não cabe no endereço do GitHub (erro "URI too long"). Nesse caso, o painel copia o conteúdo e abre o editor do GitHub só com o nome do arquivo: cole (Ctrl+V, ou tocar e colar no celular) e confirme o commit. Se o navegador não deixar copiar, o arquivo é baixado; envie-o em `rodadas/` pelo GitHub (**Add file → Upload files**).
 
-O workflow *Congelar projeção da casa* roda sozinho quando um arquivo novo chega em `rodadas/`.
+O workflow *Congelar projeção da casa* roda sozinho quando um arquivo novo chega em `rodadas/`. Ele também congela as rodadas anteriores que tenham ficado sem resultado, por exemplo com vários envios seguidos.
 
 Sem acesso de escrita, use **Baixar o arquivo** e envie para quem tem.
 

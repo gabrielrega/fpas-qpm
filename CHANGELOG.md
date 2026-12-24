@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.34.0 — 2026-12-24
+
+Correções da revisão geral de código.
+
+- **Chave de API fora das mensagens de erro**: a falha de um download do FRED levava o endereço com a chave para as fontes da vintage, que são públicas. Agora a chave sai mascarada. O histórico foi conferido e nenhuma chave foi publicada.
+- **Congelamento**: com vários envios seguidos, o GitHub descarta a execução do meio e a rodada ficava sem resultado. O workflow agora congela também as pendentes (`python -m qpm.congelar --pendentes`).
+- **Cópias locais**: um download vazio ou menor que a cópia conta como falha e não a substitui mais.
+- **Brent na borda** (ADR 0077): entra com o trimestre em curso, pela média dos meses já disponíveis. Antes só entrava no primeiro dia do terceiro mês, como se o trimestre tivesse fechado.
+- **Assinatura da vintage**: inclui o filtro e as contas de `qpm/rodada.py`. Antes, uma mudança neles não gerava vintage.
+- **Congelar sobre vintage antiga**: usa as variáveis, os choques e as unidades da própria vintage, como o painel.
+
 ## 1.33.0 — 2026-12-23
 
 - **Sugestão única do não-núcleo** (ADR 0076): alimentos e administrados saem juntos, pelo satélite de administrados. Antes, cada um sugeria a mesma variável, e aplicar os dois deixava só o último. O satélite de alimentos deixa de sugerir sozinho.

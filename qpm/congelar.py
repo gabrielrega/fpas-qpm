@@ -23,9 +23,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
-import pandas as pd
 
-from . import modelo as M
 from . import motor, rodada
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -42,7 +40,8 @@ def solucao_da_vintage(estado):
     Returns
     -------
     m : types.SimpleNamespace
-        Variáveis, choques e ``idx`` (mesma interface de `motor.Modelo`).
+        Variáveis, choques e ``idx`` (mesma interface de `motor.Modelo`), mais
+        os tunáveis e as unidades da vintage.
     sol : types.SimpleNamespace
         ``c``, ``P``, ``Q`` e ``J`` (``None`` em vintages anteriores à 1.7.0)
         da vintage (mesma interface de `motor.Solucao`), mais ``borda`` e
@@ -53,7 +52,8 @@ def solucao_da_vintage(estado):
     """
     s = estado["solucao"]
     m = SimpleNamespace(variaveis=estado["variaveis"], choques=estado["choques"],
-                        idx=lambda v: estado["variaveis"].index(v))
+                        idx=lambda v: estado["variaveis"].index(v), tunaveis=estado["tunaveis"],
+                        taxas_log=estado["taxas_log"], niveis_log=estado.get("niveis_log") or ["L_S"])
     sol = SimpleNamespace(modelo=m, c=np.array(s["c"]), P=np.array(s["P"]), Q=np.array(s["Q"]),
                           J=np.array(s["J"]) if "J" in s else None,
                           borda=np.array(s["borda"], float) if s.get("borda") else None,
@@ -62,7 +62,7 @@ def solucao_da_vintage(estado):
 
 
 def validar(estado, rod):
-    """Confere os tunes de uma rodada.
+    """Confere os tunes de uma rodada, pelas variáveis da vintage de base.
 
     Parameters
     ----------
@@ -81,17 +81,18 @@ def validar(estado, rod):
     """
     erros = []
     proj = estado["trimestres_proj"]
+    tunaveis, niveis = estado["tunaveis"], estado.get("niveis_log") or ["L_S"]
     vistos = {}
     for i, t in enumerate(rod.get("tunes", [])):
-        if t.get("var") not in M.TUNAVEIS:
-            erros.append(f"tune {i + 1}: variável {t.get('var')!r} não é tunável")
+        if t.get("var") not in tunaveis:
+            erros.append(f"tune {i + 1}: variável {t.get('var')!r} não é tunável na vintage {estado.get('vintage')}")
             continue
         if t.get("trimestre") not in proj:
             erros.append(f"tune {i + 1}: trimestre {t.get('trimestre')!r} fora do horizonte {proj[0]}–{proj[-1]}")
             continue
         try:
             v = float(t["valor"])
-            if not np.isfinite(v) or ((t["var"] == "S" or t["var"] in M.NIVEIS_LOG) and v <= 0):
+            if not np.isfinite(v) or ((t["var"] == "S" or t["var"] in niveis) and v <= 0):
                 raise ValueError
         except (KeyError, TypeError, ValueError):
             erros.append(f"tune {i + 1}: valor inválido")
@@ -99,7 +100,7 @@ def validar(estado, rod):
         if t.get("antecipado") and "J" not in estado["solucao"]:
             erros.append(f"tune {i + 1}: a vintage {estado.get('vintage')} não aceita tunes antecipados (anterior à 1.7.0)")
             continue
-        ch = (t["trimestre"], M.TUNAVEIS[t["var"]]["choque"])
+        ch = (t["trimestre"], tunaveis[t["var"]]["choque"])
         if ch in vistos:
             erros.append(f"tune {i + 1}: {t['var']} e {vistos[ch]} em {t['trimestre']} usam o mesmo choque")
         vistos[ch] = t["var"]
@@ -230,13 +231,32 @@ def jusante(estado, series, anual):
     return {"jusante": J.calcular(ins, estado["trimestres_hist"], estado["trimestres_proj"], estado["hist"], series, anual)}
 
 
+def pendentes(pasta=None):
+    """Rodadas enviadas que ainda não têm resultado.
+
+    Parameters
+    ----------
+    pasta : pathlib.Path, optional
+        Pasta das rodadas. Padrão: ``rodadas/``.
+
+    Returns
+    -------
+    list of pathlib.Path
+        Arquivos de tunes sem ``.resultado.json``, em ordem de nome.
+    """
+    pasta = Path(pasta) if pasta else RAIZ / "rodadas"
+    return [f for f in sorted(pasta.glob("*.json")) if not f.name.endswith((".resultado.json", ".focus.json"))
+            and not f.with_name(f.stem + ".resultado.json").exists()]
+
+
 def main(argv=None):
     """Congela uma rodada: grava ``rodadas/<nome>.resultado.json``.
 
     Parameters
     ----------
     argv : list of str, optional
-        Caminho do arquivo da rodada.
+        Caminho do arquivo da rodada, ou ``--pendentes`` para só listar as que
+        ainda não têm resultado (`pendentes`).
 
     Returns
     -------
@@ -245,6 +265,10 @@ def main(argv=None):
         forem inválidos.
     """
     argv = argv if argv is not None else sys.argv[1:]
+    if argv[0] == "--pendentes":
+        for f in pendentes():
+            print(f.relative_to(RAIZ).as_posix())
+        return 0
     arq = Path(argv[0])
     rod = json.loads(arq.read_text())
     vint = RAIZ / "vintages" / rod["base_vintage"] / "estado.json"

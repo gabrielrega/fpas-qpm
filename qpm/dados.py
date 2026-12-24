@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from fpas.dados import CACHE, NAVEGADOR, OLINDA, _get, fred, sgs  # noqa: F401  (coleta comum do FPAS)
+from fpas.dados import SerieIncompleta, conferir
 from fpas.dados import ler_cache as _ler_cache
 from fpas.dados import olinda as _olinda
 from fpas.dados import salvar_cache as _salvar_cache
@@ -340,6 +341,9 @@ def baixar():
     # Focus de longo prazo, para a meta percebida
     try:
         bruto["focus_anual"] = focus_anual()
+        f = CACHE / "focus_anual.csv"
+        conferir("Focus anual", bruto["focus_anual"]["Data"].unique(),
+                 pd.read_csv(f, usecols=["Data"], parse_dates=["Data"])["Data"].unique() if f.exists() else None)
         CACHE.mkdir(parents=True, exist_ok=True)
         bruto["focus_anual"].to_csv(CACHE / "focus_anual.csv", index=False)
         meta["fontes"]["focus_anual"] = "BCB Focus, IPCA anual (Olinda)"
@@ -381,7 +385,8 @@ def baixar():
             _salvar_cache(nome, bruto[nome])
             meta["fontes"][nome] = f"FRED {cod}" + (" (API)" if os.environ.get("FRED_API_KEY") else "")
         except Exception as e:  # noqa: BLE001
-            fred_fora = fred_fora or f"FRED sem resposta ({e})"
+            if not isinstance(e, SerieIncompleta):
+                fred_fora = fred_fora or f"FRED sem resposta ({e})"
             c = _ler_cache(nome)
             if c is not None:
                 bruto[nome] = c
@@ -522,11 +527,11 @@ def montar(bruto, fim=None):
     return base
 
 
-OBS_PARCIAIS = ["RS", "L_S", "E12", "D4L_CPI_TAR"]
+OBS_PARCIAIS = ["RS", "L_S", "E12", "D4L_CPI_TAR", "L_POIL"]
 """Observáveis que entram no filtro mesmo com o trimestre incompleto (borda
-irregular): Selic, câmbio nominal e as duas expectativas do Focus, pela média
-dos meses (ou dias) já divulgados. As demais só entram com o trimestre fechado
-(ADR 0043)."""
+irregular): Selic, câmbio nominal, as duas expectativas do Focus e o Brent, pela
+média dos meses (ou dias) já divulgados. As demais só entram com o trimestre
+fechado (ADR 0043; Brent, ADR 0077)."""
 
 
 def borda(bruto, ultimo):
@@ -538,7 +543,7 @@ def borda(bruto, ultimo):
     - toda observável cujo trimestre já fechou entra como no histórico
       (`montar`): IPCA cheio e núcleo, câmbio real, fiscal, spread, EUA;
     - Selic (``RS``), câmbio nominal (``L_S``, da PTAX), Focus 12 meses
-      (``E12``) e meta percebida (``D4L_CPI_TAR``) entram também com o
+      (``E12``), meta percebida (``D4L_CPI_TAR``) e Brent (``L_POIL``) entram também com o
       trimestre incompleto, pela média do que já saiu (`OBS_PARCIAIS`);
     - a meta do CMN (``D4L_CPI_META``) entra sempre: é conhecida de antemão;
     - o PIB e os meses avulsos do IPCA não entram: o curto prazo da inflação e
@@ -560,7 +565,7 @@ def borda(bruto, ultimo):
         trimestre novo.
     meses : dict
         Por trimestre (``"2026Q4"``), os meses usados de cada série parcial
-        (``"selic"``, ``"ptax"``, ``"focus12"``, ``"focus_anual"``, em
+        (``"selic"``, ``"ptax"``, ``"focus12"``, ``"brent"``, ``"focus_anual"``, em
         ``"MM/AAAA"``; o último mês pode estar em curso) e a lista
         ``"completos"`` das demais observáveis com o trimestre fechado.
     """
@@ -574,6 +579,9 @@ def borda(bruto, ultimo):
         datas.append(bruto["focus_anual"]["Data"].max())
     if not datas:
         return pd.DataFrame(columns=cols, dtype=float), {}
+    if "brent" in bruto:
+        # médias mensais, como em `montar`; o mês em curso entra com os dias que já saíram
+        mensais["brent"] = bruto["brent"].dropna().resample("MS").mean().dropna()
     fim = pd.Period(max(datas), freq="Q")
     if fim <= ultimo:
         return pd.DataFrame(columns=cols, dtype=float), {}
@@ -586,10 +594,12 @@ def borda(bruto, ultimo):
                  for t in obs.index}
     # Meta percebida só do Focus (sem a meta do CMN como reserva)
     obs["D4L_CPI_TAR"] = np.nan
+    obs["L_POIL"] = np.nan          # `montar` dá o trimestre por fechado no primeiro dia do terceiro mês
     if "focus_anual" in bruto:
         obs["D4L_CPI_TAR"] = taxa(meta_percebida(bruto["focus_anual"]).reindex(obs.index))
     # Séries parciais: média do que já saiu no trimestre
-    parciais = {"RS": ("selic", taxa), "E12": ("focus12", taxa), "L_S": ("ptax", lambda x: 100 * np.log(x))}
+    parciais = {"RS": ("selic", taxa), "E12": ("focus12", taxa), "L_S": ("ptax", lambda x: 100 * np.log(x)),
+                "L_POIL": ("brent", lambda x: 100 * np.log(x))}
     meses = {str(t): {"completos": completos[str(t)]} for t in obs.index}
     for col, (nome, f) in parciais.items():
         if nome not in mensais:

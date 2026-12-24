@@ -23,6 +23,7 @@ permissions:
 jobs:
   congelar:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       mudou: ${{ steps.commit.outputs.mudou }}
     steps:
@@ -46,11 +47,21 @@ jobs:
           else
             lista=$(git diff --name-only --diff-filter=AM "$ANTES" "$GITHUB_SHA" -- 'rodadas/*.json' | grep -v -E '\.(resultado|focus)\.json$' || true)
           fi
-          echo "rodadas: $lista"
-          for f in $lista; do
-            python -m qpm.congelar "$f"
-            python -m qpm.relatorio "${f%.json}.resultado.json"
-          done
+          # O GitHub guarda só uma execução na fila: com vários envios seguidos, a do meio
+          # é descartada. Quem roda congela também as que ficaram sem resultado.
+          antigas=$(python -m qpm.congelar --pendentes | { [ -n "$lista" ] && grep -vxF "$lista" || cat; } || true)
+          printf 'rodadas: %s\nsem resultado: %s\n' "$lista" "$antigas"
+          falhou=0
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            { python -m qpm.congelar "$f" && python -m qpm.relatorio "${f%.json}.resultado.json"; } || echo "::warning::$f continua sem resultado"
+          done <<< "$antigas"
+          # Por último as deste envio: a casa vigente é a congelada mais tarde
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            { python -m qpm.congelar "$f" && python -m qpm.relatorio "${f%.json}.resultado.json"; } || falhou=1
+          done <<< "$lista"
+          echo "falhou=$falhou" >> "$GITHUB_ENV"
       - name: Gravar resultado
         id: commit
         run: |
@@ -64,4 +75,6 @@ jobs:
             ok=0; for i in 1 2 3 4 5 6; do git pull --rebase --autostash && git push && { ok=1; break; }; sleep $((i * 5 + RANDOM % 20)); done; [ "$ok" = 1 ]
             echo "mudou=true" >> "$GITHUB_OUTPUT"
           fi
-
+      - name: Avisar se alguma rodada deste envio falhou
+        if: env.falhou == '1'
+        run: exit 1

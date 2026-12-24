@@ -796,7 +796,7 @@ function parcial() {
     return `<tr><td>${esc(s.rotulo)}</td><td style="text-align:left;white-space:normal">${val}</td></tr>`;
   }).join("");
   const naBase = E.borda?.trimestres?.includes(p.trimestre)
-    ? " Selic, câmbio e expectativas do Focus deles já entram na base do modelo (borda irregular, ADR 0043); o IPCA mensal fica para os tunes e os satélites."
+    ? " Selic, câmbio, Brent e expectativas do Focus deles já entram na base do modelo (borda irregular, ADR 0043); o IPCA mensal fica para os tunes e os satélites."
     : "";
   box.innerHTML = `<p class="nota" style="margin-top:0">Meses de ${qlab(p.trimestre)} já divulgados, para apoiar os tunes do trimestre.${naBase}</p><div class="rolagem"><table>${linhas}</table></div>`;
 }
