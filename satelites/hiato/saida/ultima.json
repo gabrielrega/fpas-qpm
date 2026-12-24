@@ -8,7 +8,7 @@
  "chave": {
   "dados": "01bcda2fbf75"
  },
- "gerado_em": "2026-12-24T01:22:00+00:00",
+ "gerado_em": "2026-12-24T09:48:15+00:00",
  "resumo": [
   "Hiato do 2026Q3: QPM +0,5%; faixa de −1,2% (Filtro HP) a +1,9% (QPM multivariado); mediana +0,3%",
   "O QPM está dentro da faixa e +0,1 p.p. da mediana",
@@ -110,7 +110,7 @@
      1.893555342776118
     ]
    ],
-   "nota": "%, com a base da vintage 2026-12-24-6. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.",
+   "nota": "%, com a base da vintage mais recente. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.",
    "decimais": 2
   },
   {
