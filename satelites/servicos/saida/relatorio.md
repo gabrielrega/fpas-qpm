@@ -1,6 +1,6 @@
 # Serviços e salários
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 00:51 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 13:09 UTC</span>
 
 > Quanto o mercado de trabalho, os salários e a inércia sustentam a inflação de serviços?
 
@@ -61,7 +61,7 @@
 | DLA_CPIX | 2026Q4 | 1,51 | 0,66 a 2,36 | serviços a 3,3%; o outro grupo do satélite de IPCA |
 | DLA_CPIX | 2027Q1 | 4,26 | 2,64 a 5,88 | serviços a 6,6%; o outro grupo do satélite de IPCA |
 | DLA_CPIX | 2027Q2 | 4,95 | 3,17 a 6,73 | serviços a 6,2%; o outro grupo do satélite de IPCA |
-| DLA_CPIX | 2027Q3 | 4,79 | 2,85 a 6,74 | serviços a 5,9%; o outro grupo do satélite de IPCA |
+| DLA_CPIX | 2027Q3 | 4,80 | 2,85 a 6,74 | serviços a 5,9%; o outro grupo do satélite de IPCA |
 
 ## Avaliação
 
