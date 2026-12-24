@@ -61,7 +61,7 @@ def editar(d, ficha, ref=None, safra=None, ed=None):
     return pc.montar(ficha, "alim", q["alim"], d["grupos"], prev, av, ed, extra, [g], resumo,
                      fdados.informacao({**d["grupos"], "icbr_agro": d["agro"]}), d["fontes"], [],
                      {"coeficientes": {k: round(v, 4) for k, v in coef.items()}},
-                     f"Repasse das commodities: {br(rep, 2)} p.p. por p.p. somado em três trimestres; IC-Br parado no último mês.")
+                     f"Repasse das commodities: {br(rep, 2)} p.p. por p.p. somado em três trimestres; IC-Br parado no último mês.", sugerir=False)
 
 
 def main(argv=None):

@@ -9,7 +9,7 @@
   "ipca": "2026-11",
   "edicao_ipca": "2026-11"
  },
- "gerado_em": "2026-12-24T00:52:18+00:00",
+ "gerado_em": "2026-12-24T02:10:14+00:00",
  "resumo": [
   "Alimentação no domicílio: 15,0% a.a. em 2026Q4 e 5,8% na média dos três trimestres seguintes",
   "Commodities agrícolas em reais: +5,9% em 3 meses e +10,3% em 12 meses, até 11/2026",
@@ -40,29 +40,29 @@
     ],
     [
      "2027Q1",
-     6.363070241455404,
-     -6.752843758544596,
-     19.478984241455404,
+     6.3630702414553975,
+     -6.752843758544603,
+     19.478984241455397,
      7.067212211273466,
-     7.250007216092049,
+     7.250007216092047,
      7.513
     ],
     [
      "2027Q2",
-     5.681179339086907,
-     -7.553668160913094,
-     18.916026839086907,
+     5.681179339086904,
+     -7.553668160913097,
+     18.916026839086904,
      6.077382747922999,
-     5.483763866192097,
+     5.4837638661920955,
      5.631743452624854
     ],
     [
      "2027Q3",
-     5.314960735043633,
-     -8.038820264956367,
-     18.668741735043636,
+     5.314960735043631,
+     -8.038820264956371,
+     18.668741735043632,
      6.768177504178974,
-     5.171923290403393,
+     5.1719232904033925,
      5.714690999357557
     ]
    ],
@@ -465,56 +465,7 @@
    "unidade": "p.p. a.a."
   }
  },
- "sugestoes": [
-  {
-   "var": "DLA_CPIN",
-   "trimestre": "2026Q4",
-   "valor": 5.7314,
-   "fonte": "satélite de alimentos, dados até 11/2026",
-   "meses": "alimentação no domicílio a 15,0%; o outro grupo do satélite de IPCA",
-   "detalhe": "alimentação no domicílio a 15,0%; o outro grupo do satélite de IPCA",
-   "banda": [
-    3.0904,
-    8.3725
-   ]
-  },
-  {
-   "var": "DLA_CPIN",
-   "trimestre": "2027Q1",
-   "valor": 7.25,
-   "fonte": "satélite de alimentos, dados até 11/2026",
-   "meses": "alimentação no domicílio a 6,4%; o outro grupo do satélite de IPCA",
-   "detalhe": "alimentação no domicílio a 6,4%; o outro grupo do satélite de IPCA",
-   "banda": [
-    2.3513,
-    12.1487
-   ]
-  },
-  {
-   "var": "DLA_CPIN",
-   "trimestre": "2027Q2",
-   "valor": 5.4838,
-   "fonte": "satélite de alimentos, dados até 11/2026",
-   "meses": "alimentação no domicílio a 5,7%; o outro grupo do satélite de IPCA",
-   "detalhe": "alimentação no domicílio a 5,7%; o outro grupo do satélite de IPCA",
-   "banda": [
-    0.5406,
-    10.4269
-   ]
-  },
-  {
-   "var": "DLA_CPIN",
-   "trimestre": "2027Q3",
-   "valor": 5.1719,
-   "fonte": "satélite de alimentos, dados até 11/2026",
-   "meses": "alimentação no domicílio a 5,3%; o outro grupo do satélite de IPCA",
-   "detalhe": "alimentação no domicílio a 5,3%; o outro grupo do satélite de IPCA",
-   "banda": [
-    0.1844,
-    10.1595
-   ]
-  }
- ],
+ "sugestoes": [],
  "informacao": {
   "alim": {
    "ultimo": "2026-11-01",
@@ -597,5 +548,5 @@
    "dl_agro(-2)": 0.077
   }
  },
- "relatorio": "5580dff43827"
+ "relatorio": "d3b133b4c322"
 }

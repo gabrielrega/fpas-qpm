@@ -18,6 +18,10 @@ pela média do mesmo mês em 5 anos.
 Avaliação fora da amostra desde 2014T4, no fim de cada trimestre, com o que se sabia de bandeira e de
 preço de produtor, contra o AR(1) e contra o satélite de IPCA (ADR 0067). Mudanças de ICMS e de
 tributos federais, como em 2022, não são previstas.
+
+A sugestão para o não-núcleo junta estes administrados com o satélite de alimentos (ADR 0076). No
+não-núcleo inteiro, a combinação erra menos que cada satélite sozinho e que o satélite de IPCA, mas não
+supera um AR(1) do próprio não-núcleo: use como leitura dos componentes, não como previsão melhor.
 """
 
 [[variaveis]]
@@ -27,7 +31,7 @@ frequencia = "trimestral e mensal"
 
 [ponte]
 variaveis = ["DLA_CPIN"]
-descricao = "Não-núcleo com estes administrados e a alimentação no domicílio do satélite de IPCA"
+descricao = "Não-núcleo com estes administrados e a alimentação do satélite de alimentos"
 
 [fontes]
 "IBGE SIDRA" = "IPCA por item (2938, 1419 e 7060): variação e peso"

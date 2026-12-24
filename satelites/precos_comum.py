@@ -406,8 +406,62 @@ def trocar_grupo(grupo, trimestres, prev, ed):
     return out
 
 
+def desvios(av, meses):
+    """Desvio do erro por trimestre à frente, pela avaliação.
+
+    Parameters
+    ----------
+    av : dict
+        Saída de `avaliar` (também como lida de uma edição, com chaves de texto).
+    meses : int
+        Meses já divulgados do primeiro trimestre, que não têm erro.
+
+    Returns
+    -------
+    list of float
+        `H` valores, p.p. a.a.
+    """
+    a = {int(h): v["modelo"] for h, v in av.items()}
+    dp = [float(np.interp(k, HORIZONTES, [a[h] for h in HORIZONTES])) for k in range(1, H + 1)]
+    dp[0] *= ((3 - meses) / 3) ** 0.5
+    return dp
+
+
+def outro_grupo(grupo, arq, mes, edicao):
+    """Projeção de outro satélite de grupo, para trocar os dois grupos do bloco.
+
+    Só vale se ele passou no critério e usa os mesmos dados: o mesmo último
+    IPCA e a mesma edição do satélite de IPCA.
+
+    Parameters
+    ----------
+    grupo : str
+        Grupo do outro satélite.
+    arq : pathlib.Path
+        Última edição dele.
+    mes : str
+        Último mês de IPCA (``"2026-11"``).
+    edicao : str or None
+        Edição do satélite de IPCA em uso.
+
+    Returns
+    -------
+    dict or None
+        ``grupo``, ``prev`` (trimestre → % a.a.) e ``av``; ``None`` se não vale.
+    """
+    if edicao is None or not Path(arq).exists():
+        return None
+    e = json.loads(Path(arq).read_text())
+    k = e.get("chave") or {}
+    if k.get("ipca") != mes or k.get("edicao_ipca") != edicao or e["avaliacao"]["status"] != "passa":
+        return None
+    d = e["dados"]
+    return {"grupo": grupo, "prev": dict(zip(d["trimestres"], d["grupo"])), "av": d["avaliacao"]}
+
+
 def montar(ficha, grupo, real, mensais, prev, av, ed, extra=(), graf_extra=(), resumo=(), informacao=None, fontes=None,
-           avisos=(), dados=None, nota="", nota_av="", em_curso=True, chave_extra=None):
+           avisos=(), dados=None, nota="", nota_av="", em_curso=True, chave_extra=None,
+           outro=None, sugerir=True):
     """Monta a edição de um satélite de grupo do IPCA.
 
     As sugestões só saem se a avaliação passa no critério e há uma edição do
@@ -442,6 +496,10 @@ def montar(ficha, grupo, real, mensais, prev, av, ed, extra=(), graf_extra=(), r
         (`meses_em_curso`); ``False`` se `prev` já os traz.
     chave_extra : dict, optional
         Informação própria do satélite que também gera edição nova.
+    outro : dict, optional
+        Saída de `outro_grupo`: a sugestão troca os dois grupos do bloco.
+    sugerir : bool, default True
+        ``False`` se a sugestão deste grupo sai por outro satélite.
 
     Returns
     -------
@@ -456,8 +514,7 @@ def montar(ficha, grupo, real, mensais, prev, av, ed, extra=(), graf_extra=(), r
     tri = [str(ult + k) for k in range(1, H + 1)]
     var, _ = BLOCO[grupo]
     bl = trocar_grupo(grupo, tri, prev, ed) if ed else {}
-    dp = [float(np.interp(k, HORIZONTES, [av[h]["modelo"] for h in HORIZONTES])) for k in range(1, H + 1)]
-    dp[0] *= ((3 - meses) / 3) ** 0.5      # os meses divulgados não têm erro
+    dp = desvios(av, meses)
     nome_v = {"DLA_CPIN": "Não-núcleo", "DLA_CPIX": "Núcleo"}[var]
     br = lambda v, d=1: f"{v:.{d}f}".replace(".", ",").replace("-", "−")  # noqa: E731
     lin = [[t, v, v - 1.645 * s, v + 1.645 * s, float(ed["grupos"][grupo].get(pd.Period(t, freq="Q"), np.nan)) if t in bl else None,
@@ -474,13 +531,27 @@ def montar(ficha, grupo, real, mensais, prev, av, ed, extra=(), graf_extra=(), r
             "valores": [None] * 16 + [None if l[4] is None else round(l[4], 2) for l in lin]}] if bl else []),
     ], "% a.a.", "Faixa de 90% pelo erro fora da amostra.", "projecao")
     ok = passa(av)
-    sug = [fs.sugestao(var, t, bl[t][0], f"satélite de {ficha['nome'].lower()}, dados até {mensais[grupo].dropna().index[-1]:%m/%Y}",
-                       f"{ROTULOS[grupo].lower()} a {br(v)}%; o outro grupo do satélite de IPCA",
-                       (bl[t][0] - 1.645 * s * bl[t][2], bl[t][0] + 1.645 * s * bl[t][2]))
-           for t, v, s in zip(tri, prev, dp) if t in bl] if ok else []
+    ate = f"dados até {mensais[grupo].dropna().index[-1]:%m/%Y}"
+    sug, og = [], outro["grupo"] if outro else None
+    bo = trocar_grupo(og, tri, [outro["prev"][t] for t in tri], ed) if outro and ed and all(t in outro["prev"] for t in tri) else {}
+    do = desvios(outro["av"], meses) if bo else [0.0] * H
+    for t, v, s, so in zip(tri, prev, dp, do):
+        if not (ok and sugerir and t in bl):
+            continue
+        valor, amp, fonte = bl[t][0], s * bl[t][2], f"satélite de {ficha['nome'].lower()}, {ate}"
+        det = f"{ROTULOS[grupo].lower()} a {br(v)}%; o outro grupo do satélite de IPCA"
+        if bo:      # as duas trocas partem da mesma base; erros tratados como independentes
+            valor += bo[t][0] - bo[t][1]
+            amp = float(np.hypot(amp, so * bo[t][2]))
+            fonte = f"satélites de {ficha['nome'].lower()} e de {ROTULOS[og].lower()}, {ate}"
+            det = f"{ROTULOS[grupo].lower()} a {br(v)}% e {ROTULOS[og].lower()} a {br(outro['prev'][t])}%"
+        sug.append(fs.sugestao(var, t, valor, fonte, det, (valor - 1.645 * amp, valor + 1.645 * amp),
+                               None if not bo else f"com {ROTULOS[og].lower()}"))
     avisos = list(avisos)
     if not ed:
         avisos.append("Sem edição do satélite de IPCA: não há sugestão para o QPM.")
+    elif ok and sugerir and grupo == "adm" and not bo:
+        avisos.append("Sugestão sem o satélite de alimentos, que ainda não tem edição com o mesmo IPCA.")
     elif not ok:
         avisos.append("Sem sugestões para o QPM: a projeção não passou no critério.")
     mes = f"{mensais[grupo].dropna().index[-1]:%Y-%m}"

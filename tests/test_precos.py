@@ -105,3 +105,33 @@ def test_administrados_por_item():
     assert p["agua"].to_numpy() == pytest.approx(0.4) and (p["gasolina"].iloc[1:] == am.INFLACAO_MES).all()
     a = am.agregar(pd.DataFrame(0.7, index=p.index, columns=v.columns), w.iloc[-1])
     assert a.to_numpy() == pytest.approx(0.7)
+
+
+def test_sugestao_junta_os_dois_grupos(tmp_path):
+    import json
+
+    from fpas import satelite as fs
+    q = pd.period_range("2026Q4", periods=5, freq="Q")
+    ed = {"edicao": "e1", "grupos": pd.DataFrame({k: 4.0 for k in pc.GRUPOS}, index=q), "bloco": {"DLA_CPIN": {}, "DLA_CPIX": {}}}
+    av = {h: {"modelo": 1.0, "ar1": 2.0, "ipca": 2.0, "p_ar1": 0.1, "p_ipca": 0.1, "n": 9} for h in pc.HORIZONTES}
+    i = pd.date_range("2018-01-01", "2026-09-01", freq="MS")
+    mens = {k: pd.Series(0.3, index=i) for k in pc.GRUPOS}
+    real = pd.Series(4.0, index=pd.period_range("2018Q1", "2026Q3", freq="Q"))
+    ficha = {"chave": "x", "nome": "Administrados", "modos": ["independente"], "criterio": "c"}
+    m = lambda g, p, **k: pc.montar(ficha, g, real, mens, [p] * pc.H, av, ed, **k)  # noqa: E731
+    alim = m("alim", 6.0, sugerir=False)
+    assert alim["sugestoes"] == []
+    f = tmp_path / "ultima.json"
+    f.write_text(json.dumps(alim))
+    outro = pc.outro_grupo("alim", f, "2026-09", "e1")
+    from qpm.modelo import PESOS_GRUPOS as w
+    wa = w["alim"] / (w["alim"] + w["adm"])
+    s = m("adm", 5.0, outro=outro)["sugestoes"]
+    assert len(s) == pc.H and s[0]["valor"] == pytest.approx(4 + wa * 2 + (1 - wa) * 1, abs=1e-3)
+    assert s[0]["opcao"] == "com alimentação no domicílio"
+    assert s[0]["banda"][1] - s[0]["valor"] == pytest.approx(1.645 * np.hypot(wa, 1 - wa), abs=1e-3)
+    # outro IPCA ou outra edição: não junta
+    assert pc.outro_grupo("alim", f, "2026-10", "e1") is None and pc.outro_grupo("alim", f, "2026-09", "e2") is None
+    so = m("adm", 5.0)
+    assert so["sugestoes"][0]["valor"] == pytest.approx(4 + (1 - wa), abs=1e-3) and "opcao" not in so["sugestoes"][0] and so["avisos"]
+    assert fs.mesmo_resultado(so, so)
