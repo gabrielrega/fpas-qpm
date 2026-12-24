@@ -90,7 +90,8 @@ def arquivos(alvo, raiz=RAIZ):
     Raises
     ------
     LookupError
-        Se o alvo não existe ou não está no git.
+        Se o alvo não existe ou não está no git, ou se o clone é raso e o alvo
+        não tem manifesto.
     """
     raiz = Path(raiz)
     p = raiz / "vintages" / alvo
@@ -100,6 +101,9 @@ def arquivos(alvo, raiz=RAIZ):
         raise LookupError(f"não achei a vintage nem a edição {alvo}")
     if (p / ARQUIVO).exists():
         return json.loads((p / ARQUIVO).read_text(encoding="utf-8"))
+    if _git("rev-parse", "--is-shallow-repository", raiz=raiz).strip() == b"true":
+        # num clone raso, o git atribuiria o alvo ao commit mais antigo do clone, com os dados errados
+        raise LookupError("clone raso: rode git fetch --unshallow antes de recuperar um alvo sem manifesto")
     commit = _git("log", "-1", "--format=%H", "--", str(p.relative_to(raiz)), raiz=raiz).decode().strip()
     if not commit:
         raise LookupError(f"{alvo} não está no histórico do git")

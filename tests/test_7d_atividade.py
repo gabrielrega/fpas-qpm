@@ -152,3 +152,20 @@ def test_china_da_ocde(monkeypatch):
     s, f = mm.china()
     assert set(s) == set(mm.CHINA) and s["pib"].tolist() == [4.3, 4.5] and s["pib"].index[-1] == pd.Timestamp("2026-07-01")
     assert s["exportacoes"].iloc[-1] == 11
+
+
+def test_dados_brutos_recusa_clone_raso(tmp_path):
+    o, c = tmp_path / "o", tmp_path / "c"
+    g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=o, check=True, capture_output=True)  # noqa: E731
+    (o / "vintages/v1").mkdir(parents=True)
+    (o / "dados/cache").mkdir(parents=True)
+    (o / "vintages/v1/hash.txt").write_text("a")
+    g("init", "-q")
+    for v in ("1.0", "2.0"):
+        (o / "dados/cache/s.csv").write_text(f"data,valor\n2026-01-01,{v}\n")
+        g("add", "-A")
+        g("commit", "-qm", v)
+    assert brutos.ler("v1", "s", o).iloc[0] == 1.0
+    subprocess.run(["git", "clone", "-q", "--depth", "1", o.as_uri(), str(c)], check=True, capture_output=True)
+    with pytest.raises(LookupError, match="unshallow"):
+        brutos.arquivos("v1", c)
