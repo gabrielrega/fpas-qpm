@@ -16,6 +16,38 @@ from . import chave_vintage
 RAIZ = Path(__file__).resolve().parent.parent
 
 
+LIMITES = {"ipca": 0.1, "pib": 0.1, "selic_4t": 0.1, "cambio_4t": 0.05}
+"""Mudança mínima da base anual (p.p. ou R$) para uma vintage aparecer como diferente da anterior."""
+
+
+def mudou_a_base(est, ant):
+    """O que uma vintage mudou na projeção anual da base.
+
+    Parameters
+    ----------
+    est, ant : dict or None
+        Estados da vintage e da anterior.
+
+    Returns
+    -------
+    list of dict or None
+        As duas maiores mudanças acima de `LIMITES` nos três primeiros anos da
+        projeção: ``ano``, ``chave``, ``de`` e ``para``. Lista vazia se a base
+        ficou igual; ``None`` na primeira vintage.
+    """
+    if ant is None:
+        return None
+    a0 = int(est["trimestres_proj"][0][:4])
+    antes = {l["ano"]: l for l in ant["anual_base"]}
+    out = []
+    for l in est["anual_base"]:
+        for k, lim in LIMITES.items():
+            x, y = l.get(k), antes.get(l["ano"], {}).get(k)
+            if a0 <= l["ano"] < a0 + 3 and x is not None and y is not None and abs(x - y) >= lim:
+                out.append((abs(x - y) / lim, {"ano": l["ano"], "chave": k, "de": y, "para": x}))
+    return [d for _, d in sorted(out, key=lambda t: -t[0])[:2]]
+
+
 def main():
     """Monta ``site/data`` para o GitHub Pages.
 
@@ -31,8 +63,12 @@ def main():
 
     vintages = sorted((p.name for p in (RAIZ / "vintages").iterdir()
                        if (p / "estado.json").exists()), key=chave_vintage) if (RAIZ / "vintages").exists() else []
+    resumo, ant = {}, None
     for v in vintages:
         shutil.copy(RAIZ / "vintages" / v / "estado.json", destino / "vintages" / f"{v}.json")
+        est = json.loads((RAIZ / "vintages" / v / "estado.json").read_text())
+        resumo[v] = {"gerado_em": est.get("gerado_em"), "mudou": mudou_a_base(est, ant)}
+        ant = est
 
     rodadas = []
     pasta = RAIZ / "rodadas"
@@ -48,7 +84,7 @@ def main():
             shutil.copy(foc, destino / "rodadas" / foc.name)
         rodadas.append({"arquivo": r.name, "rodada": d.get("rodada"), "autor": d.get("autor"),
                         "base_vintage": d.get("base_vintage"), "congelado_em": d.get("congelado_em"),
-                        "n_tunes": len(d.get("tunes", [])),
+                        "n_tunes": len(d.get("tunes", [])), "nota": (d.get("nota") or "")[:140],
                         "relatorio": rel.name if rel.exists() else None,
                         "focus": foc.name if foc.exists() else None})
     rodadas.sort(key=lambda r: r["congelado_em"] or "")
@@ -92,7 +128,7 @@ def main():
     except Exception as e:  # noqa: BLE001  (a avaliação não pode derrubar a publicação)
         print(f"avaliação ex post falhou: {e}")
 
-    indice = {"vintages": vintages, "satelites": satelites, "temas": list(TEMAS), "ultima_vintage": vintages[-1] if vintages else None,
+    indice = {"vintages": vintages, "vintages_resumo": resumo, "satelites": satelites, "temas": list(TEMAS), "ultima_vintage": vintages[-1] if vintages else None,
               "rodadas": rodadas, "casa": rodadas[-1]["arquivo"] if rodadas else None}
     (destino / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
     print(f"site/data: {len(vintages)} vintages, {len(rodadas)} rodadas")

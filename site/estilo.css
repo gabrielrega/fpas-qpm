@@ -155,6 +155,12 @@ td.quebra { white-space: normal; min-width: 220px; }
   flex-wrap: wrap; gap: 8px 14px; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio);
   padding: 8px 12px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(20, 24, 28, .06); }
 .barra-montar .botoes { margin: 0; }
+.resumo-anual { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 3px 26px; border-top: 1px solid var(--linha); padding-top: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.resumo-anual .ano { display: inline-flex; gap: 10px; white-space: nowrap; }
+.resumo-anual small { color: var(--sutil); font-size: 11px; }
+.resumo-anual i { font-style: normal; font-size: 11px; margin-left: 3px; }
+.nota-rodada { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+#sel-vintage, #sel-rodada { max-width: min(420px, 70vw); }
 .estado-rascunho { font-size: 13px; color: var(--sutil); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
 .estado-rascunho b { color: var(--texto); }
 .marca-tune { background: var(--casa-fundo); color: var(--casa); padding: 0 4px; border-radius: 3px; font-weight: 600; }

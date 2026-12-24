@@ -188,7 +188,8 @@ def historia(estado, tunes):
         ``leque`` (bandas trimestrais na unidade exibida e desvios-padrão das
         contas anuais, `qpm.leque`) e ``decomposicao`` (condições iniciais,
         contribuições por grupo de choques e a parte dos tunes, nas unidades do
-        modelo, `qpm.decomposicao`). Vazio para vintages anteriores à 1.3.0,
+        modelo, `qpm.decomposicao`); com tunes, ``origens`` (o efeito dos de
+        cada satélite, `qpm.decomposicao.por_origem`). Vazio para vintages anteriores à 1.3.0,
         que não gravam a covariância do estado.
     """
     from . import decomposicao, leque
@@ -204,6 +205,8 @@ def historia(estado, tunes):
                                    comb, list(estado["rotulos"]), estado.get("desvios_choques"), inicio=sol.cov_borda)
     if "decomposicao" in estado:
         out["decomposicao"] = decomposicao.projecao(sol, estado["decomposicao"], E, EA=EA, borda=sol.borda)
+    if tunes:
+        out["origens"] = decomposicao.por_origem(sol, tunes, proj, E, EA)
     return out
 
 

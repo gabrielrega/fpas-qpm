@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.36.0 — 2026-12-24
+
+Segunda parte da revisão com a lente do analista: o dia a dia na montagem.
+
+- **O ano sempre à vista:** a barra fixa da montagem mostra IPCA, PIB, Selic e câmbio dos três primeiros anos, com a diferença contra a base.
+- **De onde vem a sua versão:** tunes e efeito de cada satélite sobre o IPCA e a Selic, com botão para retirar, aviso de edição mais nova e a lista dos satélites não usados no trimestre corrente. O resultado congelado grava o efeito por origem (`origens`, `qpm.decomposicao.por_origem`) e o relatório traz a tabela.
+- **Erro de digitação:** um tune que exige mais de 6 desvios-padrão avisa na hora e, sem motivo escrito, não deixa fechar a rodada.
+- **Nomes:** o painel sugere um nome livre para a rodada (`2026-12-7`) e avisa se já existir; as listas mostram a nota e o número de tunes. A lista de vintages diz o que cada uma mudou na base e esconde as que não mudaram nada.
+- **Rascunho:** o texto diz se ele está salvo, se foi recuperado ou se o navegador não deixou salvar.
+- Um tune de satélite editado à mão perde o motivo automático, que não valia mais.
+
 ## 1.35.0 — 2026-12-24
 
 Primeira parte da revisão com a lente do analista: números defensáveis.

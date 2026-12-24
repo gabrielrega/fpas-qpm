@@ -21,7 +21,7 @@ import markdown
 
 from fpas.formato import brasileiro
 
-from . import dados
+from . import dados, decomposicao
 from . import modelo as M
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -239,6 +239,17 @@ def montar(res: dict, est: dict, focus: dict | None) -> str:
             for g in grupos:
                 L.append(f"| {g} | " + " | ".join(s(tv[g][i], 2) for _, i in q4) + " |")
             L.append("| **Total (casa − base)** | " + " | ".join(f"**{s(sum(tv[g][i] for g in tv), 2)}**" for _, i in q4) + " |")
+        if res.get("origens"):
+            nome = lambda k: "Julgamento" if k == "julgamento" else k.replace("|", ", ")
+            qtd = {}
+            for t in res["tunes"]:
+                k = decomposicao.chave_origem(t)
+                qtd[k] = qtd.get(k, 0) + 1
+            L.append("**Efeito por origem dos tunes, 4º trimestre (p.p.)**")
+            L.append("| Origem | Tunes | " + " | ".join(f"{r} {a}" for r in ("IPCA", "Selic") for a, _ in q4) + " |")
+            L.append("|---" * (2 + 2 * len(q4)) + "|")
+            for k, o in res["origens"].items():
+                L.append(f"| {nome(k)} | {qtd.get(k, 0)} | " + " | ".join(s(o[v][i], 2) for v in ("D4L_CPI", "RS") for _, i in q4) + " |")
         L.append("*Contribuição dos choques dos tunes, propagados pelo modelo, para a diferença entre a casa e a base, nas "
                  "unidades do modelo (taxas em % a.a. contínua, próximas de p.p.; `qpm.decomposicao`).*")
 

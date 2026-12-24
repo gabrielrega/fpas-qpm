@@ -98,6 +98,7 @@
         <button id="limpar" class="sec">Limpar tunes</button>
         <a class="botao" href="#fechar">Fechar a rodada ↓</a>
       </div>
+      <div class="resumo-anual" id="resumo-anual" aria-label="Projeção anual da sua versão e diferença contra a base"></div>
     </div>
 
     <article class="cartao">
@@ -117,6 +118,11 @@
       <h3>Tunes ativos <span class="sutil" id="n-tunes"></span></h3>
       <div class="rolagem" id="lista-tunes"></div>
       <p class="nota">Choque em desvios-padrão. Acima de 2 dp, o modelo acha o tune pouco provável: vale justificar no motivo.</p>
+    </article>
+
+    <article class="cartao">
+      <h3>De onde vem a sua versão</h3>
+      <div id="origens"></div>
     </article>
 
     <article class="cartao" id="parcial"><h3>Trimestre corrente: já divulgado</h3><div class="corpo"></div></article>
@@ -182,7 +188,8 @@
         <h2>Modelo base</h2>
         <p class="sub" id="sub-base"></p>
       </div>
-      <label class="campo-sel">Vintage <select id="sel-vintage"></select></label>
+      <div class="controles-graf"><label class="campo-sel">Vintage <select id="sel-vintage"></select></label>
+      <label class="chave"><input type="checkbox" id="vint-todas"> também as que não mudaram a base</label></div>
     </div>
     <div class="linha-controles">
       <div class="seletor" id="sel-ano-base" role="radiogroup" aria-label="Ano"></div>

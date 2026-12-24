@@ -83,3 +83,11 @@ def test_publicar_monta_o_painel(raiz):
     assert [s["chave"] for s in ind["satelites"]] == ["curva"]
     assert (d / "satelites" / "curva" / "independente" / "ultima.json").exists()
     assert json.loads((d / "avaliacoes" / "teste.json").read_text())["status"] == "aguardando"
+
+
+def test_mudou_a_base():
+    l = {"ano": 2027, "pib": 1.5, "ipca": 4.5, "selic_4t": 13.0, "cambio_4t": 5.5}
+    est = lambda **k: {"trimestres_proj": ["2026Q4"], "anual_base": [dict(l, **k)]}
+    assert publicar.mudou_a_base(est(), None) is None and publicar.mudou_a_base(est(pib=1.55), est()) == []
+    assert publicar.mudou_a_base(est(ipca=4.7, selic_4t=13.5, pib=1.6), est()) == [
+        {"ano": 2027, "chave": "selic_4t", "de": 13.0, "para": 13.5}, {"ano": 2027, "chave": "ipca", "de": 4.5, "para": 4.7}]

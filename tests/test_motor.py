@@ -138,7 +138,7 @@ def test_congelar_valida(estado):
 def test_paridade_python_js(estado, tmp_path):
     """A interface (site/motor.js) precisa dar o mesmo resultado que o
     congelamento em Python."""
-    tunes = _tunes(estado)
+    tunes = [dict(x, **({"origem": {"satelite": "copom", "opcao": "A"}} if i == 0 else {})) for i, x in enumerate(_tunes(estado))]
     ano = estado["trimestres_proj"][0][:4]
     estado = dict(estado, mercado_conhecido={"anos": {ano: {"selic_fim": 13.75, "cambio_ate": "x"}, "2024": {"pib": 3.4}}})
     serie_py, anual_py, _ = congelar.calcular(estado, tunes)
@@ -150,7 +150,7 @@ import fs from "fs";
 const e = JSON.parse(fs.readFileSync("{tmp_path / 'estado.json'}"));
 const t = JSON.parse(fs.readFileSync("{tmp_path / 'tunes.json'}"));
 const r = calcular(e, t);
-console.log(JSON.stringify({{serie: r.serie, anual: r.anual, mercado: r.mercado, leque: r.leque, decomposicao: r.decomposicao}}));
+console.log(JSON.stringify({{serie: r.serie, anual: r.anual, mercado: r.mercado, leque: r.leque, decomposicao: r.decomposicao, origens: r.origens}}));
 """
     (tmp_path / "t.mjs").write_text(script)
     out = json.loads(subprocess.check_output(["node", str(tmp_path / "t.mjs")]))
@@ -173,6 +173,14 @@ console.log(JSON.stringify({{serie: r.serie, anual: r.anual, mercado: r.mercado,
                 assert a[k] == pytest.approx(b[k], abs=0.011), (a["ano"], k)
     # Leque e decomposição
     hist_py = congelar.historia(estado, tunes)
+    # Efeito por origem: igual ao do painel, e as parcelas somam a parte dos tunes
+    assert set(hist_py["origens"]) == set(out["origens"]) and len(hist_py["origens"]) == 2
+    for k, o in hist_py["origens"].items():
+        for v in o:
+            assert np.allclose(o[v], out["origens"][k][v], atol=2e-4), (k, v)
+    for v in ("D4L_CPI", "RS", "L_GDP_GAP"):
+        soma = sum(np.array(o[v]) for o in hist_py["origens"].values())
+        assert np.allclose(soma, sum(np.array(x) for x in hist_py["decomposicao"]["tunes"][v].values()), atol=2e-3), v
     for v, d in hist_py["leque"]["bandas"].items():
         assert np.allclose(d["dp"], out["leque"]["bandas"][v]["dp"], atol=1e-5), v
         for n in ("50", "70", "90"):
