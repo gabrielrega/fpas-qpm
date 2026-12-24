@@ -13,6 +13,8 @@ pip install -r requirements.txt          # modelo, satélites e testes
 pip install -r requirements-docs.txt     # só para a documentação
 ```
 
+As versões são as mesmas do Actions; para mudá-las, ver [Atualizar as bibliotecas](atualizar-bibliotecas.md).
+
 ## Rodar os testes
 
 ```bash

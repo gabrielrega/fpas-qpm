@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["qpm/**", "satelites/**", "analises/**", "site/motor.js", "tests/**", "docs/**",
+    paths: ["qpm/**", "satelites/**", "analises/**", "site/motor.js", "requirements*", "tests/**", "docs/**",
             "mkdocs.yml", "mkdocs_hooks.py", "ROADMAP.md", "CHANGELOG.md", ".github/workflows/testes.yml"]
 
 jobs:

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.34.1 — 2026-12-24
+
+- **Versões fixas das bibliotecas** (ADR 0078): `requirements.txt` e `requirements-docs.txt` passam a trazer a versão exata de todas, inclusive as indiretas, gerados de `requirements*.in`. São as versões que o Actions já usava: nenhum número muda.
+
 ## 1.34.0 — 2026-12-24
 
 Correções da revisão geral de código.
