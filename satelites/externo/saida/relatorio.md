@@ -1,6 +1,6 @@
 # Premissas externas (EUA)
 
-<span class='sub'>Edição 2026-12-24 · independente · FOMC (SEP), atualizado em 2026-12-09 · gerada em 2026-12-24 00:50 UTC</span>
+<span class='sub'>Edição 2026-12-24 · independente · FOMC (SEP), atualizado em 2026-12-09 · gerada em 2026-12-24 13:08 UTC</span>
 
 > Que trajetórias de juros, inflação e hiato dos EUA usar no bloco externo?
 
@@ -19,19 +19,19 @@
 | Trimestre | Fed funds (% a.a.) | CPI tri anualizado (%) | Hiato dos EUA (%) |
 |---|---|---|---|
 | 2026T4 | 4,10 | 3,88 | 2,02 |
-| 2027T1 | 4,22 | 2,84 | 2,10 |
+| 2027T1 | 4,23 | 2,84 | 2,10 |
 | 2027T2 | 4,35 | 2,84 | 2,19 |
-| 2027T3 | 4,47 | 2,84 | 2,28 |
+| 2027T3 | 4,48 | 2,84 | 2,28 |
 | 2027T4 | 4,60 | 2,84 | 2,38 |
-| 2028T1 | 4,47 | 2,64 | 2,40 |
+| 2028T1 | 4,48 | 2,64 | 2,41 |
 | 2028T2 | 4,35 | 2,64 | 2,43 |
-| 2028T3 | 4,22 | 2,64 | 2,46 |
+| 2028T3 | 4,23 | 2,64 | 2,46 |
 | 2028T4 | 4,10 | 2,64 | 2,50 |
 | 2029T1 | 3,98 | 2,44 | 2,56 |
 | 2029T2 | 3,85 | 2,44 | 2,64 |
 | 2029T3 | 3,73 | 2,44 | 2,71 |
-| 2029T4 | 3,60 | 2,44 | 2,77 |
-| 2030T1 | 3,55 | 2,44 | 2,81 |
+| 2029T4 | 3,60 | 2,44 | 2,78 |
+| 2030T1 | 3,55 | 2,44 | 2,82 |
 
 *Premissas a partir das medianas do FOMC e do potencial do CBO.*
 
@@ -54,25 +54,25 @@
 | RS_RW | 2026Q4 | 4,10 | – | Fed funds |
 | DLA_CPI_RW | 2026Q4 | 3,88 | – | CPI |
 | L_GDP_RW_GAP | 2026Q4 | 2,02 | – | hiato |
-| RS_RW | 2027Q1 | 4,22 | – | Fed funds |
+| RS_RW | 2027Q1 | 4,23 | – | Fed funds |
 | DLA_CPI_RW | 2027Q1 | 2,84 | – | CPI |
 | L_GDP_RW_GAP | 2027Q1 | 2,10 | – | hiato |
 | RS_RW | 2027Q2 | 4,35 | – | Fed funds |
 | DLA_CPI_RW | 2027Q2 | 2,84 | – | CPI |
 | L_GDP_RW_GAP | 2027Q2 | 2,19 | – | hiato |
-| RS_RW | 2027Q3 | 4,47 | – | Fed funds |
+| RS_RW | 2027Q3 | 4,48 | – | Fed funds |
 | DLA_CPI_RW | 2027Q3 | 2,84 | – | CPI |
 | L_GDP_RW_GAP | 2027Q3 | 2,28 | – | hiato |
 | RS_RW | 2027Q4 | 4,60 | – | Fed funds |
 | DLA_CPI_RW | 2027Q4 | 2,84 | – | CPI |
 | L_GDP_RW_GAP | 2027Q4 | 2,38 | – | hiato |
-| RS_RW | 2028Q1 | 4,47 | – | Fed funds |
+| RS_RW | 2028Q1 | 4,48 | – | Fed funds |
 | DLA_CPI_RW | 2028Q1 | 2,64 | – | CPI |
-| L_GDP_RW_GAP | 2028Q1 | 2,40 | – | hiato |
+| L_GDP_RW_GAP | 2028Q1 | 2,41 | – | hiato |
 | RS_RW | 2028Q2 | 4,35 | – | Fed funds |
 | DLA_CPI_RW | 2028Q2 | 2,64 | – | CPI |
 | L_GDP_RW_GAP | 2028Q2 | 2,43 | – | hiato |
-| RS_RW | 2028Q3 | 4,22 | – | Fed funds |
+| RS_RW | 2028Q3 | 4,23 | – | Fed funds |
 | DLA_CPI_RW | 2028Q3 | 2,64 | – | CPI |
 | L_GDP_RW_GAP | 2028Q3 | 2,46 | – | hiato |
 | RS_RW | 2028Q4 | 4,10 | – | Fed funds |
@@ -89,10 +89,10 @@
 | L_GDP_RW_GAP | 2029Q3 | 2,71 | – | hiato |
 | RS_RW | 2029Q4 | 3,60 | – | Fed funds |
 | DLA_CPI_RW | 2029Q4 | 2,44 | – | CPI |
-| L_GDP_RW_GAP | 2029Q4 | 2,77 | – | hiato |
+| L_GDP_RW_GAP | 2029Q4 | 2,78 | – | hiato |
 | RS_RW | 2030Q1 | 3,55 | – | Fed funds |
 | DLA_CPI_RW | 2030Q1 | 2,44 | – | CPI |
-| L_GDP_RW_GAP | 2030Q1 | 2,81 | – | hiato |
+| L_GDP_RW_GAP | 2030Q1 | 2,82 | – | hiato |
 
 ## Avaliação
 
