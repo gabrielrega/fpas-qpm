@@ -1,6 +1,6 @@
 # Curva de juros
 
-<span class='sub'>Edição 2026-12-22 · independente · Tesouro Direto em 22/12/2026 · gerada em 2026-12-23 22:44 UTC</span>
+<span class='sub'>Edição 2026-12-22 · independente · Tesouro Direto em 22/12/2026 · gerada em 2026-12-24 01:01 UTC</span>
 
 > Quanto da curva de juros é expectativa de Selic e quanto é prêmio?
 

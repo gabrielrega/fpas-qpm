@@ -8,7 +8,7 @@
  "chave": {
   "dia": "2026-12-22"
  },
- "gerado_em": "2026-12-23T22:44:46+00:00",
+ "gerado_em": "2026-12-24T01:01:43+00:00",
  "resumo": [
   "Prefixado de 13,50% em 1 ano, 13,56% em 2 e 13,85% em 5 (22/12/2026)",
   "Prêmio de prazo de 1,05 p.p. em 2 anos e 2,65 p.p. em 5 anos, contra médias de 0,82 e 1,92 desde 2010",
@@ -931,5 +931,6 @@
     }
    }
   }
- }
+ },
+ "relatorio": "f9fd0f7d0e6e"
 }
