@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 01:09 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 01:22 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
@@ -66,7 +66,7 @@
 | Choque | Trimestre | 90 dias | 365 dias | No ano |
 |---|---|---|---|---|
 | Risco doméstico | -1,39 | -1,08 | 0,98 | 0,67 |
-| Política monetária doméstica | -0,53 | -0,73 | 1,17 | 1,07 |
+| Política monetária doméstica | -0,54 | -0,73 | 1,17 | 1,07 |
 | Política monetária dos EUA | -1,04 | -1,55 | -1,70 | -1,81 |
 | Notícias macro dos EUA | -0,32 | -0,31 | 0,23 | -0,06 |
 | Risco global | -2,58 | -2,00 | 2,92 | 2,64 |
@@ -76,7 +76,7 @@
 | Drift | -1,43 | -1,53 | -6,21 | -6,09 |
 | Variação observada | -8,79 | -8,81 | -1,65 | -2,77 |
 
-*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,14 a +2,47; Política monetária doméstica −3,83 a +1,71; Política monetária dos EUA −6,28 a +2,60; Notícias macro dos EUA −3,94 a +2,41; Risco global −8,45 a +2,10; Termos de troca −6,56 a +1,83.*
+*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,13 a +2,46; Política monetária doméstica −3,82 a +1,71; Política monetária dos EUA −6,27 a +2,59; Notícias macro dos EUA −3,94 a +2,41; Risco global −8,44 a +2,09; Termos de troca −6,55 a +1,82.*
 
 **Decomposição da variação do juro de 10 anos**
 
