@@ -126,3 +126,10 @@ def test_copia_do_sgs_guarda_o_inicio_mais_antigo(tmp_path, monkeypatch):
     monkeypatch.setattr(dados, "sgs", falha)
     y, f = dados.serie_sgs(1, "01/01/2002")
     assert y.tolist() == x.tolist() and "cópia local" in f
+
+
+def test_focus_tenta_de_novo_se_a_resposta_nao_e_json(monkeypatch):
+    r = [b"<html>erro</html>", b'{"value": [{"Mediana": 4.0}]}']
+    monkeypatch.setattr(dados, "_get", lambda *a, **k: r.pop(0))
+    monkeypatch.setattr(dados.time, "sleep", lambda s: None)
+    assert dados.olinda("X", "1 eq 1", "Mediana", "Data")["Mediana"].tolist() == [4.0]

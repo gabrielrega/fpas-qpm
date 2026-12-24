@@ -236,7 +236,13 @@ def olinda(recurso, filtro, campos, top=200000):
     """
     q = urllib.parse.urlencode({"$filter": filtro, "$select": campos, "$format": "json",
                                 "$top": str(top)}, quote_via=urllib.parse.quote)
-    return pd.DataFrame(json.loads(_get(OLINDA + recurso + "?" + q, timeout=120))["value"])
+    for i in range(3):
+        b = _get(OLINDA + recurso + "?" + q, timeout=120)
+        try:
+            return pd.DataFrame(json.loads(b)["value"])
+        except (ValueError, KeyError, TypeError):      # às vezes vem uma página de erro com status 200
+            time.sleep(5 * (i + 1))
+    raise RuntimeError(f"Focus: resposta inválida em todas as tentativas ({recurso})")
 
 
 def salvar_cache(nome, s):

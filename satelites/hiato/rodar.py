@@ -92,7 +92,7 @@ def editar(F, av, vint, ficha, fontes=None, avisos=None, assinatura=None):
     lin += [["Mínimo"] + [float(ul.loc[q].min()) for q in ul.index], ["Mediana"] + [float(ul.loc[q].median()) for q in ul.index],
             ["Máximo"] + [float(ul.loc[q].max()) for q in ul.index]]
     tab = fs.tabela("Hiato do produto por medida", ["Medida"] + [str(q) for q in ul.index], lin,
-                    f"%, com a base da vintage {vint}. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.",
+                    "%, com a base da vintage mais recente. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.",
                     2, "medidas")
     tab_r = fs.tabela("Revisão das medidas", ["Medida", "Revisão RMS (p.p.)", "Correlação na hora × final"],
                       [[l[0], l[4], l[5]] for l in av["tabela"]],

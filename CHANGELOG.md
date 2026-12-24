@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.32.2 — 2026-12-23
+
+- **Focus**: nova tentativa quando a API do Banco Central devolve uma página de erro no lugar dos dados.
+- **Hiato**: a nota da tabela citava o nome da vintage e fazia gravar uma edição por vintage.
+
 ## 1.32.1 — 2026-12-23
 
 - Um site que deixa de responder, ou volta, não gera edição nova se o resultado for o mesmo.
