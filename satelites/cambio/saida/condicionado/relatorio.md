@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · casa 2026-12-gabriel-rega-202612171444.resultado.json; PTAX até 23/12/2026 · gerada em 2026-12-23 22:36 UTC</span>
+<span class='sub'>Edição 2026-12-23 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · casa 2026-12-gabriel-rega-202612171444.resultado.json; PTAX até 23/12/2026 · gerada em 2026-12-24 00:57 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
@@ -91,7 +91,7 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 
 ## Fontes
 
-- **Base do QPM**: vintages/2026-12-23-12/base.csv
+- **Base do QPM**: vintages/2026-12-23-14/base.csv
 - **Contas externas**: edição independente do satélite
 
 *FPAS · satélite cambio · só dados públicos.*

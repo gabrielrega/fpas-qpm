@@ -1,14 +1,14 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-23 22:35 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 00:55 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
 ## Destaques
 
-- No trimestre, o real variou −8,79% (+ = apreciação): −5,46 p.p. de choques globais, −1,91 p.p. de domésticos e −1,41 p.p. de drift
-- Risco doméstico: −1,33 p.p. no real e +0,11 p.p. no juro de 10 anos
-- Em 365 dias: −1,65%, com +2,27 p.p. globais e +2,22 p.p. domésticos
+- No trimestre, o real variou −8,79% (+ = apreciação): −5,43 p.p. de choques globais, −1,93 p.p. de domésticos e −1,43 p.p. de drift
+- Risco doméstico: −1,39 p.p. no real e +0,11 p.p. no juro de 10 anos
+- Em 365 dias: −1,65%, com +2,41 p.p. globais e +2,15 p.p. domésticos
 - Opções para 2028Q4: passeio aleatório 5,66, a termo 6,58, BEER 5,78 e combinação 5,99 R$/US$
 - RMSE fora da amostra em 4 trimestres: passeio 15,0%, a termo 14,7%, BEER 14,6% e combinação 14,3%
 
@@ -65,30 +65,30 @@
 
 | Choque | Trimestre | 90 dias | 365 dias | No ano |
 |---|---|---|---|---|
-| Risco doméstico | -1,33 | -1,01 | 1,04 | 0,73 |
-| Política monetária doméstica | -0,58 | -0,77 | 1,18 | 1,08 |
-| Política monetária dos EUA | -1,10 | -1,64 | -1,81 | -1,93 |
-| Notícias macro dos EUA | -0,31 | -0,31 | 0,27 | -0,02 |
-| Risco global | -2,59 | -2,01 | 2,74 | 2,47 |
-| Termos de troca | -1,47 | -1,58 | 1,07 | 0,92 |
-| Global (soma) | -5,46 | -5,53 | 2,27 | 1,44 |
-| Doméstico (soma) | -1,91 | -1,77 | 2,22 | 1,81 |
-| Drift | -1,41 | -1,51 | -6,14 | -6,02 |
+| Risco doméstico | -1,39 | -1,08 | 0,98 | 0,67 |
+| Política monetária doméstica | -0,53 | -0,73 | 1,17 | 1,07 |
+| Política monetária dos EUA | -1,04 | -1,55 | -1,70 | -1,81 |
+| Notícias macro dos EUA | -0,32 | -0,31 | 0,23 | -0,06 |
+| Risco global | -2,58 | -2,00 | 2,92 | 2,64 |
+| Termos de troca | -1,49 | -1,61 | 0,97 | 0,82 |
+| Global (soma) | -5,43 | -5,48 | 2,41 | 1,58 |
+| Doméstico (soma) | -1,93 | -1,81 | 2,15 | 1,74 |
+| Drift | -1,43 | -1,53 | -6,21 | -6,09 |
 | Variação observada | -8,79 | -8,81 | -1,65 | -2,77 |
 
-*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −6,27 a +1,67; Política monetária doméstica −3,26 a +1,23; Política monetária dos EUA −5,66 a +1,87; Notícias macro dos EUA −3,41 a +1,78; Risco global −7,75 a +1,27; Termos de troca −5,86 a +1,27.*
+*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,14 a +2,47; Política monetária doméstica −3,82 a +1,71; Política monetária dos EUA −6,27 a +2,59; Notícias macro dos EUA −3,94 a +2,41; Risco global −8,45 a +2,10; Termos de troca −6,56 a +1,82.*
 
 **Decomposição da variação do juro de 10 anos**
 
 | Choque | Trimestre | 90 dias | 365 dias | No ano |
 |---|---|---|---|---|
-| Risco doméstico | 0,11 | 0,04 | -0,07 | -0,01 |
-| Política monetária doméstica | -0,09 | -0,13 | 0,22 | 0,22 |
-| Política monetária dos EUA | -0,01 | 0,02 | 0,15 | 0,17 |
-| Notícias macro dos EUA | -0,12 | -0,13 | 0,04 | 0,08 |
-| Risco global | 0,23 | 0,16 | -0,29 | -0,26 |
-| Termos de troca | -0,10 | -0,12 | -0,03 | -0,01 |
-| Drift | 0,01 | 0,01 | 0,05 | 0,05 |
+| Risco doméstico | 0,11 | 0,05 | -0,05 | -0,00 |
+| Política monetária doméstica | -0,08 | -0,12 | 0,21 | 0,21 |
+| Política monetária dos EUA | -0,02 | 0,01 | 0,15 | 0,18 |
+| Notícias macro dos EUA | -0,12 | -0,14 | 0,03 | 0,07 |
+| Risco global | 0,23 | 0,16 | -0,30 | -0,27 |
+| Termos de troca | -0,11 | -0,12 | -0,02 | -0,00 |
+| Drift | 0,02 | 0,02 | 0,07 | 0,07 |
 | Variação observada | 0,03 | -0,14 | 0,08 | 0,25 |
 
 *p.p. Juro prefixado de 10 anos interpolado na curva do Tesouro Direto.*
@@ -98,7 +98,7 @@
 | Teste | Correlação | t | Dias |
 |---|---|---|---|
 | Risco global × ΔVIX | 0,526 | 43,2 | 4892 |
-| Risco doméstico × Δ(VXEWZ − VIX) | 0,184 | 11,9 | 4070 |
+| Risco doméstico × Δ(VXEWZ − VIX) | 0,189 | 12,3 | 4070 |
 
 *Correlação diária entre os choques estruturais médios e as variações dos índices de volatilidade (FRED).*
 
@@ -107,7 +107,7 @@
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
 | S | 2026Q4 | 5,49 | 5,48 a 5,51 | 57 de 63 dias observados; resto pelo último valor |
-| RR_BAR | 2026Q4 | 6,44 | 5,75 a 7,02 | neutro de 6,33% +0,11 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
+| RR_BAR | 2026Q4 | 6,44 | 5,62 a 7,14 | neutro de 6,33% +0,11 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
 | S | 2027Q1 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
 | S | 2027Q2 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
 | S | 2027Q3 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
@@ -151,9 +151,9 @@
 | Teste | Correlação | t | Dias |
 |---|---|---|---|
 | Risco global × ΔVIX | 0,53 | 43,2 | 4892 |
-| Risco doméstico × Δ(VXEWZ − VIX) | 0,18 | 11,9 | 4070 |
+| Risco doméstico × Δ(VXEWZ − VIX) | 0,19 | 12,3 | 4070 |
 
-*Taxa de aceitação das rotações: 28,19%,*
+*Taxa de aceitação das rotações: 28,72%,*
 
 ## Método
 
@@ -217,7 +217,7 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 - **FRED DGS1**: FRED DGS1 (API)
 - **FRED DGS2**: FRED DGS2 (API)
 - **FRED DGS3**: FRED DGS3 (API)
-- **Ipeadata FUNCEX12_TTR12**: Ipeadata FUNCEX12_TTR12
+- **Ipeadata FUNCEX12_TTR12**: Ipeadata FUNCEX12_TTR12, cópia local até 01/09/2026 (download falhou: falha ao baixar https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='FUNCEX12_TTR12'): HTTP Error 500: Internal Server Error)
 - **Tesouro Direto**: Tesouro Direto (Tesouro Transparente), taxas de compra
 
 ## Conjunto de informação
@@ -227,7 +227,7 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 | ptax | 2026-12-23 | 4806 |
 | us10y | 2026-12-22 | 16228 |
 | br10y | 2026-12-22 | 5006 |
-| sp500 | 2026-12-21 | 4813 |
-| ibov | 2026-12-21 | 4738 |
+| sp500 | 2026-12-23 | 4815 |
+| ibov | 2026-12-23 | 4740 |
 
 *FPAS · satélite cambio · só dados públicos.*
