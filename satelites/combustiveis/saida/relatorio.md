@@ -1,6 +1,6 @@
 # Combustíveis no Brasil
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 00:52 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 01:12 UTC</span>
 
 > Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao gás de botijão no IPCA?
 
@@ -104,16 +104,16 @@ melhorou a previsão do IPCA (ADR 0068).
 ## Fontes
 
 - **IPCA 1419 v63**: IBGE SIDRA 1419 (tabela encerrada)
-- **IPCA 7060 v63**: IBGE SIDRA 7060
+- **IPCA 7060 v63**: IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63/p/all/c315/7657,7659,7482: HTTP Error 403: Forbidden)
 - **IPCA 1419 v66**: IBGE SIDRA 1419 (tabela encerrada)
-- **IPCA 7060 v66**: IBGE SIDRA 7060
+- **IPCA 7060 v66**: IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/66/p/all/c315/7657,7659,7482: HTTP Error 403: Forbidden)
 - **Brent**: EIA, Brent spot (RBRTE)
 - **PTAX**: BCB SGS 1, cópia local até 23/12/2026 (download falhou: SGS 1: resposta inválida em todas as tentativas)
 - **STEO**: EIA, Short-Term Energy Outlook
-- **Preço de produtor, gasolina**: ANP, preços médios ponderados de produtores e importadores
-- **Paridade, gasolina**: ANP, preços de paridade de importação
-- **Preço de produtor, diesel**: ANP, preços médios ponderados de produtores e importadores
-- **Paridade, diesel**: ANP, preços de paridade de importação
+- **Preço de produtor, gasolina**: ANP, preços médios ponderados de produtores e importadores, cópia local até 07/12/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/ppidp/precos-medios-ponderados-semanais-2013.xls: <urlopen error [Errno 101] Network is unreachable>)
+- **Paridade, gasolina**: ANP, preços de paridade de importação, cópia local até 14/12/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-ppi/ppi.xlsx: <urlopen error [Errno 101] Network is unreachable>)
+- **Preço de produtor, diesel**: ANP, preços médios ponderados de produtores e importadores, cópia local até 07/12/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/ppidp/precos-medios-ponderados-semanais-2013.xls: <urlopen error [Errno 101] Network is unreachable>)
+- **Paridade, diesel**: ANP, preços de paridade de importação, cópia local até 14/12/2026 (download falhou: falha ao baixar https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-ppi/ppi.xlsx: <urlopen error [Errno 101] Network is unreachable>)
 
 ## Conjunto de informação
 
