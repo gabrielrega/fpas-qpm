@@ -1,6 +1,6 @@
 # Alimentos
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-23 22:34 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 00:52 UTC</span>
 
 > Quanto as commodities agrícolas em reais devem pesar na alimentação no domicílio?
 
