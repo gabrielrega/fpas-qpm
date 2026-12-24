@@ -315,8 +315,8 @@ def _iguais(a, b):
 def mesmo_resultado(antes, ed):
     """Se duas edições têm o mesmo resultado.
 
-    Compara `CONTEUDO`, com `TOLERANCIA` nos números, e as fontes sem a
-    mensagem de erro do download, que muda a cada tentativa. A vintage citada
+    Compara `CONTEUDO`, com `TOLERANCIA` nos números, e as fontes. Se um
+    download falhou e veio a cópia local, a fonte é a mesma. A vintage citada
     em ``dados`` não conta: a base que importa está na ``chave``.
 
     Parameters
@@ -333,7 +333,7 @@ def mesmo_resultado(antes, ed):
         c = {k: e.get(k) for k in CONTEUDO}
         if isinstance(c["dados"], dict):
             c["dados"].pop("vintage", None)
-        c["fontes"] = {k: re.sub(r" \(download falhou.*", " (cópia)", str(v), flags=re.S) for k, v in (e.get("fontes") or {}).items()}
+        c["fontes"] = {k: re.sub(r", cópia local até .*", "", str(v), flags=re.S) for k, v in (e.get("fontes") or {}).items()}
         return c
     return _iguais(conteudo(antes), conteudo(ed))
 

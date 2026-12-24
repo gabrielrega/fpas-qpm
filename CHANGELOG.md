@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.32.1 — 2026-12-23
+
+- Um site que deixa de responder, ou volta, não gera edição nova se o resultado for o mesmo.
+- **Cópias locais do SGS**: satélites que pedem a mesma série com inícios diferentes encurtavam e alongavam a mesma cópia. Agora ela guarda o início mais antigo, e quem usa recebe só o período que pediu.
+
 ## 1.32.0 — 2026-12-23
 
 - **Satélites só gravam edição com resultado novo** (ADR 0075): mudança de código com os mesmos números não regrava relatórios e gráficos. O hiato deixa de gravar uma edição por vintage quando a base é a mesma.

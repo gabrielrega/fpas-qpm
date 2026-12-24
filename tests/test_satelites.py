@@ -69,14 +69,14 @@ def test_gravar_e_relatorio(tmp_path):
     assert "1,2" in (saida / "relatorio.md").read_text()
     assert not fs.gravar(pasta, ed)
     # forçar compara o resultado: ruído, hora, origem e erro de download não regravam
-    igual = {**ed, "gerado_em": "x", "origem": "y", "edicao": "z", "fontes": {"BCB": "SGS, cópia local (download falhou: B)"},
+    igual = {**ed, "gerado_em": "x", "origem": "y", "edicao": "z", "fontes": {"BCB": "SGS"},
              "tabelas": [fs.tabela("Tabela", ["Ano", "Valor"], [[2026, 1.234 + 1e-12]], "nota", 1)]}
-    base = {**ed, "fontes": {"BCB": "SGS, cópia local (download falhou: A)"}}
+    base = {**ed, "fontes": {"BCB": "SGS, cópia local até 23/12/2026 (download falhou: A)"}}
     assert fs.gravar(pasta, base, forcar=True)
     assert not fs.gravar(pasta, igual, forcar=True)
     assert json.loads((saida / "ultima.json").read_text())["gerado_em"] == ed["gerado_em"]
     outro = {**igual, "tabelas": [fs.tabela("Tabela", ["Ano", "Valor"], [[2026, 1.235]], "nota", 1)]}
-    assert not fs.mesmo_resultado(igual, outro) and not fs.mesmo_resultado(igual, {**igual, "fontes": {"BCB": "SGS"}})
+    assert not fs.mesmo_resultado(igual, outro) and not fs.mesmo_resultado(igual, {**igual, "fontes": {"BCB": "Focus"}})
     (pasta / "ficha.toml").write_text((pasta / "ficha.toml").read_text().replace('metodo = "m"', 'metodo = "novo"'))
     assert fs.gravar(pasta, base, forcar=True)      # a ficha entra no relatório
     with pytest.raises(ValueError):
