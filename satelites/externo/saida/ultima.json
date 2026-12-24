@@ -1,7 +1,7 @@
 {
  "satelite": "externo",
  "nome": "Premissas externas (EUA)",
- "edicao": "2026-12-23",
+ "edicao": "2026-12-24",
  "modo": "independente",
  "casa": null,
  "origem": "FOMC (SEP), atualizado em 2026-12-09",
@@ -219,7 +219,7 @@
    ]
   ]
  },
- "gerado_em": "2026-12-23T22:34:48+00:00",
+ "gerado_em": "2026-12-24T00:50:53+00:00",
  "resumo": [
   "Fed funds de 3,67% (2026Q3) para 3,40% no longo prazo",
   "Hiato dos EUA em 1,89% (2026Q3)",
@@ -975,5 +975,6 @@
     "valor": 3.67
    }
   }
- }
+ },
+ "relatorio": "4af94d1b02ec"
 }
