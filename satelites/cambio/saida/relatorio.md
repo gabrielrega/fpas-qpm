@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 10:42 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 13:10 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
@@ -37,9 +37,9 @@
 
 | Horizonte (tri) | RMSE passeio aleatório | RMSE a termo | RMSE BEER | RMSE combinação | p a termo | p BEER | p combinação |
 |---|---|---|---|---|---|---|---|
-| 1,000 | 4,161 | 4,200 | 4,632 | 4,197 | 0,795 | 0,092 | 0,709 |
+| 1,000 | 4,161 | 4,200 | 4,632 | 4,198 | 0,795 | 0,092 | 0,709 |
 | 2,000 | 8,646 | 8,663 | 8,767 | 8,463 | 0,977 | 0,722 | 0,481 |
-| 4,000 | 15,002 | 14,708 | 14,646 | 14,297 | 0,892 | 0,543 | 0,368 |
+| 4,000 | 15,002 | 14,708 | 14,647 | 14,297 | 0,892 | 0,543 | 0,368 |
 | 8,000 | 23,419 | 20,194 | 20,639 | 19,999 | 0,493 | 0,084 | 0,115 |
 
 *RMSE do log da PTAX média do trimestre (≈ %), origens trimestrais de 2012Q4 a 2026Q2, BEER reestimado a cada origem; p de Diebold-Mariano (HLN) contra o passeio aleatório. Os fundamentos usam as séries de hoje, sem vintages.*
