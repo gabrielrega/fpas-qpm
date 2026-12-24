@@ -9,7 +9,7 @@
   "casa": "2026-12-gabriel-rega-202612240350.resultado.json",
   "vintage_tri": "2026Q3"
  },
- "gerado_em": "2026-12-24T03:53:36+00:00",
+ "gerado_em": "2026-12-24T10:43:50+00:00",
  "resumo": [
   "No 2028Q4, câmbio de 5,78 R$/US$ na casa e de 6,09 no BEER com as premissas dela (5,78 com os fundamentos parados)",
   "O equilíbrio vai de 1,1 para 5,8 (100·log, + = depreciação); o que mais move: juro real (4,5)",
@@ -271,7 +271,7 @@
  "sugestoes": [],
  "informacao": {},
  "fontes": {
-  "Base do QPM": "vintages/2026-12-24-6/base.csv",
+  "Base do QPM": "vintages/2026-12-24-7/base.csv",
   "Contas externas": "edição independente do satélite"
  },
  "avisos": [],
@@ -286,7 +286,7 @@
    "2028Q3",
    "2028Q4"
   ],
-  "vintage": "2026-12-24-6",
+  "vintage": "2026-12-24-7",
   "beer": [
    4.1999,
    6.1262,

@@ -1,15 +1,15 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 09:50 UTC</span>
+<span class='sub'>Edição 2026-12-23 · independente · dados até 23/12/2026 · gerada em 2026-12-24 10:42 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
 ## Destaques
 
-- No trimestre, o real variou −8,79% (+ = apreciação): −5,43 p.p. de choques globais, −1,93 p.p. de domésticos e −1,43 p.p. de drift
-- Risco doméstico: −1,39 p.p. no real e +0,11 p.p. no juro de 10 anos
-- Em 365 dias: −1,65%, com +2,41 p.p. globais e +2,15 p.p. domésticos
-- Opções para 2028Q4: passeio aleatório 5,66, a termo 6,58, BEER 5,78 e combinação 5,99 R$/US$
+- No trimestre, o real variou −8,79% (+ = apreciação): −5,40 p.p. de choques globais, −1,96 p.p. de domésticos e −1,43 p.p. de drift
+- Risco doméstico: −1,34 p.p. no real e +0,09 p.p. no juro de 10 anos
+- Em 365 dias: −1,65%, com +2,45 p.p. globais e +2,12 p.p. domésticos
+- Opções para 2028Q4: passeio aleatório 5,66, a termo 6,57, BEER 5,78 e combinação 5,99 R$/US$
 - RMSE fora da amostra em 4 trimestres: passeio 15,0%, a termo 14,7%, BEER 14,6% e combinação 14,3%
 
 ![Câmbio: opções de projeção](grafico-1.png)
@@ -22,14 +22,14 @@
 
 | Trimestre | Passeio aleatório | A termo | Beer | Combinação |
 |---|---|---|---|---|
-| 2027Q1 | 5,657 | 5,726 | 5,698 | 5,694 |
-| 2027Q2 | 5,657 | 5,843 | 5,717 | 5,739 |
+| 2027Q1 | 5,657 | 5,727 | 5,698 | 5,694 |
+| 2027Q2 | 5,657 | 5,844 | 5,717 | 5,739 |
 | 2027Q3 | 5,657 | 5,960 | 5,724 | 5,779 |
-| 2027Q4 | 5,657 | 6,080 | 5,730 | 5,819 |
-| 2028Q1 | 5,657 | 6,202 | 5,738 | 5,861 |
-| 2028Q2 | 5,657 | 6,326 | 5,750 | 5,903 |
-| 2028Q3 | 5,657 | 6,452 | 5,765 | 5,948 |
-| 2028Q4 | 5,657 | 6,581 | 5,784 | 5,994 |
+| 2027Q4 | 5,657 | 6,079 | 5,730 | 5,819 |
+| 2028Q1 | 5,657 | 6,200 | 5,738 | 5,860 |
+| 2028Q2 | 5,657 | 6,322 | 5,750 | 5,902 |
+| 2028Q3 | 5,657 | 6,446 | 5,765 | 5,946 |
+| 2028Q4 | 5,657 | 6,574 | 5,784 | 5,992 |
 
 *R$/US$, média do trimestre. Origem: PTAX de 23/12/2026; curva prefixada do Tesouro de 2026-12; fundamentos do BEER até 2026Q3, mantidos no último valor.*
 
@@ -65,31 +65,31 @@
 
 | Choque | Trimestre | 90 dias | 365 dias | No ano |
 |---|---|---|---|---|
-| Risco doméstico | -1,39 | -1,07 | 0,98 | 0,68 |
-| Política monetária doméstica | -0,54 | -0,74 | 1,17 | 1,06 |
-| Política monetária dos EUA | -1,04 | -1,56 | -1,70 | -1,81 |
-| Notícias macro dos EUA | -0,32 | -0,31 | 0,23 | -0,06 |
-| Risco global | -2,58 | -2,00 | 2,91 | 2,63 |
-| Termos de troca | -1,48 | -1,60 | 0,97 | 0,83 |
-| Global (soma) | -5,43 | -5,47 | 2,41 | 1,58 |
-| Doméstico (soma) | -1,93 | -1,81 | 2,15 | 1,74 |
-| Drift | -1,43 | -1,53 | -6,21 | -6,09 |
+| Risco doméstico | -1,34 | -1,03 | 1,03 | 0,72 |
+| Política monetária doméstica | -0,62 | -0,81 | 1,09 | 0,99 |
+| Política monetária dos EUA | -1,06 | -1,58 | -1,72 | -1,84 |
+| Notícias macro dos EUA | -0,30 | -0,29 | 0,26 | -0,04 |
+| Risco global | -2,52 | -1,94 | 2,97 | 2,69 |
+| Termos de troca | -1,51 | -1,63 | 0,94 | 0,80 |
+| Global (soma) | -5,40 | -5,44 | 2,45 | 1,62 |
+| Doméstico (soma) | -1,96 | -1,84 | 2,12 | 1,71 |
+| Drift | -1,43 | -1,53 | -6,22 | -6,09 |
 | Variação observada | -8,79 | -8,81 | -1,65 | -2,77 |
 
-*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −6,89 a +2,19; Política monetária doméstica −3,70 a +1,59; Política monetária dos EUA −6,10 a +2,44; Notícias macro dos EUA −3,77 a +2,19; Risco global −8,18 a +1,83; Termos de troca −6,37 a +1,60.*
+*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −6,87 a +2,29; Política monetária doméstica −3,89 a +1,51; Política monetária dos EUA −6,22 a +2,42; Notícias macro dos EUA −3,83 a +2,24; Risco global −8,20 a +1,93; Termos de troca −6,50 a +1,64.*
 
 **Decomposição da variação do juro de 10 anos**
 
 | Choque | Trimestre | 90 dias | 365 dias | No ano |
 |---|---|---|---|---|
-| Risco doméstico | 0,11 | 0,05 | -0,06 | -0,00 |
-| Política monetária doméstica | -0,09 | -0,12 | 0,21 | 0,21 |
-| Política monetária dos EUA | -0,02 | 0,01 | 0,15 | 0,18 |
-| Notícias macro dos EUA | -0,12 | -0,14 | 0,03 | 0,07 |
-| Risco global | 0,23 | 0,16 | -0,30 | -0,27 |
-| Termos de troca | -0,11 | -0,12 | -0,02 | -0,00 |
-| Drift | 0,02 | 0,02 | 0,07 | 0,07 |
-| Variação observada | 0,03 | -0,14 | 0,08 | 0,25 |
+| Risco doméstico | 0,09 | 0,03 | -0,07 | -0,02 |
+| Política monetária doméstica | -0,10 | -0,14 | 0,19 | 0,19 |
+| Política monetária dos EUA | -0,03 | -0,00 | 0,14 | 0,16 |
+| Notícias macro dos EUA | -0,14 | -0,16 | 0,01 | 0,05 |
+| Risco global | 0,22 | 0,14 | -0,31 | -0,28 |
+| Termos de troca | -0,13 | -0,14 | -0,04 | -0,02 |
+| Drift | 0,01 | 0,02 | 0,06 | 0,06 |
+| Variação observada | -0,08 | -0,25 | -0,03 | 0,14 |
 
 *p.p. Juro prefixado de 10 anos interpolado na curva do Tesouro Direto.*
 
@@ -107,7 +107,7 @@
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
 | S | 2026Q4 | 5,49 | 5,48 a 5,51 | 57 de 63 dias observados; resto pelo último valor |
-| RR_BAR | 2026Q4 | 6,44 | 5,66 a 7,09 | neutro de 6,33% +0,11 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
+| RR_BAR | 2026Q4 | 6,42 | 5,62 a 7,07 | neutro de 6,33% +0,09 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
 | S | 2027Q1 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
 | S | 2027Q2 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
 | S | 2027Q3 | 5,66 | – | PTAX de 23/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
@@ -121,9 +121,9 @@
 | S | 2027Q3 | 5,96 | – | paridade coberta: curva prefixada do Tesouro (2026-12) e Treasuries; RMSE fora da amostra em 4 trimestres de 14,7% (passeio: 15,0%) |
 | S | 2027Q4 | 6,08 | – | paridade coberta: curva prefixada do Tesouro (2026-12) e Treasuries; RMSE fora da amostra em 4 trimestres de 14,7% (passeio: 15,0%) |
 | S | 2028Q1 | 6,20 | – | paridade coberta: curva prefixada do Tesouro (2026-12) e Treasuries; RMSE fora da amostra em 4 trimestres de 14,7% (passeio: 15,0%) |
-| S | 2028Q2 | 6,33 | – | paridade coberta: curva prefixada do Tesouro (2026-12) e Treasuries; RMSE fora da amostra em 4 trimestres de 14,7% (passeio: 15,0%) |
+| S | 2028Q2 | 6,32 | – | paridade coberta: curva prefixada do Tesouro (2026-12) e Treasuries; RMSE fora da amostra em 4 trimestres de 14,7% (passeio: 15,0%) |
 | S | 2028Q3 | 6,45 | – | paridade coberta: curva prefixada do Tesouro (2026-12) e Treasuries; RMSE fora da amostra em 4 trimestres de 14,7% (passeio: 15,0%) |
-| S | 2028Q4 | 6,58 | – | paridade coberta: curva prefixada do Tesouro (2026-12) e Treasuries; RMSE fora da amostra em 4 trimestres de 14,7% (passeio: 15,0%) |
+| S | 2028Q4 | 6,57 | – | paridade coberta: curva prefixada do Tesouro (2026-12) e Treasuries; RMSE fora da amostra em 4 trimestres de 14,7% (passeio: 15,0%) |
 | S | 2027Q1 | 5,70 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
 | S | 2027Q2 | 5,72 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
 | S | 2027Q3 | 5,72 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
@@ -226,7 +226,7 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 |---|---|---|
 | ptax | 2026-12-23 | 4806 |
 | us10y | 2026-12-22 | 16228 |
-| br10y | 2026-12-22 | 5006 |
+| br10y | 2026-12-23 | 5007 |
 | sp500 | 2026-12-23 | 4815 |
 | ibov | 2026-12-23 | 4740 |
 
