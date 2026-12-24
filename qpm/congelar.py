@@ -143,7 +143,7 @@ def calcular(estado, tunes):
     series = rodada.series_exibidas(m, X)
     h = estado["hist"]
     anual = rodada.tabela_anual(estado["trimestres_hist"] + proj,
-                                {k: h[k] + series[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]})
+                                {k: h[k] + series[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]}, estado.get("pib_ibge"))
     choques = {estado["choques"][j]: rodada._r(E[:, j]) for j in range(E.shape[1]) if np.any(E[:, j] != 0)}
     return series, anual, choques
 

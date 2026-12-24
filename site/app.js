@@ -589,7 +589,7 @@ const cenariosHtml = (cen, cartao) => Object.values(cen || {}).map((c) => {
     : `<p class="nota"><b>${esc(c.nome)}</b> · ${esc(c.descricao)}</p>${tab}`;
 }).join("");
 
-const notaDef = () => " IPCA: dezembro sobre dezembro (dessazonalizado). PIB: crescimento da média anual. " + (prefs.def !== "modelo"
+const notaDef = () => " IPCA: dezembro sobre dezembro (dessazonalizado). PIB: crescimento da média anual, como no IBGE (sem ajuste sazonal). " + (prefs.def !== "modelo"
   ? "Selic: meta no fim do ano; câmbio: média de dezembro (conceitos do Focus), estimados das médias trimestrais do modelo, salvo onde o dado já existe. Realizado: PIB do IBGE, meta Selic e PTAX. Médias anuais para referência."
   : "Selic e câmbio: média do 4º tri, como o modelo projeta. O Focus só aparece na definição do mercado.");
 const anosProjecao = (est) => (est.anual_base || []).map((l) => l.ano).filter((a) => a > ultHist(est)).slice(0, 4);
@@ -822,7 +822,7 @@ function parcial() {
   const box = $("#parcial .corpo");
   if (!p?.series || !Object.keys(p.series).length) { box.innerHTML = "<p class='vazio'>Nenhum mês do trimestre corrente divulgado ainda.</p>"; return; }
   const linhas = Object.values(p.series).map((s) => {
-    const val = ok(s.valor) ? `<b>${fmt(s.valor, s.rotulo.includes("R$") ? 3 : 2)}</b> <span class="sutil">média de ${s.meses.join(", ")}</span>`
+    const val = ok(s.valor) ? `<b>${fmt(s.valor, s.rotulo.includes("R$") ? 3 : 2)}</b> <span class="sutil">média de ${s.meses.join(", ")}${s.ate ? `; até ${dataCurta(s.ate)}, e a última cotação nos dias que faltam no trimestre` : ""}</span>`
       : s.valores.map((v, i) => `<b>${fmt(v)}</b> <span class="sutil">${s.meses[i]}</span>`).join(" · ");
     return `<tr><td>${esc(s.rotulo)}</td><td style="text-align:left;white-space:normal">${val}</td></tr>`;
   }).join("");

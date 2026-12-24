@@ -85,6 +85,8 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0077](0077-brent-na-borda.md) | Brent na borda irregular com o trimestre em curso (complementa o 0043) | 2026-12-24 | Aceita |
 | [0078](0078-versoes-fixas-das-bibliotecas.md) | Versões fixas das bibliotecas | 2026-12-24 | Aceita |
 | [0079](0079-dado-conhecido-na-tabela-anual.md) | O dado conhecido substitui a estimativa na tabela anual | 2026-12-24 | Aceita |
+| [0080](0080-ptax-do-mes-em-curso.md) | PTAX do mês em curso na borda (complementa o 0043) | 2026-12-24 | Aceita |
+| [0081](0081-pib-anual-na-definicao-do-ibge.md) | PIB anual na definição do IBGE | 2026-12-24 | Aceita |
 
 ## Como escrever um ADR novo
 

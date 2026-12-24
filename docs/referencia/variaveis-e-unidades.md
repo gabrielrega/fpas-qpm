@@ -51,7 +51,7 @@ O painel mostra a tabela anual em duas definições (seletor *Definição do mer
 
 | Coluna | Definição do modelo | Definição do mercado (padrão) |
 |---|---|---|
-| PIB (%) | crescimento da média anual do nível | igual |
+| PIB (%) | crescimento da média anual, sem ajuste sazonal (definição do IBGE, ADR 0081) | igual |
 | IPCA (%) | dezembro sobre dezembro, dessazonalizado | igual |
 | Selic (%) | média do 4º tri (Selic efetiva) | meta no fim do ano |
 | Câmbio (R$/US$) | média do 4º tri | média da PTAX de dezembro |

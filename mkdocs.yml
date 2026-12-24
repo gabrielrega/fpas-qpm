@@ -199,5 +199,7 @@ nav:
       - adr/0077-brent-na-borda.md
       - adr/0078-versoes-fixas-das-bibliotecas.md
       - adr/0079-dado-conhecido-na-tabela-anual.md
+      - adr/0080-ptax-do-mes-em-curso.md
+      - adr/0081-pib-anual-na-definicao-do-ibge.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

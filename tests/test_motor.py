@@ -141,6 +141,8 @@ def test_paridade_python_js(estado, tmp_path):
     tunes = [dict(x, **({"origem": {"satelite": "copom", "opcao": "A"}} if i == 0 else {})) for i, x in enumerate(_tunes(estado))]
     ano = estado["trimestres_proj"][0][:4]
     estado = dict(estado, mercado_conhecido={"anos": {ano: {"selic_fim": 13.75, "cambio_ate": "x"}, "2024": {"pib": 3.4}}})
+    ult = estado["trimestres_hist"][-12:]
+    estado["pib_ibge"] = {"nsa": {q: 180 + 2 * i + (i % 4) for i, q in enumerate(ult)}, "bissexto": 1.0}
     serie_py, anual_py, _ = congelar.calcular(estado, tunes)
     (tmp_path / "estado.json").write_text(json.dumps(estado))
     (tmp_path / "tunes.json").write_text(json.dumps(tunes))

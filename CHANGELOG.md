@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.37.0 — 2026-12-24
+
+- **PIB anual na definição do IBGE** (ADR 0081): encadeia a série sem ajuste sazonal e soma o efeito do dia a mais dos anos bissextos. O erro da conversão para o ano seguinte cai de 0,22 para 0,07 p.p. Muda a tabela anual, sobretudo 2028 e 2029; a trajetória trimestral não muda.
+- **PTAX do mês em curso na borda** (ADR 0080): o câmbio do trimestre usa os dias já publicados e a última cotação nos que faltam. O erro da média do trimestre cai de 2,9% para 1,6% no segundo mês e de 1,6% para 0,5% no terceiro. A base passa a acompanhar o dólar do dia.
+
 ## 1.36.0 — 2026-12-24
 
 Segunda parte da revisão com a lente do analista: o dia a dia na montagem.

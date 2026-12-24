@@ -237,3 +237,43 @@ def test_mercado_conhecido():
     assert dados.mercado_conhecido(b)["anos"]["2026"]["selic_fim"] == 13.75
     a = c["ipca_ano"]
     assert a["faltam"] == 1 and a["ultimo"] == "2026-11" and a["media"] == pytest.approx(0.4) and a["acumulado"] == pytest.approx(4.49, abs=0.01)
+
+
+def test_ptax_completa_o_trimestre_com_a_ultima_cotacao(bruto):
+    """Dias publicados e a última cotação até o fim do trimestre (ADR 0080)."""
+    mensal = bruto["ptax"][:"2026-10-31"]
+    dia = pd.Series(5.0, index=pd.bdate_range("2026-10-01", "2026-11-10"))
+    dia.iloc[-1] = 6.0
+    s, ate = dados.ptax_mensal({"ptax": mensal, "ptax_dia": dia})
+    n = len(pd.bdate_range("2026-11-01", "2026-11-30"))
+    assert ate == pd.Timestamp("2026-11-10") and len(s) == len(mensal) + 2
+    assert s["2026-11-01"] == pytest.approx((6 * 5 + (n - 6) * 6) / n) and s["2026-12-01"] == 6.0
+    obs, meses = dados.borda(dict(bruto, ptax=mensal, ptax_dia=dia), pd.Period("2026Q3"))
+    assert obs.loc[pd.Period("2026Q4"), "L_S"] == pytest.approx(100 * np.log(s["2026-10-01":].mean()))
+    assert meses["2026Q4"]["ptax"] == ["10/2026", "11/2026"] and meses["2026Q4"]["ptax_ate"] == "2026-11-10"
+    # sem PTAX diária mais nova, só os meses fechados
+    assert dados.ptax_mensal({"ptax": mensal, "ptax_dia": dia[:"2026-10-20"]})[1] is None
+    p = dados.parcial(dict(bruto, ptax=mensal, ptax_dia=dia), pd.Period("2026Q3"))["series"]["ptax"]
+    assert p["ate"] == "2026-11-10" and p["valor"] == pytest.approx(s["2026-10-01":].mean(), abs=1e-4)
+
+
+def test_pib_do_ano_na_definicao_do_ibge():
+    """Sem projeção, dá o IBGE; na projeção, o bissexto soma num ano e sai no outro (ADR 0081)."""
+    from qpm import rodada
+    tri = [f"{a}Q{k}" for a in range(2025, 2030) for k in range(1, 5)]
+    nivel = [1.005 ** i for i in range(20)]
+    nsa = {q: 100 + 3 * i % 7 for i, q in enumerate(tri[:8])}
+    f = lambda b: rodada.pib_do_ano(tri, nivel, {"nsa": nsa, "bissexto": b})
+    sem, com = f(0.0), f(1.0)
+    assert com[2026] == sem[2026] == pytest.approx(100 * (sum(list(nsa.values())[4:]) / sum(list(nsa.values())[:4]) - 1))
+    assert sem[2028] == pytest.approx(100 * (1.005 ** 4 - 1)) and com[2027] == pytest.approx(sem[2027])
+    assert 0.2 < com[2028] - sem[2028] < 0.3 and -0.3 < com[2029] - sem[2029] < -0.2
+
+
+def test_efeito_do_bissexto_estimado():
+    ix = pd.period_range("1996Q1", "2026Q3", freq="Q")
+    sa = pd.Series(100 * 1.005 ** np.arange(len(ix)), index=ix)
+    dia = np.array([1.2 * (t.quarter == 1) * (t.year % 4 == 0) for t in ix])
+    r = dados.pib_ibge({"pib_volume": sa * np.exp(dia / 100), "pib_dessaz": sa}, pd.Period("2026Q2"))
+    assert r["bissexto"] == pytest.approx(1.2, abs=1e-3) and list(r["nsa"])[-1] == "2026Q2"
+    assert dados.pib_ibge({"pib_dessaz": sa}, ix[-1]) is None

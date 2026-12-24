@@ -3,3 +3,7 @@ __pycache__/
 site/data/
 *.pyc
 site/docs/
+
+# cópias dos testes em analises/
+dados/cache/lab_*
+dados/cache/sidra_lab_*

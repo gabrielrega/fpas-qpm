@@ -25,6 +25,7 @@ Campos principais de `estado.json`:
 | `observado` | observáveis do filtro, na unidade exibida |
 | `anual_base` | tabela anual (histórico e base) |
 | `parcial` | meses já divulgados do trimestre corrente |
+| `pib_ibge` | desde a 1.37.0: `nsa` (índice de volume do PIB sem ajuste sazonal, por trimestre) e `bissexto` (efeito do dia a mais, 100·log), ver [ADR 0081](../adr/0081-pib-anual-na-definicao-do-ibge.md) |
 | `mercado_conhecido` | desde a 1.35.0: `anos` (por ano, `selic_fim`, `cambio_dez`, `cambio_ate` e `pib` já conhecidos) e `ipca_ano` (acumulado, meses que faltam e a média histórica deles), ver [ADR 0079](../adr/0079-dado-conhecido-na-tabela-anual.md) |
 | `borda` | desde a 1.15.0, quando há: `trimestres`, `observado` (observáveis da borda nas unidades do modelo, por variável) e `meses` (meses usados de cada série parcial e as observáveis com o trimestre fechado), ver [ADR 0043](../adr/0043-borda-irregular.md) |
 | `fontes` | fonte efetiva de cada série, com falhas |

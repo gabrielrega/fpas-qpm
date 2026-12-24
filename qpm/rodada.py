@@ -11,6 +11,7 @@ import ast
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 
@@ -32,7 +33,7 @@ ARQUIVOS_MODELO = ["qpm/modelo.py", "qpm/motor.py", "qpm/leque.py", "qpm/decompo
                    "blocos/inflacao_grupos.py", "blocos/demanda_oferta.py", "blocos/contas_fiscais.py", "blocos/juros_mercado.py", "blocos/contas_externas.py", "blocos/energia.py"]
 """Arquivos cujo código (sem documentação) entra na assinatura da vintage."""
 
-CONTAS_DA_RODADA = ("HORIZONTE", "filtrar", "estimar", "tabela_anual", "series_exibidas", "montar_estado")
+CONTAS_DA_RODADA = ("HORIZONTE", "filtrar", "estimar", "pib_do_ano", "tabela_anual", "series_exibidas", "montar_estado")
 """Partes deste módulo que fazem a projeção e também entram na assinatura; o resto só baixa, compara e grava."""
 
 MOSTRAR = list(M.ROTULOS)
@@ -140,7 +141,43 @@ def estimar(base: pd.DataFrame, cov_final=False, borda=None):
     return tuple(out)
 
 
-def tabela_anual(trimestres, series):
+def pib_do_ano(trimestres, nivel, ibge) -> dict:
+    """Crescimento anual do PIB na definição do IBGE, sem ajuste sazonal (ADR 0081).
+
+    Os trimestres publicados entram com o índice do IBGE. Os demais são o mesmo
+    trimestre do ano anterior vezes a variação em 4 trimestres da série
+    dessazonalizada, com o dia a mais do 1º trimestre dos anos bissextos (que
+    sai no ano seguinte).
+
+    Parameters
+    ----------
+    trimestres : list of str
+        Trimestres do histórico e da projeção.
+    nivel : array_like
+        Nível do PIB dessazonalizado, em qualquer base, alinhado.
+    ibge : dict
+        Saída de `dados.pib_ibge`.
+
+    Returns
+    -------
+    dict
+        Ano → crescimento da média anual, %, onde houver os dois anos inteiros.
+    """
+    n = [ibge["nsa"].get(q) for q in trimestres]
+    for i, q in enumerate(trimestres):
+        if n[i] is None and i >= 4 and n[i - 4] is not None:
+            a = int(q[:4])
+            dia = ((a % 4 == 0) - (a % 4 == 1)) if q.endswith("Q1") else 0
+            n[i] = n[i - 4] * nivel[i] / nivel[i - 4] * math.exp(ibge["bissexto"] * dia / 100)
+    soma = {}
+    for q, v in zip(trimestres, n):
+        if v is not None:
+            soma.setdefault(int(q[:4]), []).append(v)
+    return {a: (sum(v) / sum(soma[a - 1]) - 1) * 100 for a, v in soma.items()
+            if len(v) == 4 and len(soma.get(a - 1, [])) == 4}
+
+
+def tabela_anual(trimestres, series, ibge=None):
     """Tabela anual a partir de séries trimestrais na unidade exibida.
 
     Parameters
@@ -151,6 +188,10 @@ def tabela_anual(trimestres, series):
         ``DLA_GDP`` (PIB, % a.a. tri anualizado), ``D4L_CPI`` (IPCA 12 meses, %),
         ``RS`` (Selic, % a.a.), ``S`` (R$/US$) e ``L_GDP_GAP`` (hiato, %),
         alinhadas a `trimestres`.
+    ibge : dict, optional
+        Saída de `dados.pib_ibge`: o PIB do ano sai na definição do IBGE
+        (`pib_do_ano`). Sem ele (vintages até a 1.36.0), é a média da série
+        dessazonalizada.
 
     Returns
     -------
@@ -165,6 +206,7 @@ def tabela_anual(trimestres, series):
     # Nível do PIB a partir das taxas trimestrais anualizadas
     nivel = (1 + df["DLA_GDP"] / 100) ** 0.25
     nivel = nivel.fillna(1).cumprod()
+    oficial = pib_do_ano(trimestres, nivel.tolist(), ibge) if ibge else {}
     ano = df.index.year
     linhas = []
     for a in sorted(set(ano)):
@@ -173,6 +215,7 @@ def tabela_anual(trimestres, series):
             continue
         ant = nivel[ano == a - 1]
         pib = (nivel[ano == a].mean() / ant.mean() - 1) * 100 if len(ant) == 4 else None
+        pib = oficial.get(int(a), pib)
         linhas.append({
             "ano": int(a),
             "pib": None if pib is None else round(pib, 2),
@@ -217,7 +260,7 @@ def series_exibidas(m, X, extra_s=None):
     return out
 
 
-def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=None, borda=None, conhecido=None):
+def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=None, borda=None, conhecido=None, ibge=None):
     """Monta o ``estado.json`` da vintage.
 
     Parameters
@@ -251,6 +294,8 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
         ``cov_borda``) para o congelamento e a avaliação refazerem a conta.
     conhecido : dict, optional
         Saída de `dados.mercado_conhecido`, gravada em ``mercado_conhecido``.
+    ibge : dict, optional
+        Saída de `dados.pib_ibge`, gravada em ``pib_ibge``.
 
     Returns
     -------
@@ -275,7 +320,7 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
     obs = {v: _r(motor.exibir(v, base[v].to_numpy())) for v in M.OBSERVAVEIS if v != "L_GDP" and v != "L_Z"}
 
     anual = tabela_anual(trim_hist + trim_proj,
-                         {k: hist[k] + proj[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]})
+                         {k: hist[k] + proj[k] for k in ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]}, ibge)
     from blocos.mercado import anual_mercado
     mercado = anual_mercado(trim_hist + trim_proj, {k: hist[k] + proj[k] for k in ["D4L_CPI", "RS", "S"]},
                             (conhecido or {}).get("anos"))
@@ -332,6 +377,7 @@ def montar_estado(base, m, sol, xs, vintage, meta, parcial, P0=None, jusante=Non
         "grupos_choques": M.GRUPOS_CHOQUES,
         "observaveis": M.OBSERVAVEIS,
         **({"mercado_conhecido": conhecido} if conhecido else {}),
+        **({"pib_ibge": ibge} if ibge else {}),
         **extras,
     }
 
@@ -576,7 +622,7 @@ def main(argv=None):
         print("aviso:", a)
     bor = {"choques": f["borda"], "covs": f["cov_borda"], "observado": obs_b, "meses": meses_b} if len(obs_b) else None
     estado = montar_estado(base, m, sol, xs, vintage, meta, dados.parcial(bruto, base.index[-1]), P0=P0, jusante=jus,
-                           borda=bor, conhecido=dados.mercado_conhecido(bruto))
+                           borda=bor, conhecido=dados.mercado_conhecido(bruto), ibge=dados.pib_ibge(bruto, base.index[-1]))
     velho = json.loads((ult / "estado.json").read_text()) if ult else None
     estado["mudancas"] = mudancas(estado, velho)
     ant = json.loads((ult / "assinaturas.json").read_text()) if ult and (ult / "assinaturas.json").exists() else None

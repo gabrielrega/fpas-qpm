@@ -162,10 +162,27 @@ export function seriesExibidas(estado, X) {
   return out;
 }
 
-export function tabelaAnual(trimestres, s) {
+// PIB do ano na definição do IBGE, sem ajuste sazonal (qpm/rodada.py: pib_do_ano)
+export function pibDoAno(trimestres, nivel, ibge) {
+  const n = trimestres.map((q) => ibge.nsa[q] ?? null), soma = {};
+  trimestres.forEach((q, i) => {
+    const a = Number(q.slice(0, 4));
+    if (n[i] == null && i >= 4 && n[i - 4] != null) {
+      const dia = q.endsWith("Q1") ? (a % 4 === 0) - (a % 4 === 1) : 0;
+      n[i] = n[i - 4] * nivel[i] / nivel[i - 4] * Math.exp(ibge.bissexto * dia / 100);
+    }
+    if (n[i] != null) (soma[a] ??= []).push(n[i]);
+  });
+  const t = (a) => soma[a].reduce((x, y) => x + y, 0), out = {};
+  for (const a of Object.keys(soma).map(Number)) if (soma[a].length === 4 && soma[a - 1]?.length === 4) out[a] = (t(a) / t(a - 1) - 1) * 100;
+  return out;
+}
+
+export function tabelaAnual(trimestres, s, ibge = null) {
   const anos = trimestres.map((t) => Number(t.slice(0, 4)));
   let nv = 1;
   const nivel = s.DLA_GDP.map((g) => { nv *= g == null ? 1 : (1 + g / 100) ** 0.25; return nv; });
+  const oficial = ibge ? pibDoAno(trimestres, nivel, ibge) : {};
   const media = (a) => a.reduce((x, y) => x + y, 0) / a.length;
   const linhas = [];
   for (const a of [...new Set(anos)].sort((x, y) => x - y)) {
@@ -175,7 +192,7 @@ export function tabelaAnual(trimestres, s) {
     const ult = ix[ix.length - 1];
     linhas.push({
       ano: a,
-      pib: ia.length === 4 ? r((media(ix.map((i) => nivel[i])) / media(ia.map((i) => nivel[i])) - 1) * 100, 2) : null,
+      pib: a in oficial ? r(oficial[a], 2) : ia.length === 4 ? r((media(ix.map((i) => nivel[i])) / media(ia.map((i) => nivel[i])) - 1) * 100, 2) : null,
       ipca: r(s.D4L_CPI[ult], 2),
       selic_4t: r(s.RS[ult], 2),
       cambio_4t: r(s.S[ult], 3),
@@ -193,7 +210,7 @@ export function calcular(estado, tunes) {
   const comb = {};
   for (const k of ["DLA_GDP", "D4L_CPI", "RS", "S", "L_GDP_GAP"]) comb[k] = h[k].concat(serie[k]);
   const tri = estado.trimestres_hist.concat(estado.trimestres_proj);
-  const anual = tabelaAnual(tri, comb);
+  const anual = tabelaAnual(tri, comb, estado.pib_ibge);
   const mercado = anualMercado(tri, comb, estado.mercado_conhecido?.anos);
   return { serie, anual, mercado, E, leque: leque(estado, X, comb), decomposicao: decompor(estado, Es, EA), origens: porOrigem(estado, tunes, Es, EA) };
 }
