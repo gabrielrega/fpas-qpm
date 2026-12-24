@@ -1,16 +1,16 @@
 # Copom
 
-<span class='sub'>Edição 2026-12-18 · condicionado (casa: 2026-12-gabriel-rega-202612171444.resultado.json) · meta até R8/2026; Focus de 18/12/2026 · gerada em 2026-12-24 00:52 UTC</span>
+<span class='sub'>Edição 2026-12-18 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · meta até R8/2026; Focus de 18/12/2026 · gerada em 2026-12-24 03:52 UTC</span>
 
 > O que o Copom faz nas próximas reuniões, e o que isso dá de Selic média por trimestre?
 
 ## Destaques
 
-- Próxima reunião (R1/2027): manutenção com 59% de probabilidade
-- Meta mediana de 11,00% depois da R8/2027 (média simulada 11,10%, faixa de 90% de 8,50 a 13,75)
-- Selic efetiva média de 13,48% em 2027T1
+- Próxima reunião (R1/2027): manutenção com 70% de probabilidade
+- Meta mediana de 13,25% depois da R8/2027 (média simulada 13,23%, faixa de 90% de 10,75 a 15,75)
+- Selic efetiva média de 13,61% em 2027T1
 - Focus para a R8/2027: 12,75%
-- Condicionado à expectativa de inflação e à atividade da projeção da casa (2026-12-gabriel-rega-202612171444.resultado.json).
+- Condicionado à expectativa de inflação e à atividade da projeção da casa (2026-12-gabriel-rega-202612240350.resultado.json).
 
 ![Meta Selic por reunião](grafico-1.png)
 
@@ -22,11 +22,11 @@
 
 | Decisão | Probabilidade (%) |
 |---|---|
-| −0,50 p.p. | 21,2 |
-| −0,25 p.p. | 15,3 |
-| manutenção | 59,3 |
-| +0,25 p.p. | 3,6 |
-| +0,50 p.p. | 0,5 |
+| −0,50 p.p. | 8,2 |
+| −0,25 p.p. | 9,2 |
+| manutenção | 69,8 |
+| +0,25 p.p. | 10,2 |
+| +0,50 p.p. | 2,5 |
 
 *Decisão anterior: manutenção. Focus: manutenção.*
 
@@ -34,14 +34,14 @@
 
 | Reunião | Data aproximada | Decisão (mediana) | Meta mediana | Meta média | Faixa de 90% | Focus |
 |---|---|---|---|---|---|---|
-| R1/2027 | 23/01/2027 | manutenção | 13,75 | 13,62 | 13,25 a 13,75 | 13,75 |
-| R2/2027 | 10/03/2027 | −0,25 p.p. | 13,50 | 13,38 | 12,75 a 14,00 | 13,75 |
-| R3/2027 | 24/04/2027 | −0,50 p.p. | 13,00 | 13,06 | 11,75 a 14,00 | 13,75 |
-| R4/2027 | 09/06/2027 | −0,25 p.p. | 12,75 | 12,69 | 11,25 a 14,00 | 13,75 |
-| R5/2027 | 24/07/2027 | −0,50 p.p. | 12,25 | 12,29 | 10,25 a 14,00 | 13,50 |
-| R6/2027 | 08/09/2027 | −0,50 p.p. | 11,75 | 11,88 | 9,75 a 13,75 | 13,25 |
-| R7/2027 | 23/10/2027 | −0,25 p.p. | 11,50 | 11,48 | 9,00 a 13,75 | 13,00 |
-| R8/2027 | 08/12/2027 | −0,50 p.p. | 11,00 | 11,10 | 8,50 a 13,75 | 12,75 |
+| R1/2027 | 23/01/2027 | manutenção | 13,75 | 13,72 | 13,25 a 14,00 | 13,75 |
+| R2/2027 | 10/03/2027 | manutenção | 13,75 | 13,67 | 12,75 a 14,25 | 13,75 |
+| R3/2027 | 24/04/2027 | manutenção | 13,75 | 13,60 | 12,50 a 14,50 | 13,75 |
+| R4/2027 | 09/06/2027 | manutenção | 13,75 | 13,53 | 12,00 a 14,75 | 13,75 |
+| R5/2027 | 24/07/2027 | manutenção | 13,75 | 13,46 | 11,75 a 15,00 | 13,50 |
+| R6/2027 | 08/09/2027 | −0,25 p.p. | 13,50 | 13,38 | 11,25 a 15,25 | 13,25 |
+| R7/2027 | 23/10/2027 | manutenção | 13,50 | 13,30 | 11,00 a 15,50 | 13,00 |
+| R8/2027 | 08/12/2027 | −0,25 p.p. | 13,25 | 13,23 | 10,75 a 15,75 | 12,75 |
 
 *% a.a. Datas futuras espaçadas de 45,5 dias. Mediana, média e faixa de 4.000 cadeias de decisões simuladas (mediana arredondada a 0,25 p.p.). Focus: mediana mais recente.*
 
@@ -50,9 +50,9 @@
 | Trimestre | Média (% a.a.) | Faixa de 90% |
 |---|---|---|
 | 2026T4 | 13,64 | 13,64 a 13,64 |
-| 2027T1 | 13,48 | 13,15 a 13,70 |
-| 2027T2 | 12,95 | 11,79 a 13,88 |
-| 2027T3 | 12,19 | 10,28 a 13,82 |
+| 2027T1 | 13,61 | 13,15 a 13,88 |
+| 2027T2 | 13,49 | 12,40 a 14,38 |
+| 2027T3 | 13,35 | 11,65 a 14,88 |
 
 *Meta observada até hoje e simulada depois, menos 0,11 p.p. (diferença média entre meta e efetiva).*
 
@@ -72,9 +72,9 @@
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
 | RS | 2026Q4 | 13,64 | 13,64 a 13,64 | decidida |
-| RS | 2027Q1 | 13,48 | 13,15 a 13,70 | média de 4000 trajetórias |
-| RS | 2027Q2 | 12,95 | 11,79 a 13,88 | média de 4000 trajetórias |
-| RS | 2027Q3 | 12,19 | 10,28 a 13,82 | média de 4000 trajetórias |
+| RS | 2027Q1 | 13,61 | 13,15 a 13,88 | média de 4000 trajetórias |
+| RS | 2027Q2 | 13,49 | 12,40 a 14,38 | média de 4000 trajetórias |
+| RS | 2027Q3 | 13,35 | 11,65 a 14,88 | média de 4000 trajetórias |
 
 ## Avaliação
 
