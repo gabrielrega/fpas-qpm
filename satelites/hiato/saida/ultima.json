@@ -6,9 +6,9 @@
  "casa": null,
  "origem": "vintage 2026-12-23-14",
  "chave": {
-  "vintage": "2026-12-23-14"
+  "dados": "01bcda2fbf75"
  },
- "gerado_em": "2026-12-23T22:54:00+00:00",
+ "gerado_em": "2026-12-24T00:51:52+00:00",
  "resumo": [
   "Hiato do 2026Q3: QPM +0,5%; faixa de −1,2% (Filtro HP) a +1,9% (QPM multivariado); mediana +0,3%",
   "O QPM está dentro da faixa e +0,1 p.p. da mediana",
@@ -756,11 +756,11 @@
   "vintage": {
    "ultimo": "2026Q3",
    "n": 91,
-   "hash": "2026-12-23-14"
+   "hash": "01bcda2fbf75"
   }
  },
  "fontes": {
-  "Base do QPM": "vintages/2026-12-23-14/base.csv",
+  "Base do QPM": "base.csv da vintage mais recente",
   "FBCF": "BCB SGS 22113",
   "PIB": "BCB SGS 22109",
   "Ocupados": "BCB SGS 24379",
@@ -925,5 +925,6 @@
     45
    ]
   ]
- }
+ },
+ "relatorio": "c57a4b4e8a15"
 }

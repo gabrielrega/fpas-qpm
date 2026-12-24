@@ -1,6 +1,6 @@
 # Conjunto de estimativas do hiato
 
-<span class='sub'>Edição 2026-12-23-14 · independente · vintage 2026-12-23-14 · gerada em 2026-12-23 22:54 UTC</span>
+<span class='sub'>Edição 2026-12-23-14 · independente · vintage 2026-12-23-14 · gerada em 2026-12-24 00:51 UTC</span>
 
 > O hiato do filtro do QPM está coerente com outras medidas?
 
@@ -78,7 +78,7 @@ final.
 
 ## Fontes
 
-- **Base do QPM**: vintages/2026-12-23-14/base.csv
+- **Base do QPM**: base.csv da vintage mais recente
 - **FBCF**: BCB SGS 22113
 - **PIB**: BCB SGS 22109
 - **Ocupados**: BCB SGS 24379
