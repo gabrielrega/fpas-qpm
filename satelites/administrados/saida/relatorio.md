@@ -1,6 +1,6 @@
 # Administrados
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 02:10 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 13:09 UTC</span>
 
 > O que os reajustes já publicados dizem dos preços administrados?
 
@@ -113,7 +113,7 @@ supera um AR(1) do próprio não-núcleo: use como leitura dos componentes, não
 - **IPCA 1419 v66**: IBGE SIDRA 1419 (tabela encerrada)
 - **IPCA 7060 v66**: IBGE SIDRA 7060
 - **EAR**: ONS, EAR diária por subsistema
-- **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras)
+- **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras), cópia local até 01/12/2026 (download falhou: falha ao baixar https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>)
 - **Preço de produtor, gasolina**: ANP, preços médios ponderados de produtores e importadores
 - **Preço de produtor, diesel**: ANP, preços médios ponderados de produtores e importadores
 
