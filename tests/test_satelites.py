@@ -158,3 +158,22 @@ def test_pib_variante_t1_e_imfnow():
     assert av[3]["RMSE"] == pytest.approx(0.1, abs=1e-6) and av[3]["RMSE"] < av[3]["RMSE_AR1"]
     assert variante.nowcast_imfnow(imf, "2026T4")["pib_qoq"] == 0.4
     assert variante.nowcast_imfnow(imf, "2027T1") is None
+
+
+def test_dado_conhecido_substitui_a_estimativa():
+    from blocos.mercado import anual_mercado, ipca_exigido
+    tri = [f"{a}Q{k}" for a in (2025, 2026) for k in range(1, 5)]
+    s = {"D4L_CPI": [5.0] * 8, "RS": [14.0] * 8, "S": [5.5] * 8}
+    con = {"2026": {"selic_fim": 13.75, "cambio_dez": 5.684, "cambio_ate": "2026-12-23"}}
+    a25, a26 = anual_mercado(tri, s, con)
+    assert a26["selic_fim"] == 13.75 and a26["cambio_dez"] == 5.684 and "cambio_ate" not in a26
+    assert a25["selic_fim"] == 14.11 and a26["selic_media"] == 14.0
+    ano = {"ano": 2026, "acumulado": 4.47, "faltam": 1, "media": 0.62, "dp": 0.38}
+    assert ipca_exigido(5.65, ano) == {"exigido": 1.13, "fora": True}
+    assert not ipca_exigido(5.2, ano)["fora"] and ipca_exigido(5.0, dict(ano, faltam=4)) is None
+
+
+def test_arredondamento_igual_ao_do_navegador():
+    from fpas.formato import arredondar, brasileiro
+    assert [arredondar(x, 1) for x in (1.45, 5.55, -1.45, 13.75)] == [1.5, 5.6, -1.5, 13.8]
+    assert brasileiro(3215.145, 2) == "3.215,15" and brasileiro(5.215, 2) == "5,22"

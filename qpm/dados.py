@@ -16,6 +16,7 @@ from fpas.dados import CACHE, NAVEGADOR, OLINDA, _get, fred, sgs  # noqa: F401  
 from fpas.dados import SerieIncompleta, conferir
 from fpas.dados import ler_cache as _ler_cache
 from fpas.dados import olinda as _olinda
+from fpas.dados import serie_sgs, tabela_sidra
 from fpas.dados import salvar_cache as _salvar_cache
 
 from . import modelo as M
@@ -375,6 +376,19 @@ def baixar():
     except Exception as e:  # noqa: BLE001 - sem petróleo o filtro segue (observável ausente)
         meta["fontes"]["brent"] = f"EIA Brent indisponível: {e}"
 
+    # O que já se sabe nas definições de mercado (`mercado_conhecido`, ADR 0079); fora do filtro
+    for nome, cod in (("meta_selic", 432), ("ptax_dia", 1)):
+        try:
+            bruto[nome], meta["fontes"][nome] = serie_sgs(cod, "01/01/2018")
+        except Exception as e:  # noqa: BLE001
+            meta["fontes"][nome] = f"BCB SGS {cod} indisponível: {e}"
+    try:
+        t, meta["fontes"]["pib_ano"] = tabela_sidra("pib_ano", 5932, 6563, 11255, [90707])
+        t = t[t["periodo"].astype(str).str.endswith("04")].dropna(subset=["valor"])
+        bruto["pib_ano"] = pd.Series(t["valor"].astype(float).to_numpy(), index=t["periodo"].astype(str).str[:4].astype(int))
+    except Exception as e:  # noqa: BLE001
+        meta["fontes"]["pib_ano"] = f"IBGE SIDRA 5932 indisponível: {e}"
+
     # Séries externas: se a fonte falhar, usa a última cópia baixada (dados/cache)
     fred_fora = None
     for nome, cod in FRED.items():
@@ -697,3 +711,60 @@ def parcial(bruto, ultimo):
             out["series"][nome] = {"rotulo": rot, "valores": [round(float(v), 2) for v in s], "meses": meses}
     return out
 
+
+def mercado_conhecido(bruto, desde=2019) -> dict:
+    """O que já se sabe nas definições de mercado, por ano (ADR 0079).
+
+    Parameters
+    ----------
+    bruto : dict
+        Saída de `baixar`: usa ``meta_selic`` (diária, % a.a.), ``ptax_dia``
+        (diária, R$/US$), ``pib_ano`` (IBGE, % no ano) e ``ipca`` (mensal, %).
+        O que faltar fica de fora.
+    desde : int, default 2019
+        Primeiro ano.
+
+    Returns
+    -------
+    dict
+        ``anos``: ano (texto) → ``selic_fim`` (meta em 31/12, % a.a.; no ano
+        corrente, só depois do último Copom, quando a série do BCB já vai até o
+        fim do ano), ``cambio_dez`` (PTAX média de dezembro, R$/US$; com o mês em
+        curso, os dias que faltam repetem a última cotação, e ``cambio_ate`` traz
+        a data dela) e ``pib`` (%, anos fechados). ``ipca_ano``: ``ano``,
+        ``acumulado`` (%), ``ultimo`` (mês), ``faltam`` (meses) e ``media`` e
+        ``dp`` do acumulado nesses meses nos dez anos anteriores (%).
+    """
+    anos = {}
+
+    def por(ano, chave, valor):
+        if ano >= desde:
+            anos.setdefault(str(ano), {})[chave] = valor
+
+    meta = bruto.get("meta_selic")
+    if meta is not None:
+        for d, v in meta[(meta.index.month == 12) & (meta.index.day == 31)].items():
+            por(d.year, "selic_fim", round(float(v), 2))
+    ptax = bruto.get("ptax_dia")
+    if ptax is not None:
+        dez = ptax.dropna()
+        dez = dez[dez.index.month == 12]
+        for a, s in dez.groupby(dez.index.year):
+            faltam = 0
+            if s.index[-1] == ptax.dropna().index[-1]:     # mês em curso
+                faltam = len(pd.bdate_range(s.index[-1] + pd.Timedelta(days=1), f"{a}-12-31"))
+                if faltam:
+                    por(a, "cambio_ate", f"{s.index[-1]:%Y-%m-%d}")
+            por(a, "cambio_dez", round(float((s.sum() + faltam * s.iloc[-1]) / (len(s) + faltam)), 3))
+    if "pib_ano" in bruto:
+        for a, v in bruto["pib_ano"].items():
+            por(int(a), "pib", round(float(v), 2))
+    out = {"anos": anos}
+
+    ipca = bruto["ipca"].dropna()
+    ano, mes = ipca.index[-1].year, ipca.index[-1].month
+    acum = lambda s: 100 * (float((1 + s / 100).prod()) - 1)
+    resto = [acum(s[s.index.month > mes]) for a, s in ipca.groupby(ipca.index.year) if ano - 10 <= a < ano]
+    out["ipca_ano"] = {"ano": ano, "acumulado": round(acum(ipca[ipca.index.year == ano]), 2), "ultimo": f"{ano}-{mes:02d}",
+                       "faltam": 12 - mes, "media": round(float(np.mean(resto)), 2), "dp": round(float(np.std(resto, ddof=1)), 2)}
+    return out

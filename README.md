@@ -129,6 +129,7 @@ Taxas estão em capitalização contínua (100·log(1+r)); a interface converte 
 | Grupos do IPCA (núcleo) | BCB SGS 27863 (industriais), 10844 (serviços), 27864 (alimentação no domicílio), 4449 (administrados) |
 | Selic | BCB SGS 4189 |
 | Câmbio R$/US$ | BCB SGS 3698 (PTAX venda, média mensal) |
+| Fim do ano já conhecido (só na tabela anual) | BCB SGS 432 (meta Selic) e 1 (PTAX diária); IBGE SIDRA 5932 (PIB no ano) |
 | Meta percebida | BCB Focus, IPCA 3 anos à frente (Olinda) |
 | Focus 12 meses | BCB Focus, IPCA 12 meses à frente, suavizada (Olinda) |
 | Spread médio do crédito | BCB SGS 20783 (total, média do trimestre) |

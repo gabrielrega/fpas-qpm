@@ -28,6 +28,8 @@ def bruto():
         mp.setattr(FD, "_get", falha)
         mp.setattr(dados, "_get", falha)
         mp.setattr(dados, "_salvar_cache", lambda *a, **k: None)
+        for n in ("serie_sgs", "tabela_sidra"):
+            mp.setattr(dados, n, falha)
         mp.setattr(dados, "fred", lambda *a, **k: falha())
         try:
             b, _ = dados.baixar()
@@ -216,3 +218,22 @@ def test_brent_entra_com_o_trimestre_em_curso(bruto):
         m = b["brent"]["2026-10-01":].resample("MS").mean()
         assert len(m) == n and obs.loc[pd.Period("2026Q4"), "L_POIL"] == pytest.approx(100 * np.log(m.mean()))
         assert len(meses["2026Q4"]["brent"]) == n and "L_POIL" not in meses["2026Q4"]["completos"]
+
+
+def test_mercado_conhecido():
+    """Meta só quando vai até 31/12; dezembro em curso completa com a última PTAX (ADR 0079)."""
+    dias = pd.bdate_range("2025-01-01", "2026-12-23")
+    ptax = pd.Series(5.0, index=dias)
+    ptax["2026-12-23"] = 6.0
+    ipca = pd.Series(0.4, index=pd.date_range("2015-01-01", "2026-11-01", freq="MS"))
+    meta = pd.Series(15.0, index=pd.date_range("2025-01-01", "2026-12-20"))
+    b = {"ptax_dia": ptax, "ipca": ipca, "meta_selic": meta, "pib_ano": pd.Series({2025: 2.5})}
+    c = dados.mercado_conhecido(b)
+    assert c["anos"]["2025"] == {"selic_fim": 15.0, "cambio_dez": 5.0, "pib": 2.5}
+    assert "selic_fim" not in c["anos"]["2026"] and c["anos"]["2026"]["cambio_ate"] == "2026-12-23"
+    n, falta = 17, 6
+    assert c["anos"]["2026"]["cambio_dez"] == pytest.approx(((n - 1) * 5 + 6 + falta * 6) / (n + falta), abs=1e-3)
+    b["meta_selic"] = pd.concat([meta, pd.Series(13.75, index=pd.date_range("2026-12-21", "2027-01-27"))])
+    assert dados.mercado_conhecido(b)["anos"]["2026"]["selic_fim"] == 13.75
+    a = c["ipca_ano"]
+    assert a["faltam"] == 1 and a["ultimo"] == "2026-11" and a["media"] == pytest.approx(0.4) and a["acumulado"] == pytest.approx(4.49, abs=0.01)

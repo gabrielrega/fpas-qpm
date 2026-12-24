@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.35.0 — 2026-12-24
+
+Primeira parte da revisão com a lente do analista: números defensáveis.
+
+- **O dado conhecido entra na tabela anual** (ADR 0079): meta Selic depois do último Copom do ano, PTAX de dezembro e, nos anos fechados, PIB do IBGE. O "realizado" passa a ser o realizado. A projeção trimestral não muda.
+- **IPCA do ano corrente:** o painel e o relatório mostram quanto a projeção exige dos meses que faltam e avisam quando é improvável.
+- **Aviso "Vale revisar":** compara a base de hoje com a da época do congelamento, e a casa com o que já se sabe. Antes media o efeito dos tunes e aparecia quase sempre.
+- **Arredondamento:** relatórios e cenários arredondam como o painel (`fpas.formato`); o mesmo número não aparece mais com valores diferentes.
+
 ## 1.34.2 — 2026-12-24
 
 - **Resultado congelado não é sobrescrito**: `qpm.congelar` recusa uma rodada que já tem resultado. Para conferir uma mudança, `--saida <pasta>` grava à parte.

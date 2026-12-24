@@ -84,6 +84,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0076](0076-sugestao-unica-do-nao-nucleo.md) | Sugestão única do não-núcleo, com alimentos e administrados (substitui em parte o 0067) | 2026-12-23 | Aceita |
 | [0077](0077-brent-na-borda.md) | Brent na borda irregular com o trimestre em curso (complementa o 0043) | 2026-12-24 | Aceita |
 | [0078](0078-versoes-fixas-das-bibliotecas.md) | Versões fixas das bibliotecas | 2026-12-24 | Aceita |
+| [0079](0079-dado-conhecido-na-tabela-anual.md) | O dado conhecido substitui a estimativa na tabela anual | 2026-12-24 | Aceita |
 
 ## Como escrever um ADR novo
 

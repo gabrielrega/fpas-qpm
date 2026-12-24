@@ -1,6 +1,6 @@
 // FPAS · QPM Brasil — interface v2
 // A conta da projeção fica em motor.js (paridade com qpm/motor.py); aqui só a interface.
-import { NIVEIS, anualMercado, calcular, decompor, exibir, paraModelo, porAnoSerie, projetar, validar } from "./motor.js";
+import { NIVEIS, anualMercado, calcular, ipcaExigido, decompor, exibir, paraModelo, porAnoSerie, projetar, validar } from "./motor.js";
 
 const VERSAO = "2.0.0";
 const CHAVE_RASCUNHO = "fpas-qpm-rascunho";
@@ -195,7 +195,7 @@ function completo(anual, mercado) {
   return (anual || []).map((l) => ({ ...l, ...(m[l.ano] || {}), ipca: l.ipca }));
 }
 const comb = (proj, est) => Object.fromEntries(["D4L_CPI", "RS", "S"].map((k) => [k, est.hist[k].concat(proj[k])]));
-const anualBase = (est = E) => completo(est.anual_base, est.anual_mercado_base || anualMercado(est.trimestres_hist.concat(est.trimestres_proj), comb(est.base, est)));
+const anualBase = (est = E) => completo(est.anual_base, est.anual_mercado_base || anualMercado(est.trimestres_hist.concat(est.trimestres_proj), comb(est.base, est), est.mercado_conhecido?.anos));
 function anualCasa(r = CASA, est = E) {
   if (!r) return null;
   return completo(r.anual, r.anual_mercado || anualMercado(est.trimestres_hist.concat(r.trimestres_proj), comb(r.projecao, est)));
@@ -519,15 +519,19 @@ function tabelaAnual(linhas, { anoMin, comps = [], modoDif = false, anoMax = Inf
 // Uma tela mostra uma rodada ou uma vintage sobre o histórico de uma vintage `est`.
 const celBase = (m, a, k, d, f = 1) => (ok(m[a]?.[k]) ? fmt(m[a][k] * f, d) : "–");
 
+const dataCurta = (d) => d.split("-").reverse().join("/");
+
 // Indicadores do ano: valor principal, faixa de 70% e linhas de comparação
-function kpisHtml(ano, linhas, dpAnual, comps = []) {
+// `con`: mercado_conhecido da vintage ou da rodada; onde o dado já existe, não há faixa
+function kpisHtml(ano, linhas, dpAnual, comps = [], con = null) {
+  const sabe = con?.anos?.[ano] || {};
   const p = porAno(linhas)[ano] || {}, dps = porAno(dpAnual)[ano] || {}, z70 = NIVEIS[70];
   const cm = comps.map((c) => ({ ...c, l: porAno(c.linhas)[ano] || {} }));
   return (KPIS_DEF[prefs.def] || KPIS_DEF.mercado).map(({ k, t, u, d, nota }) => {
     const ls = cm.filter((c) => ok(c.l[k])).map((c) => `<span><i class="pt ${c.cls}"></i>${esc(c.rotulo)}</span><span>${fmt(c.l[k], d)}</span><span>${ok(p[k]) ? `<span class="delta">${sinal(c.l[k] - p[k], d)}</span>` : ""}</span>`);
     return `<div class="kpi"><div class="rot"><span><b>${t}</b> ${ano}</span><span>${nota}</span></div>
       <div class="valor">${fmt(p[k], d)}<small>${u === "%" ? "%" : " " + u}</small></div>
-      ${ok(dps[k]) && ok(p[k]) && dps[k] > 0 ? `<div class="faixa-kpi" title="Faixa de 70% do modelo: incerteza do estado atual e dos choques futuros">70%: ${fmt(p[k] - z70 * dps[k], d)} a ${fmt(p[k] + z70 * dps[k], d)}</div>` : ""}
+      ${k in sabe ? `<div class="faixa-kpi">${k === "cambio_dez" ? (sabe.cambio_ate ? `PTAX até ${dataCurta(sabe.cambio_ate)}` : "já conhecido") : "já conhecida"}</div>` : ok(dps[k]) && ok(p[k]) && dps[k] > 0 ? `<div class="faixa-kpi" title="Faixa de 70% do modelo: incerteza do estado atual e dos choques futuros">70%: ${fmt(p[k] - z70 * dps[k], d)} a ${fmt(p[k] + z70 * dps[k], d)}</div>` : ""}
       ${ls.length ? `<div class="linhas">${ls.join("")}</div>` : ""}</div>`;
   }).join("");
 }
@@ -586,7 +590,7 @@ const cenariosHtml = (cen, cartao) => Object.values(cen || {}).map((c) => {
 }).join("");
 
 const notaDef = () => " IPCA: dezembro sobre dezembro (dessazonalizado). PIB: crescimento da média anual. " + (prefs.def !== "modelo"
-  ? "Selic: meta no fim do ano; câmbio: média de dezembro (conceitos do Focus), estimados das médias trimestrais do modelo. Médias anuais para referência."
+  ? "Selic: meta no fim do ano; câmbio: média de dezembro (conceitos do Focus), estimados das médias trimestrais do modelo, salvo onde o dado já existe. Realizado: PIB do IBGE, meta Selic e PTAX. Médias anuais para referência."
   : "Selic e câmbio: média do 4º tri, como o modelo projeta. O Focus só aparece na definição do mercado.");
 const anosProjecao = (est) => (est.anual_base || []).map((l) => l.ano).filter((a) => a > ultHist(est)).slice(0, 4);
 
@@ -660,39 +664,54 @@ function linhasCasa({ d, est } = TELA) {
   const uh = ultHist(est), c = porAno(anualCasa(d, est));
   return anualBase(est).map((l) => (l.ano > uh && c[l.ano] ? c[l.ano] : l));
 }
-function kpis() { $("#kpis").innerHTML = kpisHtml(Number(prefs.ano), anualCasa(TELA.d, TELA.est), TELA.d.leque?.anual_dp || TELA.est.leque_base?.anual_dp, compsCasa()); }
+function kpis() { $("#kpis").innerHTML = kpisHtml(Number(prefs.ano), anualCasa(TELA.d, TELA.est), TELA.d.leque?.anual_dp || TELA.est.leque_base?.anual_dp, compsCasa(), TELA.d.mercado_conhecido); }
 function tabelaVisao() {
   $("#tabela-visao").innerHTML = tabelaAnual(linhasCasa(), { anoMin: ultHist(TELA.est) - 1, comps: compsCasa(), est: TELA.est });
   $("#nota-tabela-visao").textContent = `Projeção da casa (rodada ${TELA.d.rodada}).${prefs.compCasa === "nada" ? "" : prefs.compCasa === "base" ? " Abaixo, a base do modelo." : " Abaixo, o Focus do congelamento."}${notaDef()}`;
 }
 
-// Só na vigente. Sem a comparação ligada, avisa em uma linha, sem números da base
-function alertaRevisao() {
-  const box = $("#alerta-revisao");
-  if (!TELA.vig) { box.innerHTML = ""; return; }
-  const uh = ultHist();
-  const b = porAno(anualBase()), c = porAno(anualCasa());
+// IPCA do ano corrente: o que a projeção exige dos meses que faltam
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+function checaIpca(linhas, est = E) {
+  const a = est.mercado_conhecido?.ipca_ano, x = a && ipcaExigido(porAno(linhas)[a.ano]?.ipca, a);
+  if (!x) return null;
+  const meses = MESES.slice(12 - a.faltam);
+  return { ...x, texto: `o IPCA de ${a.ano} em ${fmt(porAno(linhas)[a.ano].ipca, 1)}% exige ${fmt(x.exigido, 2)}% em ${meses.join(meses.length > 2 ? ", " : " e ")} (até ${MESES[11 - a.faltam]}, ${fmt(a.acumulado, 2)}%; média dos dez anos anteriores ${a.faltam === 1 ? "para o mês" : "para esses meses"}, ${fmt(a.media, 2)}%)` };
+}
+
+// Só na vigente: o que mudou desde o congelamento. Compara a base de hoje com a
+// base da época (não com a casa: a diferença entre elas são os tunes) e a casa
+// com o que já se sabe.
+async function alertaRevisao() {
+  const box = $("#alerta-revisao"), tela = TELA;
+  if (!tela.vig) { box.innerHTML = ""; return; }
+  const epoca = E.vintage === CASA.base_vintage ? E : await json(`data/vintages/${CASA.base_vintage}.json`).catch(() => null);
+  if (TELA !== tela) return;
+  const uh = ultHist(), sabe = E.mercado_conhecido?.anos || {};
+  const b = porAno(anualBase()), v = porAno(epoca && anualBase(epoca)), c = porAno(anualCasa());
   const nomes = { ipca: "IPCA", pib: "PIB", selic_4t: "Selic 4º tri", cambio_4t: "câmbio 4º tri", selic_fim: "Selic fim do ano", cambio_dez: "câmbio de dezembro" };
   const chaves = prefs.def === "modelo" ? ["ipca", "pib", "selic_4t", "cambio_4t"] : ["ipca", "pib", "selic_fim", "cambio_dez"];
-  const desvios = [];
+  const motivos = [];
   for (let a = uh + 1; a <= uh + 3; a++) for (const k of chaves) {
-    const lim = LIMITE_REVISAO[k], dc = k.startsWith("cambio") ? 2 : 1;
-    const df = b[a]?.[k] - c[a]?.[k];
-    if (ok(df) && Math.abs(df) >= lim) desvios.push(`${nomes[k]} ${a}: base ${fmt(b[a][k], dc)} contra casa ${fmt(c[a][k], dc)} (${sinal(df, dc)})`);
+    const dc = k.startsWith("cambio") ? 2 : k === "selic_fim" ? 2 : 1;
+    if (sabe[a] && k in sabe[a]) {
+      const df = sabe[a][k] - c[a]?.[k];
+      if (ok(df) && Math.abs(df) >= 0.1) motivos.push(`${nomes[k]} ${a}: a casa tem ${fmt(c[a][k], dc)}, e o dado já conhecido é ${fmt(sabe[a][k], dc)}${k === "cambio_dez" && sabe[a].cambio_ate ? ` (PTAX até ${dataCurta(sabe[a].cambio_ate)})` : ""}`);
+      continue;
+    }
+    const df = b[a]?.[k] - v[a]?.[k];
+    if (ok(df) && Math.abs(df) >= LIMITE_REVISAO[k]) motivos.push(`${nomes[k]} ${a}: a base do modelo foi de ${fmt(v[a][k], dc)} para ${fmt(b[a][k], dc)} (${sinal(df, dc)})`);
   }
+  const x = checaIpca(anualCasa());
+  if (x?.fora) motivos.push(x.texto);
   const vs = INDICE.vintages || [];
   const novas = Math.max(0, vs.length - 1 - vs.indexOf(CASA.base_vintage));
-  const desde = novas ? `${novas} vintage${novas === 1 ? " nova" : "s novas"} desde a base da casa (${esc(CASA.base_vintage)}).` : "A casa já usa a vintage mais recente.";
-  if (prefs.compCasa !== "base") {
-    box.innerHTML = desvios.length ? `<div class="alerta aviso fina"><p><b>Vale revisar:</b> com os dados de hoje, o modelo base se afastou desta projeção. ${desde} <button type="button" class="sec mini" id="ligar-base">Comparar com a base</button></p></div>` : "";
-    $("#ligar-base")?.addEventListener("click", () => { prefs.compCasa = "base"; salvarPrefs(); visao(); });
-    return;
-  }
-  box.innerHTML = desvios.length
-    ? `<div class="alerta aviso"><h4>A base do modelo se afastou da projeção da casa</h4><p>${desde} Com os dados de hoje, sem julgamento:</p>
-        <ul>${desvios.slice(0, 6).map((x) => `<li>${x}</li>`).join("")}</ul>
-        <div class="botoes"><button type="button" id="revisar">Revisar a partir da casa</button><span class="nota" style="margin:0">Limites: IPCA e PIB 0,3 p.p.; Selic 0,5 p.p.; câmbio R$ 0,15.</span></div></div>`
-    : `<div class="alerta ok"><p><b>Casa e base do modelo próximas.</b> ${desde} Nenhuma diferença acima dos limites de revisão nos próximos três anos.</p></div>`;
+  box.innerHTML = motivos.length
+    ? `<div class="alerta aviso"><h4>Vale revisar a projeção da casa</h4>
+        <ul>${motivos.slice(0, 6).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+        <div class="botoes"><button type="button" id="revisar">Revisar a partir da casa</button><span class="nota" style="margin:0">Avisa quando a base muda desde o congelamento (IPCA e PIB 0,3 p.p.; Selic 0,5 p.p.; câmbio R$ 0,15) ou quando a casa contraria um dado já conhecido.</span></div></div>`
+    : prefs.compCasa === "base" && epoca
+      ? `<div class="alerta ok"><p>${novas ? `A base do modelo não mudou de forma relevante desde o congelamento (${novas} vintage${novas === 1 ? " nova" : "s novas"}).` : "A casa já usa a vintage mais recente."} A diferença entre casa e base são os tunes.</p></div>` : "";
   $("#revisar")?.addEventListener("click", () => { carregarTunesDe(CASA, "casa vigente"); history.replaceState(null, "", "#montar"); irPara("montar"); });
 }
 
@@ -739,7 +758,7 @@ function telaBase() {
   box.hidden = !BASE.jusante_base;
   if (BASE.jusante_base) box.innerHTML = `<h3>Contas derivadas</h3>${jusanteHtml(BASE.jusante_base)}<p class="nota">${notaJusante(BASE, false)}</p>`;
 }
-function kpisBase() { if (BASE) $("#kpis-base").innerHTML = kpisHtml(Number(prefs.anoBase), anualBase(BASE), BASE.leque_base?.anual_dp); }
+function kpisBase() { if (BASE) $("#kpis-base").innerHTML = kpisHtml(Number(prefs.anoBase), anualBase(BASE), BASE.leque_base?.anual_dp, [], BASE.mercado_conhecido); }
 function tabelaBase() {
   if (!BASE) return;
   $("#tabela-base").innerHTML = tabelaAnual(anualBase(BASE), { anoMin: ultHist(BASE) - 1, est: BASE });
@@ -1269,6 +1288,8 @@ function checklist() {
   if (semMotivo) itens.push(["pendente", `${semMotivo} tune(s) sem motivo.`]);
   const altos = tunes.filter((t) => Math.abs(choqueTune(t) ?? 0) > 2);
   if (altos.length) itens.push(["pendente", `${altos.length} tune(s) com choque acima de 2 dp (${altos.map((t) => `${rotulo(t.var)} ${qlab(t.trimestre)}`).join(", ")}): vale explicar na nota.`]);
+  const x = ultimo && checaIpca(completo(ultimo.anual, ultimo.mercado));
+  if (x) itens.push([x.fora ? "pendente" : "", x.texto[0].toUpperCase() + x.texto.slice(1) + "."]);
   if (!$("#f-nota").value.trim()) itens.push(["pendente", "A nota está vazia: ela abre o relatório da rodada."]);
   $("#checklist").innerHTML = itens.map(([c, t]) => `<li class="${c}">${t}</li>`).join("");
 }
@@ -1602,7 +1623,7 @@ function csvRodada() {
     } else add(bloco, serie, "", periodo, x);
   };
   for (const [k, x] of Object.entries(d)) {
-    if (["projecao", "trimestres_proj", "tunes", "cenarios"].includes(k)) continue;
+    if (["projecao", "trimestres_proj", "tunes", "cenarios", "mercado_conhecido"].includes(k)) continue;
     if (x !== null && typeof x === "object") plano(k, x, "", ""); else add("rodada", k, "", "", x);
   }
   for (const c of Object.values(d.cenarios || {})) for (const l of c.linhas) c.anos.forEach((a, i) => add("cenarios", `${c.nome}: ${l.rotulo}`, l.unidade, a, l.valores[i]));

@@ -14,6 +14,8 @@ from pathlib import Path
 
 import markdown
 
+from .formato import brasileiro
+
 
 def numero(v, d=2):
     """Número no padrão brasileiro.
@@ -36,7 +38,7 @@ def numero(v, d=2):
         return str(v)
     if v != v:  # NaN
         return "–"
-    return f"{v:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return brasileiro(v, d)
 
 
 def _dec(t, j):
