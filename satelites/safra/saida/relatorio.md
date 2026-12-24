@@ -1,6 +1,6 @@
 # Safra e PIB agro
 
-<span class='sub'>Edição 2026-11 · independente · LSPA de 2026-11 · gerada em 2026-12-24 01:08 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · LSPA de 2026-11 · gerada em 2026-12-24 13:08 UTC</span>
 
 > Quanto a safra soma ao PIB do ano?
 
