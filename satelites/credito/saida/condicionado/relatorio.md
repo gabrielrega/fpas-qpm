@@ -1,6 +1,6 @@
 # Crédito e condições financeiras
 
-<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · crédito até 10/2026 · gerada em 2026-12-24 03:52 UTC</span>
+<span class='sub'>Edição 10-2026 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · crédito até 10/2026 · gerada em 2026-12-24 13:08 UTC</span>
 
 > As condições financeiras estão apertando além da Selic, e para onde vai o spread do crédito?
 
@@ -83,11 +83,11 @@
 
 | Horizonte | Repasse da Selic | Passeio aleatório | Origens |
 |---|---|---|---|
-| 1 trimestre | 0,76 | 0,94 | 38,00 |
+| 1 trimestre | 0,76 | 0,95 | 38,00 |
 | 2 trimestres | 1,24 | 1,65 | 37,00 |
 | 3 trimestres | 1,71 | 2,27 | 36,00 |
 | 4 trimestres | 2,17 | 2,81 | 35,00 |
-| 5 trimestres | 2,50 | 3,25 | 34,00 |
+| 5 trimestres | 2,51 | 3,25 | 34,00 |
 | 6 trimestres | 2,69 | 3,51 | 33,00 |
 | 7 trimestres | 2,81 | 3,63 | 32,00 |
 | 8 trimestres | 2,91 | 3,62 | 31,00 |
