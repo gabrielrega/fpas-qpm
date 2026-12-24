@@ -1,6 +1,6 @@
 # Contas externas
 
-<span class='sub'>Edição 2026-T3 · independente · balanço de pagamentos até 2026T3 · gerada em 2026-12-24 00:50 UTC</span>
+<span class='sub'>Edição 2026-T3 · independente · balanço de pagamentos até 2026T3 · gerada em 2026-12-24 13:09 UTC</span>
 
 > Para onde vão a conta corrente e o investimento direto, e quanto o país precisa de financiamento externo?
 
@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|---|---|
 | 2026T3 (realizado) | 2,84 | -2,35 | 3,41 | -1,07 | -60,70 | – | – |
 | 2026 | 2,93 | -2,39 | 3,46 | -1,07 | -62,10 | -60,40 | 88,00 |
-| 2027 | 2,98 | -2,44 | 3,54 | -1,09 | -63,50 | -58,00 | 80,00 |
+| 2027 | 2,98 | -2,45 | 3,54 | -1,09 | -63,50 | -58,00 | 80,00 |
 | 2028 | 2,95 | -2,42 | 3,50 | -1,08 | -66,60 | -62,30 | 80,00 |
 
 *Projeção central: cada fluxo repete a razão ao PIB em dólares do mesmo trimestre do ano anterior; o PIB em dólares segue o câmbio e o PIB nominal do Focus. Necessidade de financiamento = − transações correntes − investimento direto.*
