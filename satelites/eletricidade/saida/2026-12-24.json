@@ -1,0 +1,356 @@
+{
+ "satelite": "eletricidade",
+ "nome": "Eletricidade e hidrologia",
+ "edicao": "2026-12-24",
+ "modo": "independente",
+ "casa": null,
+ "origem": "EAR até 24/12/2026",
+ "chave": {
+  "ear": "2026-12-24",
+  "ipca": "2026-11",
+  "bandeira": "2026-12"
+ },
+ "gerado_em": "2026-12-25T19:18:07+00:00",
+ "resumo": [
+  "Reservatórios do SIN em 61,4% em 24/12/2026: média de 37,6% no mesmo dia dos dez anos anteriores (percentil 90)",
+  "Energia elétrica no IPCA: 2026-12 +0,2%; 2027-01 −0,0%; 2027-02 −0,8%"
+ ],
+ "tabelas": [
+  {
+   "chave": "projecao",
+   "titulo": "Energia elétrica residencial no IPCA",
+   "colunas": [
+    "Mês",
+    "Variação (%)",
+    "Faixa de 90%: de",
+    "até",
+    "Contribuição (p.p.)",
+    "Bandeira"
+   ],
+   "linhas": [
+    [
+     "2026-12",
+     0.1553731601556226,
+     -3.8435003956646567,
+     4.154246715975902,
+     0.006487761675458178,
+     "verde"
+    ],
+    [
+     "2027-01",
+     -0.022696969718433557,
+     -4.021570525538713,
+     3.976176586101846,
+     -0.0009477346675629116,
+     "verde (hipótese)"
+    ],
+    [
+     "2027-02",
+     -0.7626556313785232,
+     -4.761529187198803,
+     3.236217924441756,
+     -0.031845448543841616,
+     "verde (hipótese)"
+    ]
+   ],
+   "nota": "Peso no IPCA de 4,18%. Cada R$ 1 por 100 kWh de bandeira: 1,40 p.p. na conta. Sem bandeira publicada, a última fica parada.",
+   "decimais": 2
+  },
+  {
+   "chave": "ear",
+   "titulo": "Reservatórios do SIN",
+   "colunas": [
+    "Data",
+    "EAR (%)",
+    "Média dos 10 anos (%)",
+    "Mínimo (%)",
+    "Máximo (%)",
+    "Percentil"
+   ],
+   "linhas": [
+    [
+     "2026-12-24",
+     61.40651458345361,
+     37.559768251801415,
+     21.62834860549918,
+     61.59539474628279,
+     90.0
+    ]
+   ],
+   "nota": "Mesmo dia do ano nos dez anos anteriores.",
+   "decimais": 1
+  }
+ ],
+ "graficos": [
+  {
+   "chave": "ear",
+   "titulo": "Energia armazenada no SIN",
+   "x": [
+    "24/12/25",
+    "31/12/25",
+    "07/01/26",
+    "14/01/26",
+    "21/01/26",
+    "28/01/26",
+    "04/02/26",
+    "11/02/26",
+    "18/02/26",
+    "25/02/26",
+    "04/03/26",
+    "11/03/26",
+    "18/03/26",
+    "25/03/26",
+    "01/04/26",
+    "08/04/26",
+    "15/04/26",
+    "22/04/26",
+    "29/04/26",
+    "06/05/26",
+    "13/05/26",
+    "20/05/26",
+    "27/05/26",
+    "03/06/26",
+    "10/06/26",
+    "17/06/26",
+    "24/06/26",
+    "01/07/26",
+    "08/07/26",
+    "15/07/26",
+    "22/07/26",
+    "29/07/26",
+    "05/08/26",
+    "12/08/26",
+    "19/08/26",
+    "26/08/26",
+    "02/09/26",
+    "09/09/26",
+    "16/09/26",
+    "23/09/26",
+    "30/09/26",
+    "07/10/26",
+    "14/10/26",
+    "21/10/26",
+    "28/10/26",
+    "04/11/26",
+    "11/11/26",
+    "18/11/26",
+    "25/11/26",
+    "02/12/26",
+    "09/12/26",
+    "16/12/26",
+    "23/12/26"
+   ],
+   "series": [
+    {
+     "nome": "últimos 12 meses",
+     "valores": [
+      45.9,
+      45.7,
+      46.3,
+      46.2,
+      46.8,
+      49.3,
+      51.2,
+      54.2,
+      56.4,
+      58.3,
+      60.7,
+      63.3,
+      65.7,
+      68.0,
+      69.1,
+      70.4,
+      71.3,
+      71.3,
+      70.8,
+      71.1,
+      71.4,
+      71.7,
+      72.2,
+      72.1,
+      71.6,
+      71.4,
+      71.1,
+      71.3,
+      71.8,
+      71.3,
+      70.6,
+      69.9,
+      69.1,
+      68.1,
+      66.9,
+      65.4,
+      63.9,
+      62.8,
+      62.9,
+      62.4,
+      61.4,
+      60.4,
+      59.6,
+      58.4,
+      58.4,
+      58.3,
+      58.0,
+      57.4,
+      58.1,
+      59.3,
+      61.0,
+      61.9,
+      61.6
+     ]
+    },
+    {
+     "nome": "um ano antes",
+     "valores": [
+      49.5,
+      53.1,
+      56.0,
+      58.3,
+      61.2,
+      63.1,
+      67.3,
+      69.9,
+      70.9,
+      71.2,
+      71.1,
+      70.0,
+      69.4,
+      69.3,
+      69.6,
+      69.6,
+      69.7,
+      70.4,
+      70.7,
+      70.8,
+      70.3,
+      69.5,
+      68.9,
+      68.4,
+      68.4,
+      68.1,
+      68.7,
+      69.7,
+      69.7,
+      69.0,
+      68.0,
+      66.7,
+      65.7,
+      64.6,
+      63.3,
+      62.4,
+      61.4,
+      60.2,
+      58.4,
+      57.0,
+      55.7,
+      54.1,
+      52.7,
+      51.8,
+      50.5,
+      49.8,
+      49.4,
+      48.4,
+      47.3,
+      45.9,
+      44.6,
+      45.0,
+      45.9
+     ],
+     "estilo": "tracejado",
+     "cor": "#9aa0a3"
+    }
+   ],
+   "unidade": "% da capacidade",
+   "nota": ""
+  }
+ ],
+ "avaliacao": {
+  "status": "passa",
+  "aprovado": true,
+  "criterio": "passa se a regressão com a bandeira tarifária erra menos que a média do mesmo mês na energia elétrica do IPCA, fora da amostra",
+  "tabela": {
+   "titulo": "Avaliação fora da amostra",
+   "colunas": [
+    "Previsão",
+    "RMSE modelo",
+    "RMSE média do mês",
+    "p (DM)",
+    "Meses"
+   ],
+   "linhas": [
+    [
+     "Energia elétrica, 1 mês",
+     2.9475,
+     3.9401,
+     0.0224,
+     131
+    ]
+   ],
+   "nota": "Com a bandeira do mês, que a Aneel publica antes; ICMS e contas de compensação explicam boa parte do erro.",
+   "unidade": "p.p. ao mês"
+  }
+ },
+ "sugestoes": [],
+ "informacao": {
+  "ear": {
+   "ultimo": "2026-12-24",
+   "n": 9124,
+   "hash": "f5cdaf6a6b87"
+  },
+  "energia": {
+   "ultimo": "2026-11-01",
+   "n": 179,
+   "hash": "d0652522965c"
+  }
+ },
+ "fontes": {
+  "EAR": "ONS, EAR diária por subsistema",
+  "IPCA 1419 v63": "IBGE SIDRA 1419 (tabela encerrada)",
+  "IPCA 7060 v63": "IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63/p/all/c315/7485: HTTP Error 403: Forbidden)",
+  "IPCA 1419 v66": "IBGE SIDRA 1419 (tabela encerrada)",
+  "IPCA 7060 v66": "IBGE SIDRA 7060, cópia local até 202611 (download falhou: falha ao baixar https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/66/p/all/c315/7485: HTTP Error 403: Forbidden)",
+  "Bandeiras": "Aneel, dados abertos (acionamento das bandeiras)"
+ },
+ "avisos": [],
+ "dados": {
+  "projecao": {
+   "meses": [
+    "2026-12",
+    "2027-01",
+    "2027-02"
+   ],
+   "var": [
+    0.1553731601556226,
+    -0.022696969718433557,
+    -0.7626556313785232
+   ],
+   "dband": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "conhecida": [
+    true,
+    false,
+    false
+   ],
+   "dp": 2.4309261737509296,
+   "coef": 1.4019517205515009
+  },
+  "ear": {
+   "data": "2026-12-24",
+   "ear": 61.40651458345361,
+   "media": 37.559768251801415,
+   "minimo": 21.62834860549918,
+   "maximo": 61.59539474628279,
+   "percentil": 90.0
+  },
+  "avaliacao": [
+   2.9475,
+   3.9401,
+   0.0224,
+   131
+  ]
+ },
+ "relatorio": "b6e4ec9a231a"
+}
