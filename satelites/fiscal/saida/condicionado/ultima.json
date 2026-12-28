@@ -7,10 +7,10 @@
  "origem": "NFSP até 10/2026",
  "chave": {
   "mes": "10/2026",
-  "focus": "2026-12-18",
+  "focus": "2026-12-24",
   "casa": "2026-12-gabriel-rega-202612240350.resultado.json"
  },
- "gerado_em": "2026-12-24T13:08:51+00:00",
+ "gerado_em": "2026-12-28T23:46:04+00:00",
  "resumo": [
   "Primário em 12 meses de −0,52% do PIB em 2026T3 (estrutural −0,36%; impulso de −0,30 p.p. em 4 trimestres)",
   "2026: primário central de −0,37% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,3%",
@@ -1152,17 +1152,17 @@
   "ibc": "BCB SGS 24364",
   "selic": "BCB SGS 4189",
   "ipca": "BCB SGS 433",
-  "focus": "BCB Focus (Olinda), 2026-12-18"
+  "focus": "BCB Focus (Olinda), 2026-12-24"
  },
  "avisos": [],
  "dados": {
   "ultimo_trimestre": "2026Q3",
   "elasticidade": {
-   "c": 0.41912380349484474,
-   "c_mqo": 0.41912380349484474,
-   "ep": 0.08746627873948648,
+   "c": 0.4191238034958068,
+   "c_mqo": 0.4191238034958068,
+   "ep": 0.08746627873952623,
    "n": 80,
-   "r2": 0.2370866613238254
+   "r2": 0.23708666132446432
   },
   "ajuste_divida": -0.6258626954746246,
   "lambda": 0.15,

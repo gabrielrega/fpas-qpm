@@ -1,6 +1,6 @@
 # Fiscal
 
-<span class='sub'>Edição 10-2026 · independente · NFSP até 10/2026 · gerada em 2026-12-24 13:08 UTC</span>
+<span class='sub'>Edição 10-2026 · independente · NFSP até 10/2026 · gerada em 2026-12-28 23:45 UTC</span>
 
 > Qual é o impulso fiscal e para onde vão o primário e a dívida bruta?
 
@@ -131,7 +131,7 @@ Focus; no condicionado, da projeção da casa.
 - **ibc**: BCB SGS 24364
 - **selic**: BCB SGS 4189
 - **ipca**: BCB SGS 433
-- **focus**: BCB Focus (Olinda), 2026-12-18
+- **focus**: BCB Focus (Olinda), 2026-12-24
 
 ## Conjunto de informação
 
