@@ -1,20 +1,20 @@
 {
  "satelite": "credito",
  "nome": "Crédito e condições financeiras",
- "edicao": "10-2026",
+ "edicao": "11-2026",
  "modo": "independente",
  "casa": null,
- "origem": "crédito até 10/2026",
+ "origem": "crédito até 11/2026",
  "chave": {
-  "mes": "10/2026",
-  "focus": "2026-12-18",
+  "mes": "11/2026",
+  "focus": "2026-12-24",
   "casa": null
  },
- "gerado_em": "2026-12-24T13:08:43+00:00",
+ "gerado_em": "2026-12-28T23:51:08+00:00",
  "resumo": [
   "Spread médio de 21,2 p.p. em 2026T3; condições financeiras apertadas (ICF 1,37 d.p.; além da Selic, 0,33)",
-  "Inadimplência de 4,97% e concessões reais 5,8% em 4 trimestres",
-  "Spread projetado de 20,6 p.p. em 2027T3 e 19,7 p.p. em 2028T3, com a Selic do Focus indo a 11,44%"
+  "Inadimplência de 4,98% e concessões reais 5,8% em 4 trimestres",
+  "Spread projetado de 20,6 p.p. em 2027T3 e 19,8 p.p. em 2028T3, com a Selic do Focus indo a 11,44%"
  ],
  "tabelas": [
   {
@@ -30,7 +30,7 @@
     [
      "2026T4",
      13.65,
-     21.03,
+     21.04,
      "19,8 a 22,3"
     ],
     [
@@ -42,32 +42,32 @@
     [
      "2027T2",
      13.2,
-     20.74,
-     "17,9 a 23,5"
+     20.75,
+     "17,9 a 23,6"
     ],
     [
      "2027T3",
      12.97,
-     20.59,
+     20.6,
      "17,0 a 24,2"
     ],
     [
      "2027T4",
      12.75,
-     20.43,
+     20.44,
      "16,3 a 24,6"
     ],
     [
      "2028T1",
      12.31,
-     20.16,
+     20.17,
      "15,7 a 24,6"
     ],
     [
      "2028T2",
      11.88,
-     19.93,
-     "15,3 a 24,5"
+     19.94,
+     "15,3 a 24,6"
     ],
     [
      "2028T3",
@@ -146,7 +146,7 @@
     [
      "2026T1",
      1.14,
-     2.26,
+     2.25,
      -0.53,
      -0.25,
      1.11,
@@ -166,9 +166,9 @@
     [
      "2026T3",
      1.0,
-     3.15,
+     3.16,
      -0.44,
-     -0.26,
+     -0.27,
      1.37,
      1.04,
      0.33
@@ -219,10 +219,10 @@
     ],
     [
      "2026T3",
-     21.21,
+     21.22,
      24.17,
-     4.97,
-     5.81,
+     4.98,
+     5.83,
      55.19,
      13.96
     ]
@@ -296,7 +296,7 @@
       21.0,
       21.59,
       21.62,
-      21.21,
+      21.22,
       null,
       null,
       null,
@@ -333,14 +333,14 @@
       null,
       null,
       null,
-      21.21,
-      21.03,
+      21.22,
+      21.04,
       20.89,
-      20.74,
-      20.59,
-      20.43,
-      20.16,
-      19.93,
+      20.75,
+      20.6,
+      20.44,
+      20.17,
+      19.94,
       19.75
      ],
      "cor": "#c2571a",
@@ -369,14 +369,14 @@
       null,
       null,
       null,
-      19.77,
+      19.78,
       18.86,
-      17.93,
+      17.94,
       17.02,
-      16.31,
+      16.32,
       15.74,
       15.32,
-      14.96
+      14.97
      ],
      "superior": [
       null,
@@ -403,14 +403,14 @@
       null,
       null,
       null,
-      22.28,
-      22.92,
-      23.55,
+      22.29,
+      22.93,
+      23.56,
       24.17,
-      24.55,
+      24.56,
       24.59,
       24.55,
-      24.53
+      24.54
      ]
     }
    ],
@@ -557,14 +557,14 @@
     ],
     [
      "6 trimestres",
-     2.689,
+     2.69,
      3.51,
      33
     ],
     [
      "7 trimestres",
      2.805,
-     3.633,
+     3.634,
      32
     ],
     [
@@ -574,7 +574,7 @@
      31
     ]
    ],
-   "nota": "Pseudo-fora da amostra desde 2015, condicional à Selic realizada no horizonte (a projeção usa a Selic do Focus ou da casa), sem alvos em 2020–21. O ICF além da Selic não melhorou a previsão do hiato do IBC-Br (RMSE com e sem: 1 tri 0,92 e 0,86; 2 tri 1,66 e 1,63; 4 tri 5,40 e 2,81): é um termômetro, não um previsor.",
+   "nota": "Pseudo-fora da amostra desde 2015, condicional à Selic realizada no horizonte (a projeção usa a Selic do Focus ou da casa), sem alvos em 2020–21. O ICF além da Selic não melhorou a previsão do hiato do IBC-Br (RMSE com e sem: 1 tri 0,92 e 0,86; 2 tri 1,66 e 1,63; 4 tri 5,42 e 2,81): é um termômetro, não um previsor.",
    "unidade": "RMSE do spread, p.p."
   }
  },
@@ -582,125 +582,125 @@
   {
    "var": "SPR",
    "trimestre": "2026Q4",
-   "valor": 21.0284,
-   "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
+   "valor": 21.0351,
+   "fonte": "satélite de crédito, dados até 11/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    19.7733,
-    22.2836
+    19.78,
+    22.2903
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2027Q1",
-   "valor": 20.8877,
-   "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
+   "valor": 20.8944,
+   "fonte": "satélite de crédito, dados até 11/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    18.8561,
-    22.9193
+    18.8628,
+    22.926
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2027Q2",
-   "valor": 20.7418,
-   "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
+   "valor": 20.7485,
+   "fonte": "satélite de crédito, dados até 11/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    17.9338,
-    23.5498
+    17.9405,
+    23.5565
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2027Q3",
-   "valor": 20.5908,
-   "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
+   "valor": 20.5975,
+   "fonte": "satélite de crédito, dados até 11/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    17.0162,
-    24.1654
+    17.0229,
+    24.1721
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2027Q4",
-   "valor": 20.4321,
-   "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
+   "valor": 20.4388,
+   "fonte": "satélite de crédito, dados até 11/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    16.3114,
-    24.5528
+    16.318,
+    24.5595
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2028Q1",
-   "valor": 20.1633,
-   "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
+   "valor": 20.1699,
+   "fonte": "satélite de crédito, dados até 11/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    15.7399,
-    24.5867
+    15.7449,
+    24.595
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2028Q2",
-   "valor": 19.9311,
-   "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
+   "valor": 19.9377,
+   "fonte": "satélite de crédito, dados até 11/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    15.3169,
-    24.5454
+    15.3235,
+    24.552
    ]
   },
   {
    "var": "SPR",
    "trimestre": "2028Q3",
-   "valor": 19.7462,
-   "fonte": "satélite de crédito, dados até 10/2026 (Selic do Focus)",
+   "valor": 19.7528,
+   "fonte": "satélite de crédito, dados até 11/2026 (Selic do Focus)",
    "meses": "repasse da Selic ao spread",
    "detalhe": "repasse da Selic ao spread",
    "banda": [
-    14.9626,
-    24.5299
+    14.9691,
+    24.5365
    ]
   }
  ],
  "informacao": {
   "spread": {
-   "ultimo": "2026-10-01",
-   "n": 188,
-   "hash": "0ab9d61e3655"
+   "ultimo": "2026-11-01",
+   "n": 189,
+   "hash": "a9567c1718a0"
   },
   "icc": {
-   "ultimo": "2026-10-01",
-   "n": 166,
-   "hash": "c0347f5e49c4"
+   "ultimo": "2026-11-01",
+   "n": 167,
+   "hash": "41eaaf0fcccd"
   },
   "conc": {
-   "ultimo": "2026-10-01",
-   "n": 188,
-   "hash": "28dd818f2adb"
+   "ultimo": "2026-11-01",
+   "n": 189,
+   "hash": "7c015b94c465"
   },
   "inad": {
-   "ultimo": "2026-10-01",
-   "n": 188,
-   "hash": "d3f4c461fa61"
+   "ultimo": "2026-11-01",
+   "n": 189,
+   "hash": "b3b952b9467b"
   },
   "cred_pib": {
-   "ultimo": "2026-10-01",
-   "n": 322,
-   "hash": "ff0a9c25dc62"
+   "ultimo": "2026-11-01",
+   "n": 323,
+   "hash": "ac3345e9f9ba"
   },
   "selic": {
    "ultimo": "2026-12-01",
@@ -727,20 +727,20 @@
   "selic": "BCB SGS 4189",
   "ipca": "BCB SGS 433",
   "ibc": "BCB SGS 24364",
-  "focus": "BCB Focus (Olinda), 2026-12-18"
+  "focus": "BCB Focus (Olinda), 2026-12-24"
  },
  "avisos": [],
  "dados": {
   "ultimo_trimestre": "2026Q3",
   "repasse": {
-   "1": 0.5920933108946708,
-   "2": 0.6061913784444615,
-   "3": 0.6187220732073401,
-   "4": 0.6307584628645082,
-   "5": 0.6446806138390466,
-   "6": 0.636630976356863,
-   "7": 0.6143510605510571,
-   "8": 0.5810581308291901
+   "1": 0.5920099792498497,
+   "2": 0.6061449497388003,
+   "3": 0.6186966074998397,
+   "4": 0.6307414211706796,
+   "5": 0.644673306464069,
+   "6": 0.636642486489191,
+   "7": 0.6143809995330267,
+   "8": 0.581093237075571
   },
   "selic": [
    13.65,
@@ -753,14 +753,14 @@
    11.4375
   ],
   "spread": [
-   21.028,
-   20.888,
-   20.742,
-   20.591,
-   20.432,
-   20.163,
-   19.931,
-   19.746
+   21.035,
+   20.894,
+   20.749,
+   20.597,
+   20.439,
+   20.17,
+   19.938,
+   19.753
   ],
   "trimestres": [
    "2026Q4",
@@ -774,16 +774,16 @@
   ],
   "icf": {
    "pesos": {
-    "spr": 0.3350243772347688,
-    "inad": 0.25656242251425526,
-    "conc": 0.14901360820583617,
-    "cred": 0.2593995920451396
+    "spr": 0.33509174816260956,
+    "inad": 0.25652399999956005,
+    "conc": 0.14895298419278083,
+    "cred": 0.25943126764504953
    },
-   "var": 0.5098384398204485,
+   "var": 0.5097234675144143,
    "beta": {
-    "const": -1.1540356872975157,
-    "rr": 0.06069809162263663,
-    "rr1": 0.16534524261501848
+    "const": -1.1539914143465437,
+    "rr": 0.06071398692014291,
+    "rr1": 0.16532013901683626
    }
   },
   "avaliacao_spread": {
@@ -813,13 +813,13 @@
     "n": 34
    },
    "6": {
-    "modelo": 2.689,
+    "modelo": 2.69,
     "passeio": 3.51,
     "n": 33
    },
    "7": {
     "modelo": 2.805,
-    "passeio": 3.633,
+    "passeio": 3.634,
     "n": 32
    },
    "8": {
@@ -841,7 +841,7 @@
    },
    "4": {
     "base": 2.805,
-    "icf": 5.403,
+    "icf": 5.417,
     "n": 31
    }
   }
