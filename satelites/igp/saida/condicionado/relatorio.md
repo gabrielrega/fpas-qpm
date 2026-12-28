@@ -1,6 +1,6 @@
 # Commodities e IGPs
 
-<span class='sub'>Edição 2026-11 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · IGP-M até 11/2026 · gerada em 2026-12-24 13:08 UTC</span>
+<span class='sub'>Edição 2026-11 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · IGP-M até 11/2026 · gerada em 2026-12-28 23:54 UTC</span>
 
 > Para onde vão as commodities e o IGP-M, que indexa aluguéis e contratos?
 
@@ -8,7 +8,7 @@
 
 - IGP-M de 1,24% em 11/2026, 6,26% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares
 - IGP-M de 7,35% em 2026 (Focus 6,77%)
-- IGP-M de 4,83% em 2027 (Focus 4,73%)
+- IGP-M de 4,83% em 2027 (Focus 4,77%)
 - Condicionado ao câmbio e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612240350.resultado.json).
 
 ![IGP-M e commodities em 12 meses](grafico-1.png)
@@ -26,7 +26,7 @@
 | Ano | Projeção | Focus |
 |---|---|---|
 | 2026 | 7,35 | 6,77 |
-| 2027 | 4,83 | 4,73 |
+| 2027 | 4,83 | 4,77 |
 
 *Dezembro sobre dezembro, %.*
 
@@ -125,7 +125,7 @@ no lugar do IPA por estágio, que a FGV não publica em série aberta. É acompa
 - **icbr_usd**: BCB SGS 29042
 - **ipca**: BCB SGS 433
 - **ptax**: BCB SGS 3698
-- **focus**: BCB Focus (Olinda), 2026-12-18
+- **focus**: BCB Focus (Olinda), 2026-12-24
 - **IPP por categoria**: IBGE SIDRA 6904
 
 ## Conjunto de informação
