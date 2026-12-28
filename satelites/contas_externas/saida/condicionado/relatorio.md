@@ -1,15 +1,15 @@
 # Contas externas
 
-<span class='sub'>Edição 2026-T3 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · balanço de pagamentos até 2026T3 · gerada em 2026-12-24 13:09 UTC</span>
+<span class='sub'>Edição 2026-T3 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · balanço de pagamentos até 2026T3 · gerada em 2026-12-28 23:58 UTC</span>
 
 > Para onde vão a conta corrente e o investimento direto, e quanto o país precisa de financiamento externo?
 
 ## Destaques
 
 - Transações correntes de −2,35% do PIB em 4 trimestres até 2026T3 (US$ −60,7 bi); investimento direto de 3,41% do PIB
-- 2026: transações correntes de −2,37% do PIB (US$ −62,3 bi; Focus US$ −60,4 bi)
+- 2026: transações correntes de −2,37% do PIB (US$ −62,3 bi; Focus US$ −60,5 bi)
 - 2027: transações correntes de −2,48% do PIB (US$ −63,6 bi; Focus US$ −58,0 bi)
-- 2028: transações correntes de −2,40% do PIB (US$ −65,9 bi; Focus US$ −62,3 bi)
+- 2028: transações correntes de −2,40% do PIB (US$ −65,9 bi; Focus US$ −62,1 bi)
 - Câmbio 10% mais depreciado melhora as transações correntes de 2028 em 0,52 p.p. do PIB pelas elasticidades
 - Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612240350.resultado.json).
 
@@ -24,9 +24,9 @@
 | Período | Balança de bens (% PIB) | Transações correntes (% PIB) | Investimento direto (% PIB) | Necessidade de financiamento (% PIB) | Transações correntes (US$ bi) | Focus: conta corrente (US$ bi) | Focus: IDP (US$ bi) |
 |---|---|---|---|---|---|---|---|
 | 2026T3 (realizado) | 2,84 | -2,35 | 3,41 | -1,07 | -60,70 | – | – |
-| 2026 | 2,91 | -2,37 | 3,43 | -1,06 | -62,30 | -60,40 | 88,00 |
+| 2026 | 2,91 | -2,37 | 3,43 | -1,06 | -62,30 | -60,50 | 88,00 |
 | 2027 | 3,01 | -2,48 | 3,59 | -1,11 | -63,60 | -58,00 | 80,00 |
-| 2028 | 2,94 | -2,41 | 3,48 | -1,07 | -65,90 | -62,30 | 80,00 |
+| 2028 | 2,94 | -2,41 | 3,48 | -1,07 | -65,90 | -62,10 | 80,00 |
 
 *Projeção central: cada fluxo repete a razão ao PIB em dólares do mesmo trimestre do ano anterior; o PIB em dólares segue o câmbio e o PIB nominal da casa. Necessidade de financiamento = − transações correntes − investimento direto.*
 
@@ -91,7 +91,7 @@ ordem de grandeza dos efeitos de câmbio, atividade e commodities.
 - **ibc**: BCB SGS 24364
 - **ptax**: BCB SGS 3698
 - **ipca**: BCB SGS 433
-- **focus**: BCB Focus (Olinda), 2026-12-18
+- **focus**: BCB Focus (Olinda), 2026-12-24
 
 ## Conjunto de informação
 

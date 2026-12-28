@@ -1,15 +1,15 @@
 # Contas externas
 
-<span class='sub'>Edição 2026-T3 · independente · balanço de pagamentos até 2026T3 · gerada em 2026-12-24 13:09 UTC</span>
+<span class='sub'>Edição 2026-T3 · independente · balanço de pagamentos até 2026T3 · gerada em 2026-12-28 23:58 UTC</span>
 
 > Para onde vão a conta corrente e o investimento direto, e quanto o país precisa de financiamento externo?
 
 ## Destaques
 
 - Transações correntes de −2,35% do PIB em 4 trimestres até 2026T3 (US$ −60,7 bi); investimento direto de 3,41% do PIB
-- 2026: transações correntes de −2,39% do PIB (US$ −62,1 bi; Focus US$ −60,4 bi)
-- 2027: transações correntes de −2,44% do PIB (US$ −63,5 bi; Focus US$ −58,0 bi)
-- 2028: transações correntes de −2,42% do PIB (US$ −66,6 bi; Focus US$ −62,3 bi)
+- 2026: transações correntes de −2,39% do PIB (US$ −62,1 bi; Focus US$ −60,5 bi)
+- 2027: transações correntes de −2,45% do PIB (US$ −63,5 bi; Focus US$ −58,0 bi)
+- 2028: transações correntes de −2,42% do PIB (US$ −66,6 bi; Focus US$ −62,1 bi)
 - Câmbio 10% mais depreciado melhora as transações correntes de 2028 em 0,60 p.p. do PIB pelas elasticidades
 
 ![Transações correntes em 4 trimestres](grafico-1.png)
@@ -23,9 +23,9 @@
 | Período | Balança de bens (% PIB) | Transações correntes (% PIB) | Investimento direto (% PIB) | Necessidade de financiamento (% PIB) | Transações correntes (US$ bi) | Focus: conta corrente (US$ bi) | Focus: IDP (US$ bi) |
 |---|---|---|---|---|---|---|---|
 | 2026T3 (realizado) | 2,84 | -2,35 | 3,41 | -1,07 | -60,70 | – | – |
-| 2026 | 2,93 | -2,39 | 3,46 | -1,07 | -62,10 | -60,40 | 88,00 |
+| 2026 | 2,93 | -2,39 | 3,46 | -1,07 | -62,10 | -60,50 | 88,00 |
 | 2027 | 2,98 | -2,45 | 3,54 | -1,09 | -63,50 | -58,00 | 80,00 |
-| 2028 | 2,95 | -2,42 | 3,50 | -1,08 | -66,60 | -62,30 | 80,00 |
+| 2028 | 2,95 | -2,42 | 3,50 | -1,08 | -66,60 | -62,10 | 80,00 |
 
 *Projeção central: cada fluxo repete a razão ao PIB em dólares do mesmo trimestre do ano anterior; o PIB em dólares segue o câmbio e o PIB nominal do Focus. Necessidade de financiamento = − transações correntes − investimento direto.*
 
@@ -90,7 +90,7 @@ ordem de grandeza dos efeitos de câmbio, atividade e commodities.
 - **ibc**: BCB SGS 24364
 - **ptax**: BCB SGS 3698
 - **ipca**: BCB SGS 433
-- **focus**: BCB Focus (Olinda), 2026-12-18
+- **focus**: BCB Focus (Olinda), 2026-12-24
 
 ## Conjunto de informação
 
