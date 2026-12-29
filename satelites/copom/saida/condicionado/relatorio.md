@@ -1,6 +1,6 @@
 # Copom
 
-<span class='sub'>Edição 2026-12-18 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · meta até R8/2026; Focus de 18/12/2026 · gerada em 2026-12-24 13:10 UTC</span>
+<span class='sub'>Edição 2026-12-18 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · meta até R8/2026; Focus de 24/12/2026 · gerada em 2026-12-29 22:10 UTC</span>
 
 > O que o Copom faz nas próximas reuniões, e o que isso dá de Selic média por trimestre?
 
@@ -60,8 +60,8 @@
 
 | Regressor | Coeficiente (padronizado) | z | Valor hoje |
 |---|---|---|---|
-| exp_gap | 0,237 | 2,000 | 2,490 |
-| juro_real | -0,489 | -4,740 | 8,260 |
+| exp_gap | 0,237 | 2,000 | 2,500 |
+| juro_real | -0,489 | -4,740 | 8,250 |
 | ativ | 0,193 | 1,950 | 1,160 |
 | dprev | -0,563 | -4,420 | 0,000 |
 
@@ -120,10 +120,10 @@ referência.
 
 | Série | Último dado | Observações |
 |---|---|---|
-| meta | 2026-12-24 | 8394 |
+| meta | 2026-12-29 | 8399 |
 | ipca12 | 2026-11-01 | 287 |
 | ibc | 2026-10-01 | 286 |
-| focus12 | 2026-12-18 | 6279 |
+| focus12 | 2026-12-24 | 6283 |
 | meta_inf | 2026-01-01 | 24 |
 
 *FPAS · satélite copom · só dados públicos.*

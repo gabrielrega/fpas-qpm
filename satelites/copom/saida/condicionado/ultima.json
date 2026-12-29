@@ -4,13 +4,13 @@
  "edicao": "2026-12-18",
  "modo": "condicionado",
  "casa": "2026-12-gabriel-rega-202612240350.resultado.json",
- "origem": "meta até R8/2026; Focus de 18/12/2026",
+ "origem": "meta até R8/2026; Focus de 24/12/2026",
  "chave": {
   "reuniao": "R8/2026",
   "semana": "2026-12-18",
   "casa": "2026-12-gabriel-rega-202612240350.resultado.json"
  },
- "gerado_em": "2026-12-24T13:10:53+00:00",
+ "gerado_em": "2026-12-29T22:10:40+00:00",
  "resumo": [
   "Próxima reunião (R1/2027): manutenção com 70% de probabilidade",
   "Meta mediana de 13,25% depois da R8/2027 (média simulada 13,23%, faixa de 90% de 10,75 a 15,75)",
@@ -187,13 +187,13 @@
      "exp_gap",
      0.237,
      2.0,
-     2.49
+     2.5
     ],
     [
      "juro_real",
      -0.489,
      -4.74,
-     8.26
+     8.25
     ],
     [
      "ativ",
@@ -583,9 +583,9 @@
  ],
  "informacao": {
   "meta": {
-   "ultimo": "2026-12-24",
-   "n": 8394,
-   "hash": "6b238ec415a6"
+   "ultimo": "2026-12-29",
+   "n": 8399,
+   "hash": "27656d00ff32"
   },
   "ipca12": {
    "ultimo": "2026-11-01",
@@ -598,9 +598,9 @@
    "hash": "86b4a85270b6"
   },
   "focus12": {
-   "ultimo": "2026-12-18",
-   "n": 6279,
-   "hash": "a2450d0f95aa"
+   "ultimo": "2026-12-24",
+   "n": 6283,
+   "hash": "7d714a834926"
   },
   "meta_inf": {
    "ultimo": "2026-01-01",
@@ -702,8 +702,8 @@
    "R8/2027"
   ],
   "regressores_hoje": {
-   "exp_gap": 2.487,
-   "juro_real": 8.263,
+   "exp_gap": 2.502,
+   "juro_real": 8.248,
    "ativ": 1.159,
    "dprev": 0.0
   },
