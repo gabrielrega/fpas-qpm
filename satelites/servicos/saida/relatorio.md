@@ -1,6 +1,6 @@
 # Serviços e salários
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 13:09 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-29 22:10 UTC</span>
 
 > Quanto o mercado de trabalho, os salários e a inércia sustentam a inflação de serviços?
 
@@ -110,10 +110,10 @@ de IPCA (ADR 0067).
 | ind | 2026-11-01 | 275 |
 | serv | 2026-11-01 | 275 |
 | adm | 2026-11-01 | 275 |
-| igpm | 2026-11-01 | 299 |
+| igpm | 2026-12-01 | 300 |
 | minimo | 2026-12-01 | 300 |
-| desocupacao | 2026-10-01 | 176 |
-| rendimento | 2026-10-01 | 176 |
+| desocupacao | 2026-11-01 | 177 |
+| rendimento | 2026-11-01 | 177 |
 | ipca | 2026-11-01 | 299 |
 | focus12 | 2026-12-01 | 301 |
 
