@@ -1,14 +1,14 @@
 # Curva de juros
 
-<span class='sub'>Edição 2026-12-23 · independente · Tesouro Direto em 23/12/2026 · gerada em 2026-12-24 13:11 UTC</span>
+<span class='sub'>Edição 2026-12-28 · independente · Tesouro Direto em 28/12/2026 · gerada em 2026-12-29 22:11 UTC</span>
 
 > Quanto da curva de juros é expectativa de Selic e quanto é prêmio?
 
 ## Destaques
 
-- Prefixado de 13,48% em 1 ano, 13,48% em 2 e 13,73% em 5 (23/12/2026)
-- Prêmio de prazo de 0,97 p.p. em 2 anos e 2,53 p.p. em 5 anos, contra médias de 0,82 e 1,92 desde 2010
-- Inflação implícita de 5,97% em 5 anos, contra 4,27% no Focus; juro real de 7,32% em 5 anos
+- Prefixado de 13,42% em 1 ano, 13,45% em 2 e 13,77% em 5 (28/12/2026)
+- Prêmio de prazo de 0,95 p.p. em 2 anos e 2,58 p.p. em 5 anos, contra médias de 0,82 e 1,92 desde 2010
+- Inflação implícita de 6,03% em 5 anos, contra 4,28% no Focus; juro real de 7,30% em 5 anos
 
 ![Taxas prefixadas](grafico-1.png)
 
@@ -28,20 +28,20 @@
 
 | Prazo | Taxa (% a.a.) | Selic média esperada (Focus) | Prêmio (p.p.) | Prêmio médio desde 2010 |
 |---|---|---|---|---|
-| 1 ano | 13,48 | 13,21 | 0,27 | 0,25 |
-| 2 anos | 13,48 | 12,51 | 0,97 | 0,82 |
-| 3 anos | 13,55 | 11,91 | 1,64 | 1,29 |
-| 5 anos | 13,73 | 11,19 | 2,53 | 1,92 |
+| 1 ano | 13,42 | 13,21 | 0,21 | 0,25 |
+| 2 anos | 13,45 | 12,51 | 0,95 | 0,82 |
+| 3 anos | 13,56 | 11,91 | 1,64 | 1,29 |
+| 5 anos | 13,77 | 11,19 | 2,58 | 1,92 |
 
-*Nelson-Siegel nos prefixados do Tesouro Direto (LTN e NTN-F) em 23/12/2026. Selic esperada: meta atual e medianas de fim de ano do Focus, interpoladas por mês. Prêmio = taxa − Selic esperada (aproximação aritmética).*
+*Nelson-Siegel nos prefixados do Tesouro Direto (LTN e NTN-F) em 28/12/2026. Selic esperada: meta atual e medianas de fim de ano do Focus, interpoladas por mês. Prêmio = taxa − Selic esperada (aproximação aritmética).*
 
 **Curva real (IPCA+)**
 
 | Prazo | Taxa real (% a.a.) |
 |---|---|
-| 2 anos | 6,66 |
-| 5 anos | 7,32 |
-| 10 anos | 7,28 |
+| 2 anos | 6,65 |
+| 5 anos | 7,30 |
+| 10 anos | 7,29 |
 
 *Nelson-Siegel nas NTN-B e NTN-B Principal do Tesouro Direto.*
 
@@ -49,8 +49,8 @@
 
 | Prazo | Prefixada | Real | Implícita | IPCA esperado (Focus) |
 |---|---|---|---|---|
-| 2 anos | 13,48 | 6,66 | 6,39 | 4,72 |
-| 5 anos | 13,73 | 7,32 | 5,97 | 4,27 |
+| 2 anos | 13,45 | 6,65 | 6,38 | 4,74 |
+| 5 anos | 13,77 | 7,30 | 6,03 | 4,28 |
 
 *Implícita = (1 + prefixada)/(1 + real) − 1, % a.a. A diferença para o Focus inclui o prêmio de risco de inflação.*
 
@@ -66,7 +66,7 @@
 | 6 meses | 2a | 2,101 | 1,780 | 150,000 |
 | 6 meses | 3a | 1,989 | 1,729 | 150,000 |
 | 6 meses | 5a | 1,842 | 1,656 | 150,000 |
-| 12 meses | 1a | 3,558 | 3,363 | 144,000 |
+| 12 meses | 1a | 3,557 | 3,363 | 144,000 |
 | 12 meses | 2a | 3,115 | 2,925 | 144,000 |
 | 12 meses | 3a | 2,863 | 2,726 | 144,000 |
 | 12 meses | 5a | 2,581 | 2,512 | 144,000 |
@@ -100,13 +100,13 @@ taxa interna de retorno, aproximação que achata um pouco a ponta longa.
 ## Fontes
 
 - **tesouro_direto**: Tesouro Direto (Tesouro Transparente), taxas de compra
-- **selic**: BCB SGS 432, cópia local até 24/12/2026 (download falhou: SGS 432: resposta inválida em todas as tentativas)
+- **selic**: BCB SGS 432, cópia local até 27/01/2027 (download falhou: SGS 432: resposta inválida em todas as tentativas)
 - **focus**: BCB Focus (Olinda), medianas anuais da Selic e do IPCA
 
 ## Conjunto de informação
 
 | Série | Último dado | Observações |
 |---|---|---|
-| tesouro_direto | 2026-12-23 | 5781 |
+| tesouro_direto | 2026-12-28 | 5781 |
 
 *FPAS · satélite curva · só dados públicos.*
