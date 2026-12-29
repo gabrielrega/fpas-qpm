@@ -1,14 +1,14 @@
 # Administrados
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-24 13:09 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-29 20:47 UTC</span>
 
 > O que os reajustes já publicados dizem dos preços administrados?
 
 ## Destaques
 
-- Administrados: 0,6% a.a. em 2026Q4 e 5,0% na média dos três trimestres seguintes
-- Administrados: +4,1% em 2026 e +5,1% em 2027
-- Em 2026-12: energia elétrica +0,1%, gasolina −0,7%
+- Administrados: 0,3% a.a. em 2026Q4 e 5,0% na média dos três trimestres seguintes
+- Administrados: +4,0% em 2026 e +5,1% em 2027
+- Em 2026-12: energia elétrica +0,1%, gasolina −0,9%
 
 ![Administrados, tri anualizado e dessazonalizado](grafico-1.png)
 
@@ -22,7 +22,7 @@
 
 | Trimestre | Projeção | Faixa de 90%: de | até | Satélite de IPCA | Não-núcleo com este grupo | Não-núcleo no satélite de IPCA |
 |---|---|---|---|---|---|---|
-| 2026Q4 | 0,6 | -7,5 | 8,6 | -0,5 | 7,0 | 6,3 |
+| 2026Q4 | 0,3 | -7,7 | 8,4 | -0,5 | 6,8 | 6,3 |
 | 2027Q1 | 3,3 | -8,0 | 14,7 | 3,5 | 7,4 | 7,5 |
 | 2027Q2 | 6,6 | -5,2 | 18,3 | 5,4 | 6,4 | 5,6 |
 | 2027Q3 | 5,2 | -6,9 | 17,4 | 5,1 | 5,8 | 5,7 |
@@ -34,17 +34,17 @@
 | Item | Peso no IPCA (%) | 2026-12 (%) | 2027-01 (%) | 2027-02 (%) | 2026 (%) | 2027 (%) |
 |---|---|---|---|---|---|---|
 | Água e esgoto | 1,85 | 0,73 | 1,19 | 0,52 | 3,85 | 6,53 |
-| Óleo diesel | 0,26 | -0,55 | 0,30 | 0,30 | 16,78 | 3,66 |
+| Óleo diesel | 0,26 | -0,79 | 0,30 | 0,30 | 16,50 | 3,66 |
 | Emplacamento e licença | 2,56 | 0,71 | 0,65 | 0,65 | -0,10 | 8,42 |
 | Energia elétrica | 4,18 | 0,08 | -0,12 | -0,57 | 5,07 | 5,07 |
 | Produtos farmacêuticos | 3,45 | 0,22 | 0,38 | 0,37 | 3,16 | 4,76 |
-| Gasolina | 5,11 | -0,66 | 0,30 | 0,30 | 3,59 | 3,66 |
+| Gasolina | 5,11 | -0,91 | 0,30 | 0,30 | 3,32 | 3,66 |
 | Gás de botijão | 1,25 | -0,07 | -0,23 | 0,07 | 4,70 | 2,81 |
 | Ônibus intermunicipal | 0,42 | 0,24 | 1,94 | 1,06 | 6,74 | 6,53 |
 | Ônibus urbano | 1,10 | -0,78 | 1,84 | 1,39 | 6,76 | 2,91 |
 | Plano de saúde | 4,16 | 0,42 | 0,42 | 0,42 | 5,45 | 5,16 |
 | Demais administrados | 1,66 | 1,30 | 1,19 | 0,50 | 4,17 | 6,95 |
-| Administrados | 26,00 | 0,15 | 0,48 | 0,30 | 4,07 | 5,13 |
+| Administrados | 26,00 | 0,09 | 0,48 | 0,30 | 4,02 | 5,13 |
 
 *Variação no mês e dezembro sobre dezembro, com o realizado e a projeção.*
 
@@ -64,7 +64,7 @@
 
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
-| DLA_CPIN | 2026Q4 | 6,36 | 0,66 a 12,07 | administrados a 0,6% e alimentação no domicílio a 15,0% |
+| DLA_CPIN | 2026Q4 | 6,23 | 0,53 a 11,93 | administrados a 0,3% e alimentação no domicílio a 15,0% |
 | DLA_CPIN | 2027Q1 | 7,17 | -1,45 a 15,79 | administrados a 3,3% e alimentação no domicílio a 6,4% |
 | DLA_CPIN | 2027Q2 | 6,24 | -2,62 a 15,10 | administrados a 6,6% e alimentação no domicílio a 5,7% |
 | DLA_CPIN | 2027Q3 | 5,25 | -3,85 a 14,35 | administrados a 5,2% e alimentação no domicílio a 5,3% |
@@ -113,7 +113,7 @@ supera um AR(1) do próprio não-núcleo: use como leitura dos componentes, não
 - **IPCA 1419 v66**: IBGE SIDRA 1419 (tabela encerrada)
 - **IPCA 7060 v66**: IBGE SIDRA 7060
 - **EAR**: ONS, EAR diária por subsistema
-- **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras), cópia local até 01/12/2026 (download falhou: falha ao baixar https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>)
+- **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras)
 - **Preço de produtor, gasolina**: ANP, preços médios ponderados de produtores e importadores
 - **Preço de produtor, diesel**: ANP, preços médios ponderados de produtores e importadores
 
