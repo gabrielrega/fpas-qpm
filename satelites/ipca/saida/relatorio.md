@@ -1,6 +1,6 @@
 # IPCA bottom-up
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11; Focus de 2026-12-18 · gerada em 2026-12-24 13:09 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11; Focus de 2026-12-24 · gerada em 2026-12-29 22:11 UTC</span>
 
 > Quanto vai ser o IPCA mês a mês até dezembro do ano seguinte, por grupo?
 
@@ -8,7 +8,7 @@
 
 - IPCA de 5,0% em 2026 (Focus: 5,2%)
 - IPCA de 5,0% em 2027 (Focus: 5,4%)
-- Próximo mês (2026-12): 0,49%; Focus 0,70%
+- Próximo mês (2026-12): 0,49%; Focus 0,71%
 
 ![IPCA mensal](grafico-1.png)
 
@@ -29,12 +29,12 @@
 
 | Mês | IPCA | Livres | Alim. domicílio | Industriais | Serviços | Administrados | Focus |
 |---|---|---|---|---|---|---|---|
-| 2026-12 | 0,50 | 0,71 | 1,48 | 0,26 | 0,64 | -0,11 | 0,70 |
-| 2027-01 | 0,43 | 0,50 | 1,18 | -0,05 | 0,53 | 0,24 | 0,69 |
-| 2027-02 | 0,67 | 0,70 | 0,45 | 0,10 | 1,17 | 0,58 | 0,88 |
+| 2026-12 | 0,50 | 0,71 | 1,48 | 0,26 | 0,64 | -0,11 | 0,71 |
+| 2027-01 | 0,43 | 0,50 | 1,18 | -0,05 | 0,53 | 0,24 | 0,68 |
+| 2027-02 | 0,67 | 0,70 | 0,45 | 0,10 | 1,17 | 0,58 | 0,89 |
 | 2027-03 | 0,46 | 0,44 | 0,92 | 0,15 | 0,40 | 0,54 | 0,54 |
 | 2027-04 | 0,46 | 0,45 | 0,85 | 0,30 | 0,37 | 0,46 | 0,50 |
-| 2027-05 | 0,41 | 0,34 | 0,49 | 0,32 | 0,29 | 0,60 | 0,37 |
+| 2027-05 | 0,41 | 0,34 | 0,49 | 0,32 | 0,29 | 0,60 | 0,38 |
 | 2027-06 | 0,28 | 0,27 | 0,21 | 0,03 | 0,43 | 0,34 | 0,28 |
 | 2027-07 | 0,26 | 0,22 | -0,03 | 0,01 | 0,46 | 0,39 | 0,27 |
 | 2027-08 | 0,17 | 0,18 | -0,21 | 0,23 | 0,32 | 0,16 | 0,14 |
@@ -109,7 +109,7 @@ constante.
 - **SGS 27575**: BCB SGS 27575
 - **SGS 27576**: BCB SGS 27576
 - **SGS 27577**: BCB SGS 27577
-- **Focus**: BCB Olinda, boletim de 2026-12-18
+- **Focus**: BCB Olinda, boletim de 2026-12-24
 - **dessazonalização**: fatores implícitos do IBGE (SIDRA 118)
 
 ## Conjunto de informação
