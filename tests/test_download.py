@@ -200,3 +200,48 @@ def test_recusa_do_ibge_tem_nova_tentativa(monkeypatch, site, codigo, n):
     with pytest.raises(RuntimeError, match=str(codigo)):
         dados.baixar(f"https://{site}/x", tentativas=3)
     assert len(pedidos) == n
+
+
+def _sgs_falso(ruins, pedidos):
+    """Substitui `_get`: devolve página de erro para as janelas em `ruins`, tantas vezes quanto o valor."""
+    import json
+    import re
+
+    import pandas as pd
+
+    def get(url, *a, **k):
+        ini, fim = re.findall(r"data(?:Inicial|Final)=([0-9/]+)", url)
+        pedidos.append(ini)
+        if ruins.get(ini, 0) > 0:
+            ruins[ini] -= 1
+            return b"<html>erro</html>"
+        dias = pd.date_range(pd.to_datetime(ini, dayfirst=True), pd.to_datetime(fim, dayfirst=True))
+        return json.dumps([{"data": f"{d:%d/%m/%Y}", "valor": "1.0"} for d in dias]).encode()
+    return get
+
+
+def test_janela_do_sgs_com_pagina_de_erro_e_pedida_de_novo(monkeypatch):
+    pedidos = []
+    monkeypatch.setattr(dados, "_get", _sgs_falso({"01/01/2004": 2}, pedidos))
+    monkeypatch.setattr(dados.time, "sleep", lambda s: None)
+    s = dados.sgs_janelas(432, "2004-01-01")
+    assert f"{s.index[0]:%Y-%m-%d}" == "2004-01-01" and pedidos.count("01/01/2004") == 3
+    assert (s.index[1:] - s.index[:-1]).days.max() == 1
+
+
+def test_janela_do_sgs_que_nao_vem_derruba_a_serie(monkeypatch):
+    monkeypatch.setattr(dados, "_get", _sgs_falso({"01/01/2004": 99}, []))
+    monkeypatch.setattr(dados.time, "sleep", lambda s: None)
+    with pytest.raises(RuntimeError, match="01/01/2004"):
+        dados.sgs_janelas(432, "2004-01-01")
+
+
+def test_serie_do_sgs_sem_o_comeco_usa_a_copia(tmp_path, monkeypatch):
+    import pandas as pd
+    monkeypatch.setattr(dados, "CACHE", tmp_path)
+    s = pd.Series(range(36), index=pd.date_range("2001-01-01", periods=36, freq="MS"), dtype=float)
+    monkeypatch.setattr(dados, "sgs", lambda c, i: s)
+    dados.serie_sgs(1, "01/01/2001")
+    monkeypatch.setattr(dados, "sgs", lambda c, i: s.iloc[12:])
+    x, f = dados.serie_sgs(1, "01/01/2001")
+    assert len(x) == 36 and "cópia local" in f

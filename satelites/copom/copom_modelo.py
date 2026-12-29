@@ -45,6 +45,9 @@ EXOGENOS = ["exp_gap", "ativ"]
 INICIO = "2006-01-01"
 """Primeira reunião da amostra (oito reuniões por ano desde 2006)."""
 
+FOLGA_INICIO = 120
+"""Dias depois de `INICIO` em que a amostra ainda pode começar."""
+
 INICIO_OOS = "2014-01-01"
 """Primeira reunião da avaliação pseudo-fora da amostra (janela expansiva)."""
 
@@ -208,6 +211,12 @@ def base(dados: dict):
         incompletas.
     futuras : list of str
         Rótulos das próximas reuniões.
+
+    Raises
+    ------
+    fpas.dados.SerieIncompleta
+        Se a amostra não começa perto de `INICIO`: alguma série veio sem o
+        começo, e o probit sairia de uma amostra menor sem aviso.
     """
     r, futuras = reunioes(dados)
     r["dprev"] = r["delta"].shift(1).fillna(0.0)
@@ -215,7 +224,13 @@ def base(dados: dict):
     am = pd.concat([r.reset_index(drop=True), X.drop(columns="dprev")], axis=1)
     am["ritmo"] = am["delta"] - am["dprev"]
     am["cat"] = categoria(am["ritmo"])
-    return am.dropna(subset=REGRESSORES).reset_index(drop=True), futuras
+    am = am.dropna(subset=REGRESSORES).reset_index(drop=True)
+    limite = pd.Timestamp(INICIO) + pd.Timedelta(days=FOLGA_INICIO)
+    if am.empty or am["data"].iloc[0] > limite:
+        comeco = {"Focus Selic": dados["focus_selic"]["Data"].min(), **{k: dados[k].index.min() for k in ("focus12", "meta", "meta_inf", "ibc")}}
+        raise D.SerieIncompleta("Copom: a amostra não começa em " + INICIO[:4] + "; início de cada série: "
+                                + ", ".join(f"{k} {v:%d/%m/%Y}" for k, v in comeco.items()))
+    return am, futuras
 
 
 # ---------------------------------------------------------------- estimação

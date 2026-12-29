@@ -182,10 +182,16 @@ def sgs(codigo, inicio="01/01/2000"):
     return d.set_index("data")["valor"].astype(float)
 
 
+JANELA_CURTA = 10
+"""Dias abaixo dos quais uma janela do SGS pode vir vazia (só fim de semana e feriado)."""
+
+
 def sgs_janelas(codigo, inicio="2000-01-01", anos=5):
     """Série diária longa do SGS, baixada em janelas.
 
-    O SGS limita as séries diárias a 10 anos por consulta.
+    O SGS limita as séries diárias a 10 anos por consulta. Uma janela que
+    volta com página de erro (status 200) ou vazia é pedida de novo; se não
+    vier, a série inteira falha, para não sair com um buraco.
 
     Parameters
     ----------
@@ -200,6 +206,11 @@ def sgs_janelas(codigo, inicio="2000-01-01", anos=5):
     -------
     pandas.Series
         Série diária completa, na unidade do SGS.
+
+    Raises
+    ------
+    RuntimeError
+        Se uma janela não vier em nenhuma das tentativas.
     """
     ini = pd.Timestamp(inicio)
     fim = pd.Timestamp.today().normalize()
@@ -208,13 +219,19 @@ def sgs_janelas(codigo, inicio="2000-01-01", anos=5):
         f = min(ini + pd.DateOffset(years=anos) - pd.Timedelta(days=1), fim)
         url = (f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json"
                f"&dataInicial={ini:%d/%m/%Y}&dataFinal={f:%d/%m/%Y}")
-        try:
-            d = pd.DataFrame(json.loads(_get(url, tentativas=3)))
-            if len(d):
-                d["data"] = pd.to_datetime(d["data"], dayfirst=True)
-                partes.append(d.set_index("data")["valor"].astype(float))
-        except json.JSONDecodeError:
-            pass
+        for i in range(4):
+            try:
+                d = pd.DataFrame(json.loads(_get(url, tentativas=3)))
+            except json.JSONDecodeError:
+                d = pd.DataFrame()
+            if len(d) or (f - ini).days < JANELA_CURTA:
+                break
+            time.sleep(5 * (i + 1))
+        else:
+            raise RuntimeError(f"SGS {codigo}: sem resposta válida para {ini:%d/%m/%Y} a {f:%d/%m/%Y}")
+        if len(d):
+            d["data"] = pd.to_datetime(d["data"], dayfirst=True)
+            partes.append(d.set_index("data")["valor"].astype(float))
         ini = f + pd.Timedelta(days=1)
     if not partes:
         raise RuntimeError(f"SGS {codigo}: sem dados")
@@ -419,7 +436,10 @@ def serie_sgs(codigo, inicio="01/01/2000"):
     c = ler_cache(nome)
     try:
         s = sgs(codigo, inicio)
-        conferir(desc, s.index, None if c is None else c.index)
+        antes = None if c is None else c.loc[pd.to_datetime(inicio, dayfirst=True):].index
+        conferir(desc, s.index, antes)
+        if antes is not None and len(antes) and s.index.min() > antes.min() + pd.Timedelta(days=FOLGA_FIM):
+            raise SerieIncompleta(f"{desc}: download começa em {s.index.min():%d/%m/%Y}, depois da cópia local")
     except Exception as e:  # noqa: BLE001
         if c is None:
             raise

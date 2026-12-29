@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.37.1 — 2026-12-29
+
+- **SGS em janelas não perde mais um pedaço em silêncio**: quando o BCB devolvia página de erro numa das janelas de 5 anos, `sgs_janelas` seguia sem ela. Agora pede de novo e, se não vier, falha, e a coleta usa a cópia local. Vale para a meta Selic (Copom) e a PTAX diária (câmbio).
+- **Série do SGS sem o começo** conta como download incompleto, como já contava a que perdia o fim.
+- **Satélite Copom**: se a amostra não começa em 2006, para e diz onde começa cada série, em vez de estimar com menos reuniões ou quebrar dentro do probit.
+
 ## 1.37.0 — 2026-12-24
 
 - **PIB anual na definição do IBGE** (ADR 0081): encadeia a série sem ajuste sazonal e soma o efeito do dia a mais dos anos bissextos. O erro da conversão para o ano seguinte cai de 0,22 para 0,07 p.p. Muda a tabela anual, sobretudo 2028 e 2029; a trajetória trimestral não muda.
