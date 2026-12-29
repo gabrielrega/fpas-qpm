@@ -1,20 +1,19 @@
 {
  "satelite": "igp",
  "nome": "Commodities e IGPs",
- "edicao": "2026-11",
+ "edicao": "2026-12",
  "modo": "independente",
  "casa": null,
- "origem": "IGP-M até 11/2026",
+ "origem": "IGP-M até 12/2026",
  "chave": {
-  "mes": "11/2026",
+  "mes": "12/2026",
   "focus": "2026-12-24",
   "casa": null
  },
- "gerado_em": "2026-12-28T23:54:39+00:00",
+ "gerado_em": "2026-12-29T21:26:29+00:00",
  "resumo": [
-  "IGP-M de 1,24% em 11/2026, 6,26% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares",
-  "IGP-M de 7,49% em 2026 (Focus 6,77%)",
-  "IGP-M de 4,62% em 2027 (Focus 4,77%)"
+  "IGP-M de 0,43% em 12/2026, 6,73% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares",
+  "IGP-M de nan% em 2027 (Focus 4,77%)"
  ],
  "tabelas": [
   {
@@ -27,13 +26,8 @@
    ],
    "linhas": [
     [
-     "2026",
-     7.49,
-     6.7748
-    ],
-    [
      "2027",
-     4.62,
+     NaN,
      4.7684
     ]
    ],
@@ -51,86 +45,80 @@
    ],
    "linhas": [
     [
-     "2026-12",
-     1.14,
-     0.71,
-     5.67
-    ],
-    [
      "2027-01",
-     0.7,
+     NaN,
      0.44,
      5.66
     ],
     [
      "2027-02",
-     0.49,
+     NaN,
      0.44,
      5.65
     ],
     [
      "2027-03",
-     0.39,
+     NaN,
      0.44,
      5.64
     ],
     [
      "2027-04",
-     0.35,
+     NaN,
      0.44,
      5.63
     ],
     [
      "2027-05",
-     0.33,
+     NaN,
      0.44,
      5.62
     ],
     [
      "2027-06",
-     0.33,
+     NaN,
      0.44,
      5.61
     ],
     [
      "2027-07",
-     0.32,
+     NaN,
      0.44,
      5.6
     ],
     [
      "2027-08",
-     0.32,
+     NaN,
      0.44,
      5.59
     ],
     [
      "2027-09",
-     0.32,
+     NaN,
      0.44,
      5.58
     ],
     [
      "2027-10",
-     0.32,
+     NaN,
      0.44,
      5.57
     ],
     [
      "2027-11",
-     0.32,
+     NaN,
      0.44,
      5.56
     ],
     [
      "2027-12",
-     0.32,
+     NaN,
      0.44,
      5.55
     ],
     [
      "2028-01",
-     0.27,
+     NaN,
      0.34,
      5.55
     ]
@@ -267,7 +255,6 @@
    "chave": "igpm_icbr",
    "titulo": "IGP-M e commodities em 12 meses",
    "x": [
-    "2021-12",
     "2022-01",
     "2022-02",
     "2022-03",
@@ -326,13 +313,13 @@
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
    ],
    "series": [
     {
      "nome": "IGP-M",
      "valores": [
-      17.79,
       16.92,
       16.12,
       14.77,
@@ -391,13 +378,13 @@
       2.18,
       3.35,
       5.25,
-      6.26
+      6.26,
+      6.73
      ]
     },
     {
      "nome": "IC-Br em reais",
      "valores": [
-      50.7,
       40.4,
       30.2,
       29.0,
@@ -456,7 +443,8 @@
       6.5,
       8.1,
       7.9,
-      15.6
+      15.6,
+      null
      ],
      "estilo": "tracejado",
      "cor": "#c2571a"
@@ -464,7 +452,6 @@
     {
      "nome": "IC-Br em dólares",
      "valores": [
-      37.3,
       35.8,
       35.7,
       46.4,
@@ -523,7 +510,8 @@
       12.6,
       12.8,
       13.4,
-      9.1
+      9.1,
+      null
      ],
      "estilo": "tracejado",
      "cor": "#7d5fb0"
@@ -536,7 +524,6 @@
    "chave": "igpm_12m",
    "titulo": "IGP-M em 12 meses: realizado e projeção",
    "x": [
-    "2024-12",
     "2025-01",
     "2025-02",
     "2025-03",
@@ -579,7 +566,6 @@
     {
      "nome": "realizado",
      "valores": [
-      6.54,
       6.75,
       8.44,
       8.59,
@@ -603,7 +589,7 @@
       3.35,
       5.25,
       6.26,
-      null,
+      6.73,
       null,
       null,
       null,
@@ -645,21 +631,20 @@
       null,
       null,
       null,
-      6.26,
-      7.49,
-      7.8,
-      9.13,
-      8.99,
-      6.47,
-      5.94,
-      6.82,
-      8.42,
-      9.0,
-      7.66,
-      6.44,
-      5.48,
-      4.62,
-      4.16
+      6.73,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN
      ],
      "cor": "#c2571a"
     }
@@ -682,18 +667,18 @@
    "linhas": [
     [
      "Ponte (premissas da hora)",
-     5.47,
-     133
+     5.45,
+     134
     ],
     [
      "Passeio aleatório",
      7.6,
-     133
+     134
     ],
     [
      "Focus 12 meses",
-     4.66,
-     133
+     4.64,
+     134
     ]
    ],
    "nota": "Origens mensais desde 2012, sem alvos que passem por 2020–21. A ponte usa só o que se sabia na origem (IC-Br em reais parado, IPCA dos últimos 12 meses). O Focus erra menos: o valor do satélite é a coerência com o câmbio e o IPCA do cenário, não bater o consenso.",
@@ -703,9 +688,9 @@
  "sugestoes": [],
  "informacao": {
   "igpm": {
-   "ultimo": "2026-11-01",
-   "n": 323,
-   "hash": "11fc0a6c7ad6"
+   "ultimo": "2026-12-01",
+   "n": 324,
+   "hash": "dcc380b9c999"
   },
   "ipa": {
    "ultimo": "2026-11-01",
@@ -764,7 +749,6 @@
  "avisos": [],
  "dados": {
   "meses": [
-   "2026-12",
    "2027-01",
    "2027-02",
    "2027-03",
@@ -780,24 +764,22 @@
    "2028-01"
   ],
   "igpm": [
-   1.141,
-   0.704,
-   0.49,
-   0.395,
-   0.353,
-   0.334,
-   0.326,
-   0.323,
-   0.321,
-   0.32,
-   0.32,
-   0.32,
-   0.319,
-   0.268
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
   ],
   "anual": {
-   "2026": 7.49,
-   "2027": 4.62
+   "2027": NaN
   },
   "ponte": {
    "c": -0.06375038268400957,
@@ -807,11 +789,11 @@
    "gamma": 0.5934437497982251
   },
   "avaliacao": {
-   "ponte": 5.47,
+   "ponte": 5.45,
    "passeio": 7.6,
-   "focus": 4.66,
-   "n": 133,
-   "n_focus": 133
+   "focus": 4.64,
+   "n": 134,
+   "n_focus": 134
   }
  },
  "relatorio": "e3f2589866f2"

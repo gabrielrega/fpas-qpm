@@ -1,14 +1,13 @@
 # Commodities e IGPs
 
-<span class='sub'>Edição 2026-11 · independente · IGP-M até 11/2026 · gerada em 2026-12-28 23:54 UTC</span>
+<span class='sub'>Edição 2026-12 · independente · IGP-M até 12/2026 · gerada em 2026-12-29 21:26 UTC</span>
 
 > Para onde vão as commodities e o IGP-M, que indexa aluguéis e contratos?
 
 ## Destaques
 
-- IGP-M de 1,24% em 11/2026, 6,26% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares
-- IGP-M de 7,49% em 2026 (Focus 6,77%)
-- IGP-M de 4,62% em 2027 (Focus 4,77%)
+- IGP-M de 0,43% em 12/2026, 6,73% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares
+- IGP-M de nan% em 2027 (Focus 4,77%)
 
 ![IGP-M e commodities em 12 meses](grafico-1.png)
 
@@ -24,8 +23,7 @@
 
 | Ano | Projeção | Focus |
 |---|---|---|
-| 2026 | 7,49 | 6,77 |
-| 2027 | 4,62 | 4,77 |
+| 2027 | – | 4,77 |
 
 *Dezembro sobre dezembro, %.*
 
@@ -33,20 +31,19 @@
 
 | Mês | IGP-M (%) | IPCA (%) | Câmbio (R$/US$) |
 |---|---|---|---|
-| 2026-12 | 1,14 | 0,71 | 5,67 |
-| 2027-01 | 0,70 | 0,44 | 5,66 |
-| 2027-02 | 0,49 | 0,44 | 5,65 |
-| 2027-03 | 0,39 | 0,44 | 5,64 |
-| 2027-04 | 0,35 | 0,44 | 5,63 |
-| 2027-05 | 0,33 | 0,44 | 5,62 |
-| 2027-06 | 0,33 | 0,44 | 5,61 |
-| 2027-07 | 0,32 | 0,44 | 5,60 |
-| 2027-08 | 0,32 | 0,44 | 5,59 |
-| 2027-09 | 0,32 | 0,44 | 5,58 |
-| 2027-10 | 0,32 | 0,44 | 5,57 |
-| 2027-11 | 0,32 | 0,44 | 5,56 |
-| 2027-12 | 0,32 | 0,44 | 5,55 |
-| 2028-01 | 0,27 | 0,34 | 5,55 |
+| 2027-01 | – | 0,44 | 5,66 |
+| 2027-02 | – | 0,44 | 5,65 |
+| 2027-03 | – | 0,44 | 5,64 |
+| 2027-04 | – | 0,44 | 5,63 |
+| 2027-05 | – | 0,44 | 5,62 |
+| 2027-06 | – | 0,44 | 5,61 |
+| 2027-07 | – | 0,44 | 5,60 |
+| 2027-08 | – | 0,44 | 5,59 |
+| 2027-09 | – | 0,44 | 5,58 |
+| 2027-10 | – | 0,44 | 5,57 |
+| 2027-11 | – | 0,44 | 5,56 |
+| 2027-12 | – | 0,44 | 5,55 |
+| 2028-01 | – | 0,34 | 5,55 |
 
 *IC-Br em dólares parado; câmbio e IPCA das medianas do Focus.*
 
@@ -94,9 +91,9 @@
 
 | Projeção | RMSE (p.p.) | Origens |
 |---|---|---|
-| Ponte (premissas da hora) | 5,47 | 133,00 |
-| Passeio aleatório | 7,60 | 133,00 |
-| Focus 12 meses | 4,66 | 133,00 |
+| Ponte (premissas da hora) | 5,45 | 134,00 |
+| Passeio aleatório | 7,60 | 134,00 |
+| Focus 12 meses | 4,64 | 134,00 |
 
 *Origens mensais desde 2012, sem alvos que passem por 2020–21. A ponte usa só o que se sabia na origem (IC-Br em reais parado, IPCA dos últimos 12 meses). O Focus erra menos: o valor do satélite é a coerência com o câmbio e o IPCA do cenário, não bater o consenso.*
 
@@ -131,7 +128,7 @@ no lugar do IPA por estágio, que a FGV não publica em série aberta. É acompa
 
 | Série | Último dado | Observações |
 |---|---|---|
-| igpm | 2026-11-01 | 323 |
+| igpm | 2026-12-01 | 324 |
 | ipa | 2026-11-01 | 323 |
 | icbr | 2026-11-01 | 323 |
 | agro | 2026-11-01 | 323 |
