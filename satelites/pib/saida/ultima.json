@@ -13,10 +13,10 @@
    "pmc": 1
   }
  },
- "gerado_em": "2026-12-24T13:08:57+00:00",
+ "gerado_em": "2026-12-29T22:11:14+00:00",
  "resumo": [
   "PIB do 2026T4: +0,20% contra o trimestre anterior (Fatores), banda de 90% de -0,85 a 1,25",
-  "Equivale a 1,18% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 0,99% (sem ajuste)",
+  "Equivale a 1,18% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 0,90% (sem ajuste)",
   "Informação: 1 de 3 meses do trimestre",
   "Trimestre seguinte (2027T1): +0,32% (AR(1) a partir do nowcast)",
   "IMFNow: +0,57% no 2026T4"
@@ -427,9 +427,9 @@
   "modelo_preferido": "Fatores",
   "nowcast_yoy_sa": 1.18,
   "focus": {
-   "data_boletim": "2026-12-18",
-   "mediana_yoy": 0.99,
-   "respondentes": 125
+   "data_boletim": "2026-12-24",
+   "mediana_yoy": 0.9,
+   "respondentes": 124
   },
   "indicadores_alvo_qoq": {
    "ibc": 0.12,

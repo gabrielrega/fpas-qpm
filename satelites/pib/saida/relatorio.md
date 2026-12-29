@@ -1,13 +1,13 @@
 # Nowcast do PIB
 
-<span class='sub'>Edição 2026T4-m1 · independente · 2026T4, 1/3 meses · gerada em 2026-12-24 13:08 UTC</span>
+<span class='sub'>Edição 2026T4-m1 · independente · 2026T4, 1/3 meses · gerada em 2026-12-29 22:11 UTC</span>
 
 > Quanto o PIB cresce no trimestre ainda não divulgado, com os indicadores mensais já disponíveis?
 
 ## Destaques
 
 - PIB do 2026T4: +0,20% contra o trimestre anterior (Fatores), banda de 90% de -0,85 a 1,25
-- Equivale a 1,18% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 0,99% (sem ajuste)
+- Equivale a 1,18% contra o mesmo trimestre do ano anterior (índice dessazonalizado); Focus a/a 0,90% (sem ajuste)
 - Informação: 1 de 3 meses do trimestre
 - Trimestre seguinte (2027T1): +0,32% (AR(1) a partir do nowcast)
 - IMFNow: +0,57% no 2026T4
