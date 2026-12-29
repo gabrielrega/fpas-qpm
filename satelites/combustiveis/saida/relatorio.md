@@ -1,6 +1,6 @@
 # Combustíveis no Brasil
 
-<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-29 20:44 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · IPCA até 2026-11 · gerada em 2026-12-29 22:11 UTC</span>
 
 > Quanto do Brent e do câmbio chega à gasolina, ao diesel e ao gás de botijão no IPCA?
 
@@ -25,9 +25,9 @@
 
 | Item | Peso no IPCA (%) | Repasse em 4 meses | 2026 (%) | 2027 (%) |
 |---|---|---|---|---|
-| Gasolina | 5,11 | 0,15 | 3,32 | 0,87 |
-| Óleo diesel | 0,26 | 0,45 | 16,50 | -7,91 |
-| Gás de botijão | 1,25 | 0,07 | 4,12 | 0,38 |
+| Gasolina | 5,11 | 0,15 | 3,32 | 0,88 |
+| Óleo diesel | 0,26 | 0,45 | 16,50 | -7,88 |
+| Gás de botijão | 1,25 | 0,07 | 4,12 | 0,39 |
 
 *Dezembro sobre dezembro, com o realizado até 2026-11 e a projeção depois. Repasse: p.p. do item por 1% de Brent em reais, somado no mês e nos três anteriores, desde mai/2023. Brent pelo STEO de 03/12/2026; câmbio parado.*
 
@@ -53,10 +53,10 @@
 
 | Mês | Brent em reais (%) | Gasolina (%) | Óleo diesel (%) | Gás de botijão (%) | Contribuição ao IPCA (p.p.) |
 |---|---|---|---|---|---|
-| 2026-12 | -0,61 | -0,91 | -0,79 | -0,63 | -0,06 |
-| 2027-01 | -2,13 | 0,79 | -0,66 | 0,59 | 0,05 |
-| 2027-02 | -1,08 | -0,51 | -1,39 | -0,39 | -0,03 |
-| 2027-03 | -1,09 | 0,22 | -0,27 | 0,10 | 0,01 |
+| 2026-12 | -0,43 | -0,91 | -0,79 | -0,63 | -0,06 |
+| 2027-01 | -2,13 | 0,80 | -0,65 | 0,61 | 0,05 |
+| 2027-02 | -1,08 | -0,51 | -1,38 | -0,39 | -0,03 |
+| 2027-03 | -1,09 | 0,23 | -0,25 | 0,10 | 0,01 |
 | 2027-04 | -1,10 | 0,13 | -0,32 | 0,04 | 0,01 |
 | 2027-05 | -1,12 | 0,18 | -0,25 | 0,06 | 0,01 |
 | 2027-06 | -2,27 | 0,07 | -0,52 | 0,08 | 0,00 |
@@ -108,7 +108,7 @@ melhorou a previsão do IPCA (ADR 0068).
 - **IPCA 1419 v66**: IBGE SIDRA 1419 (tabela encerrada)
 - **IPCA 7060 v66**: IBGE SIDRA 7060
 - **Brent**: EIA, Brent spot (RBRTE)
-- **PTAX**: BCB SGS 1, cópia local até 28/12/2026 (download falhou: SGS 1: resposta inválida em todas as tentativas)
+- **PTAX**: BCB SGS 1, cópia local até 29/12/2026 (download falhou: SGS 1: resposta inválida em todas as tentativas)
 - **STEO**: EIA, Short-Term Energy Outlook
 - **Preço de produtor, gasolina**: ANP, preços médios ponderados de produtores e importadores
 - **Paridade, gasolina**: ANP, preços de paridade de importação
