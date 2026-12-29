@@ -1,14 +1,14 @@
 # Atividade de alta frequência
 
-<span class='sub'>Edição 2026-12-22 · independente · dados até 2026-12-22 · gerada em 2026-12-24 13:09 UTC</span>
+<span class='sub'>Edição 2026-12-27 · independente · dados até 2026-12-27 · gerada em 2026-12-29 20:30 UTC</span>
 
 > O que os dados mensais e diários que saem antes do IBC-Br dizem da atividade?
 
 ## Destaques
 
-- IBC-Br de 2026-11: +0,5% sobre o ano anterior (veículos e emplacamentos)
-- IBC-Br do 2026Q4: −0,1% sobre o mesmo trimestre do ano anterior
-- Difusão de 100% em 11/2026; carga de energia +9,5% na semana de 20/12
+- IBC-Br de 2026-11: −0,1% sobre o ano anterior (diesel e veículos)
+- IBC-Br do 2026Q4: −0,3% sobre o mesmo trimestre do ano anterior
+- Difusão de 80% em 11/2026; carga de energia +11,3% na semana de 27/12
 
 ![IBC-Br e nowcast](grafico-1.png)
 
@@ -22,7 +22,7 @@
 
 | Mês | Modelo | IBC-Br (%) | Faixa de 90%: de | até |
 |---|---|---|---|---|
-| 2026-11 | veículos e emplacamentos | 0,52 | -1,77 | 2,80 |
+| 2026-11 | diesel e veículos | -0,14 | -2,25 | 1,98 |
 | 2026-12 | autorregressivo | -0,13 | -3,42 | 3,16 |
 
 *Variação sobre o mesmo mês do ano anterior, sem ajuste sazonal. Último IBC-Br divulgado: 10/2026 (−0,7%). Faixa pelo desvio do resíduo da ponte.*
@@ -32,8 +32,8 @@
 | Indicador | 06/2026 | 07/2026 | 08/2026 | 09/2026 | 10/2026 | 11/2026 |
 |---|---|---|---|---|---|---|
 | IBC-Br sem ajuste | 2,6 | 1,2 | 1,0 | 0,0 | -0,7 | – |
-| Vendas de diesel (ANP) | 1,7 | -0,3 | 1,9 | -2,3 | -0,5 | – |
-| Gasolina C e etanol hidratado (ANP) | 6,0 | 4,6 | 5,3 | 2,4 | 4,0 | – |
+| Vendas de diesel (ANP) | 1,7 | -0,3 | 1,9 | -2,3 | -0,5 | -0,2 |
+| Gasolina C e etanol hidratado (ANP) | 6,0 | 4,6 | 5,3 | 2,4 | 4,0 | 3,2 |
 | Produção de veículos (Anfavea) | 17,3 | 5,9 | 9,4 | 10,2 | 2,7 | 4,8 |
 | Emplacamentos (Fenabrave) | 33,8 | 17,0 | 23,7 | 21,2 | 6,9 | 20,7 |
 | Carga de energia (ONS) | 1,0 | 2,7 | 7,3 | 5,9 | 6,6 | 9,3 |
@@ -56,7 +56,7 @@
 | 08/2026 | 100 |
 | 09/2026 | 80 |
 | 10/2026 | 80 |
-| 11/2026 | 100 |
+| 11/2026 | 80 |
 
 *Parcela dos indicadores (diesel, ciclo Otto, veículos, emplacamentos e carga) com a média de 3 meses da variação em 12 meses positiva.*
 
@@ -106,10 +106,10 @@ positiva. A carga de energia é um monitor: anda com a temperatura e não melhor
 | Série | Último dado | Observações |
 |---|---|---|
 | ibc | 2026-10-01 | 286 |
-| diesel | 2026-10-01 | 442 |
-| otto | 2026-10-01 | 442 |
+| diesel | 2026-11-01 | 443 |
+| otto | 2026-11-01 | 443 |
 | veiculos | 2026-11-01 | 299 |
 | emplacamentos | 2026-11-01 | 299 |
-| carga_diaria | 2026-12-22 | 9122 |
+| carga_diaria | 2026-12-27 | 9127 |
 
 *FPAS · satélite atividade · só dados públicos.*
