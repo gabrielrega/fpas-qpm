@@ -1,12 +1,12 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-23 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · casa 2026-12-gabriel-rega-202612240350.resultado.json; PTAX até 23/12/2026 · gerada em 2026-12-24 13:11 UTC</span>
+<span class='sub'>Edição 2026-12-29 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · casa 2026-12-gabriel-rega-202612240350.resultado.json; PTAX até 29/12/2026 · gerada em 2026-12-29 22:25 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
 ## Destaques
 
-- No 2028Q4, câmbio de 5,78 R$/US$ na casa e de 6,09 no BEER com as premissas dela (5,78 com os fundamentos parados)
+- No 2028Q4, câmbio de 5,78 R$/US$ na casa e de 6,09 no BEER com as premissas dela (5,79 com os fundamentos parados)
 - O equilíbrio vai de 1,1 para 5,8 (100·log, + = depreciação); o que mais move: juro real (4,5)
 - Sensibilidade: com a produtividade projetada também, o câmbio implícito iria a 6,97
 - Conferência de coerência, sem sugestão de tune: projetar os fundamentos não melhorou o BEER fora da amostra
@@ -19,7 +19,7 @@
 
 | Trimestre | BEER | Juro real | Ativos externos | Termos de troca | Produtividade (fora do BEER) |
 |---|---|---|---|---|---|
-| 2027Q1 | 4,20 | 3,17 | -0,04 | -0,00 | 7,82 |
+| 2027Q1 | 4,20 | 3,17 | -0,03 | -0,00 | 7,82 |
 | 2027Q2 | 6,13 | 5,04 | 0,03 | -0,00 | 9,46 |
 | 2027Q3 | 7,04 | 5,89 | 0,09 | -0,00 | 11,08 |
 | 2027Q4 | 7,19 | 5,98 | 0,15 | -0,00 | 12,91 |
@@ -34,16 +34,16 @@
 
 | Trimestre | Casa | BEER com premissas da casa | BEER parado | Com produtividade projetada |
 |---|---|---|---|---|
-| 2027Q1 | 5,698 | 5,713 | 5,698 | 5,750 |
-| 2027Q2 | 5,717 | 5,764 | 5,717 | 5,883 |
-| 2027Q3 | 5,724 | 5,822 | 5,724 | 6,046 |
-| 2027Q4 | 5,730 | 5,888 | 5,730 | 6,227 |
-| 2028Q1 | 5,738 | 5,952 | 5,738 | 6,414 |
-| 2028Q2 | 5,750 | 6,009 | 5,750 | 6,601 |
-| 2028Q3 | 5,765 | 6,057 | 5,765 | 6,786 |
-| 2028Q4 | 5,784 | 6,093 | 5,784 | 6,969 |
+| 2027Q1 | 5,698 | 5,731 | 5,716 | 5,769 |
+| 2027Q2 | 5,717 | 5,778 | 5,731 | 5,897 |
+| 2027Q3 | 5,724 | 5,833 | 5,734 | 6,057 |
+| 2027Q4 | 5,730 | 5,895 | 5,737 | 6,235 |
+| 2028Q1 | 5,738 | 5,957 | 5,743 | 6,419 |
+| 2028Q2 | 5,750 | 6,012 | 5,753 | 6,604 |
+| 2028Q3 | 5,765 | 6,059 | 5,767 | 6,789 |
+| 2028Q4 | 5,784 | 6,094 | 5,785 | 6,971 |
 
-*R$/US$, média do trimestre, a partir da PTAX de 23/12/2026. Só conferência: não gera sugestão de tune.*
+*R$/US$, média do trimestre, a partir da PTAX de 29/12/2026. Só conferência: não gera sugestão de tune.*
 
 ## Avaliação
 
@@ -91,7 +91,7 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 
 ## Fontes
 
-- **Base do QPM**: vintages/2026-12-24-9/base.csv
+- **Base do QPM**: vintages/2026-12-29-3/base.csv
 - **Contas externas**: edição independente do satélite
 
 *FPAS · satélite cambio · só dados públicos.*

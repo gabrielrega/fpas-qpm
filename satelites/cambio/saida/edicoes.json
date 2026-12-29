@@ -1,5 +1,13 @@
 [
  {
+  "edicao": "2026-12-29",
+  "arquivo": "2026-12-29.json",
+  "gerado_em": "2026-12-29T22:18:05+00:00",
+  "modo": "independente",
+  "status": "passa",
+  "resumo": "No trimestre, o real variou −9,19% (+ = apreciação): −5,66 p.p. de choques globais, −2,05 p.p. de domésticos e −1,49 p.p. de drift"
+ },
+ {
   "edicao": "2026-12-28",
   "arquivo": "2026-12-28.json",
   "gerado_em": "2026-12-29T04:26:24+00:00",
