@@ -1,12 +1,12 @@
 # Eletricidade e hidrologia
 
-<span class='sub'>Edição 2026-12-28 · independente · EAR até 28/12/2026 · gerada em 2026-12-29 22:10 UTC</span>
+<span class='sub'>Edição 2026-12-29 · independente · EAR até 29/12/2026 · gerada em 2026-12-30 20:14 UTC</span>
 
 > Como estão os reservatórios e quanto a energia elétrica deve pesar no IPCA nos próximos meses?
 
 ## Destaques
 
-- Reservatórios do SIN em 61,3% em 28/12/2026: média de 38,2% no mesmo dia dos dez anos anteriores (percentil 100)
+- Reservatórios do SIN em 61,3% em 29/12/2026: média de 38,4% no mesmo dia dos dez anos anteriores (percentil 100)
 - Energia elétrica no IPCA: 2026-12 +0,2%; 2027-01 −0,0%; 2027-02 −0,8%
 
 ![Energia armazenada no SIN](grafico-1.png)
@@ -27,7 +27,7 @@
 
 | Data | EAR (%) | Média dos 10 anos (%) | Mínimo (%) | Máximo (%) | Percentil |
 |---|---|---|---|---|---|
-| 2026-12-28 | 61,3 | 38,2 | 22,6 | 61,2 | 100,0 |
+| 2026-12-29 | 61,3 | 38,4 | 22,9 | 60,9 | 100,0 |
 
 *Mesmo dia do ano nos dez anos anteriores.*
 
@@ -63,13 +63,13 @@ meses com a última bandeira parada. Avaliação fora da amostra desde 2016 cont
 - **IPCA 7060 v63**: IBGE SIDRA 7060
 - **IPCA 1419 v66**: IBGE SIDRA 1419 (tabela encerrada)
 - **IPCA 7060 v66**: IBGE SIDRA 7060
-- **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras)
+- **Bandeiras**: Aneel, dados abertos (acionamento das bandeiras), cópia local até 01/12/2026 (download falhou: falha ao baixar https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv: <urlopen error timed out>)
 
 ## Conjunto de informação
 
 | Série | Último dado | Observações |
 |---|---|---|
-| ear | 2026-12-28 | 9128 |
+| ear | 2026-12-29 | 9129 |
 | energia | 2026-11-01 | 179 |
 
 *FPAS · satélite eletricidade · só dados públicos.*
