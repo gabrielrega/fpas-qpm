@@ -1,20 +1,20 @@
 {
  "satelite": "fiscal",
  "nome": "Fiscal",
- "edicao": "10-2026",
+ "edicao": "11-2026",
  "modo": "independente",
  "casa": null,
- "origem": "NFSP até 10/2026",
+ "origem": "NFSP até 11/2026",
  "chave": {
-  "mes": "10/2026",
+  "mes": "11/2026",
   "focus": "2026-12-24",
   "casa": null
  },
- "gerado_em": "2026-12-28T23:45:56+00:00",
+ "gerado_em": "2026-12-30T20:40:31+00:00",
  "resumo": [
   "Primário em 12 meses de −0,52% do PIB em 2026T3 (estrutural −0,36%; impulso de −0,30 p.p. em 4 trimestres)",
-  "2026: primário central de −0,50% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,4%",
-  "2027: primário central de −0,43% do PIB (LDO efetivo 0,09%; Focus −0,20%); dívida bruta de 87,2%"
+  "2026: primário central de −0,49% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,4%",
+  "2027: primário central de −0,42% do PIB (LDO efetivo 0,09%; Focus −0,20%); dívida bruta de 87,1%"
  ],
  "tabelas": [
   {
@@ -34,8 +34,8 @@
    "linhas": [
     [
      "2026",
-     -0.5,
-     -0.51,
+     -0.49,
+     -0.49,
      0.25,
      -0.2,
      -0.5,
@@ -45,12 +45,12 @@
     ],
     [
      "2027",
-     -0.43,
-     -0.55,
+     -0.42,
+     -0.53,
      0.5,
      0.09,
      -0.2,
-     87.2,
+     87.1,
      86.0,
      88.0541
     ]
@@ -74,80 +74,80 @@
    "linhas": [
     [
      "2026T4",
-     -0.51,
-     -0.5,
+     -0.49,
+     -0.49,
      -0.2,
-     -0.23,
+     -0.22,
      -0.27,
      -1.25,
      83.4
     ],
     [
      "2027T1",
-     -0.65,
      -0.63,
+     -0.62,
      -0.13,
-     -0.22,
+     -0.2,
      -0.41,
      -0.99,
      84.3
     ],
     [
      "2027T2",
-     -0.72,
-     -0.68,
+     -0.7,
+     -0.66,
      -0.05,
-     -0.19,
+     -0.18,
      -0.48,
      -0.79,
      85.3
     ],
     [
      "2027T3",
-     -0.62,
-     -0.55,
+     -0.6,
+     -0.54,
      0.02,
-     -0.16,
+     -0.15,
      -0.38,
      -0.63,
      86.2
     ],
     [
      "2027T4",
-     -0.55,
-     -0.43,
+     -0.53,
+     -0.42,
      0.09,
      -0.12,
      -0.31,
      -0.5,
-     87.2
+     87.1
     ],
     [
      "2028T1",
-     -0.48,
+     -0.46,
      -0.31,
      0.23,
-     -0.07,
+     -0.06,
      -0.24,
      -0.4,
-     87.8
+     87.7
     ],
     [
      "2028T2",
-     -0.43,
-     -0.2,
+     -0.41,
+     -0.19,
      0.37,
-     -0.01,
+     0.0,
      -0.19,
      -0.32,
-     88.4
+     88.3
     ],
     [
      "2028T3",
-     -0.4,
+     -0.38,
      -0.08,
      0.51,
-     0.07,
+     0.08,
      -0.15,
      -0.25,
      88.9
@@ -434,13 +434,13 @@
       null,
       null,
       -0.52,
-      -0.5,
-      -0.63,
-      -0.68,
-      -0.55,
-      -0.43,
+      -0.49,
+      -0.62,
+      -0.66,
+      -0.54,
+      -0.42,
       -0.31,
-      -0.2,
+      -0.19,
       -0.08
      ],
      "cor": "#c2571a",
@@ -477,14 +477,14 @@
       null,
       null,
       null,
-      -1.36,
-      -2.06,
-      -2.92,
-      -3.86,
-      -4.62,
-      -5.25,
-      -5.61,
-      -5.51
+      -1.34,
+      -2.05,
+      -2.91,
+      -3.85,
+      -4.61,
+      -5.24,
+      -5.6,
+      -5.5
      ],
      "superior": [
       null,
@@ -519,14 +519,14 @@
       null,
       null,
       null,
-      0.35,
-      0.8,
-      1.57,
-      2.77,
-      3.76,
-      4.62,
+      0.37,
+      0.82,
+      1.58,
+      2.78,
+      3.77,
+      4.63,
       5.21,
-      5.34
+      5.35
      ]
     },
     {
@@ -564,14 +564,14 @@
       null,
       null,
       -0.52,
-      -0.51,
-      -0.65,
-      -0.72,
-      -0.62,
-      -0.55,
-      -0.48,
-      -0.43,
-      -0.4
+      -0.49,
+      -0.63,
+      -0.7,
+      -0.6,
+      -0.53,
+      -0.46,
+      -0.41,
+      -0.38
      ],
      "estilo": "tracejado",
      "cor": "#9aa0a3"
@@ -757,9 +757,9 @@
       84.3,
       85.3,
       86.2,
-      87.2,
-      87.8,
-      88.4,
+      87.1,
+      87.7,
+      88.3,
       88.9
      ],
      "cor": "#c2571a"
@@ -802,11 +802,11 @@
       83.4,
       84.3,
       85.3,
-      86.3,
+      86.2,
       87.2,
-      87.9,
+      87.8,
       88.5,
-      89.2
+      89.1
      ],
      "estilo": "tracejado",
      "cor": "#9aa0a3"
@@ -1012,120 +1012,120 @@
   {
    "var": "PRIM_T",
    "trimestre": "2026Q4",
-   "valor": -0.5034,
-   "fonte": "satélite fiscal, dados até 10/2026",
+   "valor": -0.4864,
+   "fonte": "satélite fiscal, dados até 11/2026",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -1.3571,
-    0.3504
+    -1.3401,
+    0.3674
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2027Q1",
-   "valor": -0.6303,
-   "fonte": "satélite fiscal, dados até 10/2026",
+   "valor": -0.6159,
+   "fonte": "satélite fiscal, dados até 11/2026",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -2.0648,
-    0.8041
+    -2.0503,
+    0.8185
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2027Q2",
-   "valor": -0.6752,
-   "fonte": "satélite fiscal, dados até 10/2026",
+   "valor": -0.6629,
+   "fonte": "satélite fiscal, dados até 11/2026",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -2.9222,
-    1.5719
+    -2.9099,
+    1.5842
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2027Q3",
-   "valor": -0.5458,
-   "fonte": "satélite fiscal, dados até 10/2026",
+   "valor": -0.5354,
+   "fonte": "satélite fiscal, dados até 11/2026",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -3.8605,
-    2.7689
+    -3.85,
+    2.7793
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2027Q4",
-   "valor": -0.4302,
-   "fonte": "satélite fiscal, dados até 10/2026",
+   "valor": -0.4213,
+   "fonte": "satélite fiscal, dados até 11/2026",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -4.6233,
-    3.763
+    -4.6144,
+    3.7718
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2028Q1",
-   "valor": -0.315,
-   "fonte": "satélite fiscal, dados até 10/2026",
+   "valor": -0.3074,
+   "fonte": "satélite fiscal, dados até 11/2026",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -5.25,
-    4.62
+    -5.2424,
+    4.6276
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2028Q2",
-   "valor": -0.1993,
-   "fonte": "satélite fiscal, dados até 10/2026",
+   "valor": -0.1929,
+   "fonte": "satélite fiscal, dados até 11/2026",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -5.6064,
-    5.2078
+    -5.6,
+    5.2142
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2028Q3",
-   "valor": -0.0827,
-   "fonte": "satélite fiscal, dados até 10/2026",
+   "valor": -0.0772,
+   "fonte": "satélite fiscal, dados até 11/2026",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -5.5062,
-    5.3409
+    -5.5008,
+    5.3464
    ]
   }
  ],
  "informacao": {
   "nfsp_prim": {
-   "ultimo": "2026-10-01",
-   "n": 288,
-   "hash": "86d94129ed68"
+   "ultimo": "2026-11-01",
+   "n": 289,
+   "hash": "53e914803c4a"
   },
   "nfsp_prim_gc": {
-   "ultimo": "2026-10-01",
-   "n": 322,
-   "hash": "59a328262f08"
+   "ultimo": "2026-11-01",
+   "n": 323,
+   "hash": "d2af8a06575c"
   },
   "nfsp_nom": {
-   "ultimo": "2026-10-01",
-   "n": 288,
-   "hash": "873ebc235197"
+   "ultimo": "2026-11-01",
+   "n": 289,
+   "hash": "3299236ac2f6"
   },
   "dbgg": {
-   "ultimo": "2026-10-01",
-   "n": 239,
-   "hash": "f8e00f9d80ef"
+   "ultimo": "2026-11-01",
+   "n": 240,
+   "hash": "11108722c8fb"
   },
   "ibc": {
    "ultimo": "2026-10-01",
@@ -1167,24 +1167,24 @@
   "lambda": 0.15,
   "projecao": {
    "inercia": [
-    -0.509,
-    -0.652,
-    -0.722,
-    -0.624,
-    -0.546,
-    -0.484,
-    -0.435,
-    -0.395
+    -0.489,
+    -0.632,
+    -0.702,
+    -0.604,
+    -0.526,
+    -0.464,
+    -0.415,
+    -0.375
    ],
    "central": [
-    -0.503,
-    -0.63,
-    -0.675,
-    -0.546,
-    -0.43,
-    -0.315,
-    -0.199,
-    -0.083
+    -0.486,
+    -0.616,
+    -0.663,
+    -0.535,
+    -0.421,
+    -0.307,
+    -0.193,
+    -0.077
    ],
    "metas": [
     -0.2,
@@ -1197,14 +1197,14 @@
     0.51
    ],
    "estrutural": [
-    -0.234,
-    -0.218,
-    -0.194,
-    -0.162,
-    -0.124,
-    -0.071,
-    -0.005,
-    0.072
+    -0.217,
+    -0.204,
+    -0.182,
+    -0.152,
+    -0.115,
+    -0.064,
+    0.001,
+    0.078
    ],
    "ciclico": [
     -0.269,
@@ -1239,24 +1239,24 @@
   },
   "divida": {
    "inercia": [
-    83.36,
-    84.3,
-    85.28,
-    86.26,
-    87.23,
-    87.88,
-    88.53,
-    89.18
+    83.35,
+    84.29,
+    85.27,
+    86.24,
+    87.2,
+    87.85,
+    88.49,
+    89.13
    ],
    "central": [
     83.35,
-    84.3,
-    85.27,
-    86.22,
-    87.16,
-    87.77,
-    88.36,
-    88.92
+    84.29,
+    85.25,
+    86.21,
+    87.14,
+    87.75,
+    88.34,
+    88.9
    ],
    "metas": [
     83.28,

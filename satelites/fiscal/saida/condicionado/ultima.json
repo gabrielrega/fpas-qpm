@@ -1,20 +1,20 @@
 {
  "satelite": "fiscal",
  "nome": "Fiscal",
- "edicao": "10-2026",
+ "edicao": "11-2026",
  "modo": "condicionado",
  "casa": "2026-12-gabriel-rega-202612240350.resultado.json",
- "origem": "NFSP até 10/2026",
+ "origem": "NFSP até 11/2026",
  "chave": {
-  "mes": "10/2026",
+  "mes": "11/2026",
   "focus": "2026-12-24",
   "casa": "2026-12-gabriel-rega-202612240350.resultado.json"
  },
- "gerado_em": "2026-12-28T23:46:04+00:00",
+ "gerado_em": "2026-12-30T20:40:37+00:00",
  "resumo": [
   "Primário em 12 meses de −0,52% do PIB em 2026T3 (estrutural −0,36%; impulso de −0,30 p.p. em 4 trimestres)",
-  "2026: primário central de −0,37% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,3%",
-  "2027: primário central de −0,05% do PIB (LDO efetivo 0,09%; Focus −0,20%); dívida bruta de 87,0%",
+  "2026: primário central de −0,35% do PIB (LDO efetivo −0,20%; Focus −0,50%); dívida bruta de 83,3%",
+  "2027: primário central de −0,04% do PIB (LDO efetivo 0,09%; Focus −0,20%); dívida bruta de 87,0%",
   "Condicionado ao hiato, à Selic, ao IPCA e ao PIB da projeção da casa (2026-12-gabriel-rega-202612240350.resultado.json)."
  ],
  "tabelas": [
@@ -35,8 +35,8 @@
    "linhas": [
     [
      "2026",
-     -0.37,
-     -0.37,
+     -0.35,
+     -0.35,
      0.25,
      -0.2,
      -0.5,
@@ -46,8 +46,8 @@
     ],
     [
      "2027",
-     -0.05,
-     -0.17,
+     -0.04,
+     -0.15,
      0.5,
      0.09,
      -0.2,
@@ -75,48 +75,48 @@
    "linhas": [
     [
      "2026T4",
-     -0.37,
-     -0.37,
+     -0.35,
+     -0.35,
      -0.2,
-     -0.23,
+     -0.22,
      -0.13,
      0.07,
      83.3
     ],
     [
      "2027T1",
-     -0.43,
      -0.41,
+     -0.39,
      -0.13,
-     -0.22,
+     -0.2,
      -0.19,
      -0.16,
      84.5
     ],
     [
      "2027T2",
-     -0.41,
-     -0.36,
+     -0.39,
+     -0.35,
      -0.05,
-     -0.19,
+     -0.18,
      -0.17,
      0.07,
      85.6
     ],
     [
      "2027T3",
-     -0.21,
-     -0.13,
+     -0.19,
+     -0.12,
      0.02,
-     -0.16,
+     -0.15,
      0.03,
      0.3,
      86.3
     ],
     [
      "2027T4",
-     -0.17,
-     -0.05,
+     -0.15,
+     -0.04,
      0.09,
      -0.12,
      0.07,
@@ -125,33 +125,33 @@
     ],
     [
      "2028T1",
-     -0.08,
-     0.08,
+     -0.06,
+     0.09,
      0.23,
-     -0.07,
+     -0.06,
      0.16,
      0.63,
-     87.7
+     87.6
     ],
     [
      "2028T2",
-     -0.01,
-     0.22,
+     0.01,
+     0.23,
      0.37,
-     -0.01,
+     0.0,
      0.23,
      0.74,
      88.3
     ],
     [
      "2028T3",
-     0.04,
-     0.35,
+     0.06,
+     0.36,
      0.51,
-     0.07,
+     0.08,
      0.28,
      0.82,
-     89.1
+     89.0
     ]
    ],
    "nota": "Primário do setor público consolidado em 12 meses, % do PIB, + = superávit. Central: o estrutural fecha 15% por trimestre da distância até o resultado efetivo projetado na LDO. Dívida bruta do governo geral, % do PIB, fim do trimestre.",
@@ -435,14 +435,14 @@
       null,
       null,
       -0.52,
-      -0.37,
-      -0.41,
-      -0.36,
-      -0.13,
-      -0.05,
-      0.08,
-      0.22,
-      0.35
+      -0.35,
+      -0.39,
+      -0.35,
+      -0.12,
+      -0.04,
+      0.09,
+      0.23,
+      0.36
      ],
      "cor": "#c2571a",
      "inferior": [
@@ -478,13 +478,13 @@
       null,
       null,
       null,
-      -1.22,
-      -1.84,
-      -2.61,
-      -3.45,
+      -1.2,
+      -1.83,
+      -2.59,
+      -3.44,
       -4.24,
-      -4.85,
-      -5.19,
+      -4.84,
+      -5.18,
       -5.07
      ],
      "superior": [
@@ -520,12 +520,12 @@
       null,
       null,
       null,
-      0.49,
-      1.03,
-      1.89,
-      3.18,
-      4.14,
-      5.02,
+      0.51,
+      1.04,
+      1.9,
+      3.19,
+      4.15,
+      5.03,
       5.63,
       5.78
      ]
@@ -565,14 +565,14 @@
       null,
       null,
       -0.52,
-      -0.37,
-      -0.43,
+      -0.35,
       -0.41,
-      -0.21,
-      -0.17,
-      -0.08,
-      -0.01,
-      0.04
+      -0.39,
+      -0.19,
+      -0.15,
+      -0.06,
+      0.01,
+      0.06
      ],
      "estilo": "tracejado",
      "cor": "#9aa0a3"
@@ -759,9 +759,9 @@
       85.6,
       86.3,
       87.0,
-      87.7,
+      87.6,
       88.3,
-      89.1
+      89.0
      ],
      "cor": "#c2571a"
     },
@@ -803,9 +803,9 @@
       83.3,
       84.5,
       85.6,
-      86.4,
+      86.3,
       87.1,
-      87.8,
+      87.7,
       88.5,
       89.3
      ],
@@ -1013,120 +1013,120 @@
   {
    "var": "PRIM_T",
    "trimestre": "2026Q4",
-   "valor": -0.3654,
-   "fonte": "satélite fiscal, dados até 10/2026 (condicionado à casa)",
+   "valor": -0.3484,
+   "fonte": "satélite fiscal, dados até 11/2026 (condicionado à casa)",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -1.2192,
-    0.4883
+    -1.2022,
+    0.5053
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2027Q1",
-   "valor": -0.4051,
-   "fonte": "satélite fiscal, dados até 10/2026 (condicionado à casa)",
+   "valor": -0.3906,
+   "fonte": "satélite fiscal, dados até 11/2026 (condicionado à casa)",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -1.8395,
-    1.0293
+    -1.8251,
+    1.0438
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2027Q2",
-   "valor": -0.36,
-   "fonte": "satélite fiscal, dados até 10/2026 (condicionado à casa)",
+   "valor": -0.3477,
+   "fonte": "satélite fiscal, dados até 11/2026 (condicionado à casa)",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -2.607,
-    1.8871
+    -2.5948,
+    1.8994
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2027Q3",
-   "valor": -0.1331,
-   "fonte": "satélite fiscal, dados até 10/2026 (condicionado à casa)",
+   "valor": -0.1227,
+   "fonte": "satélite fiscal, dados até 11/2026 (condicionado à casa)",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -3.4478,
-    3.1816
+    -3.4374,
+    3.192
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2027Q4",
-   "valor": -0.0514,
-   "fonte": "satélite fiscal, dados até 10/2026 (condicionado à casa)",
+   "valor": -0.0426,
+   "fonte": "satélite fiscal, dados até 11/2026 (condicionado à casa)",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -4.2445,
-    4.1417
+    -4.2357,
+    4.1506
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2028Q1",
-   "valor": 0.0845,
-   "fonte": "satélite fiscal, dados até 10/2026 (condicionado à casa)",
+   "valor": 0.092,
+   "fonte": "satélite fiscal, dados até 11/2026 (condicionado à casa)",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -4.8505,
-    5.0195
+    -4.843,
+    5.027
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2028Q2",
-   "valor": 0.2208,
-   "fonte": "satélite fiscal, dados até 10/2026 (condicionado à casa)",
+   "valor": 0.2272,
+   "fonte": "satélite fiscal, dados até 11/2026 (condicionado à casa)",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -5.1863,
-    5.6279
+    -5.1799,
+    5.6343
    ]
   },
   {
    "var": "PRIM_T",
    "trimestre": "2028Q3",
-   "valor": 0.3526,
-   "fonte": "satélite fiscal, dados até 10/2026 (condicionado à casa)",
+   "valor": 0.358,
+   "fonte": "satélite fiscal, dados até 11/2026 (condicionado à casa)",
    "meses": "convergência parcial à LDO",
    "detalhe": "convergência parcial à LDO",
    "banda": [
-    -5.071,
-    5.7761
+    -5.0656,
+    5.7816
    ]
   }
  ],
  "informacao": {
   "nfsp_prim": {
-   "ultimo": "2026-10-01",
-   "n": 288,
-   "hash": "86d94129ed68"
+   "ultimo": "2026-11-01",
+   "n": 289,
+   "hash": "53e914803c4a"
   },
   "nfsp_prim_gc": {
-   "ultimo": "2026-10-01",
-   "n": 322,
-   "hash": "59a328262f08"
+   "ultimo": "2026-11-01",
+   "n": 323,
+   "hash": "d2af8a06575c"
   },
   "nfsp_nom": {
-   "ultimo": "2026-10-01",
-   "n": 288,
-   "hash": "873ebc235197"
+   "ultimo": "2026-11-01",
+   "n": 289,
+   "hash": "3299236ac2f6"
   },
   "dbgg": {
-   "ultimo": "2026-10-01",
-   "n": 239,
-   "hash": "f8e00f9d80ef"
+   "ultimo": "2026-11-01",
+   "n": 240,
+   "hash": "11108722c8fb"
   },
   "ibc": {
    "ultimo": "2026-10-01",
@@ -1168,24 +1168,24 @@
   "lambda": 0.15,
   "projecao": {
    "inercia": [
-    -0.371,
-    -0.427,
+    -0.351,
     -0.407,
-    -0.211,
-    -0.168,
-    -0.085,
-    -0.015,
-    0.04
+    -0.387,
+    -0.191,
+    -0.148,
+    -0.065,
+    0.005,
+    0.06
    ],
    "central": [
-    -0.365,
-    -0.405,
-    -0.36,
-    -0.133,
-    -0.051,
-    0.084,
-    0.221,
-    0.353
+    -0.348,
+    -0.391,
+    -0.348,
+    -0.123,
+    -0.043,
+    0.092,
+    0.227,
+    0.358
    ],
    "metas": [
     -0.2,
@@ -1198,14 +1198,14 @@
     0.51
    ],
    "estrutural": [
-    -0.234,
-    -0.218,
-    -0.194,
-    -0.162,
-    -0.124,
-    -0.071,
-    -0.005,
-    0.072
+    -0.217,
+    -0.204,
+    -0.182,
+    -0.152,
+    -0.115,
+    -0.064,
+    0.001,
+    0.078
    ],
    "ciclico": [
     -0.131,
@@ -1241,23 +1241,23 @@
   "divida": {
    "inercia": [
     83.33,
-    84.47,
-    85.59,
-    86.35,
-    87.08,
-    87.77,
-    88.51,
-    89.31
+    84.46,
+    85.58,
+    86.33,
+    87.05,
+    87.74,
+    88.48,
+    89.26
    ],
    "central": [
     83.33,
-    84.46,
-    85.57,
-    86.32,
-    87.01,
-    87.66,
-    88.34,
-    89.05
+    84.45,
+    85.56,
+    86.3,
+    87.0,
+    87.64,
+    88.32,
+    89.03
    ],
    "metas": [
     83.29,
