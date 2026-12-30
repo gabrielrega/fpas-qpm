@@ -1,13 +1,13 @@
 # Petróleo
 
-<span class='sub'>Edição 2026-12-22 · independente · Brent até 22/12/2026 · gerada em 2026-12-24 13:08 UTC</span>
+<span class='sub'>Edição 2026-12-29 · independente · Brent até 29/12/2026 · gerada em 2026-12-30 19:52 UTC</span>
 
 > Qual trajetória de Brent usar?
 
 ## Destaques
 
-- Brent de 93,05 US$/barril em 22/12/2026; média de 104,4 no 2026Q4
-- STEO de 03/12/2026: 77,0 US$/barril no 2027Q4 (faixa de 90% de 44,8 a 132,2)
+- Brent de 88,09 US$/barril em 29/12/2026; média de 104,1 no 2026Q4
+- STEO de 03/12/2026: 77,0 US$/barril no 2027Q4 (faixa de 90% de 44,9 a 132,2)
 
 ![Brent: histórico e premissa](grafico-1.png)
 
@@ -19,11 +19,11 @@
 
 | Trimestre | Baixo | Base (STEO) | Alto | Composição |
 |---|---|---|---|---|
-| 2026Q4 | 89,3 | 104,4 | 122,0 | 59 dias observados, 1 meses do STEO |
-| 2027Q1 | 70,2 | 92,0 | 120,6 | 0 dias observados, 3 meses do STEO |
+| 2026Q4 | 89,1 | 104,1 | 121,7 | 62 dias observados, 1 meses do STEO |
+| 2027Q1 | 70,2 | 92,0 | 120,5 | 0 dias observados, 3 meses do STEO |
 | 2027Q2 | 60,5 | 88,7 | 129,9 | 0 dias observados, 3 meses do STEO |
-| 2027Q3 | 52,0 | 83,0 | 132,6 | 0 dias observados, 3 meses do STEO |
-| 2027Q4 | 44,8 | 77,0 | 132,2 | 0 dias observados, 3 meses do STEO |
+| 2027Q3 | 52,0 | 83,0 | 132,5 | 0 dias observados, 3 meses do STEO |
+| 2027Q4 | 44,9 | 77,0 | 132,2 | 0 dias observados, 3 meses do STEO |
 
 *US$/barril, média do trimestre. STEO de 03/12/2026. Faixa de 90% com σ = 16,4% por trimestre.*
 
@@ -31,11 +31,11 @@
 
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
-| L_POIL | 2026Q4 | 104,36 | 89,28 a 121,98 | 59 dias observados e 1 meses do STEO |
-| L_POIL | 2027Q1 | 92,00 | 70,21 a 120,55 | 0 dias observados e 3 meses do STEO |
-| L_POIL | 2027Q2 | 88,67 | 60,50 a 129,95 | 0 dias observados e 3 meses do STEO |
-| L_POIL | 2027Q3 | 83,00 | 51,97 a 132,55 | 0 dias observados e 3 meses do STEO |
-| L_POIL | 2027Q4 | 77,00 | 44,85 a 132,21 | 0 dias observados e 3 meses do STEO |
+| L_POIL | 2026Q4 | 104,12 | 89,08 a 121,69 | 62 dias observados e 1 meses do STEO |
+| L_POIL | 2027Q1 | 92,00 | 70,22 a 120,54 | 0 dias observados e 3 meses do STEO |
+| L_POIL | 2027Q2 | 88,67 | 60,51 a 129,94 | 0 dias observados e 3 meses do STEO |
+| L_POIL | 2027Q3 | 83,00 | 51,98 a 132,54 | 0 dias observados e 3 meses do STEO |
+| L_POIL | 2027Q4 | 77,00 | 44,85 a 132,19 | 0 dias observados e 3 meses do STEO |
 
 ## Avaliação
 
@@ -68,6 +68,6 @@ petróleo do modelo leva a variação real do Brent em reais ao não-núcleo da 
 
 | Série | Último dado | Observações |
 |---|---|---|
-| brent_diario | 2026-12-22 | 9157 |
+| brent_diario | 2026-12-29 | 9160 |
 
 *FPAS · satélite petroleo · só dados públicos.*
