@@ -665,6 +665,32 @@ def serie_fred(codigo):
     return com_copia(f"fred_{codigo}", lambda: fred(codigo), f"FRED {codigo}{sufixo}")
 
 
+def preencher_cpi_eua(s):
+    """CPI dos EUA com o mês sem divulgação preenchido (ADR 0082).
+
+    Um mês que falta no meio da série recebe a média dos dois meses anteriores.
+    Só vale para falha isolada, com os dois meses anteriores divulgados: dois
+    meses seguidos sem dado, ou o fim da série, ficam em branco.
+
+    Parameters
+    ----------
+    s : pandas.Series
+        CPI mensal em nível (índice), datado no primeiro dia do mês. Não é
+        alterado.
+
+    Returns
+    -------
+    pandas.Series
+        A mesma série com os meses preenchidos.
+    """
+    s = s.dropna().sort_index()
+    if s.empty:
+        return s
+    c = s.asfreq("MS")
+    falta = c.isna() & c.shift(1).notna() & c.shift(2).notna() & c.shift(-1).notna()
+    return c.where(~falta, (c.shift(1) + c.shift(2)) / 2).dropna()
+
+
 URL_TESOURO_DIRETO = ("https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/"
                       "resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv")
 """Preços e taxas diários dos títulos do Tesouro Direto (Tesouro Transparente, dados abertos)."""

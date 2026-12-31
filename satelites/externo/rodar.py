@@ -127,6 +127,7 @@ def trajetorias():
     H = {}
     for k, c in HIST.items():
         H[k], fontes[c] = serie(c)
+    H["cpi"] = dados.preencher_cpi_eua(H["cpi"])
     S = {}
     for k, c in SEP.items():
         try:

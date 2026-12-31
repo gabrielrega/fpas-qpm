@@ -39,7 +39,7 @@ Geradas de `qpm.modelo.TUNAVEIS`:
 
 ## Séries coletadas
 
-Geradas de `qpm.dados.SGS` e `qpm.dados.FRED`. Frequência na fonte: mensal, salvo PIB do Brasil, PIB e potencial dos EUA (trimestrais) e Focus (diário). Na base, tudo é agregado por trimestre (média, ou produto das variações no caso dos preços), só com trimestres completos.
+Geradas de `qpm.dados.SGS` e `qpm.dados.FRED`. Frequência na fonte: mensal, salvo PIB do Brasil, PIB e potencial dos EUA (trimestrais) e Focus (diário). Na base, tudo é agregado por trimestre (média, ou produto das variações no caso dos preços), só com trimestres completos. No CPI dos EUA, um mês sem divulgação recebe a média dos dois anteriores ([ADR 0082](../adr/0082-cpi-dos-eua-sem-divulgacao.md)).
 
 <!-- gerado:series -->
 
