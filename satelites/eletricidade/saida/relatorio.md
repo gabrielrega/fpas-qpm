@@ -1,12 +1,12 @@
 # Eletricidade e hidrologia
 
-<span class='sub'>Edição 2026-12-29 · independente · EAR até 29/12/2026 · gerada em 2026-12-30 20:14 UTC</span>
+<span class='sub'>Edição 2026-12-30 · independente · EAR até 30/12/2026 · gerada em 2026-12-31 20:32 UTC</span>
 
 > Como estão os reservatórios e quanto a energia elétrica deve pesar no IPCA nos próximos meses?
 
 ## Destaques
 
-- Reservatórios do SIN em 61,3% em 29/12/2026: média de 38,4% no mesmo dia dos dez anos anteriores (percentil 100)
+- Reservatórios do SIN em 61,1% em 30/12/2026: média de 38,6% no mesmo dia dos dez anos anteriores (percentil 100)
 - Energia elétrica no IPCA: 2026-12 +0,2%; 2027-01 −0,0%; 2027-02 −0,8%
 
 ![Energia armazenada no SIN](grafico-1.png)
@@ -27,7 +27,7 @@
 
 | Data | EAR (%) | Média dos 10 anos (%) | Mínimo (%) | Máximo (%) | Percentil |
 |---|---|---|---|---|---|
-| 2026-12-29 | 61,3 | 38,4 | 22,9 | 60,9 | 100,0 |
+| 2026-12-30 | 61,1 | 38,6 | 23,3 | 60,8 | 100,0 |
 
 *Mesmo dia do ano nos dez anos anteriores.*
 
@@ -69,7 +69,7 @@ meses com a última bandeira parada. Avaliação fora da amostra desde 2016 cont
 
 | Série | Último dado | Observações |
 |---|---|---|
-| ear | 2026-12-29 | 9129 |
+| ear | 2026-12-30 | 9130 |
 | energia | 2026-11-01 | 179 |
 
 *FPAS · satélite eletricidade · só dados públicos.*
