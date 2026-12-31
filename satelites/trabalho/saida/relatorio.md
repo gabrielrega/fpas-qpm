@@ -1,15 +1,15 @@
 # Mercado de trabalho
 
-<span class='sub'>Edição 2026-11 · independente · PNAD até 11/2026; Caged até 09/2026 · gerada em 2026-12-29 21:00 UTC</span>
+<span class='sub'>Edição 2026-11 · independente · PNAD até 11/2026; Caged até 11/2026 · gerada em 2026-12-31 20:44 UTC</span>
 
 > Para onde vão desemprego, ocupação e massa salarial nos próximos 12 meses?
 
 ## Destaques
 
 - Desocupação dessazonalizada de 5,4% em 11/2026 (sem ajuste: 5,0%)
-- Em 11/2027: 5,7%, com 103,9 milhões de ocupados
-- Massa de rendimento real: 2,9% em 12 meses em 11/2027
-- Emprego formal (Caged) até 09/2026: 0,07% ao mês na média de 3 meses
+- Em 11/2027: 5,9%, com 103,6 milhões de ocupados
+- Massa de rendimento real: 2,7% em 12 meses em 11/2027
+- Emprego formal (Caged) até 11/2026: 0,03% ao mês na média de 3 meses
 
 ![Taxa de desocupação, dessazonalizada](grafico-1.png)
 
@@ -19,18 +19,18 @@
 
 | Mês | Desocupação (%) | Ocupados (milhões) | Rendimento real (R$) | Massa real, 12 meses (%) |
 |---|---|---|---|---|
-| 12/2026 | 5,45 | 103,19 | 3.732,55 | 2,69 |
-| 01/2027 | 5,47 | 103,23 | 3.739,49 | 2,13 |
-| 02/2027 | 5,48 | 103,28 | 3.746,17 | 2,11 |
-| 03/2027 | 5,50 | 103,35 | 3.752,79 | 1,74 |
-| 04/2027 | 5,52 | 103,41 | 3.759,38 | 2,16 |
-| 05/2027 | 5,54 | 103,48 | 3.765,98 | 3,03 |
-| 06/2027 | 5,55 | 103,54 | 3.772,59 | 3,26 |
-| 07/2027 | 5,57 | 103,61 | 3.779,21 | 2,93 |
-| 08/2027 | 5,59 | 103,67 | 3.785,84 | 2,85 |
-| 09/2027 | 5,61 | 103,74 | 3.792,48 | 2,92 |
-| 10/2027 | 5,63 | 103,80 | 3.799,14 | 2,94 |
-| 11/2027 | 5,66 | 103,86 | 3.805,80 | 2,87 |
+| 12/2026 | 5,46 | 103,17 | 3.732,55 | 2,68 |
+| 01/2027 | 5,50 | 103,20 | 3.739,49 | 2,11 |
+| 02/2027 | 5,53 | 103,24 | 3.746,17 | 2,07 |
+| 03/2027 | 5,57 | 103,28 | 3.752,79 | 1,68 |
+| 04/2027 | 5,61 | 103,33 | 3.759,38 | 2,08 |
+| 05/2027 | 5,65 | 103,37 | 3.765,98 | 2,92 |
+| 06/2027 | 5,68 | 103,42 | 3.772,59 | 3,14 |
+| 07/2027 | 5,72 | 103,46 | 3.779,21 | 2,78 |
+| 08/2027 | 5,76 | 103,51 | 3.785,84 | 2,69 |
+| 09/2027 | 5,80 | 103,56 | 3.792,48 | 2,74 |
+| 10/2027 | 5,84 | 103,60 | 3.799,14 | 2,75 |
+| 11/2027 | 5,88 | 103,65 | 3.805,80 | 2,65 |
 
 *Trimestre móvel terminado no mês. Dessazonalização própria (fatores mensais nas variações, sem 2020–21).*
 
@@ -40,9 +40,9 @@
 |---|---|
 | 2026T3 | 5,35 |
 | 2026T4 | 5,43 |
-| 2027T1 | 5,48 |
-| 2027T2 | 5,54 |
-| 2027T3 | 5,59 |
+| 2027T1 | 5,53 |
+| 2027T2 | 5,65 |
+| 2027T3 | 5,76 |
 
 *Média dos meses dessazonalizados; o trimestre civil é o trimestre móvel do último mês.*
 
@@ -59,9 +59,9 @@
 | Termo | Coeficiente |
 |---|---|
 | constante | 0,027 |
-| Δu(t−1) | 0,392 |
-| Δu(t−2) | 0,091 |
-| emprego formal | -0,268 |
+| Δu(t−1) | 0,390 |
+| Δu(t−2) | 0,090 |
+| emprego formal | -0,270 |
 
 *Desvio do resíduo: 0,100 p.p. por mês.*
 
@@ -110,6 +110,6 @@ trabalho e referência para o hiato.
 | ocupados | 2026-11-01 | 177 |
 | rendimento | 2026-11-01 | 177 |
 | massa | 2026-11-01 | 177 |
-| caged | 2026-09-01 | 177 |
+| caged | 2026-11-01 | 179 |
 
 *FPAS · satélite trabalho · só dados públicos.*
