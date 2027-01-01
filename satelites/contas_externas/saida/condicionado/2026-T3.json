@@ -3,21 +3,21 @@
  "nome": "Contas externas",
  "edicao": "2026-T3",
  "modo": "condicionado",
- "casa": "2027-01-2-gabriel-rega-202701010924.resultado.json",
+ "casa": "2027-01-3-gabriel-rega-202701011103.resultado.json",
  "origem": "balanço de pagamentos até 2026T3",
  "chave": {
   "tri": "2026Q3",
   "focus": "2026-12-24",
-  "casa": "2027-01-2-gabriel-rega-202701010924.resultado.json"
+  "casa": "2027-01-3-gabriel-rega-202701011103.resultado.json"
  },
- "gerado_em": "2027-01-01T09:26:01+00:00",
+ "gerado_em": "2027-01-01T11:05:17+00:00",
  "resumo": [
   "Transações correntes de −2,35% do PIB em 4 trimestres até 2026T3 (US$ −60,7 bi); investimento direto de 3,41% do PIB",
-  "2026: transações correntes de −2,38% do PIB (US$ −62,2 bi; Focus US$ −60,5 bi)",
-  "2027: transações correntes de −2,46% do PIB (US$ −63,7 bi; Focus US$ −58,0 bi)",
-  "2028: transações correntes de −2,41% do PIB (US$ −67,1 bi; Focus US$ −62,1 bi)",
+  "2026: transações correntes de −2,39% do PIB (US$ −62,1 bi; Focus US$ −60,5 bi)",
+  "2027: transações correntes de −2,45% do PIB (US$ −63,5 bi; Focus US$ −58,0 bi)",
+  "2028: transações correntes de −2,42% do PIB (US$ −66,8 bi; Focus US$ −62,1 bi)",
   "Câmbio 10% mais depreciado melhora as transações correntes de 2028 em 0,50 p.p. do PIB pelas elasticidades",
-  "Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2027-01-2-gabriel-rega-202701010924.resultado.json)."
+  "Condicionado ao câmbio, ao PIB e ao IPCA da projeção da casa (2027-01-3-gabriel-rega-202701011103.resultado.json)."
  ],
  "tabelas": [
   {
@@ -46,31 +46,31 @@
     ],
     [
      "2026",
-     2.918,
-     -2.378,
-     3.442,
-     -1.064,
-     -62.2,
+     2.93,
+     -2.388,
+     3.458,
+     -1.07,
+     -62.1,
      -60.5,
      88.0
     ],
     [
      "2027",
-     2.984,
-     -2.455,
-     3.547,
-     -1.092,
-     -63.7,
+     2.975,
+     -2.447,
+     3.535,
+     -1.088,
+     -63.5,
      -58.0,
      80.0
     ],
     [
      "2028",
-     2.946,
-     -2.411,
-     3.487,
-     -1.076,
-     -67.1,
+     2.953,
+     -2.418,
+     3.497,
+     -1.079,
+     -66.8,
      -62.1,
      80.0
     ]
@@ -94,13 +94,13 @@
     ],
     [
      "PIB 1 p.p. maior",
-     -1.34,
-     -1.36
+     -1.35,
+     -1.37
     ],
     [
      "commodities 10% mais caras",
-     1.2,
-     1.2
+     1.21,
+     1.21
     ]
    ],
    "nota": "Pelas elasticidades de exportações (IC-Br em dólares) e importações (atividade e câmbio), em relação à projeção com as mesmas premissas. As elasticidades pioraram a projeção fora da amostra: valem como ordem de grandeza.",
@@ -238,15 +238,15 @@
       null,
       null,
       -2.35,
-      -2.378,
-      -2.457,
-      -2.498,
-      -2.497,
-      -2.455,
-      -2.417,
-      -2.391,
-      -2.41,
-      -2.411
+      -2.388,
+      -2.462,
+      -2.5,
+      -2.496,
+      -2.447,
+      -2.416,
+      -2.395,
+      -2.416,
+      -2.418
      ],
      "cor": "#c2571a"
     },
@@ -273,15 +273,15 @@
       null,
       null,
       -2.35,
-      -2.093,
-      -1.901,
-      -1.818,
-      -1.847,
-      -1.938,
-      -2.121,
-      -2.34,
-      -2.619,
-      -2.833
+      -2.086,
+      -1.885,
+      -1.787,
+      -1.794,
+      -1.883,
+      -2.067,
+      -2.298,
+      -2.603,
+      -2.84
      ],
      "estilo": "tracejado",
      "cor": "#9aa0a3"
@@ -484,48 +484,48 @@
   ],
   "central": {
    "tc_pib": [
-    -2.378,
-    -2.457,
-    -2.498,
-    -2.497,
-    -2.455,
-    -2.417,
-    -2.391,
-    -2.41,
-    -2.411
+    -2.388,
+    -2.462,
+    -2.5,
+    -2.496,
+    -2.447,
+    -2.416,
+    -2.395,
+    -2.416,
+    -2.418
    ],
    "bc_pib": [
-    2.918,
-    2.975,
-    3.035,
+    2.93,
+    2.982,
     3.037,
-    2.984,
+    3.037,
+    2.975,
+    2.927,
     2.928,
-    2.923,
-    2.926,
-    2.946
+    2.934,
+    2.953
    ],
    "idp_pib": [
-    3.442,
-    3.537,
+    3.458,
+    3.546,
+    3.61,
     3.607,
-    3.607,
-    3.547,
-    3.488,
-    3.479,
-    3.494,
-    3.487
+    3.535,
+    3.486,
+    3.483,
+    3.503,
+    3.497
    ],
    "nfe_pib": [
-    -1.064,
-    -1.08,
-    -1.109,
-    -1.11,
-    -1.092,
-    -1.071,
-    -1.088,
+    -1.07,
     -1.084,
-    -1.076
+    -1.11,
+    -1.111,
+    -1.088,
+    -1.07,
+    -1.088,
+    -1.087,
+    -1.079
    ]
   },
   "avaliacao": {
