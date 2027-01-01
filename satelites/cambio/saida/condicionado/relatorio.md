@@ -1,14 +1,14 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-31 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · casa 2026-12-gabriel-rega-202612240350.resultado.json; PTAX até 31/12/2026 · gerada em 2027-01-01 00:36 UTC</span>
+<span class='sub'>Edição 2026-12-31 · condicionado (casa: 2027-01-gabriel-rega-202701010045.resultado.json) · casa 2027-01-gabriel-rega-202701010045.resultado.json; PTAX até 31/12/2026 · gerada em 2027-01-01 00:49 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
 ## Destaques
 
-- No 2028Q4, câmbio de 5,78 R$/US$ na casa e de 6,09 no BEER com as premissas dela (5,79 com os fundamentos parados)
-- O equilíbrio vai de 1,1 para 5,8 (100·log, + = depreciação); o que mais move: juro real (4,5)
-- Sensibilidade: com a produtividade projetada também, o câmbio implícito iria a 6,97
+- No 2028Q4, câmbio de 5,59 R$/US$ na casa e de 6,01 no BEER com as premissas dela (5,78 com os fundamentos parados)
+- O equilíbrio vai de 0,9 para 6,1 (100·log, + = depreciação); o que mais move: juro real (4,9)
+- Sensibilidade: com a produtividade projetada também, o câmbio implícito iria a 6,88
 - Conferência de coerência, sem sugestão de tune: projetar os fundamentos não melhorou o BEER fora da amostra
 
 ![Câmbio da casa e BEER com as premissas dela](grafico-1.png)
@@ -19,29 +19,29 @@
 
 | Trimestre | BEER | Juro real | Ativos externos | Termos de troca | Produtividade (fora do BEER) |
 |---|---|---|---|---|---|
-| 2027Q1 | 4,20 | 3,17 | -0,03 | -0,00 | 7,82 |
-| 2027Q2 | 6,13 | 5,04 | 0,03 | -0,00 | 9,46 |
-| 2027Q3 | 7,04 | 5,89 | 0,09 | -0,00 | 11,08 |
-| 2027Q4 | 7,19 | 5,98 | 0,15 | -0,00 | 12,91 |
-| 2028Q1 | 7,15 | 5,90 | 0,18 | -0,00 | 14,96 |
-| 2028Q2 | 6,89 | 5,62 | 0,21 | -0,00 | 17,18 |
-| 2028Q3 | 6,43 | 5,14 | 0,23 | -0,00 | 19,50 |
-| 2028Q4 | 5,82 | 4,50 | 0,25 | -0,00 | 21,90 |
+| 2027Q1 | 3,30 | 2,43 | -0,04 | -0,00 | 7,82 |
+| 2027Q2 | 4,72 | 3,80 | 0,02 | -0,00 | 9,55 |
+| 2027Q3 | 5,05 | 4,07 | 0,08 | -0,00 | 11,28 |
+| 2027Q4 | 5,07 | 4,03 | 0,13 | -0,00 | 13,11 |
+| 2028Q1 | 5,19 | 4,12 | 0,17 | -0,00 | 15,09 |
+| 2028Q2 | 5,42 | 4,31 | 0,21 | -0,00 | 17,17 |
+| 2028Q3 | 5,77 | 4,63 | 0,24 | -0,00 | 19,32 |
+| 2028Q4 | 6,10 | 4,93 | 0,27 | -0,00 | 21,51 |
 
-*100·log, + = depreciação. As colunas de fundamentos são a contribuição de cada um à variação do BEER desde 2026Q3 (1,06). Selic, inflação, PIB e EUA da casa; transações correntes da edição independente de contas externas; termos de troca parados. A produtividade projetada piorou o BEER fora da amostra e não entra na coluna BEER.*
+*100·log, + = depreciação. As colunas de fundamentos são a contribuição de cada um à variação do BEER desde 2026Q3 (0,90). Selic, inflação, PIB e EUA da casa; transações correntes da edição independente de contas externas; termos de troca parados. A produtividade projetada piorou o BEER fora da amostra e não entra na coluna BEER.*
 
 **Câmbio da casa e câmbio implícito no BEER**
 
 | Trimestre | Casa | BEER com premissas da casa | BEER parado | Com produtividade projetada |
 |---|---|---|---|---|
-| 2027Q1 | 5,698 | 5,728 | 5,713 | 5,766 |
-| 2027Q2 | 5,717 | 5,775 | 5,729 | 5,895 |
-| 2027Q3 | 5,724 | 5,831 | 5,733 | 6,055 |
-| 2027Q4 | 5,730 | 5,894 | 5,736 | 6,234 |
-| 2028Q1 | 5,738 | 5,956 | 5,742 | 6,418 |
-| 2028Q2 | 5,750 | 6,012 | 5,752 | 6,604 |
-| 2028Q3 | 5,765 | 6,058 | 5,767 | 6,788 |
-| 2028Q4 | 5,784 | 6,094 | 5,785 | 6,971 |
+| 2027Q1 | 5,635 | 5,724 | 5,712 | 5,761 |
+| 2027Q2 | 5,594 | 5,762 | 5,726 | 5,882 |
+| 2027Q3 | 5,554 | 5,803 | 5,728 | 6,027 |
+| 2027Q4 | 5,513 | 5,847 | 5,730 | 6,187 |
+| 2028Q1 | 5,533 | 5,888 | 5,735 | 6,352 |
+| 2028Q2 | 5,553 | 5,928 | 5,744 | 6,520 |
+| 2028Q3 | 5,573 | 5,967 | 5,758 | 6,695 |
+| 2028Q4 | 5,593 | 6,008 | 5,776 | 6,878 |
 
 *R$/US$, média do trimestre, a partir da PTAX de 31/12/2026. Só conferência: não gera sugestão de tune.*
 
@@ -91,7 +91,7 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 
 ## Fontes
 
-- **Base do QPM**: vintages/2026-12-31-2/base.csv
+- **Base do QPM**: vintages/2027-01-01-2/base.csv
 - **Contas externas**: edição independente do satélite
 
 *FPAS · satélite cambio · só dados públicos.*
