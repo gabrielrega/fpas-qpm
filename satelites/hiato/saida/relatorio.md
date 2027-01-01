@@ -1,14 +1,14 @@
 # Conjunto de estimativas do hiato
 
-<span class='sub'>Edição 2027-01-01-2 · independente · vintage 2027-01-01-2 · gerada em 2027-01-01 12:06 UTC</span>
+<span class='sub'>Edição 2027-01-01-3 · independente · vintage 2027-01-01-3 · gerada em 2027-01-01 12:08 UTC</span>
 
 > O hiato do filtro do QPM está coerente com outras medidas?
 
 ## Destaques
 
-- Hiato do 2026Q3: QPM +1,4%; faixa de −1,2% (Filtro HP) a +1,4% (QPM); mediana +0,3%
-- O QPM está dentro da faixa e +1,1 p.p. da mediana
-- Revisão RMS do hiato do QPM entre a hora e a amostra toda: 0,66 p.p.
+- Hiato do 2026Q3: QPM +1,5%; faixa de −1,2% (Filtro HP) a +1,5% (QPM); mediana +0,3%
+- O QPM está dentro da faixa e +1,3 p.p. da mediana
+- Revisão RMS do hiato do QPM entre a hora e a amostra toda: 0,48 p.p.
 
 ![Hiato do produto por medida](grafico-1.png)
 
@@ -18,7 +18,7 @@
 
 | Medida | 2025Q2 | 2025Q3 | 2025Q4 | 2026Q1 | 2026Q2 | 2026Q3 |
 |---|---|---|---|---|---|---|
-| QPM | 1,54 | 1,54 | 0,95 | 1,58 | 1,85 | 1,40 |
+| QPM | 1,66 | 1,63 | 1,07 | 1,74 | 1,98 | 1,51 |
 | QPM sem os fatores | 1,04 | 1,25 | 0,88 | 1,26 | 1,08 | 0,29 |
 | Filtro HP | 0,48 | 0,55 | -0,05 | 0,25 | -0,14 | -1,25 |
 | Utilização da capacidade | 1,05 | 0,73 | 0,20 | 0,56 | 0,95 | 0,95 |
@@ -26,7 +26,7 @@
 | Função de produção | 1,61 | 1,73 | 1,24 | 1,65 | 1,29 | 0,21 |
 | Mínimo | 0,48 | 0,19 | -0,09 | -0,33 | -0,49 | -1,25 |
 | Mediana | 1,04 | 0,99 | 0,54 | 0,91 | 1,01 | 0,25 |
-| Máximo | 1,61 | 1,73 | 1,24 | 1,65 | 1,85 | 1,40 |
+| Máximo | 1,66 | 1,73 | 1,24 | 1,74 | 1,98 | 1,51 |
 
 *%, com a base da vintage mais recente. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.*
 
@@ -34,7 +34,7 @@
 
 | Medida | Revisão RMS (p.p.) | Correlação na hora × final |
 |---|---|---|
-| QPM | 0,66 | 0,98 |
+| QPM | 0,48 | 0,99 |
 | QPM sem os fatores | 1,83 | 0,78 |
 | Filtro HP | 2,12 | 0,42 |
 | Utilização da capacidade | 0,99 | 0,86 |
@@ -51,7 +51,7 @@
 
 | Medida | RMSE | RMSE média | p (DM) | Origens |
 |---|---|---|---|---|
-| QPM | 1,95 | 1,84 | 0,62 | 45,00 |
+| QPM | 1,88 | 1,84 | 0,79 | 45,00 |
 | QPM sem os fatores | 2,22 | 1,84 | 0,11 | 45,00 |
 | Filtro HP | 2,00 | 1,84 | 0,41 | 45,00 |
 | Utilização da capacidade | 1,85 | 1,84 | 0,92 | 45,00 |
