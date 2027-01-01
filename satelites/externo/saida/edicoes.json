@@ -1,5 +1,13 @@
 [
  {
+  "edicao": "2027-01-01",
+  "arquivo": "2027-01-01.json",
+  "gerado_em": "2027-01-01T00:24:42+00:00",
+  "modo": "independente",
+  "status": "premissa",
+  "resumo": "Fed funds de 3,67% (2026Q3) para 3,40% no longo prazo"
+ },
+ {
   "edicao": "2026-12-31",
   "arquivo": "2026-12-31.json",
   "gerado_em": "2026-12-31T20:55:40+00:00",

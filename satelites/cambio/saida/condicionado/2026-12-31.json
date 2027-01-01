@@ -1,0 +1,382 @@
+{
+ "satelite": "cambio",
+ "nome": "Câmbio: global × doméstico",
+ "edicao": "2026-12-31",
+ "modo": "condicionado",
+ "casa": "2026-12-gabriel-rega-202612240350.resultado.json",
+ "origem": "casa 2026-12-gabriel-rega-202612240350.resultado.json; PTAX até 31/12/2026",
+ "chave": {
+  "casa": "2026-12-gabriel-rega-202612240350.resultado.json",
+  "vintage_tri": "2026Q3"
+ },
+ "gerado_em": "2027-01-01T00:24:37+00:00",
+ "resumo": [
+  "No 2028Q4, câmbio de 5,78 R$/US$ na casa e de 6,09 no BEER com as premissas dela (5,78 com os fundamentos parados)",
+  "O equilíbrio vai de 0,9 para 5,7 (100·log, + = depreciação); o que mais move: juro real (4,5)",
+  "Sensibilidade: com a produtividade projetada também, o câmbio implícito iria a 6,96",
+  "Conferência de coerência, sem sugestão de tune: projetar os fundamentos não melhorou o BEER fora da amostra"
+ ],
+ "tabelas": [
+  {
+   "chave": "beer_casa",
+   "titulo": "Câmbio real de equilíbrio com as premissas da casa",
+   "colunas": [
+    "Trimestre",
+    "BEER",
+    "Juro real",
+    "Ativos externos",
+    "Termos de troca",
+    "Produtividade (fora do BEER)"
+   ],
+   "linhas": [
+    [
+     "2027Q1",
+     4.035790694102545,
+     3.1686058019348193,
+     -0.03564278097596492,
+     -0.0,
+     7.823485590576021
+    ],
+    [
+     "2027Q2",
+     5.962027257881251,
+     5.031361331486066,
+     0.02783825325149518,
+     -0.0,
+     9.461453403658053
+    ],
+    [
+     "2027Q3",
+     6.874873713527173,
+     5.880884486458791,
+     0.09116155392469243,
+     -0.0,
+     11.084519922064782
+    ],
+    [
+     "2027Q4",
+     7.025614265975347,
+     5.974030527263277,
+     0.14875606556837864,
+     -0.0,
+     12.90983637689132
+    ],
+    [
+     "2028Q1",
+     6.986175708301286,
+     5.897651295070427,
+     0.1856967400871683,
+     -0.0,
+     14.964674012933296
+    ],
+    [
+     "2028Q2",
+     6.729898439209389,
+     5.610871383894963,
+     0.21619938217073545,
+     -0.0,
+     17.179436568264883
+    ],
+    [
+     "2028Q3",
+     6.272466383496759,
+     5.131256568606202,
+     0.23838214174686703,
+     -0.0,
+     19.506230402546993
+    ],
+    [
+     "2028Q4",
+     5.660321783444968,
+     4.500777921200061,
+     0.25671618910121624,
+     -0.0,
+     21.907379032598573
+    ]
+   ],
+   "nota": "100·log, + = depreciação. As colunas de fundamentos são a contribuição de cada um à variação do BEER desde 2026Q3 (0,90). Selic, inflação, PIB e EUA da casa; transações correntes da edição independente de contas externas; termos de troca parados. A produtividade projetada piorou o BEER fora da amostra e não entra na coluna BEER.",
+   "decimais": 2
+  },
+  {
+   "chave": "cambio_casa",
+   "titulo": "Câmbio da casa e câmbio implícito no BEER",
+   "colunas": [
+    "Trimestre",
+    "Casa",
+    "BEER com premissas da casa",
+    "BEER parado",
+    "Com produtividade projetada"
+   ],
+   "linhas": [
+    [
+     "2027Q1",
+     5.698,
+     5.726534636795762,
+     5.7119487925087515,
+     5.764463649396891
+    ],
+    [
+     "2027Q2",
+     5.717,
+     5.77251804400609,
+     5.725903688931296,
+     5.8922837566848285
+    ],
+    [
+     "2027Q3",
+     5.7241,
+     5.826475379189,
+     5.728139984995173,
+     6.050663030344044
+    ],
+    [
+     "2027Q4",
+     5.7298,
+     5.888274052381233,
+     5.729721554647135,
+     6.22816869392711
+    ],
+    [
+     "2028Q1",
+     5.738,
+     5.9493044235153825,
+     5.734789905902706,
+     6.412135102322089
+    ],
+    [
+     "2028Q2",
+     5.7498,
+     6.004241065777199,
+     5.7442725329029845,
+     6.597106737511587
+    ],
+    [
+     "2028Q3",
+     5.7653,
+     6.050162906699479,
+     5.758207489229484,
+     6.78105915584453
+    ],
+    [
+     "2028Q4",
+     5.7842,
+     6.085524708094403,
+     5.77610178589784,
+     6.963140494917674
+    ]
+   ],
+   "nota": "R$/US$, média do trimestre, a partir da PTAX de 31/12/2026. Só conferência: não gera sugestão de tune.",
+   "decimais": 3
+  }
+ ],
+ "graficos": [
+  {
+   "chave": "cambio_casa",
+   "titulo": "Câmbio da casa e BEER com as premissas dela",
+   "x": [
+    "2027Q1",
+    "2027Q2",
+    "2027Q3",
+    "2027Q4",
+    "2028Q1",
+    "2028Q2",
+    "2028Q3",
+    "2028Q4"
+   ],
+   "series": [
+    {
+     "nome": "casa",
+     "valores": [
+      5.698,
+      5.717,
+      5.7241,
+      5.7298,
+      5.738,
+      5.7498,
+      5.7653,
+      5.7842
+     ]
+    },
+    {
+     "nome": "BEER, premissas da casa",
+     "valores": [
+      5.7265,
+      5.7725,
+      5.8265,
+      5.8883,
+      5.9493,
+      6.0042,
+      6.0502,
+      6.0855
+     ],
+     "cor": "#c2571a"
+    },
+    {
+     "nome": "BEER, fundamentos parados",
+     "valores": [
+      5.7119,
+      5.7259,
+      5.7281,
+      5.7297,
+      5.7348,
+      5.7443,
+      5.7582,
+      5.7761
+     ],
+     "estilo": "tracejado",
+     "cor": "#9aa0a3"
+    }
+   ],
+   "unidade": "R$/US$, média do trimestre",
+   "nota": ""
+  }
+ ],
+ "avaliacao": {
+  "status": "nao_passa",
+  "aprovado": false,
+  "criterio": "projetar os fundamentos erra menos que mantê-los parados, fora da amostra",
+  "tabela": {
+   "titulo": "Avaliação fora da amostra",
+   "colunas": [
+    "Fundamentos do BEER",
+    "RMSE 4 tri",
+    "RMSE 8 tri"
+   ],
+   "linhas": [
+    [
+     "Parados (em uso)",
+     14.65,
+     20.64
+    ],
+    [
+     "Realizados (teto do ganho)",
+     13.88,
+     18.98
+    ],
+    [
+     "Juro real e ativos externos projetados",
+     14.63,
+     21.44
+    ],
+    [
+     "Também a produtividade projetada",
+     15.69,
+     25.61
+    ]
+   ],
+   "nota": "Origens 2012T4–2026T2. Avaliação em analises/teste_cambio_7a.py e no ADR 0059.",
+   "unidade": "% (log)"
+  }
+ },
+ "sugestoes": [],
+ "informacao": {},
+ "fontes": {
+  "Base do QPM": "vintages/2026-12-31-3/base.csv",
+  "Contas externas": "edição independente do satélite"
+ },
+ "avisos": [],
+ "dados": {
+  "trimestres": [
+   "2027Q1",
+   "2027Q2",
+   "2027Q3",
+   "2027Q4",
+   "2028Q1",
+   "2028Q2",
+   "2028Q3",
+   "2028Q4"
+  ],
+  "vintage": "2026-12-31-3",
+  "beer": [
+   4.0358,
+   5.962,
+   6.8749,
+   7.0256,
+   6.9862,
+   6.7299,
+   6.2725,
+   5.6603
+  ],
+  "tot": [
+   -0.0,
+   -0.0,
+   -0.0,
+   -0.0,
+   -0.0,
+   -0.0,
+   -0.0,
+   -0.0
+  ],
+  "prod": [
+   7.8235,
+   9.4615,
+   11.0845,
+   12.9098,
+   14.9647,
+   17.1794,
+   19.5062,
+   21.9074
+  ],
+  "nfa": [
+   -0.0356,
+   0.0278,
+   0.0912,
+   0.1488,
+   0.1857,
+   0.2162,
+   0.2384,
+   0.2567
+  ],
+  "rdif": [
+   3.1686,
+   5.0314,
+   5.8809,
+   5.974,
+   5.8977,
+   5.6109,
+   5.1313,
+   4.5008
+  ],
+  "s_beer": [
+   5.7265,
+   5.7725,
+   5.8265,
+   5.8883,
+   5.9493,
+   6.0042,
+   6.0502,
+   6.0855
+  ],
+  "s_prod": [
+   5.7645,
+   5.8923,
+   6.0507,
+   6.2282,
+   6.4121,
+   6.5971,
+   6.7811,
+   6.9631
+  ],
+  "s_parado": [
+   5.7119,
+   5.7259,
+   5.7281,
+   5.7297,
+   5.7348,
+   5.7443,
+   5.7582,
+   5.7761
+  ],
+  "s_casa": [
+   5.698,
+   5.717,
+   5.7241,
+   5.7298,
+   5.738,
+   5.7498,
+   5.7653,
+   5.7842
+  ]
+ },
+ "relatorio": "3ff3445446fe"
+}

@@ -1,42 +1,42 @@
 # Economia global além dos EUA
 
-<span class='sub'>Edição 2026-12-30 · independente · dados até 2026-12-30 · gerada em 2026-12-30 20:49 UTC</span>
+<span class='sub'>Edição 2026-12-30 · independente · dados até 2026-12-30 · gerada em 2027-01-01 00:02 UTC</span>
 
 > Como estão e para onde vão China e área do euro?
 
 ## Destaques
 
-- FMI: China +4,5% em 2026 e +4,0% em 2027; área do euro +1,1% e +1,2%; mundo +3,4% em 2027
+- FMI: China +4,0% em 2027 e +4,0% em 2028; área do euro +1,2% e +1,3%; mundo +3,3% em 2028
 - Área do euro: PIB +1,3% em 4 trimestres (2026Q3), HICP +3,6% em 12 meses (2026-11), depósito do BCE em 2,75%
 - China: PIB +4,5% em 4 trimestres (2026Q3), exportações +28,6% em 12 meses (2026-11)
 
 ![PIB real: FMI](grafico-1.png)
 
-*De 2026 em diante, projeção do WEO.*
+*De 2027 em diante, projeção do WEO.*
 
 ## Resultados
 
 **PIB real: FMI**
 
-| Economia | 2025 | 2026 | 2027 | 2028 |
+| Economia | 2026 | 2027 | 2028 | 2029 |
 |---|---|---|---|---|
-| China | 5,0 | 4,5 | 4,0 | 4,0 |
-| Área do euro | 1,2 | 1,1 | 1,2 | 1,3 |
-| Mundo | 3,5 | 3,1 | 3,4 | 3,3 |
-| EUA | 2,3 | 2,3 | 2,3 | 2,1 |
+| China | 4,5 | 4,0 | 4,0 | 3,7 |
+| Área do euro | 1,1 | 1,2 | 1,3 | 1,2 |
+| Mundo | 3,1 | 3,4 | 3,3 | 3,2 |
+| EUA | 2,3 | 2,3 | 2,1 | 1,9 |
 
-*PIB real (%); 2025 realizado ou estimado pelo FMI.*
+*PIB real (%); 2026 realizado ou estimado pelo FMI.*
 
 **Inflação média: FMI**
 
-| Economia | 2025 | 2026 | 2027 | 2028 |
+| Economia | 2026 | 2027 | 2028 | 2029 |
 |---|---|---|---|---|
-| China | 0,0 | 1,0 | 1,4 | 1,6 |
-| Área do euro | 2,1 | 3,1 | 2,8 | 2,2 |
-| Mundo | 4,1 | 4,7 | 4,1 | 3,5 |
-| EUA | 2,7 | 3,6 | 2,8 | 2,1 |
+| China | 1,0 | 1,4 | 1,6 | 1,9 |
+| Área do euro | 3,1 | 2,8 | 2,2 | 2,0 |
+| Mundo | 4,7 | 4,1 | 3,5 | 3,3 |
+| EUA | 3,6 | 2,8 | 2,1 | 1,9 |
 
-*Inflação média (%); 2025 realizado ou estimado pelo FMI.*
+*Inflação média (%); 2026 realizado ou estimado pelo FMI.*
 
 **China: dados recentes**
 

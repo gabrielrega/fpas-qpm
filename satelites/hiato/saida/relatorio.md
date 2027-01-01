@@ -1,6 +1,6 @@
 # Conjunto de estimativas do hiato
 
-<span class='sub'>Edição 2026-12-29-2 · independente · vintage 2026-12-29-2 · gerada em 2026-12-29 20:49 UTC</span>
+<span class='sub'>Edição 2026-12-31-3 · independente · vintage 2026-12-31-3 · gerada em 2027-01-01 00:02 UTC</span>
 
 > O hiato do filtro do QPM está coerente com outras medidas?
 
@@ -18,15 +18,15 @@
 
 | Medida | 2025Q2 | 2025Q3 | 2025Q4 | 2026Q1 | 2026Q2 | 2026Q3 |
 |---|---|---|---|---|---|---|
-| QPM | 1,45 | 1,65 | 1,21 | 1,61 | 1,38 | 0,48 |
-| QPM multivariado | 2,49 | 2,64 | 2,16 | 2,68 | 2,64 | 1,89 |
+| QPM | 1,44 | 1,65 | 1,20 | 1,61 | 1,38 | 0,48 |
+| QPM multivariado | 2,49 | 2,63 | 2,15 | 2,67 | 2,64 | 1,89 |
 | Filtro HP | 0,48 | 0,55 | -0,05 | 0,25 | -0,14 | -1,25 |
 | Utilização da capacidade | 1,05 | 0,73 | 0,20 | 0,56 | 0,95 | 0,95 |
 | Desemprego (Okun) | 0,51 | 0,19 | -0,09 | -0,33 | -0,49 | -0,81 |
 | Função de produção | 1,61 | 1,73 | 1,24 | 1,65 | 1,29 | 0,21 |
 | Mínimo | 0,48 | 0,19 | -0,09 | -0,33 | -0,49 | -1,25 |
-| Mediana | 1,25 | 1,19 | 0,70 | 1,09 | 1,12 | 0,35 |
-| Máximo | 2,49 | 2,64 | 2,16 | 2,68 | 2,64 | 1,89 |
+| Mediana | 1,25 | 1,19 | 0,70 | 1,08 | 1,12 | 0,35 |
+| Máximo | 2,49 | 2,63 | 2,15 | 2,67 | 2,64 | 1,89 |
 
 *%, com a base da vintage mais recente. Utilização da capacidade e desemprego na escala do hiato pela regressão no hiato HP.*
 
@@ -82,7 +82,7 @@ final.
 - **FBCF**: BCB SGS 22113
 - **PIB**: BCB SGS 22109
 - **Ocupados**: BCB SGS 24379
-- **Capital**: Ipeadata DIMAC12_CF_ELC_TOT12
+- **Capital**: Ipeadata DIMAC12_CF_ELC_TOT12, cópia local até 01/03/2026 (download falhou: falha ao baixar https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='DIMAC12_CF_ELC_TOT12'): <urlopen error timed out>)
 
 ## Conjunto de informação
 
