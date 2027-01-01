@@ -1,7 +1,7 @@
 {
  "satelite": "externo",
  "nome": "Premissas externas (EUA)",
- "edicao": "2026-12-31",
+ "edicao": "2027-01-01",
  "modo": "independente",
  "casa": null,
  "origem": "FOMC (SEP), atualizado em 2026-12-09",
@@ -15,7 +15,7 @@
    [
     "DLA_CPI_RW",
     "2026Q4",
-    3.876
+    3.851
    ],
    [
     "L_GDP_RW_GAP",
@@ -30,7 +30,7 @@
    [
     "DLA_CPI_RW",
     "2027Q1",
-    2.836
+    2.811
    ],
    [
     "L_GDP_RW_GAP",
@@ -45,7 +45,7 @@
    [
     "DLA_CPI_RW",
     "2027Q2",
-    2.836
+    2.811
    ],
    [
     "L_GDP_RW_GAP",
@@ -60,7 +60,7 @@
    [
     "DLA_CPI_RW",
     "2027Q3",
-    2.836
+    2.811
    ],
    [
     "L_GDP_RW_GAP",
@@ -75,7 +75,7 @@
    [
     "DLA_CPI_RW",
     "2027Q4",
-    2.836
+    2.811
    ],
    [
     "L_GDP_RW_GAP",
@@ -90,7 +90,7 @@
    [
     "DLA_CPI_RW",
     "2028Q1",
-    2.636
+    2.611
    ],
    [
     "L_GDP_RW_GAP",
@@ -105,7 +105,7 @@
    [
     "DLA_CPI_RW",
     "2028Q2",
-    2.636
+    2.611
    ],
    [
     "L_GDP_RW_GAP",
@@ -120,7 +120,7 @@
    [
     "DLA_CPI_RW",
     "2028Q3",
-    2.636
+    2.611
    ],
    [
     "L_GDP_RW_GAP",
@@ -135,7 +135,7 @@
    [
     "DLA_CPI_RW",
     "2028Q4",
-    2.636
+    2.611
    ],
    [
     "L_GDP_RW_GAP",
@@ -150,7 +150,7 @@
    [
     "DLA_CPI_RW",
     "2029Q1",
-    2.436
+    2.411
    ],
    [
     "L_GDP_RW_GAP",
@@ -165,7 +165,7 @@
    [
     "DLA_CPI_RW",
     "2029Q2",
-    2.436
+    2.411
    ],
    [
     "L_GDP_RW_GAP",
@@ -180,7 +180,7 @@
    [
     "DLA_CPI_RW",
     "2029Q3",
-    2.436
+    2.411
    ],
    [
     "L_GDP_RW_GAP",
@@ -195,7 +195,7 @@
    [
     "DLA_CPI_RW",
     "2029Q4",
-    2.436
+    2.411
    ],
    [
     "L_GDP_RW_GAP",
@@ -210,7 +210,7 @@
    [
     "DLA_CPI_RW",
     "2030Q1",
-    2.436
+    2.411
    ],
    [
     "L_GDP_RW_GAP",
@@ -219,11 +219,11 @@
    ]
   ]
  },
- "gerado_em": "2026-12-31T20:55:40+00:00",
+ "gerado_em": "2027-01-01T00:20:52+00:00",
  "resumo": [
   "Fed funds de 3,67% (2026Q3) para 3,40% no longo prazo",
   "Hiato dos EUA em 1,89% (2026Q3)",
-  "Diferença CPI − PCE usada: 0,44 p.p."
+  "Diferença CPI − PCE usada: 0,41 p.p."
  ],
  "tabelas": [
   {
@@ -239,85 +239,85 @@
     [
      "2026T4",
      4.1,
-     3.876,
+     3.851,
      2.016
     ],
     [
      "2027T1",
      4.225,
-     2.836,
+     2.811,
      2.101
     ],
     [
      "2027T2",
      4.35,
-     2.836,
+     2.811,
      2.19
     ],
     [
      "2027T3",
      4.475,
-     2.836,
+     2.811,
      2.282
     ],
     [
      "2027T4",
      4.6,
-     2.836,
+     2.811,
      2.38
     ],
     [
      "2028T1",
      4.475,
-     2.636,
+     2.611,
      2.405
     ],
     [
      "2028T2",
      4.35,
-     2.636,
+     2.611,
      2.432
     ],
     [
      "2028T3",
      4.225,
-     2.636,
+     2.611,
      2.462
     ],
     [
      "2028T4",
      4.1,
-     2.636,
+     2.611,
      2.497
     ],
     [
      "2029T1",
      3.975,
-     2.436,
+     2.411,
      2.564
     ],
     [
      "2029T2",
      3.85,
-     2.436,
+     2.411,
      2.638
     ],
     [
      "2029T3",
      3.725,
-     2.436,
+     2.411,
      2.71
     ],
     [
      "2029T4",
      3.6,
-     2.436,
+     2.411,
      2.775
     ],
     [
      "2030T1",
      3.55,
-     2.436,
+     2.411,
      2.815
     ]
    ],
@@ -412,20 +412,20 @@
     {
      "nome": "CPI",
      "valores": [
-      3.876,
-      2.836,
-      2.836,
-      2.836,
-      2.836,
-      2.636,
-      2.636,
-      2.636,
-      2.636,
-      2.436,
-      2.436,
-      2.436,
-      2.436,
-      2.436
+      3.851,
+      2.811,
+      2.811,
+      2.811,
+      2.811,
+      2.611,
+      2.611,
+      2.611,
+      2.611,
+      2.411,
+      2.411,
+      2.411,
+      2.411,
+      2.411
      ],
      "cor": "#c2571a"
     },
@@ -474,7 +474,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2026Q4",
-   "valor": 3.876,
+   "valor": 3.851,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -501,7 +501,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2027Q1",
-   "valor": 2.836,
+   "valor": 2.811,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -528,7 +528,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2027Q2",
-   "valor": 2.836,
+   "valor": 2.811,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -555,7 +555,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2027Q3",
-   "valor": 2.836,
+   "valor": 2.811,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -582,7 +582,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2027Q4",
-   "valor": 2.836,
+   "valor": 2.811,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -609,7 +609,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2028Q1",
-   "valor": 2.636,
+   "valor": 2.611,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -636,7 +636,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2028Q2",
-   "valor": 2.636,
+   "valor": 2.611,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -663,7 +663,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2028Q3",
-   "valor": 2.636,
+   "valor": 2.611,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -690,7 +690,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2028Q4",
-   "valor": 2.636,
+   "valor": 2.611,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -717,7 +717,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2029Q1",
-   "valor": 2.436,
+   "valor": 2.411,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -744,7 +744,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2029Q2",
-   "valor": 2.436,
+   "valor": 2.411,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -771,7 +771,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2029Q3",
-   "valor": 2.436,
+   "valor": 2.411,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -798,7 +798,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2029Q4",
-   "valor": 2.436,
+   "valor": 2.411,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -825,7 +825,7 @@
   {
    "var": "DLA_CPI_RW",
    "trimestre": "2030Q1",
-   "valor": 2.436,
+   "valor": 2.411,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "CPI",
    "detalhe": "CPI",
@@ -861,90 +861,90 @@
    {
     "trimestre": "2026Q4",
     "RS_RW": 4.1,
-    "DLA_CPI_RW": 3.876,
+    "DLA_CPI_RW": 3.851,
     "L_GDP_RW_GAP": 2.016
    },
    {
     "trimestre": "2027Q1",
     "RS_RW": 4.225,
-    "DLA_CPI_RW": 2.836,
+    "DLA_CPI_RW": 2.811,
     "L_GDP_RW_GAP": 2.101
    },
    {
     "trimestre": "2027Q2",
     "RS_RW": 4.35,
-    "DLA_CPI_RW": 2.836,
+    "DLA_CPI_RW": 2.811,
     "L_GDP_RW_GAP": 2.19
    },
    {
     "trimestre": "2027Q3",
     "RS_RW": 4.475,
-    "DLA_CPI_RW": 2.836,
+    "DLA_CPI_RW": 2.811,
     "L_GDP_RW_GAP": 2.282
    },
    {
     "trimestre": "2027Q4",
     "RS_RW": 4.6,
-    "DLA_CPI_RW": 2.836,
+    "DLA_CPI_RW": 2.811,
     "L_GDP_RW_GAP": 2.38
    },
    {
     "trimestre": "2028Q1",
     "RS_RW": 4.475,
-    "DLA_CPI_RW": 2.636,
+    "DLA_CPI_RW": 2.611,
     "L_GDP_RW_GAP": 2.405
    },
    {
     "trimestre": "2028Q2",
     "RS_RW": 4.35,
-    "DLA_CPI_RW": 2.636,
+    "DLA_CPI_RW": 2.611,
     "L_GDP_RW_GAP": 2.432
    },
    {
     "trimestre": "2028Q3",
     "RS_RW": 4.225,
-    "DLA_CPI_RW": 2.636,
+    "DLA_CPI_RW": 2.611,
     "L_GDP_RW_GAP": 2.462
    },
    {
     "trimestre": "2028Q4",
     "RS_RW": 4.1,
-    "DLA_CPI_RW": 2.636,
+    "DLA_CPI_RW": 2.611,
     "L_GDP_RW_GAP": 2.497
    },
    {
     "trimestre": "2029Q1",
     "RS_RW": 3.975,
-    "DLA_CPI_RW": 2.436,
+    "DLA_CPI_RW": 2.411,
     "L_GDP_RW_GAP": 2.564
    },
    {
     "trimestre": "2029Q2",
     "RS_RW": 3.85,
-    "DLA_CPI_RW": 2.436,
+    "DLA_CPI_RW": 2.411,
     "L_GDP_RW_GAP": 2.638
    },
    {
     "trimestre": "2029Q3",
     "RS_RW": 3.725,
-    "DLA_CPI_RW": 2.436,
+    "DLA_CPI_RW": 2.411,
     "L_GDP_RW_GAP": 2.71
    },
    {
     "trimestre": "2029Q4",
     "RS_RW": 3.6,
-    "DLA_CPI_RW": 2.436,
+    "DLA_CPI_RW": 2.411,
     "L_GDP_RW_GAP": 2.775
    },
    {
     "trimestre": "2030Q1",
     "RS_RW": 3.55,
-    "DLA_CPI_RW": 2.436,
+    "DLA_CPI_RW": 2.411,
     "L_GDP_RW_GAP": 2.815
    }
   ],
   "metodo": {
-   "cunha_cpi_pce": 0.44,
+   "cunha_cpi_pce": 0.41,
    "fed_sep": {
     "2026": 4.1,
     "2027": 4.6,
