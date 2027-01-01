@@ -35,7 +35,7 @@
    [
     "L_GDP_RW_GAP",
     "2027Q1",
-    2.101
+    1.861
    ],
    [
     "RS_RW",
@@ -50,7 +50,7 @@
    [
     "L_GDP_RW_GAP",
     "2027Q2",
-    2.19
+    1.706
    ],
    [
     "RS_RW",
@@ -65,7 +65,7 @@
    [
     "L_GDP_RW_GAP",
     "2027Q3",
-    2.282
+    1.551
    ],
    [
     "RS_RW",
@@ -80,7 +80,7 @@
    [
     "L_GDP_RW_GAP",
     "2027Q4",
-    2.38
+    1.396
    ],
    [
     "RS_RW",
@@ -95,7 +95,7 @@
    [
     "L_GDP_RW_GAP",
     "2028Q1",
-    2.405
+    1.241
    ],
    [
     "RS_RW",
@@ -110,7 +110,7 @@
    [
     "L_GDP_RW_GAP",
     "2028Q2",
-    2.432
+    1.085
    ],
    [
     "RS_RW",
@@ -125,7 +125,7 @@
    [
     "L_GDP_RW_GAP",
     "2028Q3",
-    2.462
+    0.93
    ],
    [
     "RS_RW",
@@ -140,7 +140,7 @@
    [
     "L_GDP_RW_GAP",
     "2028Q4",
-    2.497
+    0.775
    ],
    [
     "RS_RW",
@@ -155,7 +155,7 @@
    [
     "L_GDP_RW_GAP",
     "2029Q1",
-    2.564
+    0.62
    ],
    [
     "RS_RW",
@@ -170,7 +170,7 @@
    [
     "L_GDP_RW_GAP",
     "2029Q2",
-    2.638
+    0.465
    ],
    [
     "RS_RW",
@@ -185,7 +185,7 @@
    [
     "L_GDP_RW_GAP",
     "2029Q3",
-    2.71
+    0.31
    ],
    [
     "RS_RW",
@@ -200,7 +200,7 @@
    [
     "L_GDP_RW_GAP",
     "2029Q4",
-    2.775
+    0.155
    ],
    [
     "RS_RW",
@@ -215,14 +215,14 @@
    [
     "L_GDP_RW_GAP",
     "2030Q1",
-    2.815
+    0.0
    ]
   ]
  },
- "gerado_em": "2027-01-01T00:20:52+00:00",
+ "gerado_em": "2027-01-01T11:14:09+00:00",
  "resumo": [
   "Fed funds de 3,67% (2026Q3) para 3,40% no longo prazo",
-  "Hiato dos EUA em 1,89% (2026Q3)",
+  "Hiato dos EUA em 1,89% (2026Q3), fechando até 2030Q1",
   "Diferença CPI − PCE usada: 0,41 p.p."
  ],
  "tabelas": [
@@ -246,82 +246,82 @@
      "2027T1",
      4.225,
      2.811,
-     2.101
+     1.861
     ],
     [
      "2027T2",
      4.35,
      2.811,
-     2.19
+     1.706
     ],
     [
      "2027T3",
      4.475,
      2.811,
-     2.282
+     1.551
     ],
     [
      "2027T4",
      4.6,
      2.811,
-     2.38
+     1.396
     ],
     [
      "2028T1",
      4.475,
      2.611,
-     2.405
+     1.241
     ],
     [
      "2028T2",
      4.35,
      2.611,
-     2.432
+     1.085
     ],
     [
      "2028T3",
      4.225,
      2.611,
-     2.462
+     0.93
     ],
     [
      "2028T4",
      4.1,
      2.611,
-     2.497
+     0.775
     ],
     [
      "2029T1",
      3.975,
      2.411,
-     2.564
+     0.62
     ],
     [
      "2029T2",
      3.85,
      2.411,
-     2.638
+     0.465
     ],
     [
      "2029T3",
      3.725,
      2.411,
-     2.71
+     0.31
     ],
     [
      "2029T4",
      3.6,
      2.411,
-     2.775
+     0.155
     ],
     [
      "2030T1",
      3.55,
      2.411,
-     2.815
+     0.0
     ]
    ],
-   "nota": "Premissas a partir das medianas do FOMC e do potencial do CBO.",
+   "nota": "Premissas a partir das medianas do FOMC e do potencial do CBO. O hiato fecha em linha reta (ADR 0083).",
    "decimais": 2
   },
   {
@@ -433,19 +433,19 @@
      "nome": "hiato",
      "valores": [
       2.016,
-      2.101,
-      2.19,
-      2.282,
-      2.38,
-      2.405,
-      2.432,
-      2.462,
-      2.497,
-      2.564,
-      2.638,
-      2.71,
-      2.775,
-      2.815
+      1.861,
+      1.706,
+      1.551,
+      1.396,
+      1.241,
+      1.085,
+      0.93,
+      0.775,
+      0.62,
+      0.465,
+      0.31,
+      0.155,
+      0.0
      ],
      "estilo": "tracejado",
      "cor": "#2f6fa8"
@@ -510,7 +510,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2027Q1",
-   "valor": 2.101,
+   "valor": 1.861,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -537,7 +537,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2027Q2",
-   "valor": 2.19,
+   "valor": 1.706,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -564,7 +564,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2027Q3",
-   "valor": 2.282,
+   "valor": 1.551,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -591,7 +591,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2027Q4",
-   "valor": 2.38,
+   "valor": 1.396,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -618,7 +618,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2028Q1",
-   "valor": 2.405,
+   "valor": 1.241,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -645,7 +645,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2028Q2",
-   "valor": 2.432,
+   "valor": 1.085,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -672,7 +672,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2028Q3",
-   "valor": 2.462,
+   "valor": 0.93,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -699,7 +699,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2028Q4",
-   "valor": 2.497,
+   "valor": 0.775,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -726,7 +726,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2029Q1",
-   "valor": 2.564,
+   "valor": 0.62,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -753,7 +753,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2029Q2",
-   "valor": 2.638,
+   "valor": 0.465,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -780,7 +780,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2029Q3",
-   "valor": 2.71,
+   "valor": 0.31,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -807,7 +807,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2029Q4",
-   "valor": 2.775,
+   "valor": 0.155,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -834,7 +834,7 @@
   {
    "var": "L_GDP_RW_GAP",
    "trimestre": "2030Q1",
-   "valor": 2.815,
+   "valor": 0.0,
    "fonte": "premissas EUA (FOMC 2026-12-09, CBO)",
    "meses": "hiato",
    "detalhe": "hiato",
@@ -868,79 +868,79 @@
     "trimestre": "2027Q1",
     "RS_RW": 4.225,
     "DLA_CPI_RW": 2.811,
-    "L_GDP_RW_GAP": 2.101
+    "L_GDP_RW_GAP": 1.861
    },
    {
     "trimestre": "2027Q2",
     "RS_RW": 4.35,
     "DLA_CPI_RW": 2.811,
-    "L_GDP_RW_GAP": 2.19
+    "L_GDP_RW_GAP": 1.706
    },
    {
     "trimestre": "2027Q3",
     "RS_RW": 4.475,
     "DLA_CPI_RW": 2.811,
-    "L_GDP_RW_GAP": 2.282
+    "L_GDP_RW_GAP": 1.551
    },
    {
     "trimestre": "2027Q4",
     "RS_RW": 4.6,
     "DLA_CPI_RW": 2.811,
-    "L_GDP_RW_GAP": 2.38
+    "L_GDP_RW_GAP": 1.396
    },
    {
     "trimestre": "2028Q1",
     "RS_RW": 4.475,
     "DLA_CPI_RW": 2.611,
-    "L_GDP_RW_GAP": 2.405
+    "L_GDP_RW_GAP": 1.241
    },
    {
     "trimestre": "2028Q2",
     "RS_RW": 4.35,
     "DLA_CPI_RW": 2.611,
-    "L_GDP_RW_GAP": 2.432
+    "L_GDP_RW_GAP": 1.085
    },
    {
     "trimestre": "2028Q3",
     "RS_RW": 4.225,
     "DLA_CPI_RW": 2.611,
-    "L_GDP_RW_GAP": 2.462
+    "L_GDP_RW_GAP": 0.93
    },
    {
     "trimestre": "2028Q4",
     "RS_RW": 4.1,
     "DLA_CPI_RW": 2.611,
-    "L_GDP_RW_GAP": 2.497
+    "L_GDP_RW_GAP": 0.775
    },
    {
     "trimestre": "2029Q1",
     "RS_RW": 3.975,
     "DLA_CPI_RW": 2.411,
-    "L_GDP_RW_GAP": 2.564
+    "L_GDP_RW_GAP": 0.62
    },
    {
     "trimestre": "2029Q2",
     "RS_RW": 3.85,
     "DLA_CPI_RW": 2.411,
-    "L_GDP_RW_GAP": 2.638
+    "L_GDP_RW_GAP": 0.465
    },
    {
     "trimestre": "2029Q3",
     "RS_RW": 3.725,
     "DLA_CPI_RW": 2.411,
-    "L_GDP_RW_GAP": 2.71
+    "L_GDP_RW_GAP": 0.31
    },
    {
     "trimestre": "2029Q4",
     "RS_RW": 3.6,
     "DLA_CPI_RW": 2.411,
-    "L_GDP_RW_GAP": 2.775
+    "L_GDP_RW_GAP": 0.155
    },
    {
     "trimestre": "2030Q1",
     "RS_RW": 3.55,
     "DLA_CPI_RW": 2.411,
-    "L_GDP_RW_GAP": 2.815
+    "L_GDP_RW_GAP": 0.0
    }
   ],
   "metodo": {
@@ -966,6 +966,7 @@
     "2029": 2.3
    },
    "pib_lp": 2.2,
+   "hiato_fecha": "2030Q1",
    "ultimo_hiato": {
     "trimestre": "2026Q3",
     "valor": 1.89
@@ -976,5 +977,5 @@
    }
   }
  },
- "relatorio": "6a7fc090fda5"
+ "relatorio": "a7e946da9aa2"
 }
