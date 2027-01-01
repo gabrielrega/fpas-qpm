@@ -1,6 +1,6 @@
 # Commodities e IGPs
 
-<span class='sub'>Edição 2026-12 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · IGP-M até 12/2026 · gerada em 2026-12-29 21:26 UTC</span>
+<span class='sub'>Edição 2026-12 · condicionado (casa: 2027-01-gabriel-rega-202701010045.resultado.json) · IGP-M até 12/2026 · gerada em 2027-01-01 00:47 UTC</span>
 
 > Para onde vão as commodities e o IGP-M, que indexa aluguéis e contratos?
 
@@ -8,7 +8,7 @@
 
 - IGP-M de 0,43% em 12/2026, 6,73% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares
 - IGP-M de nan% em 2027 (Focus 4,77%)
-- Condicionado ao câmbio e ao IPCA da projeção da casa (2026-12-gabriel-rega-202612240350.resultado.json).
+- Condicionado ao câmbio e ao IPCA da projeção da casa (2027-01-gabriel-rega-202701010045.resultado.json).
 
 ![IGP-M e commodities em 12 meses](grafico-1.png)
 
@@ -32,19 +32,19 @@
 
 | Mês | IGP-M (%) | IPCA (%) | Câmbio (R$/US$) |
 |---|---|---|---|
-| 2027-01 | – | 0,46 | 5,69 |
-| 2027-02 | – | 0,46 | 5,70 |
-| 2027-03 | – | 0,46 | 5,70 |
-| 2027-04 | – | 0,41 | 5,71 |
-| 2027-05 | – | 0,41 | 5,72 |
-| 2027-06 | – | 0,41 | 5,72 |
-| 2027-07 | – | 0,41 | 5,72 |
-| 2027-08 | – | 0,41 | 5,72 |
-| 2027-09 | – | 0,41 | 5,73 |
-| 2027-10 | – | 0,41 | 5,73 |
-| 2027-11 | – | 0,41 | 5,73 |
-| 2027-12 | – | 0,41 | 5,73 |
-| 2028-01 | – | 0,40 | 5,74 |
+| 2027-01 | – | 0,43 | 5,65 |
+| 2027-02 | – | 0,43 | 5,64 |
+| 2027-03 | – | 0,43 | 5,62 |
+| 2027-04 | – | 0,38 | 5,61 |
+| 2027-05 | – | 0,38 | 5,59 |
+| 2027-06 | – | 0,38 | 5,58 |
+| 2027-07 | – | 0,36 | 5,57 |
+| 2027-08 | – | 0,36 | 5,55 |
+| 2027-09 | – | 0,36 | 5,54 |
+| 2027-10 | – | 0,35 | 5,53 |
+| 2027-11 | – | 0,35 | 5,51 |
+| 2027-12 | – | 0,35 | 5,52 |
+| 2028-01 | – | 0,33 | 5,53 |
 
 *IC-Br em dólares parado; câmbio e IPCA da casa.*
 
