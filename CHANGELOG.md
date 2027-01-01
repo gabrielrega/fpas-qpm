@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.38.0 — 2026-12-31
+
+- **CPI dos EUA de mês sem divulgação** (ADR 0082): o mês que falta recebe a média dos dois anteriores. Sem outubro de 2025, o 1º trimestre de 2026 era comparado com o 3º de 2025 e anualizado como um trimestre só (6,0% no lugar de 3,9%). O juro neutro estimado sobe 0,05 p.p., e a Selic projetada muda até 0,03 p.p. Vale também para o satélite EUA.
+- **Variação trimestral do CPI dos EUA** não atravessa mais um trimestre sem dado.
+
 ## 1.37.1 — 2026-12-29
 
 - **SGS em janelas não perde mais um pedaço em silêncio**: quando o BCB devolvia página de erro numa das janelas de 5 anos, `sgs_janelas` seguia sem ela. Agora pede de novo e, se não vier, falha, e a coleta usa a cópia local. Vale para a meta Selic (Copom) e a PTAX diária (câmbio).

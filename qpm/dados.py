@@ -16,6 +16,7 @@ from fpas.dados import CACHE, NAVEGADOR, OLINDA, _get, fred, sgs  # noqa: F401  
 from fpas.dados import SerieIncompleta, conferir
 from fpas.dados import ler_cache as _ler_cache
 from fpas.dados import olinda as _olinda
+from fpas.dados import preencher_cpi_eua
 from fpas.dados import serie_sgs, tabela_sidra
 from fpas.dados import salvar_cache as _salvar_cache
 
@@ -457,7 +458,8 @@ def montar(bruto, fim=None):
         - ``L_Z``: câmbio real bilateral (PTAX × CPI EUA / IPCA), 100·log, base
           2004T1 = 0; ``PTAX``: R$/US$, média do trimestre;
         - ``L_GDP_RW_GAP``: hiato dos EUA (PIB / potencial do CBO), %;
-          ``DLA_CPI_RW``: CPI dos EUA, 400·Δlog, % a.a.;
+          ``DLA_CPI_RW``: CPI dos EUA, 400·Δlog, % a.a. (mês sem divulgação
+          preenchido por `fpas.dados.preencher_cpi_eua`);
         - ``UNR``: desocupação, %; ``NUCI``: utilização da capacidade, %
           (coletadas, fora do filtro);
         - ``PRIM_T``: resultado primário do setor público consolidado em 12
@@ -499,8 +501,9 @@ def montar(bruto, fim=None):
     # Câmbio real bilateral R$/US$: PTAX * CPI EUA / IPCA
     p_br = (1 + bruto["ipca"] / 100).cumprod()
     ptax = bruto["ptax"]
-    if "us_cpi" in bruto:
-        z = (ptax * bruto["us_cpi"].reindex(ptax.index) / p_br.reindex(ptax.index)).dropna()
+    us_cpi = preencher_cpi_eua(bruto["us_cpi"]) if "us_cpi" in bruto else None  # mês sem divulgação (ADR 0082)
+    if us_cpi is not None:
+        z = (ptax * us_cpi.reindex(ptax.index) / p_br.reindex(ptax.index)).dropna()
         z = _tri(z)
         base["L_Z"] = 100 * np.log(z / z[INICIO])
     else:
@@ -513,8 +516,10 @@ def montar(bruto, fim=None):
         base["L_GDP_RW_GAP"] = 100 * np.log(up / pot.reindex(up.index))
     else:
         base["L_GDP_RW_GAP"] = np.nan
-    if "us_cpi" in bruto:
-        cq = _tri(bruto["us_cpi"])
+    if us_cpi is not None:
+        # trimestre incompleto fica em branco, e a variação não o atravessa
+        cq = _tri(us_cpi)
+        cq = cq.reindex(pd.period_range(cq.index[0], cq.index[-1], freq="Q"))
         base["DLA_CPI_RW"] = 400 * np.log(cq / cq.shift(1))
     else:
         base["DLA_CPI_RW"] = np.nan
