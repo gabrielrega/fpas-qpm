@@ -7,7 +7,7 @@ on:
   # Mudança no modelo ou na coleta gera vintage nova (o hash inclui o modelo)
   push:
     branches: [main]
-    paths: ["qpm/modelo.py", "qpm/motor.py", "qpm/leque.py", "qpm/decomposicao.py", "qpm/dados.py", "qpm/rodada.py", "blocos/**", ".github/workflows/rodada.yml"]
+    paths: ["qpm/modelo.py", "qpm/motor.py", "qpm/leque.py", "qpm/decomposicao.py", "qpm/dados.py", "qpm/fatores.py", "qpm/rodada.py", "blocos/**", ".github/workflows/rodada.yml"]
   # Depois de cada edição dos satélites que a rodada lê (blocos a jusante), em vez
   # de contar com o horário: o cron dos satélites atrasa e a ordem se perdia (ADR 0047)
   workflow_run:

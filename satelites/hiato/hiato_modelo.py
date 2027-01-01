@@ -5,8 +5,8 @@ recente do QPM:
 
 * **QPM**: o filtro do modelo com as observáveis de produção
   (`qpm.modelo.OBSERVAVEIS`);
-* **QPM multivariado**: o mesmo filtro com desemprego e utilização da
-  capacidade observados (`qpm.modelo.OBSERVAVEIS_MV`, ADR 0012);
+* **QPM sem os fatores**: o mesmo modelo sem observar desemprego, capacidade,
+  capital e força de trabalho (`qpm.modelo.OBSERVAVEIS_UNI`, ADR 0084);
 * **HP**: filtro de Hodrick-Prescott (λ = 1.600) no log do PIB;
 * **Utilização da capacidade**: desvio da NUCI (FGV) da média, na escala do
   hiato pela regressão no hiato HP;
@@ -31,7 +31,10 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-MEDIDAS = {"qpm": "QPM", "qpm_mv": "QPM multivariado", "hp": "Filtro HP", "nuci": "Utilização da capacidade",
+from qpm import fatores as F
+from qpm.fatores import DEPRECIACAO, FBCF_PIB, capital, estoque_ipea  # noqa: F401
+
+MEDIDAS = {"qpm": "QPM", "qpm_uni": "QPM sem os fatores", "hp": "Filtro HP", "nuci": "Utilização da capacidade",
            "desemprego": "Desemprego (Okun)", "funcao": "Função de produção"}
 """Medidas: chave → nome."""
 
@@ -40,18 +43,6 @@ LAMBDA = 1600
 
 ALFA = 0.4
 """Participação do capital na função de produção."""
-
-IPEA_CAPITAL = "DIMAC12_CF_ELC_TOT12"
-"""Ipeadata: estoque líquido de capital fixo, total, mensal, R$ constantes."""
-
-DEPRECIACAO = 0.05
-"""Depreciação do capital, ao ano."""
-
-CAPITAL_PIB = 2.7
-"""Capital inicial (1996T1), em PIBs anuais."""
-
-FBCF_PIB = 0.203
-"""Investimento como fração do PIB no ano-base dos índices (1995)."""
 
 INICIO_OOS = "2010Q4"
 """Primeira origem da avaliação."""
@@ -80,82 +71,18 @@ def ler_base(arq):
     return b
 
 
-def capital(fbcf, pib):
-    """Estoque de capital por inventário perpétuo.
-
-    Parameters
-    ----------
-    fbcf, pib : pandas.Series
-        Índices trimestrais dessazonalizados (média de 1995 = 100), desde
-        1996T1.
-
-    Returns
-    -------
-    pandas.Series
-        Capital no fim do trimestre, em PIBs anuais de 1995.
-    """
-    dq = 1 - (1 - DEPRECIACAO) ** 0.25
-    k, out = CAPITAL_PIB * float(pib.iloc[0]) / 100, []
-    for i in fbcf:
-        k = (1 - dq) * k + FBCF_PIB * float(i) / 400
-        out.append(k)
-    return pd.Series(out, index=fbcf.index)
-
-
-def estoque_ipea(mensal, inventario):
-    """Estoque de capital do Ipea por trimestre, prolongado pelo inventário.
-
-    Parameters
-    ----------
-    mensal : pandas.Series
-        Estoque líquido de capital fixo, total, R$ constantes, mensal.
-    inventario : pandas.Series
-        Saída de `capital`: dá o crescimento dos trimestres que o Ipea ainda
-        não publicou.
-
-    Returns
-    -------
-    pandas.Series
-        Trimestral, na unidade de `mensal`.
-    """
-    g = mensal.groupby(pd.DatetimeIndex(mensal.index).to_period("Q")).agg(["last", "count"])
-    k = g["last"][g["count"] == 3]
-    u = k.index[-1]
-    dep = inventario.index[inventario.index > u]
-    return pd.concat([k, k[u] * inventario[dep] / inventario[u]])
-
-
 def fatores():
-    """Capital e pessoas ocupadas, com cópia local.
+    """Capital e pessoas ocupadas, com cópia local (`qpm.fatores`).
 
     Returns
     -------
     dados : pandas.DataFrame
-        Trimestral: ``K`` (estoque do Ipea, `estoque_ipea`; sem ele, saída
-        de `capital`) e ``OCUP`` (ocupados da PNAD
-        Contínua, mil pessoas, dessazonalizados, desde 2012).
+        Trimestral: ``K`` e ``OCUP`` (`qpm.fatores.trimestrais`).
     fontes : dict
         Fonte efetiva de cada série.
     """
-    from statsmodels.tsa.seasonal import STL
-
-    from fpas import dados as D
-
-    q = lambda s: s.set_axis(pd.DatetimeIndex(s.index).to_period("Q"))  # noqa: E731
-    # cópias próprias: as dos outros blocos começam depois de 1996
-    i, f1 = D.com_copia("capital_fbcf", lambda: D.sgs(22113, "01/01/1996"), "BCB SGS 22113")
-    y, f2 = D.com_copia("capital_pib", lambda: D.sgs(22109, "01/01/1996"), "BCB SGS 22109")
-    o, f3 = D.serie_sgs(24379, "01/01/2012")
-    g = o.groupby(pd.DatetimeIndex(o.index).to_period("Q")).agg(["last", "count"])
-    lo = np.log(g["last"][g["count"] == 3].astype(float))      # o trimestre móvel que fecha no trimestre
-    lo = lo - STL(lo.to_numpy(), period=4, robust=True).fit().seasonal
-    k = capital(q(i), q(y))
-    try:
-        ip, f4 = D.serie_ipeadata(IPEA_CAPITAL)
-        k = estoque_ipea(ip, k)
-    except Exception as e:  # noqa: BLE001
-        f4 = f"inventário perpétuo da FBCF (Ipeadata indisponível: {e})"
-    return pd.DataFrame({"K": k, "OCUP": np.exp(lo)}), {"FBCF": f1, "PIB": f2, "Ocupados": f3, "Capital": f4}
+    b, f = F.baixar()
+    return F.trimestrais(b), f
 
 
 def funcao_producao(d, alfa=ALFA):
@@ -240,7 +167,7 @@ def medidas(b, sol=None, ate=None):
     d = b.loc[:ate]
     ig = sol.modelo.idx("L_GDP_GAP")
     out = pd.DataFrame(index=d.index)
-    for k, obs in (("qpm", M.OBSERVAVEIS), ("qpm_mv", M.OBSERVAVEIS_MV)):
+    for k, obs in (("qpm", M.OBSERVAVEIS), ("qpm_uni", M.OBSERVAVEIS_UNI)):
         out[k] = motor.kalman(sol, d.reindex(columns=obs).to_numpy(float), obs)[:, ig]
     y = d["L_GDP"].dropna()
     out["hp"] = pd.Series(y.values - hp(y.values), index=y.index)

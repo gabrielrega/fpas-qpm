@@ -5,9 +5,7 @@ as observáveis do filtro univariado são estimados, por máxima verossimilhanç
 a posteriori (MAP): verossimilhança gaussiana pela decomposição dos erros de
 previsão do filtro de Kalman, mais uma priori log-normal em torno da
 calibração (desvio de `PRIORI_DP` no log), que evita soluções degeneradas
-(o potencial absorvendo todo o ciclo, ou o contrário). Os choques de
-desemprego e de utilização da capacidade não movem as observáveis e ficam
-calibrados.
+(o potencial absorvendo todo o ciclo, ou o contrário).
 
 Também mede a calibração das faixas: para cada origem desde 2012, projeta o
 modelo a partir do estado filtrado e conta quantos realizados caem dentro das
@@ -36,13 +34,13 @@ CALIBRACAO = {
     "SHK_L_Z_BAR": 2.00, "SHK_L_Z": 4.00, "SHK_UNR_GAP": 0.34, "SHK_UNR_BAR": 0.40, "SHK_NUCI": 0.97,
     "SHK_NUCI_BAR": 0.30, "SHK_L_GDP_RW_GAP": 0.50, "SHK_DLA_CPI_RW": 1.50, "SHK_RS_RW": 0.30, "SHK_RR_RW_BAR": 0.15,
     "SHK_PRIM": 0.40, "SHK_DIV": 1.50, "SHK_E12": 0.50, "SHK_SPR_GAP": 0.80, "SHK_SPR_BAR": 0.30,
-    "SHK_DLA_POIL": 63.0,
+    "SHK_DLA_POIL": 63.0, "SHK_DLA_CAP": 0.20, "SHK_DLA_FT_BAR": 0.20, "SHK_L_FT_GAP": 0.40,
 }
-"""Calibração até a 1.8.0 (e, para os choques do bloco fiscal e do Focus 12 meses, a da 1.10.0; para os do spread de crédito, a da 1.11.0): centro da priori, fixo para a reestimação não andar sozinha."""
+"""Calibração até a 1.8.0 (e, para os choques do bloco fiscal e do Focus 12 meses, a da 1.10.0; para os do spread de crédito, a da 1.11.0; para os do capital e da força de trabalho, a da 1.40.0): centro da priori, fixo para a reestimação não andar sozinha."""
 DESCARTE = 8
 """Trimestres iniciais fora da verossimilhança (o filtro parte de uma priori difusa)."""
-FIXOS = ["SHK_UNR_GAP", "SHK_UNR_BAR", "SHK_NUCI", "SHK_NUCI_BAR", "SHK_D4L_CPI_META", "SHK_DLA_POIL"]
-"""Choques que ficam calibrados: os que não movem as observáveis do filtro univariado, a mudança da meta do CMN (observada sem erro, rara e anunciada) e o do petróleo (estimado à parte pelo AR(1) do Brent, ADR 0056)."""
+FIXOS = ["SHK_D4L_CPI_META", "SHK_DLA_POIL"]
+"""Choques que ficam calibrados: a mudança da meta do CMN (observada sem erro, rara e anunciada) e o do petróleo (estimado à parte pelo AR(1) do Brent, ADR 0056)."""
 
 
 def verossimilhanca(sol, Y, observaveis, desvios, var_med=1e-4, var_inicial=1e4, descarte=DESCARTE):

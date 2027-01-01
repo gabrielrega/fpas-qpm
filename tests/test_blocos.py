@@ -49,12 +49,13 @@ def test_trabalho_parte_do_dado_e_segue_okun():
     # hiato zero: desemprego parado
     p0 = trabalho.projetar(ins, proj, [0.0] * len(proj))
     assert np.allclose(p0["trimestral"]["unr"], unr[-1])
-    # hiato negativo: desemprego sobe, em direção a NAIRU + tau2·|h|/(1 − tau1)
+    # hiato negativo: desemprego sobe, em direção a NAIRU + tau2·|h|/(1 − tau1), já percorrido 1 − tau1^n
     p1 = trabalho.projetar(ins, proj, [-1.0] * len(proj))
     u = np.array(p1["trimestral"]["unr"])
     assert np.all(np.diff(u) > 0)
-    lim = unr[-1] + M.PARAMETROS["tau2"] / (1 - M.PARAMETROS["tau1"])
-    assert u[-1] == pytest.approx(lim, abs=0.05)
+    t1 = M.PARAMETROS["tau1"]
+    lim = unr[-1] + M.PARAMETROS["tau2"] * (1 - t1 ** len(proj)) / (1 - t1)
+    assert u[-1] == pytest.approx(lim, abs=1e-3)
     assert p1["anual"][0]["ano"] == 2026 and len(p1["anual"]) == 4
 
 
@@ -75,7 +76,7 @@ def test_trabalho_usa_satelite_no_comeco():
     assert u[:2] == [pytest.approx(6.2), pytest.approx(6.5)]
     # depois do satélite, Okun a partir do hiato do desemprego implícito (6,5 − NAIRU 6,0): volta devagar
     assert 6.0 < u[3] < u[2] < 6.5
-    assert u[2] == pytest.approx(6.0 + 0.68 * 0.5, abs=1e-3)
+    assert u[2] == pytest.approx(6.0 + M.PARAMETROS["tau1"] * 0.5, abs=1e-3)
     # sem satélite, igual ao bloco anterior
     assert trabalho.insumos(tri, unr, [0.0] * len(tri))["satelite"] == {}
 

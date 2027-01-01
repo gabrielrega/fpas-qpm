@@ -1,9 +1,10 @@
 """Desemprego pela lei de Okun, a partir do hiato projetado pelo QPM.
 
-O QPM tem a lei de Okun nas equações, mas o desemprego está fora do filtro
-([ADR 0012](../../adr/0012-filtro-univariado.md)) e a projeção dele não parte
-do dado. Este bloco a jusante usa a mesma equação e os mesmos parâmetros
-(``tau1``, ``tau2``):
+O QPM observa o desemprego no filtro desde a 1.40.0
+([ADR 0084](../../adr/0084-potencial-pela-funcao-de-producao.md)). Este bloco a
+jusante usa a mesma lei de Okun (``tau1``, ``tau2``), mas parte do último dado e
+do satélite de trabalho, e a NAIRU daqui é a implícita nessa recursão, não o
+desemprego neutro do filtro (``UNR_BAR``):
 
 ``hiato_u(t) = tau1·hiato_u(t−1) + tau2·hiato(t)`` e ``u(t) = NAIRU − hiato_u(t)``.
 

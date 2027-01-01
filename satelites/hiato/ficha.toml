@@ -9,8 +9,8 @@ modos = ["independente"]
 criterio = "passa se, na hora, o hiato do QPM prevê a variação do núcleo da inflação em 4 trimestres melhor que a média histórica, fora da amostra"
 metodo = """
 Seis medidas do hiato do produto (%), com a base da vintage mais recente do QPM: o filtro do QPM
-(observáveis de produção); o mesmo filtro com desemprego e utilização da capacidade observados
-(multivariado, ADR 0012); o filtro HP (λ = 1.600) no log do PIB; a utilização da capacidade (NUCI
+(função de produção, ADR 0084); o mesmo modelo sem observar desemprego, capacidade, capital e
+força de trabalho; o filtro HP (λ = 1.600) no log do PIB; a utilização da capacidade (NUCI
 da FGV) menos a média; e a desocupação menos a tendência HP (Okun). As duas últimas vão para a
 escala do hiato pela regressão no hiato HP. A sexta é a função de produção (ADR 0069): estoque
 líquido de capital do Ipea, prolongado pelo inventário perpétuo da FBCF em volume (participação de 0,4), utilização da

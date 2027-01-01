@@ -53,6 +53,7 @@ LIVRES = {
     "e1": "beta",
     "c_cred": "beta", "rho_e12": "beta",
     "rho_prem": "beta", "rho_spr": "beta", "c_spr": "gama", "rho_g": "beta",
+    "tau1": "beta", "tau2": "gama", "kappa": "gama", "rho_k": "beta", "c_k": "gama", "rho_ftg": "beta",
 }
 """Parâmetros estimados e a família da priori de cada um."""
 
@@ -65,9 +66,33 @@ CENTROS = {
     "b1": 0.70, "b2": 0.15, "b3": 0.05, "b5": 0.10, "b6": 0.10, "a1": 0.75, "a2": 0.10, "a3": 0.75, "a4": 0.25,
     "rho_n": 0.60, "g1": 0.80, "g2": 1.50, "g3": 0.50, "e1": 0.40, "c_cred": 0.02, "rho_e12": 0.50,
     "rho_prem": 0.95, "rho_spr": 0.85, "c_spr": 0.30, "rho_g": 0.90,
+    "tau1": 0.68, "tau2": 0.17, "kappa": 0.78, "rho_k": 0.95, "c_k": 0.05, "rho_ftg": 0.60,
     "prem_ss": 5.75, "g_ss": 2.00, "f_div": 0.03, "aj_div": 0.0,
 }
-"""Centro das prioris: a calibração anterior à estimação da 1.18.0 (coluna "Antes" do ADR 0046)."""
+"""Centro das prioris: a calibração anterior à estimação da 1.18.0 (coluna "Antes" do ADR 0046) e, na função de produção, a calibração de partida do ADR 0084."""
+
+PANDEMIA = pd.period_range("2020Q1", "2021Q2", freq="Q")
+"""Trimestres sem produto nem fatores na estimação (ADR 0084)."""
+MASCARA = ["L_GDP", "L_GDP_RW_GAP", *M.FATORES]
+"""Observáveis em branco na pandemia."""
+
+
+def sem_pandemia(base):
+    """Base sem o produto e os fatores de 2020T1 a 2021T2.
+
+    Parameters
+    ----------
+    base : pandas.DataFrame
+        Base trimestral do QPM (unidades do modelo). Não é alterada.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Com `MASCARA` em branco em `PANDEMIA`.
+    """
+    b = base.copy()
+    b.loc[b.index.isin(PANDEMIA), [c for c in MASCARA if c in b]] = np.nan
+    return b
 
 DERIVADOS = {"prim_ss": "div_ss/100*(rrrw_ss + dz_ss + prem_ss - g_ss)"}
 """Parâmetros calculados a partir de outros: mudam junto quando um dos componentes é estimado."""
@@ -335,7 +360,7 @@ def main(argv=None):
     Parameters
     ----------
     argv : list of str, optional
-        ``--ate`` (fim da amostra, padrão 2022Q4), ``--saida`` (JSON) e
+        ``--ate`` (fim da amostra, padrão 2022Q4; ``tudo`` para a base inteira), ``--com-pandemia``, ``--saida`` (JSON) e
         ``--fixar`` (parâmetros de `LIVRES` mantidos na calibração).
     """
     ap = argparse.ArgumentParser()
@@ -343,9 +368,11 @@ def main(argv=None):
     ap.add_argument("--saida")
     ap.add_argument("--fixar", nargs="*", default=[],
                     help="parâmetros de LIVRES que ficam na calibração")
+    ap.add_argument("--com-pandemia", action="store_true", help="mantém 2020T1–2021T2 na amostra")
     a = ap.parse_args(argv)
     v, base = T.ler_base()
-    r = estimar(base, a.ate, livres=[p for p in LIVRES if p not in a.fixar])
+    base = base if a.com_pandemia else sem_pandemia(base)
+    r = estimar(base, None if a.ate == "tudo" else a.ate, livres=[p for p in LIVRES if p not in a.fixar])
     print(f"Base {v}; amostra {r['amostra'][0]}–{r['amostra'][1]}; {r['iteracoes']} iterações, "
           f"{r['segundos']} s, convergiu: {r['convergiu']}")
     print(f"Log-verossimilhança: calibrado {r['ll_calibrado']:.1f}, estimado {r['ll']:.1f}\n")

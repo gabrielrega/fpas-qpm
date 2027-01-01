@@ -78,7 +78,8 @@ const NOME_CHOQUE = {
   SHK_L_GDP_GAP: "demanda", SHK_L_Z: "câmbio", SHK_PREM: "prêmio de risco", SHK_DLA_GDP_BAR: "potencial",
   SHK_L_GDP_RW_GAP: "demanda EUA", SHK_DLA_CPI_RW: "inflação EUA", SHK_RS_RW: "Fed",
   SHK_L_GDP_BAR: "nível do potencial", SHK_D4L_CPI_TAR: "meta percebida", SHK_DLA_Z_BAR: "tendência do câmbio real",
-  SHK_L_Z_BAR: "câmbio real de equilíbrio", SHK_UNR_GAP: "hiato do desemprego", SHK_UNR_BAR: "NAIRU",
+  SHK_L_Z_BAR: "câmbio real de equilíbrio", SHK_UNR_GAP: "hiato do desemprego", SHK_UNR_BAR: "desemprego neutro",
+  SHK_DLA_CAP: "capital", SHK_DLA_FT_BAR: "força de trabalho de tendência", SHK_L_FT_GAP: "desvio da força de trabalho",
   SHK_NUCI: "utilização da capacidade", SHK_NUCI_BAR: "NUCI de equilíbrio", SHK_RR_RW_BAR: "neutro dos EUA",
   SHK_SPR_GAP: "spread de crédito", SHK_SPR_BAR: "tendência do spread", SHK_PRIM: "primário estrutural", SHK_DIV: "ajuste patrimonial da dívida", SHK_E12: "Focus 12 meses", SHK_D4L_CPI_META: "meta do CMN",
 };
@@ -92,11 +93,12 @@ const PARAM_GRUPOS = [
   ["Inflação cheia", { w_x: "peso do núcleo no IPCA", rho_n: "persistência do choque de oferta" }],
   ["Regra de Taylor", { g1: "suavização", g2: "resposta à inflação esperada contra a meta efetiva", g3: "resposta ao hiato", k_meta: "peso da meta do CMN na meta efetiva (resto: percebida)" }],
   ["Câmbio (UIP)", { e1: "peso do componente adaptativo na expectativa" }],
-  ["Tendências", { rho_g: "persistência do crescimento potencial", g_ss: "crescimento potencial de longo prazo (% a.a.)", rho_tar: "persistência da meta percebida", rho_prem: "persistência do prêmio de risco", prem_ss: "prêmio de risco de longo prazo (p.p.)", rho_dz: "persistência da tendência do câmbio real", dz_ss: "tendência do câmbio real de longo prazo (% a.a.)" }],
+  ["Tendências", { rho_g: "persistência da produtividade de tendência", g_ss: "crescimento potencial de longo prazo (% a.a.)", rho_tar: "persistência da meta percebida", rho_prem: "persistência do prêmio de risco", prem_ss: "prêmio de risco de longo prazo (p.p.)", rho_dz: "persistência da tendência do câmbio real", dz_ss: "tendência do câmbio real de longo prazo (% a.a.)" }],
   ["Fiscal", { rho_prim: "persistência do primário estrutural", f_div: "reação do primário à dívida", f_cic: "componente cíclico do primário (zerado)", div_ss: "DBGG de longo prazo (% do PIB)", prim_ss: "primário que estabiliza a dívida (% do PIB)", f_prem: "prêmio por p.p. de dívida acima da de longo prazo", f_prim: "prêmio por p.p. de primário abaixo do que estabiliza a dívida" }],
   ["Expectativas", { c_cred: "deslocamento da meta percebida pela inflação acima dela" }],
   ["Crédito", { rho_spr: "persistência do hiato do spread", c_spr: "resposta do spread ao juro real" }],
-  ["Desemprego e capacidade (fora do filtro)", { tau1: "persistência do hiato do desemprego", tau2: "Okun: hiato do desemprego por 1% de hiato", kappa: "utilização da capacidade por 1% de hiato", rho_nuci: "persistência da NUCI de equilíbrio", nuci_ss: "NUCI de longo prazo (%)" }],
+  ["Função de produção", { alfa: "participação do capital", lam_u: "emprego por p.p. de desemprego neutro (%)", rho_k: "persistência do crescimento do capital", c_k: "resposta do capital ao hiato", rho_ft: "persistência da força de trabalho de tendência", gft_ss: "força de trabalho de longo prazo (% a.a.)", rho_ftg: "persistência do desvio da força de trabalho" }],
+  ["Desemprego e capacidade", { tau1: "persistência do hiato do desemprego", tau2: "Okun: hiato do desemprego por 1% de hiato", kappa: "utilização da capacidade por 1% de hiato", rho_nuci: "persistência da NUCI de equilíbrio", nuci_ss: "NUCI de longo prazo (%)" }],
   ["EUA", { rho_yrw: "persistência do hiato", rho_pirw: "persistência do CPI", pirw_ss: "CPI de longo prazo (%)", rho_rsrw: "suavização do Fed", rho_rrrw: "persistência do neutro", rrrw_ss: "juro neutro de longo prazo (%)" }],
 ];
 
@@ -1564,7 +1566,7 @@ function listaRodadas() {
 const GRUPOS_VAR = [
   ["Inflação e expectativas", ["D4L_CPI", "D4L_CPIX", "DLA_CPI", "DLA_CPIX", "DLA_CPIN", "D4L_CPI_TAR", "D4L_CPI_META", "E12", "W_E12"]],
   ["Juros e crédito", ["RS", "RR", "RR_BAR", "RR_GAP", "SPR", "SPR_GAP", "MCI", "PREM"]],
-  ["Atividade", ["D4L_GDP", "DLA_GDP", "L_GDP_GAP", "DLA_GDP_BAR"]],
+  ["Atividade", ["D4L_GDP", "DLA_GDP", "L_GDP_GAP", "DLA_GDP_BAR", "DLA_PTF_BAR", "DLA_CAP", "DLA_FT_BAR", "UNR_BAR"]],
   ["Câmbio e petróleo", ["S", "L_Z", "L_Z_BAR", "L_Z_GAP", "L_POIL"]],
   ["Fiscal", ["PRIM_T", "PRIM", "IMP", "DIV"]],
   ["EUA", ["RS_RW", "DLA_CPI_RW", "L_GDP_RW_GAP"]],
