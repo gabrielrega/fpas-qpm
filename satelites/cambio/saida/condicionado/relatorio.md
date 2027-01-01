@@ -1,6 +1,6 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-29 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · casa 2026-12-gabriel-rega-202612240350.resultado.json; PTAX até 29/12/2026 · gerada em 2026-12-29 22:25 UTC</span>
+<span class='sub'>Edição 2026-12-31 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · casa 2026-12-gabriel-rega-202612240350.resultado.json; PTAX até 31/12/2026 · gerada em 2027-01-01 00:36 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
@@ -34,16 +34,16 @@
 
 | Trimestre | Casa | BEER com premissas da casa | BEER parado | Com produtividade projetada |
 |---|---|---|---|---|
-| 2027Q1 | 5,698 | 5,731 | 5,716 | 5,769 |
-| 2027Q2 | 5,717 | 5,778 | 5,731 | 5,897 |
-| 2027Q3 | 5,724 | 5,833 | 5,734 | 6,057 |
-| 2027Q4 | 5,730 | 5,895 | 5,737 | 6,235 |
-| 2028Q1 | 5,738 | 5,957 | 5,743 | 6,419 |
-| 2028Q2 | 5,750 | 6,012 | 5,753 | 6,604 |
-| 2028Q3 | 5,765 | 6,059 | 5,767 | 6,789 |
+| 2027Q1 | 5,698 | 5,728 | 5,713 | 5,766 |
+| 2027Q2 | 5,717 | 5,775 | 5,729 | 5,895 |
+| 2027Q3 | 5,724 | 5,831 | 5,733 | 6,055 |
+| 2027Q4 | 5,730 | 5,894 | 5,736 | 6,234 |
+| 2028Q1 | 5,738 | 5,956 | 5,742 | 6,418 |
+| 2028Q2 | 5,750 | 6,012 | 5,752 | 6,604 |
+| 2028Q3 | 5,765 | 6,058 | 5,767 | 6,788 |
 | 2028Q4 | 5,784 | 6,094 | 5,785 | 6,971 |
 
-*R$/US$, média do trimestre, a partir da PTAX de 29/12/2026. Só conferência: não gera sugestão de tune.*
+*R$/US$, média do trimestre, a partir da PTAX de 31/12/2026. Só conferência: não gera sugestão de tune.*
 
 ## Avaliação
 
@@ -91,7 +91,7 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 
 ## Fontes
 
-- **Base do QPM**: vintages/2026-12-29-3/base.csv
+- **Base do QPM**: vintages/2026-12-31-2/base.csv
 - **Contas externas**: edição independente do satélite
 
 *FPAS · satélite cambio · só dados públicos.*
