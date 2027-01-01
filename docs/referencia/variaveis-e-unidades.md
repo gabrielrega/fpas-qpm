@@ -10,6 +10,8 @@ Todas as séries do modelo são **trimestrais**. Dentro do modelo, níveis estã
 | `DLA_GDP` | PIB dessazonalizado | % a.a., variação tri anualizada | trimestral |
 | `D4L_GDP` | PIB | %, variação em 4 trimestres | trimestral |
 | `DLA_GDP_BAR` | Crescimento potencial | % a.a. | trimestral |
+| `DLA_PTF_BAR`, `DLA_CAP`, `DLA_FT_BAR` | Produtividade de tendência, estoque de capital e força de trabalho de tendência (desde a 1.40.0) | % a.a. | trimestral |
+| `UNR_BAR` | Desemprego neutro | % | trimestral |
 | `DLA_CPI` | IPCA dessazonalizado (IBGE) | % a.a., variação tri anualizada | trimestral |
 | `D4L_CPI` | IPCA | %, 12 meses (média das 4 taxas tri anualizadas) | trimestral |
 | `DLA_CPIX`, `D4L_CPIX` | Núcleo: industriais + serviços | % a.a. tri anualizada; % em 12 meses | trimestral |

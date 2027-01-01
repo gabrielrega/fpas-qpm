@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.40.0 — 2027-01-01
+
+- **Potencial e hiato pela função de produção** (ADR 0084): o crescimento potencial passa a ser a soma de produtividade, capital e força de trabalho, e o desemprego neutro entra no nível. Desocupação, utilização da capacidade, capital e força de trabalho entram no filtro. A revisão do hiato na ponta cai de 1,73 para 0,53 p.p. O erro do PIB em 4 trimestres cai desde 2012 (3,13 para 2,60 p.p.) e sobe em 2022–25 (0,93 para 1,36).
+- **Parâmetros reestimados sem a pandemia**: o peso do hiato dos EUA cai de 0,216 para 0,062, e a persistência do hiato sobe de 0,75 para 0,92.
+- **Muda a leitura de hoje:** hiato do 3º trimestre de 2026 de +0,4% para +1,5%; PIB da base em 2027 e 2028 de 1,3% e 2,1% para 0,8% e 1,5%.
+- **Painel:** produtividade, capital, força de trabalho e desemprego neutro na tela da rodada.
+- **Satélite de hiato:** "QPM sem os fatores" no lugar do multivariado.
+
 ## 1.39.0 — 2027-01-01
 
 - **Hiato dos EUA fecha no satélite de premissas externas** (ADR 0083): em linha reta, até o 1º trimestre seguinte ao último ano do FOMC. Antes, acumulava a diferença entre o crescimento do FOMC e o potencial do CBO e só crescia (2,0% no fim de 2026, 2,8% em 2030), o que levava o PIB da casa a 3,2% em 2028.

@@ -20,6 +20,7 @@ Todas as séries são **trimestrais**.
 |---|---|---|
 | \(\hat y_t\) | `L_GDP_GAP` | hiato do produto, % |
 | \(\bar y_t\), \(\Delta\bar y_t\) | `L_GDP_BAR`, `DLA_GDP_BAR` | PIB potencial (100·log) e seu crescimento (% a.a.) |
+| \(g^A_t\), \(\Delta k_t\), \(\Delta\bar\ell_t\), \(\bar u_t\) | `DLA_PTF_BAR`, `DLA_CAP`, `DLA_FT_BAR`, `UNR_BAR` | produtividade, capital e força de trabalho de tendência (% a.a.) e desemprego neutro (%) |
 | \(\pi^x_t\), \(\pi^n_t\), \(\pi_t\) | `DLA_CPIX`, `DLA_CPIN`, `DLA_CPI` | núcleo, não-núcleo e IPCA cheio, tri anualizados |
 | \(\pi^{4}_t\) | `D4L_CPI` (e `D4L_CPIX`, `D4L_CPIN`) | inflação em 4 trimestres |
 | \(\pi^{tar}_t\) | `D4L_CPI_TAR` | meta percebida |
@@ -57,13 +58,24 @@ O peso \(b_6\) é pequeno (0,10): o ganho medido vem da informação do spread s
 
 O impulso fiscal \(imp_t\) vem do bloco fiscal (abaixo). Com \(b_4 = 1\), o câmbio real sai da IS: no teste de 14/12/2026, o sinal estimado do câmbio foi o contrário do canal expansionista, e a projeção do PIB melhorou sem ele ([ADR 0010](../adr/0010-cambio-real-fora-da-is.md)). O câmbio continua afetando a inflação pela curva de Phillips.
 
-O PIB se divide em potencial e hiato, com o crescimento potencial voltando devagar ao de longo prazo:
+O PIB se divide em potencial e hiato. Desde a 1.40.0, o potencial sai de uma função de produção ([ADR 0084](../adr/0084-potencial-pela-funcao-de-producao.md)): cresce com a produtividade \(g^A\), o capital \(\Delta k\) e a força de trabalho de tendência \(\Delta\bar\ell\), e a queda do desemprego neutro \(\bar u\) eleva o nível:
 
 $$
 y_t = \bar y_t + \hat y_t, \qquad
-\bar y_t = \bar y_{t-1} + \tfrac{1}{4}\,\Delta\bar y_t + \varepsilon^{\bar y}_t, \qquad
-\Delta\bar y_t = \rho_g\,\Delta\bar y_{t-1} + (1-\rho_g)\,g^{ss} + \varepsilon^{g}_t
+\bar y_t = \bar y_{t-1} + \tfrac14\,\Delta\bar y_t - (1-\alpha)\,\lambda\,(\bar u_t - \bar u_{t-1}) + \varepsilon^{\bar y}_t
 $$
+
+$$
+\Delta\bar y_t = g^A_t + \alpha\,\Delta k_t + (1-\alpha)\,\Delta\bar\ell_t, \qquad
+g^A_t = \rho_g\,g^A_{t-1} + (1-\rho_g)(1-\alpha)(g^{ss} - \ell^{ss}) + \varepsilon^{g}_t
+$$
+
+$$
+\Delta k_t = \rho_k\,\Delta k_{t-1} + (1-\rho_k)\,g^{ss} + c_k\,\hat y_{t-1} + \varepsilon^{k}_t, \qquad
+\Delta\bar\ell_t = \rho_\ell\,\Delta\bar\ell_{t-1} + (1-\rho_\ell)\,\ell^{ss} + \varepsilon^{\bar\ell}_t
+$$
+
+A força de trabalho observada é a tendência mais um desvio passageiro, \(\ell_t = \bar\ell_t + \hat\ell_t\), com \(\hat\ell_t = \rho_{\hat\ell}\,\hat\ell_{t-1} + \varepsilon^{\hat\ell}_t\). \(\lambda = 1/(1-u)\) converte pontos de desemprego em emprego. No longo prazo, o capital cresce com o produto, e a soma dá \(g^{ss}\).
 
 ### Inflação em dois blocos
 
@@ -209,9 +221,9 @@ $$
 s_t = s_{t-1} + (z_t - z_{t-1}) + \tfrac14\,(\pi_t - \pi^*_t)
 $$
 
-### Desemprego e utilização da capacidade (fora do filtro)
+### Desemprego e utilização da capacidade
 
-O bloco existe no modelo e as séries são coletadas em toda vintage, mas não entram no filtro ([ADR 0012](../adr/0012-filtro-univariado.md)):
+Observados no filtro desde a 1.40.0 ([ADR 0084](../adr/0084-potencial-pela-funcao-de-producao.md)). A lei de Okun e a utilização da capacidade informam o hiato, e o desemprego neutro entra no potencial:
 
 $$
 u_t = \bar u_t - \hat u_t, \qquad \hat u_t = \tau_1\,\hat u_{t-1} + \tau_2\,\hat y_t + \varepsilon^{\hat u}_t, \qquad \bar u_t = \bar u_{t-1} + \varepsilon^{\bar u}_t
@@ -304,7 +316,7 @@ $$
 \hat\sigma = \arg\max_{\sigma}\; \sum_{t > 8} -\tfrac12\left(\log\lvert S_t\rvert + v_t' S_t^{-1} v_t\right) \;-\; \sum_j \frac{(\log\sigma_j - \log\sigma^{cal}_j)^2}{2 \cdot 0{,}25^2},
 $$
 
-com \(v_t\) e \(S_t\) o erro de previsão do filtro e a variância dele, e \(\sigma^{cal}\) a calibração até a 1.8.0 (para os choques do primário, da dívida e do Focus 12 meses, a calibração inicial da 1.10.0). Os choques de desemprego e de capacidade não movem as observáveis e ficam calibrados.
+com \(v_t\) e \(S_t\) o erro de previsão do filtro e a variância dele, e \(\sigma^{cal}\) a calibração até a 1.8.0 (para os choques do primário, da dívida e do Focus 12 meses, a calibração inicial da 1.10.0). Desde a 1.40.0, os choques do desemprego, da capacidade, do capital e da força de trabalho também são estimados, e a amostra exclui o produto e os fatores de 2020T1 a 2021T2 ([ADR 0084](../adr/0084-potencial-pela-funcao-de-producao.md)).
 
 ## Projeção e tunes
 

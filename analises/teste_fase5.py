@@ -3,8 +3,8 @@
 Compara com o modelo em uso, nas origens 2012T4–2025T3 (sem alvos em
 2020–21), variantes de:
 
-* **mercado de trabalho no filtro**: desemprego e NUCI observados
-  (`qpm.modelo.OBSERVAVEIS_MV`);
+* **sem os fatores de produção no filtro**: só as observáveis até a 1.39.0
+  (`qpm.modelo.OBSERVAVEIS_UNI`);
 * **primário de equilíbrio**: ``prim_ss`` abaixo do que estabiliza a dívida, ou
   primário mais persistente;
 * **juro neutro e prêmio**: ``prem_ss`` mais alto;
@@ -38,7 +38,7 @@ H = [1, 4, 8]
 
 VARIANTES = {
     "atual": {},
-    "trabalho_no_filtro": {"obs": M.OBSERVAVEIS_MV},
+    "sem_fatores": {"obs": M.OBSERVAVEIS_UNI},
     "prim_ss_2": {"params": {"prim_ss": 2.0}},
     "prim_ss_0": {"params": {"prim_ss": 0.0}},
     "prim_ss_15": {"params": {"prim_ss": 1.5}},

@@ -122,7 +122,7 @@ Mudanças dentro do QPM. Cada uma passa por `lab/*`, teste fora da amostra e ADR
 | Fiscal | Feito na 1.10.0: primário estrutural, impulso fiscal na IS, dívida bruta por r − g e prêmio ligado à dívida e ao primário | A política fiscal só entrava por julgamento | satélite fiscal (para os tunes do primário) | 3 |
 | Expectativas e credibilidade | Feito na 1.10.0: Focus 12 meses observado no filtro; meta percebida empurrada pela inflação acima dela | A meta percebida era exógena e quase não voltava a 3% | — | 3 |
 | Condições financeiras | Feito na 1.11.0: spread de crédito observado, ligado ao juro real e nas condições monetárias da IS | A transmissão da Selic varia com o ciclo de crédito | satélite de crédito | 4 |
-| Mercado de trabalho no filtro | Testado na 1.24.0 e mantido de fora (ADR 0054): piora o PIB. Volta do bloco de Okun e NUCI ao filtro, com dados melhores ou peso calibrado | Hiato mais estável na ponta ([ADR 0012](https://gabrielrega.github.io/fpas-qpm/docs/adr/0012-filtro-univariado/)) | conjunto de estimativas do hiato | 5 |
+| Mercado de trabalho no filtro | Feito na 1.40.0, com a função de produção (ADR 0084). Sozinho, testado na 1.24.0, piorava o PIB (ADR 0054). Plano original: volta do bloco de Okun e NUCI ao filtro, com dados melhores ou peso calibrado | Hiato mais estável na ponta ([ADR 0012](https://gabrielrega.github.io/fpas-qpm/docs/adr/0012-filtro-univariado/)) | conjunto de estimativas do hiato | 5 |
 | Estimação das variâncias | Feito na 1.9.0 (antecipado da Fase 5): máxima verossimilhança a posteriori dos desvios dos choques, com a calibração como priori; cobertura do leque perto do nominal | A divisão entre tendência e hiato era calibrada à mão | leque de incerteza | 5 |
 | Revisão geral de 16/12/2026 | Feito nas 1.15.0–1.19.0: borda irregular, cunha do Focus persistente, meta efetiva do BC, estimação conjunta com janela reservada, rodada encadeada nos satélites e motivo da vintage (ADRs 0043–0047) | O núcleo ficou para trás enquanto os satélites cresciam | — | — |
 | Primário de equilíbrio | Testado na 1.24.0 e mantido (ADR 0054): `prim_ss` mais baixo prevê melhor o primário, mas a dívida da base deixa de estabilizar com o r − g do modelo. Rever `prim_ss` (3,6% do PIB): a base embute um ajuste fiscal que ninguém projeta; até lá, tunes de `PRIM_T` pelo satélite fiscal ([ADR 0047](https://gabrielrega.github.io/fpas-qpm/docs/adr/0047-fechamento-da-revisao/)) | Coerência da base com o cenário fiscal | satélite fiscal | 5 |
@@ -249,6 +249,7 @@ Ordem: ~~7.1 a 7.19~~ (feitos). Cada item segue "Como cada item fica pronto", ab
 Todas as fases planejadas foram feitas. Sem data nem compromisso:
 
 - **Viés da Selic para baixo** de 2023 a 2026 (−2,7 a −3,5 p.p. em 8 trimestres, [ADR 0047](https://gabrielrega.github.io/fpas-qpm/docs/adr/0047-fechamento-da-revisao/)): r − g e regra de Taylor já testados (ADRs 0065 e 0066); faltam o prêmio e o juro neutro.
+- **Desemprego neutro:** premissa central do hiato desde a 1.40.0 (ADR 0084), estimado perto de 6,6%; falta uma medida própria, com composição da força de trabalho.
 - **Expectativa de mercado no juro real**, no lugar da do modelo (ADR 0044).
 - **Commodities e termos de troca:** curvas do Banco Mundial e da EIA.
 - **Safra:** Conab e pecuária. **Trabalho:** seguro-desemprego.

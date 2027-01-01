@@ -8,6 +8,8 @@ Testes do modelo contra os dados. Cada um sustenta uma decisão registrada: IS (
 
 ::: analises.teste_filtro_multivariado
 
+::: analises.teste_funcao_producao
+
 ::: analises.estimar_variancias
 
 ::: analises.teste_borda

@@ -16,8 +16,8 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0008](0008-inflacao-em-dois-blocos.md) | Inflação em dois blocos: núcleo com Phillips e choque de oferta que se dissipa | 2026-12-14 | Aceita, a revisar |
 | [0009](0009-inercia-em-12-meses.md) | Inércia do núcleo pela inflação de 12 meses | 2026-12-14 | Aceita, a revisar |
 | [0010](0010-cambio-real-fora-da-is.md) | Câmbio real fora da curva IS; IS recalibrada pelo teste | 2026-12-14 | Aceita, a revisar |
-| [0011](0011-potencial-flexivel.md) | PIB potencial mais flexível | 2026-12-14 | Aceita, a revisar |
-| [0012](0012-filtro-univariado.md) | Filtro univariado; desemprego e capacidade fora do filtro | 2026-12-14 | Aceita, a revisar |
+| [0011](0011-potencial-flexivel.md) | PIB potencial mais flexível | 2026-12-14 | Substituída em parte pelo 0084 |
+| [0012](0012-filtro-univariado.md) | Filtro univariado; desemprego e capacidade fora do filtro | 2026-12-14 | Substituída pelo 0084 |
 | [0013](0013-ancoras-pelo-teste-fora-da-amostra.md) | Âncoras revistas pelo teste fora da amostra do IPCA e da Selic | 2026-12-14 | Aceita, a revisar |
 | [0014](0014-tunes-exatos-nao-antecipados.md) | Tunes exatos, um choque por equação, não antecipados | 2026-12-13 | Substituída em parte pelo 0031 |
 | [0015](0015-satelites-so-sugerem.md) | Satélites só sugerem tunes e replicam as skills | 2026-12-14 | Aceita, a revisar |
@@ -59,7 +59,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0051](0051-satelite-de-hiato.md) | Conjunto de estimativas do hiato | 2026-12-17 | Aceita |
 | [0052](0052-satelite-de-recessao.md) | Satélite de risco de recessão | 2026-12-17 | Aceita |
 | [0053](0053-satelite-de-economia-global.md) | Satélite de economia global além dos EUA | 2026-12-17 | Aceita |
-| [0054](0054-blocos-centrais-da-fase-5.md) | Blocos centrais da Fase 5: testados e mantidos de fora | 2026-12-17 | Aceita |
+| [0054](0054-blocos-centrais-da-fase-5.md) | Blocos centrais da Fase 5: testados e mantidos de fora | 2026-12-17 | Substituída em parte pelo 0084 |
 | [0055](0055-cenarios-para-clientes.md) | Cenários para clientes | 2026-12-17 | Aceita |
 | [0056](0056-bloco-de-petroleo.md) | Bloco de petróleo no QPM | 2026-12-17 | Aceita |
 | [0057](0057-satelites-de-energia.md) | Satélites de petróleo, combustíveis e eletricidade | 2026-12-17 | Aceita |
@@ -89,6 +89,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0081](0081-pib-anual-na-definicao-do-ibge.md) | PIB anual na definição do IBGE | 2026-12-24 | Aceita |
 | [0082](0082-cpi-dos-eua-sem-divulgacao.md) | CPI dos EUA de mês sem divulgação | 2026-12-31 | Aceita |
 | [0083](0083-hiato-dos-eua-fecha.md) | Hiato dos EUA fecha no horizonte do FOMC | 2027-01-01 | Aceita |
+| [0084](0084-potencial-pela-funcao-de-producao.md) | Potencial e hiato pela função de produção | 2027-01-01 | Aceita |
 
 ## Como escrever um ADR novo
 

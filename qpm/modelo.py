@@ -13,26 +13,26 @@ frente; defasagens e avanços maiores que 1 viram variáveis auxiliares.
 
 PARAMETROS = {
     # Curva IS
-    "b1": 0.745,   # estimado na 1.18.0, ADR 0046 (antes: 0.7); persistência do hiato
-    "b2": 0.088,   # estimado na 1.18.0, ADR 0046 (antes: 0.15); sensibilidade ao juro real (teste da IS, 14/12/26: estimado −0,26; 0,15 projeta melhor)
-    "b3": 0.216,   # estimado na 1.18.0, ADR 0046 (antes: 0.05); efeito do hiato externo (estimado 0,04, não significativo)
+    "b1": 0.917,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.745) (antes: 0.7); persistência do hiato
+    "b2": 0.060,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.088) (antes: 0.15); sensibilidade ao juro real (teste da IS, 14/12/26: estimado −0,26; 0,15 projeta melhor)
+    "b3": 0.062,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.216) (antes: 0.05); efeito do hiato externo (estimado 0,04, não significativo)
     "b4": 1.00,   # peso do juro real nas condições monetárias (resto: câmbio real).
                   # 1,0: câmbio fora da IS; o sinal estimado é contrário (depreciação contracionista)
-    "b5": 0.081,   # estimado na 1.18.0, ADR 0046 (antes: 0.1); impulso fiscal na IS: 1 p.p. do PIB de impulso em 12 meses → 0,1 p.p. de hiato por trimestre
-    "b6": 0.094,   # estimado na 1.18.0, ADR 0046 (antes: 0.1); peso do hiato do spread de crédito nas condições monetárias (p.p. de MCI por p.p. de spread);
+    "b5": 0.036,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.081) (antes: 0.1); impulso fiscal na IS: 1 p.p. do PIB de impulso em 12 meses → 0,1 p.p. de hiato por trimestre
+    "b6": 0.093,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.094) (antes: 0.1); peso do hiato do spread de crédito nas condições monetárias (p.p. de MCI por p.p. de spread);
                   # teste de 15/12/26: 0 e 0,10 projetam igual, 0,30 piora o PIB
     # Spread de crédito (p.p.): tendência + hiato, que anda com o juro real
-    "rho_spr": 0.732,  # estimado na 1.18.0, ADR 0046 (antes: 0.85); persistência do hiato do spread
-    "c_spr": 0.336,    # estimado na 1.18.0, ADR 0046 (antes: 0.3); resposta do hiato do spread ao hiato do juro real (0 piora a Selic projetada; 0,5 também)
+    "rho_spr": 0.765,  # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.732) (antes: 0.85); persistência do hiato do spread
+    "c_spr": 0.279,    # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.336) (antes: 0.3); resposta do hiato do spread ao hiato do juro real (0 piora a Selic projetada; 0,5 também)
     # Curva de Phillips
-    "a1": 0.802,   # estimado na 1.18.0, ADR 0046 (antes: 0.75); peso da inflação passada de 12 meses (resto: expectativa)
-    "a2": 0.149,   # estimado na 1.18.0, ADR 0046 (antes: 0.1); sensibilidade aos custos marginais reais
-    "a3": 0.494,   # estimado na 1.18.0, ADR 0046 (antes: 0.75); peso do hiato nos custos marginais (resto: hiato do câmbio real)
-    "a4": 0.041,   # estimado na 1.18.0, ADR 0046 (antes: 0.25); efeito de segunda ordem: repasse do choque de oferta passado ao núcleo (teste de 14/12/26)
+    "a1": 0.784,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.802) (antes: 0.75); peso da inflação passada de 12 meses (resto: expectativa)
+    "a2": 0.192,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.149) (antes: 0.1); sensibilidade aos custos marginais reais
+    "a3": 0.628,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.494) (antes: 0.75); peso do hiato nos custos marginais (resto: hiato do câmbio real)
+    "a4": 0.045,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.041) (antes: 0.25); efeito de segunda ordem: repasse do choque de oferta passado ao núcleo (teste de 14/12/26)
     # Inflação cheia = núcleo (industriais + serviços) + não-núcleo (alimentação
     # no domicílio + administrados), com os pesos do IPCA
     "w_x": 0.586,  # peso do núcleo no IPCA
-    "rho_n": 0.193, # estimado na 1.18.0, ADR 0046 (antes: 0.6); persistência do desvio do não-núcleo em relação ao núcleo (teste de 14/12/26)
+    "rho_n": 0.190, # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.193) (antes: 0.6); persistência do desvio do não-núcleo em relação ao núcleo (teste de 14/12/26)
     # Petróleo (desde a 1.25.0, ADR 0056)
     "a_oil": 0.023,  # repasse do petróleo real em reais ao não-núcleo: repasses de gasolina, diesel e GLP desde mai/2023 × pesos no IPCA ÷ peso do não-núcleo
     "rho_oil": 0.17, # persistência da variação real do Brent (AR(1) trimestral desde 2004)
@@ -42,13 +42,13 @@ PARAMETROS = {
     "g3": 0.50,   # resposta ao hiato
     "k_meta": 0.5,  # peso da meta do CMN na meta efetiva do BC (resto: meta percebida); escolha de 16/12/26, ADR 0045
     # Paridade descoberta de juros
-    "e1": 0.242,   # estimado na 1.18.0, ADR 0046 (antes: 0.4); peso do componente adaptativo na expectativa cambial
+    "e1": 0.278,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.242) (antes: 0.4); peso do componente adaptativo na expectativa cambial
     # Tendências
-    "rho_g": 0.940, "g_ss": 2.00,            # estimado na 1.18.0, ADR 0046 (antes: 0.9); PIB potencial, % a.a.
+    "rho_g": 0.920, "g_ss": 2.00,            # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.940) (antes: 0.9); PIB potencial, % a.a.
     "rho_tar": 0.995,  # meta percebida quase não volta à meta do CMN (meia-vida ~35 anos)
-    "c_cred": 0.008,  # estimado na 1.18.0, ADR 0046 (antes: 0.02); credibilidade: fração do desvio da inflação de 12 meses que desloca a meta percebida a cada trimestre (era 2%)
-    "rho_e12": 0.641,  # estimado na 1.18.0, ADR 0046 (antes: 0.5); persistência da cunha entre o Focus 12 meses e a expectativa do modelo (ADR 0044: 0,5 pelo perfil)
-    "rho_prem": 0.970, "prem_ss": 5.75,      # estimado na 1.18.0, ADR 0046 (antes: 0.95); prêmio de risco
+    "c_cred": 0.008,  # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.008) (antes: 0.02); credibilidade: fração do desvio da inflação de 12 meses que desloca a meta percebida a cada trimestre (era 2%)
+    "rho_e12": 0.632,  # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.641) (antes: 0.5); persistência da cunha entre o Focus 12 meses e a expectativa do modelo (ADR 0044: 0,5 pelo perfil)
+    "rho_prem": 0.968, "prem_ss": 5.75,      # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.970) (antes: 0.95); prêmio de risco
     # Bloco fiscal (1.10.0): dívida bruta, primário estrutural e o prêmio de risco
     "rho_prim": 0.97,  # persistência do primário estrutural
     "f_div": 0.03,     # reação do primário à dívida (p.p. do PIB por p.p. de dívida acima de div_ss)
@@ -57,11 +57,17 @@ PARAMETROS = {
     "f_prem": 0.03,    # prêmio de risco por p.p. de dívida acima de div_ss, p.p. a.a.
     "f_prim": 0.25,    # prêmio de risco por p.p. de primário estrutural abaixo do de equilíbrio, p.p. a.a.
     "rho_dz": 0.80, "dz_ss": 0.00,          # tendência do câmbio real, % a.a.
-    # Filtro multivariado: desemprego (lei de Okun) e utilização da capacidade.
-    # Calibrados por MQO com hiatos HP, 2004–2026 sem COVID (teste de 14/12/26).
-    "tau1": 0.68,   # persistência do hiato do desemprego
-    "tau2": 0.17,   # Okun: hiato do desemprego por 1% de hiato do produto
-    "kappa": 0.78,  # hiato da utilização da capacidade por 1% de hiato do produto
+    # Função de produção (1.40.0, ADR 0084): o potencial sai de produtividade, capital e força de trabalho
+    "alfa": 0.40,    # participação do capital (a do satélite de hiato, ADR 0069)
+    "lam_u": 1.09,   # 1/(1 − u), com u = 8%: % de emprego por p.p. de desemprego neutro
+    "rho_k": 0.932,  # estimado na 1.40.0, sem a pandemia, ADR 0084; persistência do crescimento do capital
+    "c_k": 0.028,    # estimado na 1.40.0, sem a pandemia, ADR 0084; resposta do capital ao hiato do trimestre anterior, p.p. a.a. por 1% de hiato
+    "rho_ft": 0.95, "gft_ss": 0.50,  # força de trabalho de tendência: persistência e crescimento de longo prazo, % a.a.
+    "rho_ftg": 0.628,  # estimado na 1.40.0, sem a pandemia, ADR 0084; persistência do desvio da força de trabalho
+    # Desemprego (lei de Okun) e utilização da capacidade
+    "tau1": 0.826,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (calibrado: 0.68); persistência do hiato do desemprego
+    "tau2": 0.181,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (calibrado: 0.17); Okun: hiato do desemprego por 1% de hiato do produto
+    "kappa": 1.075,  # estimado na 1.40.0, sem a pandemia, ADR 0084 (calibrado: 0.78); hiato da utilização da capacidade por 1% de hiato do produto
     "rho_nuci": 0.97, "nuci_ss": 80.5,
     # Bloco externo (EUA)
     "rho_yrw": 0.80,
@@ -79,32 +85,35 @@ PARAMETROS["prim_ss"] = PARAMETROS["div_ss"] / 100 * (PARAMETROS["rrrw_ss"] + PA
 # Desvios-padrão dos choques (mesmas unidades das variáveis). Definem a divisão
 # entre tendência e hiato no filtro de Kalman.
 CHOQUES = {
-    "SHK_L_GDP_GAP": 1.27,   # estimado na 1.18.0, ADR 0046 (antes: 1.38); estimado na 1.10.0 (calibrado: 0.70)
-    "SHK_L_GDP_BAR": 0.34,   # estimado na 1.18.0, ADR 0046 (antes: 0.33); estimado na 1.10.0 (calibrado: 0.30)
-    "SHK_DLA_GDP_BAR": 0.50,   # estimado na 1.18.0, ADR 0046 (antes: 0.48); estimado na 1.10.0 (calibrado: 0.30)
-    "SHK_DLA_CPIX": 1.75,   # estimado na 1.18.0, ADR 0046 (antes: 1.57); estimado na 1.10.0 (calibrado: 0.80)
+    "SHK_L_GDP_GAP": 0.92,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 1.27) (antes: 1.38); estimado na 1.10.0 (calibrado: 0.70)
+    "SHK_L_GDP_BAR": 0.40,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.34) (antes: 0.33); estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_DLA_GDP_BAR": 0.32,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.50) (antes: 0.48); estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_DLA_CPIX": 1.71,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 1.75) (antes: 1.57); estimado na 1.10.0 (calibrado: 0.80)
     "SHK_DLA_POIL": 63.0,  # variação real anualizada do Brent, p.p. (AR(1) trimestral desde 2004, ADR 0056)
-    "SHK_DLA_CPIN": 5.22,   # estimado na 1.18.0, ADR 0046 (antes: 5.74); estimado na 1.10.0 (calibrado: 4.00)
-    "SHK_D4L_CPI_TAR": 0.15,   # estimado na 1.10.0 (calibrado: 0.10)
+    "SHK_DLA_CPIN": 5.26,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 5.22) (antes: 5.74); estimado na 1.10.0 (calibrado: 4.00)
+    "SHK_D4L_CPI_TAR": 0.15,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (antes: 0.15); estimado na 1.10.0 (calibrado: 0.10)
     "SHK_D4L_CPI_META": 0.10,  # mudança da meta do CMN, p.p.; calibrado (ADR 0045)
-    "SHK_RS": 0.53,   # estimado na 1.18.0, ADR 0046 (antes: 0.49); estimado na 1.10.0 (calibrado: 0.50)
-    "SHK_PREM": 0.38,   # estimado na 1.18.0, ADR 0046 (antes: 0.6); estimado na 1.10.0 (calibrado: 0.30)
-    "SHK_DLA_Z_BAR": 0.49,   # estimado na 1.18.0, ADR 0046 (antes: 0.65); estimado na 1.10.0 (calibrado: 0.50)
-    "SHK_L_Z_BAR": 5.80,   # estimado na 1.18.0, ADR 0046 (antes: 6.92); estimado na 1.10.0 (calibrado: 2.00)
-    "SHK_L_Z": 3.12,   # estimado na 1.18.0, ADR 0046 (antes: 3.63); estimado na 1.10.0 (calibrado: 4.00)
-    "SHK_UNR_GAP": 0.34,   # calibrado: não move as observáveis do filtro
-    "SHK_UNR_BAR": 0.40,    # NAIRU: passeio aleatório
-    "SHK_NUCI": 0.97,   # calibrado: não move as observáveis do filtro
-    "SHK_NUCI_BAR": 0.30,   # calibrado: não move as observáveis do filtro
-    "SHK_L_GDP_RW_GAP": 1.20,   # estimado na 1.10.0 (calibrado: 0.50)
-    "SHK_DLA_CPI_RW": 2.36,   # estimado na 1.10.0 (calibrado: 1.50)
-    "SHK_RS_RW": 0.75,   # estimado na 1.10.0 (calibrado: 0.30)
-    "SHK_RR_RW_BAR": 0.24,   # estimado na 1.18.0, ADR 0046 (antes: 0.23); estimado na 1.10.0 (calibrado: 0.15)
-    "SHK_PRIM": 0.95,   # primário estrutural, p.p. do PIB (estimado na 1.10.0; calibrado: 0.40)
-    "SHK_DIV": 1.82,    # ajustes patrimoniais da dívida (câmbio, reservas, bancos públicos), p.p. do PIB  # estimado na 1.10.0 (calibrado: 1.50)
-    "SHK_SPR_GAP": 0.63,  # estimado na 1.18.0, ADR 0046 (antes: 0.85); hiato do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.80)
-    "SHK_SPR_BAR": 0.30,  # estimado na 1.18.0, ADR 0046 (antes: 0.31); tendência do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.30)
-    "SHK_E12": 0.47,    # estimado na 1.18.0, ADR 0046 (antes: 1.34); inovação da cunha entre o Focus 12 meses e a expectativa do modelo, p.p.; reestimado com a cunha persistente na 1.16.0 (1.10.0: 1.52; calibrado: 0.50)
+    "SHK_RS": 0.56,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.53) (antes: 0.49); estimado na 1.10.0 (calibrado: 0.50)
+    "SHK_PREM": 0.36,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.38) (antes: 0.6); estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_DLA_Z_BAR": 0.48,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.49) (antes: 0.65); estimado na 1.10.0 (calibrado: 0.50)
+    "SHK_L_Z_BAR": 5.55,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 5.80) (antes: 6.92); estimado na 1.10.0 (calibrado: 2.00)
+    "SHK_L_Z": 3.27,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 3.12) (antes: 3.63); estimado na 1.10.0 (calibrado: 4.00)
+    "SHK_UNR_GAP": 0.21,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (calibrado: 0.34)
+    "SHK_UNR_BAR": 0.25,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (calibrado: 0.40); desemprego neutro: passeio aleatório
+    "SHK_NUCI": 0.60,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (calibrado: 0.97)
+    "SHK_NUCI_BAR": 0.30,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (calibrado: 0.30)
+    "SHK_DLA_CAP": 0.38,   # estimado na 1.40.0, sem a pandemia, ADR 0084; crescimento do capital, p.p. a.a.
+    "SHK_DLA_FT_BAR": 0.23,   # estimado na 1.40.0, sem a pandemia, ADR 0084; crescimento da força de trabalho de tendência, p.p. a.a.
+    "SHK_L_FT_GAP": 0.44,   # estimado na 1.40.0, sem a pandemia, ADR 0084; desvio da força de trabalho, %
+    "SHK_L_GDP_RW_GAP": 0.63,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (antes: 1.20); estimado na 1.10.0 (calibrado: 0.50)
+    "SHK_DLA_CPI_RW": 2.35,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (antes: 2.36); estimado na 1.10.0 (calibrado: 1.50)
+    "SHK_RS_RW": 0.72,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (antes: 0.75); estimado na 1.10.0 (calibrado: 0.30)
+    "SHK_RR_RW_BAR": 0.27,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.24) (antes: 0.23); estimado na 1.10.0 (calibrado: 0.15)
+    "SHK_PRIM": 0.95,   # estimado na 1.40.0, sem a pandemia, ADR 0084 (antes: 0.95); primário estrutural, p.p. do PIB (estimado na 1.10.0; calibrado: 0.40)
+    "SHK_DIV": 1.43,    # estimado na 1.40.0, sem a pandemia, ADR 0084 (antes: 1.82); ajustes patrimoniais da dívida (câmbio, reservas, bancos públicos), p.p. do PIB  # estimado na 1.10.0 (calibrado: 1.50)
+    "SHK_SPR_GAP": 0.66,  # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.63) (antes: 0.85); hiato do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.80)
+    "SHK_SPR_BAR": 0.34,  # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.30) (antes: 0.31); tendência do spread de crédito, p.p. (estimado na 1.11.0; calibrado: 0.30)
+    "SHK_E12": 0.50,    # estimado na 1.40.0, sem a pandemia, ADR 0084 (1.18.0: 0.47) (antes: 1.34); inovação da cunha entre o Focus 12 meses e a expectativa do modelo, p.p.; reestimado com a cunha persistente na 1.16.0 (1.10.0: 1.52; calibrado: 0.50)
 }
 
 """Desvios-padrão dos choques, nas unidades da equação de cada um (p.p. de hiato, p.p. a.a. de inflação ou de juros, % do câmbio real). Dividem tendência e hiato no filtro, medem o tamanho dos tunes e dão a largura do leque. Desde a 1.9.0, os que movem as observáveis são estimados por máxima verossimilhança a posteriori, com priori log-normal em torno da calibração anterior (`analises/estimar_variancias.py`, ADR 0033)."""
@@ -117,8 +126,16 @@ EQUACOES = [
     "SPR_BAR = SPR_BAR{-1} + SHK_SPR_BAR",
     "SPR_GAP = rho_spr*SPR_GAP{-1} + c_spr*RR_GAP + SHK_SPR_GAP",
     "L_GDP = L_GDP_BAR + L_GDP_GAP",
-    "L_GDP_BAR = L_GDP_BAR{-1} + DLA_GDP_BAR/4 + SHK_L_GDP_BAR",
-    "DLA_GDP_BAR = rho_g*DLA_GDP_BAR{-1} + (1-rho_g)*g_ss + SHK_DLA_GDP_BAR",
+    # Potencial pela função de produção (ADR 0084): cresce com produtividade, capital
+    # e força de trabalho de tendência; o desemprego neutro menor eleva o nível
+    "L_GDP_BAR = L_GDP_BAR{-1} + DLA_GDP_BAR/4 - (1-alfa)*lam_u*(UNR_BAR - UNR_BAR{-1}) + SHK_L_GDP_BAR",
+    "DLA_GDP_BAR = DLA_PTF_BAR + alfa*DLA_CAP + (1-alfa)*DLA_FT_BAR",
+    "DLA_PTF_BAR = rho_g*DLA_PTF_BAR{-1} + (1-rho_g)*(1-alfa)*(g_ss-gft_ss) + SHK_DLA_GDP_BAR",
+    "DLA_CAP = rho_k*DLA_CAP{-1} + (1-rho_k)*g_ss + c_k*L_GDP_GAP{-1} + SHK_DLA_CAP",
+    "DLA_FT_BAR = rho_ft*DLA_FT_BAR{-1} + (1-rho_ft)*gft_ss + SHK_DLA_FT_BAR",
+    "L_FT_BAR = L_FT_BAR{-1} + DLA_FT_BAR/4",
+    "L_FT_GAP = rho_ftg*L_FT_GAP{-1} + SHK_L_FT_GAP",
+    "L_FT = L_FT_BAR + L_FT_GAP",
     "DLA_GDP = 4*(L_GDP - L_GDP{-1})",
     "D4L_GDP = L_GDP - L_GDP{-4}",
     # --- Inflação
@@ -166,8 +183,7 @@ EQUACOES = [
     "L_Z_GAP = L_Z - L_Z_BAR",
     # Câmbio nominal: identidade, sem efeito sobre o resto do modelo
     "L_S = L_S{-1} + L_Z - L_Z{-1} + (DLA_CPI - DLA_CPI_RW)/4",
-    # --- Mercado de trabalho e capacidade: informariam o filtro sobre o hiato;
-    # hoje fora das observáveis (ver OBSERVAVEIS)
+    # --- Mercado de trabalho e capacidade: informam o filtro sobre o hiato
     "UNR = UNR_BAR - UNR_GAP",
     "UNR_GAP = tau1*UNR_GAP{-1} + tau2*L_GDP_GAP + SHK_UNR_GAP",
     "UNR_BAR = UNR_BAR{-1} + SHK_UNR_BAR",
@@ -186,17 +202,15 @@ EQUACOES = [
 # D4L_CPI_TAR é a meta percebida, observada pela mediana do Focus para o IPCA
 # de 3 anos-calendário à frente (ver qpm/dados.py); D4L_CPI_META é a meta do CMN.
 
-# Variáveis observadas no filtro de Kalman. O bloco de desemprego e capacidade
-# (UNR, NUCI) está no modelo, mas fora do filtro: na decisão de 14/12/26, o
-# filtro univariado com potencial flexível projetou melhor o PIB. Para testar o
-# multivariado: analises/teste_filtro_multivariado.py (usa OBSERVAVEIS_MV).
-OBSERVAVEIS = [
+FATORES = ["UNR", "NUCI", "DLA_CAP", "L_FT"]
+"""Observáveis da função de produção (ADR 0084): desocupação (%), utilização da capacidade (%), crescimento do capital (tri anualizado, %) e força de trabalho (100·log)."""
+OBSERVAVEIS_UNI = [
     "L_GDP", "DLA_CPI", "DLA_CPIX", "D4L_CPI_TAR", "D4L_CPI_META", "RS", "L_Z",
     "L_GDP_RW_GAP", "DLA_CPI_RW", "RS_RW", "PRIM_T", "DIV", "E12", "SPR", "L_POIL",
 ]
-"""Variáveis observadas no filtro de Kalman (filtro univariado do hiato)."""
-OBSERVAVEIS_MV = OBSERVAVEIS[:5] + ["UNR", "NUCI"] + OBSERVAVEIS[5:]
-"""Observáveis do filtro multivariado (com desemprego e utilização da capacidade), usado só em ``analises/teste_filtro_multivariado.py``."""
+"""Observáveis sem os fatores de produção (o filtro univariado do hiato até a 1.39.0), para comparação."""
+OBSERVAVEIS = OBSERVAVEIS_UNI + FATORES
+"""Variáveis observadas no filtro de Kalman."""
 
 # Variáveis que o analista pode fixar (tunes) e o choque que absorve cada uma.
 # Tunes no mesmo trimestre precisam de choques diferentes.
@@ -245,6 +259,10 @@ ROTULOS = {
     "DLA_GDP": "PIB tri anualizado, dessaz. (%)",
     "D4L_GDP": "PIB, variação em 4 trimestres (%)",
     "DLA_GDP_BAR": "Crescimento potencial (% a.a.)",
+    "DLA_PTF_BAR": "Produtividade de tendência, no crescimento potencial (p.p. a.a.)",
+    "DLA_CAP": "Capital, tri anualizado (%)",
+    "DLA_FT_BAR": "Força de trabalho de tendência (% a.a.)",
+    "UNR_BAR": "Desemprego neutro (%)",
     "MCI": "Condições monetárias reais",
     "PREM": "Prêmio de risco (p.p.)",
     "L_GDP_RW_GAP": "Hiato dos EUA (%)",
@@ -265,6 +283,7 @@ ROTULOS = {
 # e o valor de um tune em % comum entra como 100*log(1 + v/100).
 TAXAS_LOG = [
     "DLA_CPI", "D4L_CPI", "DLA_CPIX", "D4L_CPIX", "DLA_CPIN", "D4L_CPIN", "D4L_CPI_TAR", "D4L_CPI_META", "E12", "DLA_GDP", "D4L_GDP", "DLA_GDP_BAR",
+    "DLA_PTF_BAR", "DLA_CAP", "DLA_FT_BAR",
     "RS", "RR", "RR_BAR", "PREM", "DLA_CPI_RW", "D4L_CPI_RW", "RS_RW", "RR_RW", "RR_RW_BAR",
 ]
 """Variáveis em taxa contínua (100·log(1 + r/100)); a interface mostra em % a.a. comum."""
@@ -290,8 +309,8 @@ GRUPOS_CHOQUES = {
     "Meta percebida": ["SHK_D4L_CPI_TAR"],
     "Meta do CMN": ["SHK_D4L_CPI_META"],
     "EUA": ["SHK_L_GDP_RW_GAP", "SHK_DLA_CPI_RW", "SHK_RS_RW", "SHK_RR_RW_BAR"],
-    "Potencial": ["SHK_L_GDP_BAR", "SHK_DLA_GDP_BAR"],
-    "Trabalho e capacidade": ["SHK_UNR_GAP", "SHK_UNR_BAR", "SHK_NUCI", "SHK_NUCI_BAR"],
+    "Potencial": ["SHK_L_GDP_BAR", "SHK_DLA_GDP_BAR", "SHK_DLA_CAP", "SHK_DLA_FT_BAR", "SHK_UNR_BAR"],
+    "Trabalho e capacidade": ["SHK_UNR_GAP", "SHK_L_FT_GAP", "SHK_NUCI", "SHK_NUCI_BAR"],
     "Fiscal": ["SHK_PRIM", "SHK_DIV"],
     "Expectativas de mercado": ["SHK_E12"],
     "Crédito": ["SHK_SPR_GAP", "SHK_SPR_BAR"],

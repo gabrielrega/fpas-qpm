@@ -105,7 +105,7 @@ def editar(F, av, vint, ficha, fontes=None, avisos=None, assinatura=None):
                            "na hora com os alvos já conhecidos em cada origem; sem origens ou alvos em 2020–21.")
     h = F.loc[F.index >= pd.Period("2015Q1", freq="Q")]
     xs = [str(x) for x in h.index]
-    cores = {"qpm": "#1f3a5f", "qpm_mv": "#2f6fa8", "hp": "#9aa0a3", "nuci": "#c2571a", "desemprego": "#3c8d5a", "funcao": "#7d5fb0"}
+    cores = {"qpm": "#1f3a5f", "qpm_uni": "#2f6fa8", "hp": "#9aa0a3", "nuci": "#c2571a", "desemprego": "#3c8d5a", "funcao": "#7d5fb0"}
     series = [{"nome": hm.MEDIDAS[k], "valores": [round(float(v), 2) for v in h[k]], "cor": cores[k],
                **({} if k == "qpm" else {"estilo": "tracejado"})} for k in F]
     series.append({"nome": "faixa", "valores": [None] * len(h), "inferior": [round(float(v), 2) for v in h.min(axis=1)],

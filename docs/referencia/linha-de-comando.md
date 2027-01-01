@@ -39,7 +39,8 @@ Todos os comandos rodam na raiz do repositório.
 | `python -m analises.teste_nao_nucleo` | Não-núcleo com os satélites de alimentos e administrados juntos (ADR 0076) |
 | `python -m analises.teste_curva_is --focus12m <csv>` | Teste da curva IS |
 | `python -m analises.teste_inflacao --focus12m <csv>` | Teste fora da amostra do IPCA e da Selic |
-| `python -m analises.teste_filtro_multivariado [--base csv]` | Teste do filtro com desemprego e capacidade |
+| `python -m analises.teste_filtro_multivariado [--base csv]` | Teste do filtro com e sem os fatores de produção |
+| `python -m analises.teste_funcao_producao [--com-pandemia]` | Função de produção contra o potencial até a 1.39.0 (ADR 0084) |
 | `python -m analises.estimar_variancias [--base csv] [--priori 0.25]` | Estimação dos desvios dos choques e cobertura do leque |
 | `mkdocs build --strict` / `mkdocs serve` | Constrói / serve esta documentação |
 

@@ -20,6 +20,7 @@ from fpas.dados import preencher_cpi_eua
 from fpas.dados import serie_sgs, tabela_sidra
 from fpas.dados import salvar_cache as _salvar_cache
 
+from . import fatores
 from . import modelo as M
 
 INICIO = "2004Q1"
@@ -287,7 +288,7 @@ def baixar():
 
     Se uma fonte falhar, usa a última cópia em ``dados/cache/`` e registra isso
     nos metadados (o painel mostra o aviso). Desemprego, PME e utilização da
-    capacidade são opcionais: sem elas o modelo continua (estão fora do filtro).
+    capacidade, capital e ocupados são opcionais: sem eles o filtro só perde informação.
 
     Returns
     -------
@@ -398,6 +399,14 @@ def baixar():
     except Exception as e:  # noqa: BLE001
         meta["fontes"]["pib_ano"] = f"IBGE SIDRA 5932 indisponível: {e}"
 
+    # Capital e ocupados, para a função de produção (ADR 0084)
+    try:
+        fp, fontes = fatores.baixar()
+        bruto.update({f"fator_{k}": s for k, s in fp.items()})
+        meta["fontes"].update({f"fator_{k.lower()}": v for k, v in fontes.items()})
+    except Exception as e:  # noqa: BLE001 - sem eles, o filtro só perde informação
+        meta["fontes"]["fator"] = f"capital e ocupados indisponíveis: {e}"
+
     # Séries externas: se a fonte falhar, usa a última cópia baixada (dados/cache)
     fred_fora = None
     for nome, cod in FRED.items():
@@ -461,7 +470,10 @@ def montar(bruto, fim=None):
           ``DLA_CPI_RW``: CPI dos EUA, 400·Δlog, % a.a. (mês sem divulgação
           preenchido por `fpas.dados.preencher_cpi_eua`);
         - ``UNR``: desocupação, %; ``NUCI``: utilização da capacidade, %
-          (coletadas, fora do filtro);
+          (trimestre fechado);
+        - ``DLA_CAP``: crescimento do estoque de capital, 400·Δlog, % a.a.;
+          ``L_FT``: força de trabalho, 100·log de mil pessoas, desde 2012
+          (`qpm.fatores`);
         - ``PRIM_T``: resultado primário do setor público consolidado em 12
           meses, % do PIB (+ = superávit), no fim do trimestre; ``DIV``: dívida
           bruta do governo geral, % do PIB, no fim do trimestre;
@@ -539,6 +551,13 @@ def montar(bruto, fim=None):
     tc = trabalho_capacidade(bruto)
     base["UNR"] = tc["UNR"]
     base["NUCI"] = tc["NUCI"]
+    # Capital e força de trabalho, para a função de produção (ADR 0084)
+    fp = {k[6:]: bruto[k] for k in bruto if k.startswith("fator_")}
+    if {"fbcf", "pib", "ocupados"} <= set(fp) and tc["UNR"].notna().any():
+        fp = fatores.observaveis(fp, tc["UNR"])
+        base["DLA_CAP"], base["L_FT"] = fp["DLA_CAP"], fp["L_FT"]
+    else:
+        base["DLA_CAP"] = base["L_FT"] = np.nan
 
     # Fiscal e expectativas (desde a 1.10.0): fim do trimestre e média do trimestre
     def fim_tri(s):
@@ -727,7 +746,7 @@ def trabalho_capacidade(bruto) -> pd.DataFrame:
         out["UNR"] = uq
     if "nuci" in bruto:
         n = bruto["nuci"]
-        out["NUCI"] = n.groupby(n.index.to_period("Q")).mean()
+        out["NUCI"] = _tri(n)
     return pd.DataFrame(out).reindex(columns=["UNR", "NUCI"])
 
 

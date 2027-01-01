@@ -1,4 +1,4 @@
-"""Teste do filtro multivariado (desemprego e utilização da capacidade).
+"""Teste do filtro com e sem os fatores de produção (ADR 0084).
 
 Compara o filtro com e sem as novas observáveis:
 1. Revisão do hiato: hiato estimado com dados até cada origem contra o
@@ -6,8 +6,8 @@ Compara o filtro com e sem as novas observáveis:
 2. Pseudo-OOS do PIB em 4 trimestres, como em teste_curva_is.
 
 Uso: ``python -m analises.teste_filtro_multivariado [--base base.csv]``
-A base precisa ter as colunas UNR e NUCI (vintages a partir da 0.7.0). O modelo
-em produção usa o filtro univariado; este teste liga UNR e NUCI só aqui.
+A base precisa ter as colunas de `qpm.modelo.FATORES` (vintages a partir da
+1.40.0). "Univariado" é o modelo em uso sem observar os fatores.
 """
 from __future__ import annotations
 
@@ -28,13 +28,13 @@ def revisoes(base, sol, origens, sem=()):
     Parameters
     ----------
     base : pandas.DataFrame
-        Base trimestral com ``UNR`` e ``NUCI``.
+        Base trimestral com `qpm.modelo.FATORES`.
     sol : qpm.motor.Solucao
         Solução do modelo.
     origens : list of pandas.Period
         Origens.
     sem : tuple of str, optional
-        Observáveis ignoradas (``("UNR", "NUCI")`` dá o filtro univariado).
+        Observáveis ignoradas (``tuple(M.FATORES)`` dá o filtro univariado).
 
     Returns
     -------
@@ -44,7 +44,7 @@ def revisoes(base, sol, origens, sem=()):
         Hiato com a amostra toda, %, trimestral.
     """
     m = sol.modelo
-    obs = M.OBSERVAVEIS_MV
+    obs = M.OBSERVAVEIS
     Y = base.reindex(columns=obs).copy()
     for c in sem:
         Y[c] = np.nan
@@ -76,7 +76,7 @@ def main():
 
     print("1) Revisão do hiato (na hora − amostra toda), p.p.")
     res = {}
-    for nome, sem in [("univariado (só PIB e inflação)", ("UNR", "NUCI")), ("multivariado", ())]:
+    for nome, sem in [("univariado (só PIB e inflação)", tuple(M.FATORES)), ("multivariado", ())]:
         r, fin = revisoes(base, sol, origens, sem)
         d = r["na_hora"] - r["final"]
         res[nome] = fin
@@ -89,8 +89,8 @@ def main():
 
     print("\n2) Pseudo-OOS do PIB em 4 trimestres, RMSE em p.p.")
     tab = {"AR(1) do crescimento": T.rmse(T.ar1(base, origens), base),
-           "univariado": T.rmse(T.pseudo_oos(base, sol, origens, sem=("UNR", "NUCI"), obs=M.OBSERVAVEIS_MV), base),
-           "multivariado": T.rmse(T.pseudo_oos(base, sol, origens, obs=M.OBSERVAVEIS_MV), base)}
+           "univariado": T.rmse(T.pseudo_oos(base, sol, origens, sem=tuple(M.FATORES), obs=M.OBSERVAVEIS), base),
+           "multivariado": T.rmse(T.pseudo_oos(base, sol, origens, obs=M.OBSERVAVEIS), base)}
     t = pd.DataFrame(tab).T[[1, 2, 4, 6, 8]]
     t.columns = [f"h={h}" for h in t.columns]
     print(t.round(2).to_string())
