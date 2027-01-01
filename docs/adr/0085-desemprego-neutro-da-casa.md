@@ -20,7 +20,7 @@ Com os tunes da rodada 2027-01-4 sobre a vintage 2027-01-01-3:
 |---|---|---|
 | Hiato no 2026T4 | +1,2% | +0,5% |
 | PIB 2027 / 2028 | 0,8% / 1,7% | 0,8% / 1,9% |
-| IPCA 2028 | 2,9% | 2,8% |
+| IPCA 2028 | 3,0% | 2,8% |
 | Selic no fim de 2028 | 11,1% | 10,7% |
 
 ## Alternativas consideradas
