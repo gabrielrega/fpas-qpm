@@ -224,7 +224,7 @@ $$
 
 ### Bloco externo (EUA)
 
-Processos simples, que o [satélite de premissas externas](../referencia/api/satelites.md) condiciona com as medianas do FOMC e o potencial do CBO ([ADR 0016](../adr/0016-premissas-externas-so-eua.md)):
+Processos simples, que o [satélite de premissas externas](../referencia/api/satelites.md) condiciona com as medianas do FOMC e o potencial do CBO ([ADR 0016](../adr/0016-premissas-externas-so-eua.md)); o hiato fecha em linha reta ([ADR 0083](../adr/0083-hiato-dos-eua-fecha.md)):
 
 $$
 \hat y^*_t = \rho_{yrw}\,\hat y^*_{t-1} + \varepsilon^{y*}_t, \qquad

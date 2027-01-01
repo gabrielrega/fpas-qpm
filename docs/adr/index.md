@@ -88,6 +88,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0080](0080-ptax-do-mes-em-curso.md) | PTAX do mês em curso na borda (complementa o 0043) | 2026-12-24 | Aceita |
 | [0081](0081-pib-anual-na-definicao-do-ibge.md) | PIB anual na definição do IBGE | 2026-12-24 | Aceita |
 | [0082](0082-cpi-dos-eua-sem-divulgacao.md) | CPI dos EUA de mês sem divulgação | 2026-12-31 | Aceita |
+| [0083](0083-hiato-dos-eua-fecha.md) | Hiato dos EUA fecha no horizonte do FOMC | 2027-01-01 | Aceita |
 
 ## Como escrever um ADR novo
 

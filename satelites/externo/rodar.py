@@ -10,8 +10,9 @@ públicas, como sugestões de tune (nada entra sozinho):
   PCE (4º tri/4º tri) de cada ano, mais a diferença média CPI − PCE dos
   últimos 10 anos (o QPM usa o CPI).
 - Hiato (L_GDP_RW_GAP): parte do último hiato observado (PIB real / PIB
-  potencial do CBO) e acumula a diferença entre o crescimento da mediana do
-  FOMC e o crescimento potencial projetado pelo CBO.
+  potencial do CBO). O primeiro trimestre projetado soma a diferença entre o
+  crescimento da mediana do FOMC e o do potencial do CBO; daí em diante o hiato
+  fecha em linha reta até o 1º tri seguinte ao último ano do FOMC (ADR 0083).
 Depois do horizonte do FOMC (ano + 2), as medianas de longo prazo.
 
 Uso: ``python -m satelites.externo.rodar [--saida DIR] [--forcar]``
@@ -101,6 +102,29 @@ def por_ano(s):
     return {int(d.year): float(v) for d, v in s.items()}
 
 
+def fechar_hiato(valor, inicio, fim, ultimo):
+    """Hiato que fecha em linha reta (ADR 0083).
+
+    Parameters
+    ----------
+    valor : float
+        Hiato no primeiro trimestre projetado, % do potencial.
+    inicio : pandas.Period
+        Primeiro trimestre projetado.
+    fim : pandas.Period
+        Trimestre em que o hiato chega a zero.
+    ultimo : pandas.Period
+        Último trimestre da trajetória.
+
+    Returns
+    -------
+    dict
+        Hiato (%) por trimestre, de `inicio` a `ultimo`; zero depois de `fim`.
+    """
+    n = max((fim - inicio).n, 1)
+    return {p: valor * max(0.0, 1 - (p - inicio).n / n) for p in pd.period_range(inicio, ultimo, freq="Q")}
+
+
 def trajetorias():
     """Trajetórias trimestrais do bloco externo para os próximos trimestres.
 
@@ -111,7 +135,8 @@ def trajetorias():
       tri) mais a diferença média CPI − PCE dos últimos 10 anos; no ano
       corrente, o trimestre que falta fecha o ano dado o realizado.
     - Hiato (``L_GDP_RW_GAP``, %): parte do último hiato (PIB / potencial do
-      CBO) e acumula a diferença entre o crescimento do FOMC e o potencial.
+      CBO), soma no primeiro trimestre a diferença entre o crescimento do FOMC
+      e o potencial e depois fecha em linha reta (`fechar_hiato`).
 
     Returns
     -------
@@ -193,12 +218,11 @@ def trajetorias():
         return v
 
     pot_g = (pot / pot.shift(1)) ** 4 * 100 - 100
-    g = gap.iloc[-1]
-    gap_path = {}
-    for p in pd.period_range(t0_gap + 1, quarters[-1], freq="Q"):
-        gpot = float(pot_g.get(p, pot_g.dropna().iloc[-1]))
-        g = g + (anual(cres, cres_lp, p, pib_a) - gpot) / 4
-        gap_path[p] = g
+    t1 = t0_gap + 1
+    gpot = float(pot_g.get(t1, pot_g.dropna().iloc[-1]))
+    g = float(gap.iloc[-1]) + (anual(cres, cres_lp, t1, pib_a) - gpot) / 4
+    fim_hiato = pd.Period(f"{ano_max + 1}Q1", freq="Q")
+    gap_path = fechar_hiato(g, t1, fim_hiato, quarters[-1])
 
     linhas = []
     for p in quarters:
@@ -209,7 +233,7 @@ def trajetorias():
             "L_GDP_RW_GAP": round(float(gap_path[p]), 3) if p in gap_path else None,
         })
     meta = {"cunha_cpi_pce": round(cunha, 2), "fed_sep": fed, "fed_lp": fed_lp, "pce_sep": pce, "pce_lp": pce_lp,
-            "pib_sep": cres, "pib_lp": cres_lp, "ultimo_hiato": {"trimestre": str(t0_gap), "valor": round(float(gap.iloc[-1]), 2)},
+            "pib_sep": cres, "pib_lp": cres_lp, "hiato_fecha": str(fim_hiato), "ultimo_hiato": {"trimestre": str(t0_gap), "valor": round(float(gap.iloc[-1]), 2)},
             "ultimo_fed": {"trimestre": str(t0_ff), "valor": round(float(ff.iloc[-1]), 2)}}
     return linhas, meta, fontes
 
@@ -233,7 +257,7 @@ def editar(linhas, meta, fontes, sep_data):
     tri = [l for l in linhas if any(l[v] is not None for v in ponte.ROTULOS)]
     tab = fs.tabela("Trajetórias trimestrais", ["Trimestre", "Fed funds (% a.a.)", "CPI tri anualizado (%)", "Hiato dos EUA (%)"],
                     [[l["trimestre"].replace("Q", "T"), l["RS_RW"], l["DLA_CPI_RW"], l["L_GDP_RW_GAP"]] for l in tri],
-                    "Premissas a partir das medianas do FOMC e do potencial do CBO.", 2, "trajetorias")
+                    "Premissas a partir das medianas do FOMC e do potencial do CBO. O hiato fecha em linha reta (ADR 0083).", 2, "trajetorias")
     anos = sorted(meta["fed_sep"])
     tab2 = fs.tabela("Medianas do FOMC", ["Ano", "Fed funds", "PCE", "PIB"],
                      [[a, meta["fed_sep"][a], meta["pce_sep"].get(a), meta["pib_sep"].get(a)] for a in anos]
@@ -246,7 +270,7 @@ def editar(linhas, meta, fontes, sep_data):
         {"nome": "hiato", "valores": [l["L_GDP_RW_GAP"] for l in tri], "estilo": "tracejado", "cor": "#2f6fa8"},
     ], "%", chave="externo")
     resumo = [f"Fed funds de {meta['ultimo_fed']['valor']:.2f}% ({meta['ultimo_fed']['trimestre']}) para {meta['fed_lp']:.2f}% no longo prazo".replace(".", ","),
-              f"Hiato dos EUA em {meta['ultimo_hiato']['valor']:.2f}% ({meta['ultimo_hiato']['trimestre']})".replace(".", ","),
+              f"Hiato dos EUA em {meta['ultimo_hiato']['valor']:.2f}% ({meta['ultimo_hiato']['trimestre']}), fechando até {meta['hiato_fecha']}".replace(".", ","),
               "Diferença CPI − PCE usada: " + f"{meta['cunha_cpi_pce']:.2f}".replace(".", ",") + " p.p."]
     avaliacao = fav.resumo(ficha["criterio"], "premissa", [], [], "")
     avaliacao["tabela"] = None

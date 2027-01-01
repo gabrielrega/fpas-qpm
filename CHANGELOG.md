@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.39.0 — 2027-01-01
+
+- **Hiato dos EUA fecha no satélite de premissas externas** (ADR 0083): em linha reta, até o 1º trimestre seguinte ao último ano do FOMC. Antes, acumulava a diferença entre o crescimento do FOMC e o potencial do CBO e só crescia (2,0% no fim de 2026, 2,8% em 2030), o que levava o PIB da casa a 3,2% em 2028.
+
 ## 1.38.0 — 2026-12-31
 
 - **CPI dos EUA de mês sem divulgação** (ADR 0082): o mês que falta recebe a média dos dois anteriores. Sem outubro de 2025, o 1º trimestre de 2026 era comparado com o 3º de 2025 e anualizado como um trimestre só (6,0% no lugar de 3,9%). O juro neutro estimado sobe 0,05 p.p., e a Selic projetada muda até 0,03 p.p. Vale também para o satélite EUA.
