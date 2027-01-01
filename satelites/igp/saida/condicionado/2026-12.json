@@ -3,18 +3,18 @@
  "nome": "Commodities e IGPs",
  "edicao": "2026-12",
  "modo": "condicionado",
- "casa": "2027-01-3-gabriel-rega-202701011103.resultado.json",
+ "casa": "2027-01-4-gabriel-rega-202701011114.resultado.json",
  "origem": "IGP-M até 12/2026",
  "chave": {
   "mes": "12/2026",
   "focus": "2026-12-24",
-  "casa": "2027-01-3-gabriel-rega-202701011103.resultado.json"
+  "casa": "2027-01-4-gabriel-rega-202701011114.resultado.json"
  },
- "gerado_em": "2027-01-01T11:05:21+00:00",
+ "gerado_em": "2027-01-01T11:16:19+00:00",
  "resumo": [
   "IGP-M de 0,43% em 12/2026, 6,73% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares",
   "IGP-M de nan% em 2027 (Focus 4,77%)",
-  "Condicionado ao câmbio e ao IPCA da projeção da casa (2027-01-3-gabriel-rega-202701011103.resultado.json)."
+  "Condicionado ao câmbio e ao IPCA da projeção da casa (2027-01-4-gabriel-rega-202701011114.resultado.json)."
  ],
  "tabelas": [
   {
@@ -84,19 +84,19 @@
     [
      "2027-07",
      NaN,
-     0.28,
+     0.27,
      5.57
     ],
     [
      "2027-08",
      NaN,
-     0.28,
+     0.27,
      5.55
     ],
     [
      "2027-09",
      NaN,
-     0.28,
+     0.27,
      5.54
     ],
     [
