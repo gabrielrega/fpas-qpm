@@ -3,20 +3,20 @@
  "nome": "Copom",
  "edicao": "2026-12-18",
  "modo": "condicionado",
- "casa": "2027-01-3-gabriel-rega-202701011103.resultado.json",
+ "casa": "2027-01-4-gabriel-rega-202701011114.resultado.json",
  "origem": "meta até R8/2026; Focus de 24/12/2026",
  "chave": {
   "reuniao": "R8/2026",
   "semana": "2026-12-18",
-  "casa": "2027-01-3-gabriel-rega-202701011103.resultado.json"
+  "casa": "2027-01-4-gabriel-rega-202701011114.resultado.json"
  },
- "gerado_em": "2027-01-01T11:05:36+00:00",
+ "gerado_em": "2027-01-01T11:16:58+00:00",
  "resumo": [
   "Próxima reunião (R1/2027): manutenção com 58% de probabilidade",
-  "Meta mediana de 10,75% depois da R8/2027 (média simulada 10,77%, faixa de 90% de 8,25 a 13,50)",
-  "Selic efetiva média de 13,48% em 2027T1",
+  "Meta mediana de 10,75% depois da R8/2027 (média simulada 10,66%, faixa de 90% de 8,00 a 13,25)",
+  "Selic efetiva média de 13,47% em 2027T1",
   "Focus para a R8/2027: 12,75%",
-  "Condicionado à expectativa de inflação e à atividade da projeção da casa (2027-01-3-gabriel-rega-202701011103.resultado.json)."
+  "Condicionado à expectativa de inflação e à atividade da projeção da casa (2027-01-4-gabriel-rega-202701011114.resultado.json)."
  ],
  "tabelas": [
   {
@@ -29,19 +29,19 @@
    "linhas": [
     [
      "−0,50 p.p.",
-     22.3
+     22.7
     ],
     [
      "−0,25 p.p.",
-     15.6
+     15.7
     ],
     [
      "manutenção",
-     58.2
+     57.8
     ],
     [
      "+0,25 p.p.",
-     3.4
+     3.3
     ]
    ],
    "nota": "Decisão anterior: manutenção. Focus: manutenção.",
@@ -74,7 +74,7 @@
      "10/03/2027",
      "−0,50 p.p.",
      13.25,
-     13.36,
+     13.35,
      "12,75 a 14,00",
      13.75
     ],
@@ -83,7 +83,7 @@
      "24/04/2027",
      "−0,25 p.p.",
      13.0,
-     13.02,
+     13.0,
      "11,75 a 14,00",
      13.75
     ],
@@ -92,7 +92,7 @@
      "09/06/2027",
      "−0,25 p.p.",
      12.75,
-     12.62,
+     12.59,
      "11,00 a 13,75",
      13.75
     ],
@@ -101,7 +101,7 @@
      "24/07/2027",
      "−0,50 p.p.",
      12.25,
-     12.18,
+     12.13,
      "10,25 a 13,75",
      13.5
     ],
@@ -110,7 +110,7 @@
      "08/09/2027",
      "−0,50 p.p.",
      11.75,
-     11.71,
+     11.65,
      "9,50 a 13,75",
      13.25
     ],
@@ -119,8 +119,8 @@
      "23/10/2027",
      "−0,50 p.p.",
      11.25,
-     11.24,
-     "8,75 a 13,75",
+     11.16,
+     "8,75 a 13,50",
      13.0
     ],
     [
@@ -128,8 +128,8 @@
      "08/12/2027",
      "−0,50 p.p.",
      10.75,
-     10.77,
-     "8,25 a 13,50",
+     10.66,
+     "8,00 a 13,25",
      12.75
     ]
    ],
@@ -152,18 +152,18 @@
     ],
     [
      "2027T1",
-     13.48,
+     13.47,
      "13,15 a 13,70"
     ],
     [
      "2027T2",
-     12.91,
-     "11,73 a 13,77"
+     12.89,
+     "11,72 a 13,77"
     ],
     [
      "2027T3",
-     12.07,
-     "10,16 a 13,65"
+     12.03,
+     "10,16 a 13,64"
     ]
    ],
    "nota": "Meta observada até hoje e simulada depois, menos 0,11 p.p. (diferença média entre meta e efetiva).",
@@ -315,13 +315,13 @@
       null,
       13.75,
       13.61,
-      13.36,
-      13.02,
-      12.62,
-      12.18,
-      11.71,
-      11.24,
-      10.77
+      13.35,
+      13.0,
+      12.59,
+      12.13,
+      11.65,
+      11.16,
+      10.66
      ],
      "cor": "#c2571a",
      "inferior": [
@@ -357,7 +357,7 @@
       10.25,
       9.5,
       8.75,
-      8.25
+      8.0
      ],
      "superior": [
       null,
@@ -391,8 +391,8 @@
       13.75,
       13.75,
       13.75,
-      13.75,
-      13.5
+      13.5,
+      13.25
      ]
     },
     {
@@ -543,7 +543,7 @@
   {
    "var": "RS",
    "trimestre": "2027Q1",
-   "valor": 13.4769,
+   "valor": 13.4735,
    "fonte": "satélite Copom, após R8/2026 (condicionado à casa)",
    "meses": "média de 4000 trajetórias",
    "detalhe": "média de 4000 trajetórias",
@@ -555,25 +555,25 @@
   {
    "var": "RS",
    "trimestre": "2027Q2",
-   "valor": 12.9052,
+   "valor": 12.8897,
    "fonte": "satélite Copom, após R8/2026 (condicionado à casa)",
    "meses": "média de 4000 trajetórias",
    "detalhe": "média de 4000 trajetórias",
    "banda": [
-    11.7307,
-    13.7746
+    11.7224,
+    13.7664
    ]
   },
   {
    "var": "RS",
    "trimestre": "2027Q3",
-   "valor": 12.0688,
+   "valor": 12.0277,
    "fonte": "satélite Copom, após R8/2026 (condicionado à casa)",
    "meses": "média de 4000 trajetórias",
    "detalhe": "média de 4000 trajetórias",
    "banda": [
     10.1617,
-    13.6454
+    13.64
    ]
   }
  ],
@@ -617,11 +617,11 @@
   "ultima_reuniao": "R8/2026",
   "meta": 13.75,
   "prob_proxima": {
-   "-0.5": 0.2229,
-   "-0.25": 0.1563,
-   "0.0": 0.5824,
-   "0.25": 0.0336,
-   "0.5": 0.0049
+   "-0.5": 0.227,
+   "-0.25": 0.1574,
+   "0.0": 0.5783,
+   "0.25": 0.0326,
+   "0.5": 0.0047
   },
   "mediana": [
    13.75,
@@ -634,14 +634,14 @@
    10.75
   ],
   "media": [
-   13.61,
-   13.358,
-   13.019,
-   12.615,
-   12.175,
-   11.71,
-   11.239,
-   10.775
+   13.606,
+   13.351,
+   13.004,
+   12.59,
+   12.134,
+   11.652,
+   11.157,
+   10.665
   ],
   "faixa90": [
    [
@@ -670,11 +670,11 @@
    ],
    [
     8.75,
-    13.75
+    13.5
    ],
    [
-    8.25,
-    13.5
+    8.0,
+    13.25
    ]
   ],
   "datas": [
