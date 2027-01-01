@@ -1,6 +1,6 @@
 # Crédito e condições financeiras
 
-<span class='sub'>Edição 11-2026 · condicionado (casa: 2026-12-gabriel-rega-202612240350.resultado.json) · crédito até 11/2026 · gerada em 2026-12-28 23:51 UTC</span>
+<span class='sub'>Edição 11-2026 · condicionado (casa: 2027-01-gabriel-rega-202701010045.resultado.json) · crédito até 11/2026 · gerada em 2027-01-01 00:47 UTC</span>
 
 > As condições financeiras estão apertando além da Selic, e para onde vai o spread do crédito?
 
@@ -8,8 +8,8 @@
 
 - Spread médio de 21,2 p.p. em 2026T3; condições financeiras apertadas (ICF 1,37 d.p.; além da Selic, 0,33)
 - Inadimplência de 4,98% e concessões reais 5,8% em 4 trimestres
-- Spread projetado de 21,1 p.p. em 2027T3 e 21,3 p.p. em 2028T3, com a Selic da casa indo a 14,06%
-- Condicionado à Selic da projeção da casa (2026-12-gabriel-rega-202612240350.resultado.json).
+- Spread projetado de 21,1 p.p. em 2027T3 e 20,6 p.p. em 2028T3, com a Selic da casa indo a 12,90%
+- Condicionado à Selic da projeção da casa (2027-01-gabriel-rega-202701010045.resultado.json).
 
 ![Spread médio do crédito](grafico-1.png)
 
@@ -27,12 +27,12 @@
 |---|---|---|---|
 | 2026T4 | 13,65 | 21,04 | 19,8 a 22,3 |
 | 2027T1 | 13,65 | 21,03 | 19,0 a 23,1 |
-| 2027T2 | 13,70 | 21,06 | 18,2 a 23,9 |
-| 2027T3 | 13,77 | 21,10 | 17,5 a 24,7 |
-| 2027T4 | 13,88 | 21,17 | 17,0 a 25,3 |
-| 2028T1 | 13,97 | 21,22 | 16,8 a 25,6 |
-| 2028T2 | 14,03 | 21,26 | 16,6 a 25,9 |
-| 2028T3 | 14,06 | 21,28 | 16,5 a 26,1 |
+| 2027T2 | 13,70 | 21,06 | 18,3 a 23,9 |
+| 2027T3 | 13,78 | 21,11 | 17,5 a 24,7 |
+| 2027T4 | 13,58 | 20,98 | 16,9 a 25,1 |
+| 2028T1 | 13,37 | 20,84 | 16,4 a 25,3 |
+| 2028T2 | 13,14 | 20,71 | 16,1 a 25,3 |
+| 2028T3 | 12,90 | 20,60 | 15,8 a 25,4 |
 
 *Spread médio do crédito, média do trimestre. Selic da casa; repasse de 0,63 p.p. de spread por p.p. de Selic em 4 trimestres.*
 
@@ -68,12 +68,12 @@
 |---|---|---|---|---|
 | SPR | 2026Q4 | 21,04 | 19,78 a 22,29 | repasse da Selic ao spread |
 | SPR | 2027Q1 | 21,03 | 19,00 a 23,06 | repasse da Selic ao spread |
-| SPR | 2027Q2 | 21,06 | 18,25 a 23,86 | repasse da Selic ao spread |
-| SPR | 2027Q3 | 21,10 | 17,52 a 24,67 | repasse da Selic ao spread |
-| SPR | 2027Q4 | 21,17 | 17,05 a 25,29 | repasse da Selic ao spread |
-| SPR | 2028Q1 | 21,22 | 16,80 a 25,65 | repasse da Selic ao spread |
-| SPR | 2028Q2 | 21,26 | 16,65 a 25,87 | repasse da Selic ao spread |
-| SPR | 2028Q3 | 21,28 | 16,50 a 26,06 | repasse da Selic ao spread |
+| SPR | 2027Q2 | 21,06 | 18,25 a 23,87 | repasse da Selic ao spread |
+| SPR | 2027Q3 | 21,11 | 17,53 a 24,68 | repasse da Selic ao spread |
+| SPR | 2027Q4 | 20,98 | 16,86 a 25,10 | repasse da Selic ao spread |
+| SPR | 2028Q1 | 20,84 | 16,42 a 25,27 | repasse da Selic ao spread |
+| SPR | 2028Q2 | 20,71 | 16,10 a 25,33 | repasse da Selic ao spread |
+| SPR | 2028Q3 | 20,60 | 15,82 a 25,39 | repasse da Selic ao spread |
 
 ## Avaliação
 
