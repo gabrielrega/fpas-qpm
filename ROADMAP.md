@@ -249,7 +249,7 @@ Ordem: ~~7.1 a 7.19~~ (feitos). Cada item segue "Como cada item fica pronto", ab
 Todas as fases planejadas foram feitas. Sem data nem compromisso:
 
 - **Viés da Selic para baixo** de 2023 a 2026 (−2,7 a −3,5 p.p. em 8 trimestres, [ADR 0047](https://gabrielrega.github.io/fpas-qpm/docs/adr/0047-fechamento-da-revisao/)): r − g e regra de Taylor já testados (ADRs 0065 e 0066); faltam o prêmio e o juro neutro.
-- **Desemprego neutro:** premissa central do hiato desde a 1.40.0 (ADR 0084), estimado perto de 6,6%; falta uma medida própria, com composição da força de trabalho.
+- **Desemprego neutro:** premissa central do hiato desde a 1.40.0 (ADR 0084), estimado perto de 6,6%; a casa usa 5,5% (ADR 0085); falta uma medida própria, com composição da força de trabalho.
 - **Expectativa de mercado no juro real**, no lugar da do modelo (ADR 0044).
 - **Commodities e termos de troca:** curvas do Banco Mundial e da EIA.
 - **Safra:** Conab e pecuária. **Trabalho:** seguro-desemprego.

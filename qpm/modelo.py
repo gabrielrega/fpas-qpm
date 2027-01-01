@@ -227,6 +227,7 @@ TUNAVEIS = {
     "L_Z_BAR":      {"choque": "SHK_L_Z_BAR",      "rotulo": "Câmbio real de equilíbrio (100·log, 2004T1 = 0)"},
     "RR_BAR":       {"choque": "SHK_PREM",         "rotulo": "Juro real neutro (% a.a.)"},
     "DLA_GDP_BAR":  {"choque": "SHK_DLA_GDP_BAR",  "rotulo": "Crescimento potencial (% a.a.)"},
+    "UNR_BAR":      {"choque": "SHK_UNR_BAR",      "rotulo": "Desemprego neutro (%)"},
     "L_GDP_RW_GAP": {"choque": "SHK_L_GDP_RW_GAP", "rotulo": "Hiato dos EUA (%)"},
     "DLA_CPI_RW":   {"choque": "SHK_DLA_CPI_RW",   "rotulo": "CPI EUA tri anualizado (%)"},
     "RS_RW":        {"choque": "SHK_RS_RW",        "rotulo": "Fed funds (% a.a.)"},
