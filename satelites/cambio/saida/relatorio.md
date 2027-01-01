@@ -1,15 +1,15 @@
 # Câmbio: global × doméstico
 
-<span class='sub'>Edição 2026-12-31 · independente · dados até 31/12/2026 · gerada em 2027-01-01 00:29 UTC</span>
+<span class='sub'>Edição 2026-12-31 · independente · dados até 31/12/2026 · gerada em 2027-01-01 12:19 UTC</span>
 
 > O real se moveu por risco doméstico ou pelo dólar global? E que trajetória projetar: passeio aleatório, a termo, BEER ou a combinação?
 
 ## Destaques
 
-- No trimestre, o real variou −9,14% (+ = apreciação): −5,70 p.p. de choques globais, −1,91 p.p. de domésticos e −1,54 p.p. de drift
-- Risco doméstico: −1,22 p.p. no real e +0,06 p.p. no juro de 10 anos
+- No trimestre, o real variou −9,14% (+ = apreciação): −5,70 p.p. de choques globais, −1,90 p.p. de domésticos e −1,54 p.p. de drift
+- Risco doméstico: −1,23 p.p. no real e +0,06 p.p. no juro de 10 anos
 - Em 365 dias: −3,12%, com +1,21 p.p. globais e +1,82 p.p. domésticos
-- Opções para 2028Q4: passeio aleatório 5,68, a termo 6,58, BEER 5,79 e combinação 6,00 R$/US$
+- Opções para 2028Q4: passeio aleatório 5,68, a termo 6,58, BEER 5,78 e combinação 6,00 R$/US$
 - RMSE fora da amostra em 4 trimestres: passeio 15,0%, a termo 14,7%, BEER 14,6% e combinação 14,3%
 
 ![Câmbio: opções de projeção](grafico-1.png)
@@ -22,14 +22,14 @@
 
 | Trimestre | Passeio aleatório | A termo | Beer | Combinação |
 |---|---|---|---|---|
-| 2027Q1 | 5,677 | 5,734 | 5,713 | 5,708 |
-| 2027Q2 | 5,677 | 5,850 | 5,729 | 5,751 |
-| 2027Q3 | 5,677 | 5,964 | 5,733 | 5,790 |
-| 2027Q4 | 5,677 | 6,082 | 5,736 | 5,829 |
-| 2028Q1 | 5,677 | 6,201 | 5,742 | 5,869 |
-| 2028Q2 | 5,677 | 6,323 | 5,752 | 5,911 |
-| 2028Q3 | 5,677 | 6,447 | 5,767 | 5,954 |
-| 2028Q4 | 5,677 | 6,576 | 5,785 | 6,000 |
+| 2027Q1 | 5,677 | 5,734 | 5,712 | 5,708 |
+| 2027Q2 | 5,677 | 5,850 | 5,726 | 5,750 |
+| 2027Q3 | 5,677 | 5,964 | 5,728 | 5,788 |
+| 2027Q4 | 5,677 | 6,082 | 5,730 | 5,827 |
+| 2028Q1 | 5,677 | 6,201 | 5,735 | 5,866 |
+| 2028Q2 | 5,677 | 6,323 | 5,744 | 5,908 |
+| 2028Q3 | 5,677 | 6,447 | 5,758 | 5,951 |
+| 2028Q4 | 5,677 | 6,576 | 5,776 | 5,997 |
 
 *R$/US$, média do trimestre. Origem: PTAX de 31/12/2026; curva prefixada do Tesouro de 2026-12; fundamentos do BEER até 2026Q3, mantidos no último valor.*
 
@@ -37,8 +37,8 @@
 
 | Horizonte (tri) | RMSE passeio aleatório | RMSE a termo | RMSE BEER | RMSE combinação | p a termo | p BEER | p combinação |
 |---|---|---|---|---|---|---|---|
-| 1,000 | 4,161 | 4,200 | 4,632 | 4,198 | 0,795 | 0,092 | 0,709 |
-| 2,000 | 8,646 | 8,663 | 8,767 | 8,463 | 0,977 | 0,722 | 0,481 |
+| 1,000 | 4,161 | 4,200 | 4,606 | 4,203 | 0,795 | 0,112 | 0,719 |
+| 2,000 | 8,646 | 8,663 | 8,746 | 8,483 | 0,977 | 0,763 | 0,527 |
 | 4,000 | 15,002 | 14,708 | 14,647 | 14,297 | 0,892 | 0,543 | 0,368 |
 | 8,000 | 23,419 | 20,194 | 20,639 | 19,999 | 0,493 | 0,084 | 0,115 |
 
@@ -48,35 +48,35 @@
 
 | Termo | Coeficiente | t |
 |---|---|---|
-| Termos de troca (100·log, Funcex) | -0,173 | -0,590 |
-| Produtividade relativa Brasil/EUA (100·log do PIB por ocupado) | -4,423 | -10,240 |
-| Ativos externos líquidos (% do PIB) | 0,434 | 0,866 |
-| Diferencial de juro real ex ante (p.p.) | -2,673 | -2,963 |
-| Correção de erros: α (por trimestre) | -0,158 | -2,394 |
-| Meia-vida do desvio (trimestres) | 4,026 | – |
-| ADF do resíduo de longo prazo | -4,179 | – |
-| R² do MQO dinâmico | 0,913 | – |
-| BEER no último trimestre (100·log) | 1,064 | – |
+| Termos de troca (100·log, Funcex) | -0,172 | -0,587 |
+| Produtividade relativa Brasil/EUA (100·log do PIB por ocupado) | -4,423 | -10,193 |
+| Ativos externos líquidos (% do PIB) | 0,443 | 0,884 |
+| Diferencial de juro real ex ante (p.p.) | -2,671 | -2,965 |
+| Correção de erros: α (por trimestre) | -0,158 | -2,429 |
+| Meia-vida do desvio (trimestres) | 4,029 | – |
+| ADF do resíduo de longo prazo | -4,224 | – |
+| R² do MQO dinâmico | 0,914 | – |
+| BEER no último trimestre (100·log) | 0,903 | – |
 | Câmbio real no último trimestre (100·log) | -6,522 | – |
 
-*MQO dinâmico com 1 avanço(s) e defasagem(ns) das diferenças, erros HAC, 87 trimestres. Câmbio real em 100·log (+ = depreciação): coeficiente negativo é apreciação quando o fundamento sobe. O valor crítico do ADF para resíduos de cointegração com quatro regressores é perto de −4,7 a 5% e −4,4 a 10%.*
+*MQO dinâmico com 1 avanço(s) e defasagem(ns) das diferenças, erros HAC, 88 trimestres. Câmbio real em 100·log (+ = depreciação): coeficiente negativo é apreciação quando o fundamento sobe. O valor crítico do ADF para resíduos de cointegração com quatro regressores é perto de −4,7 a 5% e −4,4 a 10%.*
 
 **Decomposição da variação do real**
 
 | Choque | Trimestre | 90 dias | 365 dias | No ano |
 |---|---|---|---|---|
-| Risco doméstico | -1,22 | -1,07 | 0,84 | 0,84 |
+| Risco doméstico | -1,23 | -1,07 | 0,84 | 0,84 |
 | Política monetária doméstica | -0,68 | -0,50 | 0,98 | 0,98 |
 | Política monetária dos EUA | -1,44 | -1,50 | -2,26 | -2,26 |
 | Notícias macro dos EUA | -0,32 | -0,12 | -0,02 | -0,02 |
-| Risco global | -2,35 | -2,10 | 2,70 | 2,70 |
-| Termos de troca | -1,59 | -1,54 | 0,79 | 0,79 |
+| Risco global | -2,35 | -2,09 | 2,70 | 2,70 |
+| Termos de troca | -1,60 | -1,54 | 0,79 | 0,79 |
 | Global (soma) | -5,70 | -5,26 | 1,21 | 1,21 |
-| Doméstico (soma) | -1,91 | -1,57 | 1,82 | 1,82 |
+| Doméstico (soma) | -1,90 | -1,57 | 1,82 | 1,82 |
 | Drift | -1,54 | -1,49 | -6,15 | -6,15 |
 | Variação observada | -9,14 | -8,32 | -3,12 | -3,12 |
 
-*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,77 a +3,38; Política monetária doméstica −4,52 a +1,95; Política monetária dos EUA −7,66 a +2,88; Notícias macro dos EUA −4,62 a +2,87; Risco global −9,12 a +3,08; Termos de troca −7,12 a +2,20.*
+*% (log); + = apreciação do real. Trimestre desde 30/09/2026. Média de 1000 sorteios; faixas de 90% no trimestre: Risco doméstico −7,80 a +3,45; Política monetária doméstica −4,57 a +2,00; Política monetária dos EUA −7,74 a +2,94; Notícias macro dos EUA −4,67 a +2,91; Risco global −9,19 a +3,17; Termos de troca −7,16 a +2,28.*
 
 **Decomposição da variação do juro de 10 anos**
 
@@ -106,7 +106,7 @@
 
 | Variável | Trimestre | Valor | Banda de 90% | Detalhe |
 |---|---|---|---|---|
-| RR_BAR | 2026Q4 | 6,40 | 5,43 a 7,25 | neutro de 6,34% +0,06 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
+| RR_BAR | 2026Q4 | 6,47 | 5,48 a 7,33 | neutro de 6,40% +0,06 p.p. do risco doméstico no juro de 10 anos desde 30/09/2026 |
 | S | 2027Q1 | 5,68 | – | PTAX de 31/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
 | S | 2027Q2 | 5,68 | – | PTAX de 31/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
 | S | 2027Q3 | 5,68 | – | PTAX de 31/12/2026 em todos os trimestres; RMSE fora da amostra em 4 trimestres de 15,0% |
@@ -126,11 +126,11 @@
 | S | 2027Q1 | 5,71 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
 | S | 2027Q2 | 5,73 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
 | S | 2027Q3 | 5,73 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
-| S | 2027Q4 | 5,74 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
-| S | 2028Q1 | 5,74 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
-| S | 2028Q2 | 5,75 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
-| S | 2028Q3 | 5,77 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
-| S | 2028Q4 | 5,79 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
+| S | 2027Q4 | 5,73 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
+| S | 2028Q1 | 5,73 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
+| S | 2028Q2 | 5,74 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
+| S | 2028Q3 | 5,76 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
+| S | 2028Q4 | 5,78 | – | volta do câmbio real ao BEER (meia-vida de 4,0 trimestres) e inflação esperada do Focus e dos EUA; RMSE fora da amostra em 4 trimestres de 14,6% (passeio: 15,0%) |
 | S | 2027Q1 | 5,71 | – | média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%) |
 | S | 2027Q2 | 5,75 | – | média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%) |
 | S | 2027Q3 | 5,79 | – | média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%) |
@@ -139,7 +139,7 @@
 | S | 2028Q2 | 5,91 | – | média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%) |
 | S | 2028Q3 | 5,95 | – | média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%) |
 | S | 2028Q4 | 6,00 | – | média dos logs do passeio aleatório, do a termo e do BEER; RMSE fora da amostra em 4 trimestres de 14,3% (passeio: 15,0%) |
-| L_Z_BAR | 2026Q4 | 1,06 | -6,22 a 8,35 | câmbio real de equilíbrio pelos termos de troca, produtividade relativa, ativos externos líquidos e diferencial de juro real (100·log, 2004T1 = 0) |
+| L_Z_BAR | 2026Q4 | 0,90 | -6,11 a 7,92 | câmbio real de equilíbrio pelos termos de troca, produtividade relativa, ativos externos líquidos e diferencial de juro real (100·log, 2004T1 = 0) |
 
 ## Avaliação
 
@@ -216,7 +216,7 @@ projetar os fundamentos não melhorou o BEER fora da amostra (ADR 0059).
 - **FRED DGS1**: FRED DGS1 (API)
 - **FRED DGS2**: FRED DGS2 (API)
 - **FRED DGS3**: FRED DGS3 (API)
-- **Ipeadata FUNCEX12_TTR12**: Ipeadata FUNCEX12_TTR12, cópia local até 01/09/2026 (download falhou: falha ao baixar https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='FUNCEX12_TTR12'): <urlopen error timed out>)
+- **Ipeadata FUNCEX12_TTR12**: Ipeadata FUNCEX12_TTR12
 - **Tesouro Direto**: Tesouro Direto (Tesouro Transparente), taxas de compra
 
 ## Conjunto de informação
