@@ -3,18 +3,18 @@
  "nome": "Commodities e IGPs",
  "edicao": "2026-12",
  "modo": "condicionado",
- "casa": "2027-01-gabriel-rega-202701010045.resultado.json",
+ "casa": "2027-01-2-gabriel-rega-202701010924.resultado.json",
  "origem": "IGP-M até 12/2026",
  "chave": {
   "mes": "12/2026",
   "focus": "2026-12-24",
-  "casa": "2027-01-gabriel-rega-202701010045.resultado.json"
+  "casa": "2027-01-2-gabriel-rega-202701010924.resultado.json"
  },
- "gerado_em": "2027-01-01T00:47:58+00:00",
+ "gerado_em": "2027-01-01T09:26:15+00:00",
  "resumo": [
   "IGP-M de 0,43% em 12/2026, 6,73% em 12 meses; IC-Br 15,6% em 12 meses em reais e 9,0% em dólares",
   "IGP-M de nan% em 2027 (Focus 4,77%)",
-  "Condicionado ao câmbio e ao IPCA da projeção da casa (2027-01-gabriel-rega-202701010045.resultado.json)."
+  "Condicionado ao câmbio e ao IPCA da projeção da casa (2027-01-2-gabriel-rega-202701010924.resultado.json)."
  ],
  "tabelas": [
   {
@@ -48,73 +48,73 @@
     [
      "2027-01",
      NaN,
-     0.43,
+     0.39,
      5.65
     ],
     [
      "2027-02",
      NaN,
-     0.43,
+     0.39,
      5.64
     ],
     [
      "2027-03",
      NaN,
-     0.43,
+     0.39,
      5.62
     ],
     [
      "2027-04",
      NaN,
-     0.38,
+     0.37,
      5.61
     ],
     [
      "2027-05",
      NaN,
-     0.38,
+     0.37,
      5.59
     ],
     [
      "2027-06",
      NaN,
-     0.38,
+     0.37,
      5.58
     ],
     [
      "2027-07",
      NaN,
-     0.36,
+     0.35,
      5.57
     ],
     [
      "2027-08",
      NaN,
-     0.36,
+     0.35,
      5.55
     ],
     [
      "2027-09",
      NaN,
-     0.36,
+     0.35,
      5.54
     ],
     [
      "2027-10",
      NaN,
-     0.35,
+     0.34,
      5.53
     ],
     [
      "2027-11",
      NaN,
-     0.35,
+     0.34,
      5.51
     ],
     [
      "2027-12",
      NaN,
-     0.35,
+     0.34,
      5.52
     ],
     [
@@ -783,11 +783,11 @@
    "2027": NaN
   },
   "ponte": {
-   "c": -0.06375038268400957,
-   "rho": 0.44141986425850377,
+   "c": -0.06375038268400943,
+   "rho": 0.4414198642585042,
    "b0": 0.034895373763316195,
-   "b1": 0.05953491990812097,
-   "gamma": 0.5934437497982251
+   "b1": 0.05953491990812099,
+   "gamma": 0.5934437497982253
   },
   "avaliacao": {
    "ponte": 5.45,
