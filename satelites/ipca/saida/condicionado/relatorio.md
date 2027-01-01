@@ -1,6 +1,6 @@
 # IPCA bottom-up
 
-<span class='sub'>Edição 2026-11 · condicionado (casa: 2027-01-3-gabriel-rega-202701011103.resultado.json) · IPCA até 2026-11; Focus de 2026-12-24 · gerada em 2027-01-01 11:07 UTC</span>
+<span class='sub'>Edição 2026-11 · condicionado (casa: 2027-01-4-gabriel-rega-202701011114.resultado.json) · IPCA até 2026-11; Focus de 2026-12-24 · gerada em 2027-01-01 11:18 UTC</span>
 
 > Quanto vai ser o IPCA mês a mês até dezembro do ano seguinte, por grupo?
 
@@ -9,7 +9,7 @@
 - IPCA de 5,0% em 2026 (Focus: 5,2%)
 - IPCA de 5,0% em 2027 (Focus: 5,4%)
 - Próximo mês (2026-12): 0,49%; Focus 0,71%
-- Condicionado ao câmbio da projeção da casa (2027-01-3-gabriel-rega-202701011103.resultado.json).
+- Condicionado ao câmbio da projeção da casa (2027-01-4-gabriel-rega-202701011114.resultado.json).
 
 ![IPCA mensal](grafico-1.png)
 
