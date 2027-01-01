@@ -1,5 +1,13 @@
 [
  {
+  "edicao": "2026-12-31",
+  "arquivo": "2026-12-31.json",
+  "gerado_em": "2027-01-01T20:52:14+00:00",
+  "modo": "independente",
+  "status": "passa",
+  "resumo": "Reservatórios do SIN em 61,3% em 31/12/2026: média de 38,9% no mesmo dia dos dez anos anteriores (percentil 100)"
+ },
+ {
   "edicao": "2026-12-30",
   "arquivo": "2026-12-30.json",
   "gerado_em": "2027-01-01T00:22:35+00:00",
