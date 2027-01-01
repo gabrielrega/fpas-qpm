@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.41.0 — 2027-01-01
+
+- **Desemprego neutro tunável** (`UNR_BAR`, ADR 0085). A premissa da casa é 5,5%, contra 6,6% estimados pelo modelo base, que não muda. Com o PIB do trimestre fixado, um desemprego neutro menor reduz o hiato.
+
 ## 1.40.0 — 2027-01-01
 
 - **Potencial e hiato pela função de produção** (ADR 0084): o crescimento potencial passa a ser a soma de produtividade, capital e força de trabalho, e o desemprego neutro entra no nível. Desocupação, utilização da capacidade, capital e força de trabalho entram no filtro. A revisão do hiato na ponta cai de 1,73 para 0,53 p.p. O erro do PIB em 4 trimestres cai desde 2012 (3,13 para 2,60 p.p.) e sobe em 2022–25 (0,93 para 1,36).

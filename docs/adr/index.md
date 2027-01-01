@@ -90,6 +90,7 @@ Os ADRs de 0001 a 0019 foram escritos retroativamente em 15/12/2026, a partir do
 | [0082](0082-cpi-dos-eua-sem-divulgacao.md) | CPI dos EUA de mês sem divulgação | 2026-12-31 | Aceita |
 | [0083](0083-hiato-dos-eua-fecha.md) | Hiato dos EUA fecha no horizonte do FOMC | 2027-01-01 | Aceita |
 | [0084](0084-potencial-pela-funcao-de-producao.md) | Potencial e hiato pela função de produção | 2027-01-01 | Aceita |
+| [0085](0085-desemprego-neutro-da-casa.md) | Desemprego neutro da casa: 5,5%, como tune (complementa o 0084) | 2027-01-01 | Aceita |
 
 ## Como escrever um ADR novo
 

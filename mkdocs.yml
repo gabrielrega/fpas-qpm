@@ -204,5 +204,6 @@ nav:
       - adr/0082-cpi-dos-eua-sem-divulgacao.md
       - adr/0083-hiato-dos-eua-fecha.md
       - adr/0084-potencial-pela-funcao-de-producao.md
+      - adr/0085-desemprego-neutro-da-casa.md
   - Roadmap: roadmap.md
   - Histórico: changelog.md

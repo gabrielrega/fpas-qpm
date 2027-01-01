@@ -65,3 +65,14 @@ def test_pandemia_fora_da_estimacao():
     s = EC.sem_pandemia(b)
     assert s.loc["2020Q1":"2021Q2", EC.MASCARA].isna().all().all()
     assert s.drop(columns=EC.MASCARA).notna().all().all() and s.iloc[[0, -1]].notna().all().all() and b.notna().all().all()
+
+
+def test_tune_do_desemprego_neutro_reduz_o_hiato(sol):
+    """Com o PIB do trimestre fixado, o neutro menor vira potencial e tira hiato (ADR 0085)."""
+    m, P = sol.modelo, M.PARAMETROS
+    iu, ig = (m.choques.index(c) for c in ("SHK_UNR_BAR", "SHK_L_GDP_GAP"))
+    assert M.TUNAVEIS["UNR_BAR"]["choque"] == "SHK_UNR_BAR"
+    A = sol.Q[np.ix_([m.idx("UNR_BAR"), m.idx("L_GDP")], [iu, ig])]
+    e = np.zeros(len(m.choques)); e[[iu, ig]] = np.linalg.solve(A, [-1.0, 0.0])
+    x = sol.Q @ e
+    assert x[m.idx("L_GDP_GAP")] == pytest.approx(-(1 - P["alfa"]) * P["lam_u"], abs=1e-2)

@@ -55,7 +55,7 @@ const LIMITE_REVISAO = { ipca: 0.3, pib: 0.3, selic_4t: 0.5, cambio_4t: 0.15, se
 const GRUPOS = [
   ["Política monetária", ["RS", "RR_BAR"]],
   ["Inflação", ["D4L_CPI", "DLA_CPI", "DLA_CPIX", "DLA_CPIN"]],
-  ["Atividade", ["DLA_GDP", "L_GDP_GAP", "DLA_GDP_BAR"]],
+  ["Atividade", ["DLA_GDP", "L_GDP_GAP", "DLA_GDP_BAR", "UNR_BAR"]],
   ["Câmbio", ["S", "L_Z_BAR"]],
   ["Petróleo", ["L_POIL"]],
   ["Fiscal e expectativas", ["PRIM_T", "DIV", "D4L_CPI_TAR"]],
@@ -67,7 +67,7 @@ const CURTO = {
   D4L_CPI: ["IPCA 12 meses", "%"], DLA_CPI: ["IPCA", "tri anualizado, dessaz."],
   DLA_CPIX: ["Núcleo", "ind. + serviços, tri anualiz."], DLA_CPIN: ["Alim. + administrados", "tri anualizado, dessaz."],
   DLA_GDP: ["PIB", "tri anualizado, dessaz."], L_GDP_GAP: ["Hiato do produto", "%"],
-  DLA_GDP_BAR: ["Crescimento potencial", "% a.a."], S: ["Câmbio", "R$/US$, média do tri"],
+  DLA_GDP_BAR: ["Crescimento potencial", "% a.a."], UNR_BAR: ["Desemprego neutro", "%"], S: ["Câmbio", "R$/US$, média do tri"],
   L_Z_BAR: ["Câmbio real de equilíbrio", "100·log, 2004T1 = 0"],
   L_POIL: ["Brent", "US$/barril, média do tri"],
   RS_RW: ["Fed funds", "% a.a."], DLA_CPI_RW: ["CPI EUA", "tri anualizado"], L_GDP_RW_GAP: ["Hiato dos EUA", "%"],
