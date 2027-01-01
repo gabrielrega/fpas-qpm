@@ -14,8 +14,8 @@ FOMC (Summary of Economic Projections) para o fim de cada ano e a mediana de lon
 depois do último ano. Inflação: mediana do FOMC para o PCE (4º tri sobre 4º tri) de cada ano, mais
 a diferença média CPI − PCE dos últimos 10 anos, porque o QPM usa o CPI; no ano corrente, o
 trimestre que falta fecha o ano dado o realizado. Hiato: parte do último hiato (PIB real sobre o
-potencial do CBO) e acumula a diferença entre o crescimento da mediana do FOMC e o crescimento
-potencial do CBO. Depois do horizonte do FOMC, as medianas de longo prazo.
+potencial do CBO), soma no primeiro trimestre a diferença entre o crescimento da mediana do FOMC e o
+do potencial e depois fecha em linha reta até o 1º tri seguinte ao último ano do FOMC. Depois do horizonte do FOMC, as medianas de longo prazo.
 """
 
 [[variaveis]]
